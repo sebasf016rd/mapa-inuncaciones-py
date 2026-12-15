@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mapa de zonas inundables</title>
+<meta name="description" content="Buscá tu casa y mirá si está en una zona con potencial de inundación ante lluvias extremas.">
+<meta property="og:title" content="Mapa de zonas inundables">
+<meta property="og:description" content="Buscá tu casa y mirá si está en una zona con potencial de inundación.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#1f8fd6;--ink:#10223a;--bg:#fff;--line:#d8e2ec;--orange:#ff7a1a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
+header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+h1{font:700 22px/1.1 Outfit,sans-serif;margin:0;flex:1 1 220px}
+#visitas{font-size:14px;opacity:.85;white-space:nowrap}
+#sub{font-size:14px;opacity:.85;margin:4px 0 0}
+#ciudades[hidden]{display:none}
+#ciudades{display:flex;gap:6px;flex-wrap:wrap;width:100%}
+#ciudades button{background:#ffffff22;color:#fff;font-size:14px;padding:6px 12px;min-height:36px;border-radius:99px}
+#ciudades button:hover{background:#ffffff44}
+@media(max-width:600px){header{padding:10px 12px}h1{font-size:18px}#barra{padding:8px 12px}#yo{flex:1}.leyenda{font-size:12px;line-height:1.5;padding:6px 8px}#estado{bottom:12px;left:8px;right:8px}footer{font-size:12px;padding:6px 12px}}
+#barra{position:relative;z-index:1100;display:flex;gap:8px;padding:10px 16px;background:var(--sky);flex-wrap:wrap}
+#busca{flex:1 1 220px;display:flex;gap:8px;position:relative}
+input{flex:1;font:16px Inter,sans-serif;padding:10px 12px;border:0;border-radius:8px;min-height:44px}
+button{font:600 15px Inter,sans-serif;border:0;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;background:#fff;color:var(--ink)}
+button.prim{background:var(--orange);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#res{position:absolute;top:50px;left:0;right:0;background:#fff;border-radius:8px;box-shadow:0 6px 20px #0003;z-index:1000;list-style:none;margin:0;padding:4px 0;display:none}
+#res li{padding:10px 12px;cursor:pointer;font-size:14px}
+#res li:hover,#res li:focus{background:#eef5fb}
+main{flex:1;position:relative;z-index:0;isolation:isolate}
+#map{position:absolute;inset:0}
+#estado{position:absolute;left:12px;right:12px;bottom:28px;z-index:900;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 6px 20px #0003;display:none;max-width:460px}
+#estado b{font-family:Outfit,sans-serif;font-size:18px}
+#estado button{float:right;background:none;padding:0 4px;min-height:auto;font-size:20px;line-height:1}
+.leyenda{background:#fff;padding:8px 10px;border-radius:8px;box-shadow:0 2px 8px #0002;font-size:13px;line-height:1.7}
+.leyenda i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+footer{font-size:13px;padding:8px 16px;background:#f3f6f9;color:#445}
+footer a{color:inherit}
+#abrir{display:none;position:absolute;top:10px;right:10px;z-index:950;background:var(--ink);color:#fff;box-shadow:0 2px 8px #0004;font-size:14px;min-height:40px;padding:8px 12px}
+#plegar{display:none}
+@media(max-width:600px){
+  h1{font-size:16px;flex:1 1 auto}
+  header{padding:8px 10px;gap:6px;flex-wrap:nowrap;flex-direction:column;align-items:stretch}
+  header>div{display:flex;align-items:center;gap:8px;flex:0 0 auto!important}
+  h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #visitas:empty{display:none}
+  #plegar{display:block;background:#ffffff22;color:#fff;min-height:32px;padding:4px 10px;font-size:13px}
+  #ciudades{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  #ciudades::-webkit-scrollbar{display:none}
+  #ciudades button{flex:0 0 auto;white-space:nowrap;font-size:13px;min-height:32px;padding:4px 10px}
+  #barra{padding:6px 10px;flex-wrap:nowrap;gap:6px}
+  #busca{flex:1 1 auto;gap:6px}
+  input{min-height:40px;padding:8px 10px;font-size:16px}
+  #barra button{min-height:40px;padding:8px 10px}
+  #yo{flex:0 0 auto}
+  #yo .txt,#busca .prim .txt{display:none}
+  footer{font-size:11px;line-height:1.35;padding:4px 10px}
+  body.compacto header,body.compacto #barra,body.compacto footer{display:none}
+  body.compacto #abrir{display:block}
+}
+@media(min-width:601px){#busca .prim .ico{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div style="flex:1 1 220px"><h1 style="margin:0">Zonas con potencial de inundación</h1><button id="plegar" type="button" aria-label="Ocultar barra">▲ Ocultar</button></div>
+  <span id="visitas"></span>
+  <nav id="ciudades" aria-label="Ir a ciudad"></nav>
+</header>
+<div id="barra">
+  <form id="busca" autocomplete="off">
+    <input id="q" type="search" placeholder="Buscá tu dirección o barrio" aria-label="Buscar dirección">
+    <button class="prim" type="submit" aria-label="Buscar"><span class="ico">🔍</span><span class="txt">Buscar</span></button>
+    <ul id="res" role="listbox"></ul>
+  </form>
+  <button id="yo" type="button" aria-label="Mi ubicación">📍<span class="txt"> Mi ubicación</span></button>
+</div>
+<main>
+  <div id="map"></div>
+  <button id="abrir" type="button">🔍 Buscar / zonas</button>
+  <div id="estado" role="status"><button type="button" aria-label="Cerrar" id="cerrar">×</button><div id="estadoTxt"></div></div>
+</main>
+<footer>
+  Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.
+  Autor: <span id="autor"></span> · Mapa base © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+// ====== CONFIGURACIÓN (editá esto) ======
+const CFG = {
+  autor: "Ing. Sebastián Fernández Romero",
+  // Ciudades: agregá una línea por cada nuevo .tif convertido (archivo en la carpeta zonas/)
+  ciudades: [
+    {nombre: "Encarnación", archivo: "encarnacion.geojson"},
+    {nombre: "Coronel Bogado", archivo: "coronel-bogado.geojson"},
+    {nombre: "General Delgado / San Cosme", archivo: "delgado-sancosme.geojson"},
+    {nombre: "Santiago / Ayolas / Corateí", archivo: "zona-baja-yacyreta.geojson"},
+    {nombre: "Costa este (Nueva Alborada – Mayor Otaño)", archivo: "itapua-ribera-este.geojson"}
+  ],
+  campo: "riesgo",                // atributo con la clase de riesgo
+  clases: {                       // valor del campo -> color y texto
+    // colores y opacidad tomados del estilo de la v7 en QGIS (estilo_v7.qml: alpha 89/107/130 de 255)
+    "alto":  {color:"#d7191c", op:.35, txt:"Riesgo alto"},
+    "medio": {color:"#fdae61", op:.42, txt:"Riesgo medio"},
+    "bajo":  {color:"#ffffbf", op:.51, txt:"Riesgo bajo"}
+  },
+  colorDefecto: "#2b83ba",
+  centro: [-27.33, -55.83], zoom: 13,   // Encarnación; se ajusta a la capa
+  pais: "py",                     // limita el buscador a Paraguay
+  goatcounter: ""                 // ej. "mapainundaciones" (código de goatcounter.com)
+};
+// ========================================
+
+document.getElementById('autor').textContent = CFG.autor;
+const map = L.map('map',{zoomControl:true, preferCanvas:true}).setView(CFG.centro, CFG.zoom);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+
+const clase = p => CFG.clases[String(p?.[CFG.campo] ?? '').toLowerCase().trim()];
+const estilo = f => { const c = clase(f.properties); const col = c ? c.color : CFG.colorDefecto;
+  return {stroke:false, fillColor:col, fillOpacity:c ? c.op : .4}; };
+const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+
+let feats = [], todo = L.latLngBounds([]); const zonasCiudad = [];
+const nav = document.getElementById('ciudades');
+Promise.all(CFG.ciudades.map(c => { const bt = document.createElement('button'); bt.type='button'; bt.textContent = c.nombre; bt.disabled = true; nav.appendChild(bt);
+  return fetch(c.archivo).then(r => r.json()).then(gj => {
+  const capa = L.geoJSON(gj,{style:estilo, interactive:false}).addTo(map);
+  feats.push(...(gj.features||[]));
+  const b = capa.getBounds(); if (!b.isValid()) return;
+  zonasCiudad.push(b); todo.extend(b);
+  bt.disabled = false; bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize(); map.fitBounds(b); };
+}).catch(() => { bt.remove(); mostrar('No se pudo cargar la capa de ' + esc(c.nombre) + '.'); }); }))
+.then(() => { map.invalidateSize(); if (todo.isValid()) map.fitBounds(todo); if (CFG.ciudades.length < 2) nav.hidden = true; });
+
+// Móvil: barra superior compacta que se oculta al mover el mapa
+const movil = () => matchMedia('(max-width:600px)').matches;
+function plegar(si){ document.body.classList.toggle('compacto', si); setTimeout(() => map.invalidateSize(), 50); }
+map.on('dragstart', () => { if (movil()) plegar(true); });
+document.getElementById('plegar').onclick = () => plegar(true);
+document.getElementById('abrir').onclick = () => plegar(false);
+new ResizeObserver(() => map.invalidateSize()).observe(document.querySelector('main'));
+
+// Leyenda
+const ley = L.control({position:'bottomright'});
+ley.onAdd = () => { const d = L.DomUtil.create('div','leyenda');
+  d.innerHTML = Object.values(CFG.clases).map(c=>`<div><i style="background:${c.color};opacity:${Math.max(c.op,.25)}"></i>${esc(c.txt)}</div>`).join('');
+  return d; };
+ley.addTo(map);
+
+// Punto en polígono
+function enAnillo(pt, r){ let d=false; for(let i=0,j=r.length-1;i<r.length;j=i++){
+  const [xi,yi]=r[i],[xj,yj]=r[j];
+  if(((yi>pt[1])!==(yj>pt[1])) && pt[0] < (xj-xi)*(pt[1]-yi)/(yj-yi)+xi) d=!d; } return d; }
+const enPoli = (pt, p) => enAnillo(pt,p[0]) && !p.slice(1).some(h=>enAnillo(pt,h));
+function consultar(lat, lng){
+  const pt=[lng,lat]; let hit=null, orden=Object.keys(CFG.clases);
+  for (const f of feats){ const g=f.geometry; if(!g) continue;
+    const polys = g.type==='Polygon' ? [g.coordinates] : g.type==='MultiPolygon' ? g.coordinates : [];
+    if (polys.some(p=>enPoli(pt,p))){
+      const k=String(f.properties?.[CFG.campo]??'').toLowerCase().trim();
+      if(!hit || orden.indexOf(k) < orden.indexOf(hit)) hit = k || '?';
+    } }
+  return hit;
+}
+
+let marca;
+function ubicar(lat, lng, etiqueta){
+  if (marca) map.removeLayer(marca);
+  if (movil()) { plegar(true); map.invalidateSize(); }
+  marca = L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:3,fillColor:'#10223a',fillOpacity:1}).addTo(map);
+  map.setView([lat,lng], 16);
+  if (zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng])))
+    return mostrar(`<b>Fuera del área analizada</b><br>${esc(etiqueta)} todavía no está cubierto por el mapa.`);
+  const k = consultar(lat,lng);
+  const c = k && CFG.clases[k];
+  mostrar(k
+    ? `<b style="color:${c?c.color:CFG.colorDefecto}">⚠ ${esc(c?c.txt:'Zona inundable')}</b><br>${esc(etiqueta)} está dentro de una zona con potencial de inundación.`
+    : `<b>Fuera de las zonas marcadas</b><br>${esc(etiqueta)} no cae en ninguna zona inundable del análisis. Igual mantenete atento a los avisos oficiales.`);
+}
+function mostrar(html){ document.getElementById('estadoTxt').innerHTML = html; document.getElementById('estado').style.display='block'; }
+document.getElementById('cerrar').onclick = () => document.getElementById('estado').style.display='none';
+
+// Buscador (Nominatim / OpenStreetMap)
+const res = document.getElementById('res');
+document.getElementById('busca').addEventListener('submit', async e => {
+  e.preventDefault();
+  const q = document.getElementById('q').value.trim(); if(!q) return;
+  res.innerHTML='<li>Buscando…</li>'; res.style.display='block';
+  try{
+    const b = todo.isValid() ? todo.pad(0.3) : null;
+    let url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=${CFG.pais}&accept-language=es&q=${encodeURIComponent(q)}`;
+    if (b) url += `&viewbox=${b.getWest()},${b.getNorth()},${b.getEast()},${b.getSouth()}`;
+    const r = await (await fetch(url)).json();
+    if(!r.length){ res.innerHTML='<li>Sin resultados. Probá con calle y ciudad, o tocá el mapa.</li>'; return; }
+    res.innerHTML = r.map((x,i)=>`<li tabindex="0" data-i="${i}">${esc(x.display_name)}</li>`).join('');
+    res.querySelectorAll('li').forEach(li => { const go=()=>{ const x=r[li.dataset.i]; res.style.display='none'; ubicar(+x.lat,+x.lon,x.display_name.split(',').slice(0,2).join(',')); };
+      li.onclick=go; li.onkeydown=ev=>{ if(ev.key==='Enter') go(); }; });
+  }catch{ res.innerHTML='<li>El buscador no respondió. Intentá de nuevo o tocá el mapa.</li>'; }
+});
+document.addEventListener('click', e => { if(!e.target.closest('#busca')) res.style.display='none'; });
+
+// Mi ubicación
+document.getElementById('yo').onclick = () => {
+  if(!navigator.geolocation) return mostrar('Tu navegador no permite obtener la ubicación.');
+  mostrar('Buscando tu ubicación…');
+  navigator.geolocation.getCurrentPosition(
+    p => ubicar(p.coords.latitude, p.coords.longitude, 'Tu ubicación'),
+    () => mostrar('No pudimos obtener tu ubicación. Revisá el permiso de ubicación del navegador.'),
+    {enableHighAccuracy:true, timeout:15000});
+};
+// Tocar el mapa también consulta
+map.on('click', e => ubicar(e.latlng.lat, e.latlng.lng, 'Ese punto'));
+
+// Contador de visitas (GoatCounter)
+if (CFG.goatcounter){
+  const s=document.createElement('script'); s.async=true; s.src='//gc.zgo.at/count.js';
+  s.dataset.goatcounter=`https://${CFG.goatcounter}.goatcounter.com/count`; document.body.appendChild(s);
+  fetch(`https://${CFG.goatcounter}.goatcounter.com/counter/TOTAL.json`).then(r=>r.json())
+    .then(d=>{ document.getElementById('visitas').textContent = `${d.count} visitas`; }).catch(()=>{});
+}
+}
+</script>
+</body>
+</html>
