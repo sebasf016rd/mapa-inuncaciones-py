@@ -104,14 +104,18 @@ const CFG = {
     {nombre: "Coronel Bogado", archivo: "coronel-bogado.geojson"},
     {nombre: "General Delgado / San Cosme", archivo: "delgado-sancosme.geojson"},
     {nombre: "Santiago / Ayolas / Corateí", archivo: "zona-baja-yacyreta.geojson"},
-    {nombre: "Costa este (Nueva Alborada – Mayor Otaño)", archivo: "itapua-ribera-este.geojson"}
+    {nombre: "Costa este (Nueva Alborada – Mayor Otaño)", archivo: "itapua-ribera-este.geojson"},
+    {nombre: "Zona sur (hasta la Ruta 2)", archivo: "zona-sur-restante.geojson"}
   ],
+  // Ríos y espejos de agua del análisis (se dibujan debajo de las zonas; no cuentan en la consulta de riesgo)
+  agua: ["agua-zona-sur.geojson"],
   campo: "riesgo",                // atributo con la clase de riesgo
   clases: {                       // valor del campo -> color y texto
     // colores y opacidad tomados del estilo de la v7 en QGIS (estilo_v7.qml: alpha 89/107/130 de 255)
     "alto":  {color:"#d7191c", op:.35, txt:"Riesgo alto"},
     "medio": {color:"#fdae61", op:.42, txt:"Riesgo medio"},
-    "bajo":  {color:"#ffffbf", op:.51, txt:"Riesgo bajo"}
+    "bajo":  {color:"#ffffbf", op:.51, txt:"Riesgo bajo"},
+    "agua":  {color:"#2b83ba", op:.6, txt:"Ríos y espejos de agua"}
   },
   colorDefecto: "#2b83ba",
   centro: [-27.33, -55.83], zoom: 13,   // Encarnación; se ajusta a la capa
@@ -130,6 +134,8 @@ const estilo = f => { const c = clase(f.properties); const col = c ? c.color : C
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
 let feats = [], todo = L.latLngBounds([]); const zonasCiudad = [];
+map.createPane('agua'); map.getPane('agua').style.zIndex = 390;
+(CFG.agua||[]).forEach(a => fetch(a).then(r => r.json()).then(gj => L.geoJSON(gj,{pane:'agua', style:estilo, interactive:false}).addTo(map)).catch(() => {}));
 const nav = document.getElementById('ciudades');
 Promise.all(CFG.ciudades.map(c => { const bt = document.createElement('button'); bt.type='button'; bt.textContent = c.nombre; bt.disabled = true; nav.appendChild(bt);
   return fetch(c.archivo).then(r => r.json()).then(gj => {
