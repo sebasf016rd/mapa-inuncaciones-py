@@ -220,12 +220,10 @@ document.getElementById('yo').onclick = () => {
 // Tocar el mapa también consulta
 map.on('click', e => ubicar(e.latlng.lat, e.latlng.lng, 'Ese punto'));
 
-// Contador de visitas (GoatCounter)
+// Contador de visitas (GoatCounter): solo registra; las estadísticas se ven en el panel privado, no en la web
 if (CFG.goatcounter){
   const s=document.createElement('script'); s.async=true; s.src='//gc.zgo.at/count.js';
   s.dataset.goatcounter=`https://${CFG.goatcounter}.goatcounter.com/count`; document.body.appendChild(s);
-  fetch(`https://${CFG.goatcounter}.goatcounter.com/counter/TOTAL.json`).then(r=>r.json())
-    .then(d=>{ document.getElementById('visitas').textContent = `${d.count} visitas`; }).catch(()=>{});
 }
 }
 </script>
