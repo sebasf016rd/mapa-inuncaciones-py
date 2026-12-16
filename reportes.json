@@ -1,7 +1,32 @@
 {
- "actualizado": "2026-12-16T12:45:00-03:00",
+ "actualizado": "2026-12-16T13:20:00-03:00",
  "nota": "vigente = reporte de las últimas 48 h sin aviso de reapertura (rojo). previo = reporte anterior o ya superado (amarillo). aprox = ubicación estimada por la descripción de la nota.",
  "reportes": [
+  {
+   "id": "co-juandemena",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Esteral desbordado cubre la ruta a Juan de Mena",
+   "lugar": "Acceso a Juan de Mena desde la PY03 (Cordillera)",
+   "lat": -24.87189,
+   "lon": -56.89567,
+   "aprox": false,
+   "ubicacion": "cruce indicado por Sebastián (24°52'18.8\"S 56°53'44.4\"W)",
+   "fecha": "2026-12-15",
+   "detalle": "El agua cruza el asfalto del desvío de 18 km que une Juan de Mena con la PY03 (Gral. Elizardo Aquino); la PY03 también está parcialmente anegada entre los km 100 y 103. La Policía advierte en el cruce: pasar queda a criterio del conductor.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/video-esteral-se-desborda-y-cubre-de-agua-la-ruta-a-juan-de-mena",
+     "fecha": "2026-12-15"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/cordillera-tambien-sufre-el-embate-de-las-inundaciones",
+     "fecha": "2026-12-15"
+    }
+   ]
+  },
   {
    "id": "sp-mboi",
    "estado": "vigente",
