@@ -106,12 +106,19 @@ const CFG = {
     {nombre: "Santiago / Ayolas / Corateí", archivo: "zona-baja-yacyreta.geojson"},
     {nombre: "Costa este (Nueva Alborada – Mayor Otaño)", archivo: "itapua-ribera-este.geojson"}
   ],
+  // Zonas grandes a resolución completa (30 m), partidas en teselas que se bajan al acercarse.
+  // Cada carpeta tiene indice.json, general.geojson (vista lejana) y t_*.geojson (zonas) / a_*.geojson (ríos y espejos de agua).
+  teselas: [
+    {nombre: "Zona sur (hasta la Ruta 2)", carpeta: "zona-sur/"}
+  ],
+  zoomTeselas: 11,                // desde este zoom se ve la geometría completa
   campo: "riesgo",                // atributo con la clase de riesgo
   clases: {                       // valor del campo -> color y texto
     // colores y opacidad tomados del estilo de la v7 en QGIS (estilo_v7.qml: alpha 89/107/130 de 255)
     "alto":  {color:"#d7191c", op:.35, txt:"Riesgo alto"},
     "medio": {color:"#fdae61", op:.42, txt:"Riesgo medio"},
-    "bajo":  {color:"#ffffbf", op:.51, txt:"Riesgo bajo"}
+    "bajo":  {color:"#ffffbf", op:.51, txt:"Riesgo bajo"},
+    "agua":  {color:"#2b83ba", op:.6, txt:"Ríos y espejos de agua"}
   },
   colorDefecto: "#2b83ba",
   centro: [-27.33, -55.83], zoom: 13,   // Encarnación; se ajusta a la capa
@@ -139,7 +146,40 @@ Promise.all(CFG.ciudades.map(c => { const bt = document.createElement('button');
   zonasCiudad.push(b); todo.extend(b);
   bt.disabled = false; bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize(); map.fitBounds(b); };
 }).catch(() => { bt.remove(); mostrar('No se pudo cargar la capa de ' + esc(c.nombre) + '.'); }); }))
-.then(() => { map.invalidateSize(); if (todo.isValid()) map.fitBounds(todo); if (CFG.ciudades.length < 2) nav.hidden = true; });
+.then(() => Promise.all(grupos.map(iniciarGrupo)))
+.then(() => { map.invalidateSize(); if (todo.isValid()) map.fitBounds(todo); if (CFG.ciudades.length + grupos.length < 2) nav.hidden = true; actualizarTeselas(); });
+
+// Zonas grandes en teselas: vista general de lejos, geometría completa (30 m) al acercarse
+map.createPane('agua'); map.getPane('agua').style.zIndex = 390;   // ríos debajo de las zonas
+const grupos = (CFG.teselas||[]).map(z => ({...z, idx:[], cargadas:{}, gen:null, capa:L.layerGroup(), agua:L.layerGroup().addTo(map)}));
+function iniciarGrupo(z){
+  const bt = document.createElement('button'); bt.type='button'; bt.textContent = z.nombre; bt.disabled = true; nav.appendChild(bt);
+  return Promise.all([fetch(z.carpeta+'indice.json').then(r=>r.json()), fetch(z.carpeta+'general.geojson').then(r=>r.json())])
+  .then(([idx, gen]) => {
+    z.idx = idx; z.gen = L.geoJSON(gen,{style:estilo, interactive:false});
+    const b = z.gen.getBounds(); if (!b.isValid()) return;
+    zonasCiudad.push(b); todo.extend(b);
+    bt.disabled = false; bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize(); map.fitBounds(b); };
+  }).catch(() => { bt.remove(); mostrar('No se pudo cargar la capa de ' + esc(z.nombre) + '.'); });
+}
+function cargarTesela(z, e){
+  const k = e.t || e.a; if (z.cargadas[k]) return z.cargadas[k];
+  const ps = [];
+  if (e.t) ps.push(fetch(z.carpeta+e.t).then(r=>r.json()).then(gj => { L.geoJSON(gj,{style:estilo, interactive:false}).addTo(z.capa); feats.push(...(gj.features||[])); }));
+  if (e.a) ps.push(fetch(z.carpeta+e.a).then(r=>r.json()).then(gj => { L.geoJSON(gj,{pane:'agua', style:estilo, interactive:false}).addTo(z.agua); }));
+  return z.cargadas[k] = Promise.all(ps).catch(() => { delete z.cargadas[k]; });
+}
+const cruza = (b, v) => !(b[0] > v.getNorth() || b[2] < v.getSouth() || b[1] > v.getEast() || b[3] < v.getWest());   // b = [sur, oeste, norte, este]
+function actualizarTeselas(){
+  const lejos = map.getZoom() < CFG.zoomTeselas, v = map.getBounds().pad(0.3);
+  grupos.forEach(z => {
+    if (lejos) { if (z.gen) z.gen.addTo(map); z.capa.remove(); return; }
+    if (z.gen) z.gen.remove(); z.capa.addTo(map);
+    z.idx.filter(e => cruza(e.b, v)).forEach(e => cargarTesela(z, e));
+  });
+}
+map.on('moveend', actualizarTeselas);
+const teselasEn = (lat, lng) => Promise.all(grupos.flatMap(z => z.idx.filter(e => lat>=e.b[0] && lat<=e.b[2] && lng>=e.b[1] && lng<=e.b[3]).map(e => cargarTesela(z, e))));
 
 // Móvil: barra superior compacta que se oculta al mover el mapa
 const movil = () => matchMedia('(max-width:600px)').matches;
@@ -173,13 +213,14 @@ function consultar(lat, lng){
 }
 
 let marca;
-function ubicar(lat, lng, etiqueta){
+async function ubicar(lat, lng, etiqueta){
   if (marca) map.removeLayer(marca);
   if (movil()) { plegar(true); map.invalidateSize(); }
   marca = L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:3,fillColor:'#10223a',fillOpacity:1}).addTo(map);
   map.setView([lat,lng], 16);
   if (zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng])))
     return mostrar(`<b>Fuera del área analizada</b><br>${esc(etiqueta)} todavía no está cubierto por el mapa.`);
+  await teselasEn(lat, lng);   // asegura la geometría completa del lugar antes de consultar
   const k = consultar(lat,lng);
   const c = k && CFG.clases[k];
   mostrar(k
