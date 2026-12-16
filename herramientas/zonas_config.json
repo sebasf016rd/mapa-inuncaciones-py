@@ -1,12 +1,38 @@
 {
-  "nota": "Zonas que se convierten a teselas de imagen. 'fuente' es un .geojson (campo riesgo) o una carpeta de teselas compactas (indice.json + t_/a_ .json). Orden = orden de los botones.",
+  "nota": "Zonas que se convierten a teselas de imagen. 'fuente' es un .geojson (campo riesgo) o una carpeta de teselas compactas (indice.json + t_/a_ .json). Orden = orden de los botones. 'reemplaza' (opcional) = ráster cuya área distinta de 0 borra lo de las zonas anteriores antes de dibujar esta.",
   "zonas": [
-    {"nombre": "Encarnación", "fuente": "encarnacion.geojson"},
-    {"nombre": "Coronel Bogado", "fuente": "coronel-bogado.geojson"},
-    {"nombre": "General Delgado / San Cosme", "fuente": "delgado-sancosme.geojson"},
-    {"nombre": "Santiago / Ayolas / Corateí", "fuente": "zona-baja-yacyreta.geojson"},
-    {"nombre": "Costa este (Nueva Alborada – Mayor Otaño)", "fuente": "itapua-ribera-este.geojson"},
-    {"nombre": "Zona sur (hasta la Ruta 2)", "fuente": "zona-sur/"},
-    {"nombre": "Zona norte", "fuente": "zona-norte/"}
+    {
+      "nombre": "Encarnación",
+      "fuente": "encarnacion.geojson"
+    },
+    {
+      "nombre": "Coronel Bogado",
+      "fuente": "coronel-bogado.geojson"
+    },
+    {
+      "nombre": "General Delgado / San Cosme",
+      "fuente": "delgado-sancosme.geojson"
+    },
+    {
+      "nombre": "Santiago / Ayolas / Corateí",
+      "fuente": "zona-baja-yacyreta.geojson"
+    },
+    {
+      "nombre": "Costa este (Nueva Alborada – Mayor Otaño)",
+      "fuente": "itapua-ribera-este.geojson"
+    },
+    {
+      "nombre": "Zona sur (hasta la Ruta 2)",
+      "fuente": "zona-sur/"
+    },
+    {
+      "nombre": "Zona norte",
+      "fuente": "zona-norte/"
+    },
+    {
+      "nombre": "Juan de Mena (variante B)",
+      "fuente": "zona-juan-de-mena/",
+      "reemplaza": "herramientas/huellas/zona-juan-de-mena.tif"
+    }
   ]
 }

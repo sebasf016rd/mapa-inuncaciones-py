@@ -53,6 +53,17 @@ def recuadro(gj):
         if f.get('geometry'): recorrer(f['geometry']['coordinates'])
     return (min(xs), min(ys), max(xs), max(ys)) if xs else None
 
+def borrar_huella(G, ruta, W, N):
+    """Pone en 0 la grilla donde el ráster 'ruta' vale distinto de 0 (área de la zona que reemplaza)."""
+    import rasterio
+    from rasterio.warp import reproject, Resampling
+    dst = np.zeros(G.shape, np.uint8)
+    with rasterio.open(ruta) as r:
+        reproject(r.read(1), dst, src_transform=r.transform, src_crs=r.crs,
+                  dst_transform=from_origin(W, N, PASO, PASO), dst_crs='EPSG:4326', resampling=Resampling.nearest)
+    G[dst > 0] = 0
+    print('huella', os.path.basename(ruta), int((dst > 0).sum()), 'celdas reemplazadas')
+
 def main():
     conf = json.load(open(os.path.join(RAIZ, 'herramientas', 'zonas_config.json')))
     capas, zonas = [], []
@@ -63,16 +74,22 @@ def main():
             b = recuadro(gj)
             if b: capas.append((gj, b)); cajas.append(b)
         if not cajas: continue
+        if z.get('reemplaza'):            # tapa lo de zonas anteriores dentro de su huella
+            capas.insert(len(capas) - len(cajas), ('huella', os.path.join(RAIZ, z['reemplaza'])))
         sur = min(c[1] for c in cajas); oeste = min(c[0] for c in cajas); norte = max(c[3] for c in cajas); este = max(c[2] for c in cajas)
         # recuadro = solo donde hay zonas de riesgo (sin el agua) si se puede
         zonas.append({'nombre': z['nombre'], 'b': [round(sur, 5), round(oeste, 5), round(norte, 5), round(este, 5)]})
         print(z['nombre'], len(cajas), 'archivos')
-    W = math.floor(min(b[0] for _, b in capas)) ; N = math.ceil(max(b[3] for _, b in capas))
-    E = math.ceil(max(b[2] for _, b in capas)); S = math.floor(min(b[1] for _, b in capas))
+    cj = [b for g, b in capas if g != 'huella']
+    W = math.floor(min(b[0] for b in cj)); N = math.ceil(max(b[3] for b in cj))
+    E = math.ceil(max(b[2] for b in cj)); S = math.floor(min(b[1] for b in cj))
     ancho, alto = round((E - W) / PASO), round((N - S) / PASO)
     print('grilla', ancho, 'x', alto)
     G = np.zeros((alto, ancho), np.uint8)
-    for gj, (x0, y0, x1, y1) in capas:
+    for gj, b in capas:
+        if gj == 'huella':
+            borrar_huella(G, b, W, N); continue
+        x0, y0, x1, y1 = b
         c0 = max(int((x0 - W) / PASO) - 1, 0); c1 = min(int((x1 - W) / PASO) + 2, ancho)
         f0 = max(int((N - y1) / PASO) - 1, 0); f1 = min(int((N - y0) / PASO) + 2, alto)
         tr = from_origin(W + c0 * PASO, N - f0 * PASO, PASO, PASO)
