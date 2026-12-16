@@ -175,6 +175,21 @@ async function consultar(lat, lng){
   return mejor;
 }
 
+// Móvil: barra superior compacta que se oculta al mover el mapa
+const movil = () => matchMedia('(max-width:600px)').matches;
+function plegar(si){ document.body.classList.toggle('compacto', si); setTimeout(() => map.invalidateSize(), 50); }
+map.on('dragstart', () => { if (movil()) plegar(true); });
+document.getElementById('plegar').onclick = () => plegar(true);
+document.getElementById('abrir').onclick = () => plegar(false);
+new ResizeObserver(() => map.invalidateSize()).observe(document.querySelector('main'));
+
+// Leyenda
+const ley = L.control({position:'bottomright'});
+ley.onAdd = () => { const d = L.DomUtil.create('div','leyenda');
+  d.innerHTML = Object.values(CFG.clases).map(c=>`<div><i style="background:${c.color};opacity:${Math.max(c.op,.25)}"></i>${esc(c.txt)}</div>`).join('');
+  return d; };
+ley.addTo(map);
+
 let marca;
 async function ubicar(lat, lng, etiqueta){
   if (marca) map.removeLayer(marca);
