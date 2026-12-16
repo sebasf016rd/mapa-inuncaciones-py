@@ -31,6 +31,7 @@ const inicio = window.INDICE ? null : pedirMosaico(zoomInicial, 'high');
 <link rel="stylesheet" href="../vendor/leaflet-1.9.4/leaflet.min.css">
 <title>Demo | Mapa de inundaciones</title>
 <link rel="stylesheet" href="comunidad/mapa.css">
+<link rel="stylesheet" href="publicidad.css">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta property="og:title" content="Prueba de reportes vecinales">
 <meta property="og:description" content="Los reportes de prueba se guardan solo en esta pestaña.">
@@ -138,6 +139,14 @@ footer a{color:inherit}
   Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.
   Autor: <span id="autor"></span> · Mapa base © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
 </footer>
+<!-- Muestra local, sin solicitudes a redes publicitarias. -->
+<aside class="publicidad" aria-label="Vista previa de Google AdSense">
+  <small>Publicidad de ejemplo</small>
+  <div class="anuncio">
+    <strong>Patio Sur</strong>
+    <span>Tu jardín empieza acá</span>
+  </div>
+</aside>
 
 <script src="../vendor/leaflet-1.9.4/leaflet.min.js"></script>
 <script>
