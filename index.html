@@ -66,6 +66,7 @@ footer a{color:inherit}
 }
 @media(min-width:601px){#busca .prim .ico{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.leaflet-control-layers-expanded{padding:4px 8px;font-size:14px}.leaflet-control-layers-base label{margin:2px 0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -129,7 +130,15 @@ const CFG = {
 
 document.getElementById('autor').textContent = CFG.autor;
 const map = L.map('map',{zoomControl:true, preferCanvas:true}).setView(CFG.centro, CFG.zoom);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+// Mapas base: OpenStreetMap (por defecto) o satelital de Esri World Imagery (gratis, sin clave; requiere el crédito)
+const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+const satelite = L.layerGroup([
+  L.tileLayer(esri+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19, maxNativeZoom:18,
+    attribution:'Imágenes © Esri, Maxar, Earthstar Geographics y la comunidad GIS'}),
+  L.tileLayer(esri+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19, maxNativeZoom:18})  // nombres de ciudades y límites
+]);
+L.control.layers({'Mapa': osm, 'Satélite': satelite}, null, {position:'topleft', collapsed:false}).addTo(map);
 
 const clase = p => CFG.clases[String(p?.[CFG.campo] ?? '').toLowerCase().trim()];
 const estilo = f => { const c = clase(f.properties); const col = c ? c.color : CFG.colorDefecto;
