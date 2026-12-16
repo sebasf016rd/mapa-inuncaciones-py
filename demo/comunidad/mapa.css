@@ -1,0 +1,17 @@
+.reportar{
+  position:absolute;top:10px;right:10px;z-index:940;display:flex;align-items:center;gap:6px;
+  font:600 15px Inter,system-ui,sans-serif;background:#006864;color:#fff;text-decoration:none;
+  border-radius:8px;box-shadow:0 2px 8px #0004;padding:0 14px;min-height:44px;
+}
+.reportar::before{content:"+";font-size:22px;font-weight:400}
+.reportar:hover{background:#00504c}
+.reportar:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.compacto .reportar{top:58px}
+.zona-vecinal{display:grid;place-items:center}
+.zona-vecinal span{
+  display:block;text-align:center;min-width:34px;line-height:30px;border-radius:99px;
+  background:#006864;color:white;font-size:15px;font-weight:700;
+  box-shadow:0 1px 4px #0005;border:2px solid white;padding:0 4px;
+}
+.info-vecinal{color:#006864;font-weight:600}
+.info-vecinal::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:#006864;margin-right:7px;vertical-align:-1px}
