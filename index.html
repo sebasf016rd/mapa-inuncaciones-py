@@ -3,13 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preload" href="teselas/indice.json" as="fetch" crossorigin>
+<link rel="preload" href="vendor/leaflet-1.9.4/leaflet.min.js" as="script">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<script>
+// En paralelo con Leaflet. Si la vista real difiere, se usan los PNG normales.
+const red = navigator.connection;
+const ahorrarDatos = red?.saveData || ['slow-2g','2g','3g'].includes(red?.effectiveType);
+const zoomInicial = innerWidth >= 837 && innerHeight >= 1000 ? 12
+  : innerWidth < 419 || innerHeight < 600 ? 10 : 11;
+async function pedirMosaico(z, prioridad){
+  if (!crypto.subtle || !window.createImageBitmap) return null;
+  try {
+    const r = await fetch('teselas/inicio-' + z + '.webp', {priority:prioridad});
+    if (!r.ok) return null;
+    const blob = await r.blob();
+    const [hash, imagen] = await Promise.all([
+      crypto.subtle.digest('SHA-256', await blob.arrayBuffer()), createImageBitmap(blob)
+    ]);
+    const sha256 = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
+    return {imagen, sha256};
+  } catch { return null; } // Sin WebP, se conservan las teselas individuales.
+}
+const inicio = window.INDICE ? null : pedirMosaico(zoomInicial, 'high');
+</script>
+<link rel="stylesheet" href="vendor/leaflet-1.9.4/leaflet.min.css">
 <title>Mapa de zonas inundables</title>
 <meta name="description" content="Buscá tu casa y mirá si está en una zona con potencial de inundación ante lluvias extremas.">
 <meta property="og:title" content="Mapa de zonas inundables">
 <meta property="og:description" content="Buscá tu casa y mirá si está en una zona con potencial de inundación.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--sky:#1f8fd6;--ink:#10223a;--bg:#fff;--line:#d8e2ec;--orange:#ff7a1a}
 *{box-sizing:border-box;min-width:0}
@@ -23,7 +47,6 @@ h1{font:700 22px/1.1 Outfit,sans-serif;margin:0;flex:1 1 220px}
 #ciudades{display:flex;gap:6px;flex-wrap:wrap;width:100%}
 #ciudades button{background:#ffffff22;color:#fff;font-size:14px;padding:6px 12px;min-height:36px;border-radius:99px}
 #ciudades button:hover{background:#ffffff44}
-@media(max-width:600px){header{padding:10px 12px}h1{font-size:18px}#barra{padding:8px 12px}#yo{flex:1}.leyenda{font-size:12px;line-height:1.5;padding:6px 8px}#estado{bottom:12px;left:8px;right:8px}footer{font-size:12px;padding:6px 12px}}
 #barra{position:relative;z-index:1100;display:flex;gap:8px;padding:10px 16px;background:var(--sky);flex-wrap:wrap}
 #busca{flex:1 1 220px;display:flex;gap:8px;position:relative}
 input{flex:1;font:16px Inter,sans-serif;padding:10px 12px;border:0;border-radius:8px;min-height:44px}
@@ -35,22 +58,28 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline
 #res li:hover,#res li:focus{background:#eef5fb}
 main{flex:1;position:relative;z-index:0;isolation:isolate}
 #map{position:absolute;inset:0}
-#estado{position:absolute;left:12px;right:12px;bottom:28px;z-index:900;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 6px 20px #0003;display:none;max-width:460px}
+#estado{position:absolute;left:12px;right:12px;bottom:28px;z-index:1050;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 6px 20px #0003;display:none;max-width:460px;max-height:calc(100% - 40px);overflow:auto;overflow-wrap:anywhere}
 #estado b{font-family:Outfit,sans-serif;font-size:18px}
-#estado button{float:right;background:none;padding:0 4px;min-height:auto;font-size:20px;line-height:1}
+#estado button{float:right;background:none;padding:0;min-height:40px;width:40px;margin:-6px -8px 0 4px;font-size:22px;line-height:1}
+main.con-estado #estado{display:block}
+@media(max-width:720px){
+  main.con-estado .leyenda{display:none}
+  #estado{bottom:max(24px,env(safe-area-inset-bottom));left:8px;right:8px}
+}
 .leyenda{background:#fff;padding:8px 10px;border-radius:8px;box-shadow:0 2px 8px #0002;font-size:13px;line-height:1.7}
 .leyenda i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
 footer{font-size:13px;padding:8px 16px;background:#f3f6f9;color:#445}
 footer a{color:inherit}
 #abrir{display:none;position:absolute;top:10px;right:10px;z-index:950;background:var(--ink);color:#fff;box-shadow:0 2px 8px #0004;font-size:14px;min-height:40px;padding:8px 12px}
 #plegar{display:none}
-@media(max-width:600px){
+@media(max-width:600px),(max-height:520px){
   h1{font-size:16px;flex:1 1 auto}
   header{padding:8px 10px;gap:6px;flex-wrap:nowrap;flex-direction:column;align-items:stretch}
   header>div{display:flex;align-items:center;gap:8px;flex:0 0 auto!important}
   h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #visitas:empty{display:none}
-  #plegar{display:block;background:#ffffff22;color:#fff;min-height:32px;padding:4px 10px;font-size:13px}
+  #plegar{display:block;flex:none;white-space:nowrap;background:#ffffff22;color:#fff;min-height:32px;padding:4px 10px;font-size:13px}
+  .leyenda{font-size:12px;line-height:1.5;padding:6px 8px}
   #ciudades{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
   #ciudades::-webkit-scrollbar{display:none}
   #ciudades button{flex:0 0 auto;white-space:nowrap;font-size:13px;min-height:32px;padding:4px 10px}
@@ -64,10 +93,10 @@ footer a{color:inherit}
   body.compacto header,body.compacto #barra,body.compacto footer{display:none}
   body.compacto #abrir{display:block}
 }
-@media(min-width:601px){#busca .prim .ico{display:none}}
+@media(min-width:601px) and (min-height:521px){#busca .prim .ico{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .leaflet-control-layers-expanded{padding:4px 8px;font-size:14px}.leaflet-control-layers input{flex:none;min-height:0;padding:0;margin:0 4px 0 0}.leaflet-control-layers-base label{margin:2px 0;cursor:pointer}
-.riesgo img{image-rendering:pixelated;image-rendering:crisp-edges}
+.riesgo .leaflet-tile{image-rendering:pixelated;image-rendering:crisp-edges}
 .aviso{position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;border:2px solid #fff;box-shadow:0 1px 5px #0007}
 .aviso.vigente{background:#e03131}.aviso.previo{background:#ffd43b}
 .aviso.vigente::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #e03131;animation:latido 1.6s ease-out infinite}
@@ -103,7 +132,7 @@ footer a{color:inherit}
   Autor: <span id="autor"></span> · Mapa base © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="vendor/leaflet-1.9.4/leaflet.min.js"></script>
 <script>
 {
 // ====== CONFIGURACIÓN (editá esto) ======
@@ -128,9 +157,9 @@ const CFG = {
 // ========================================
 
 document.getElementById('autor').textContent = CFG.autor;
-const map = L.map('map',{zoomControl:true}).setView(CFG.centro, CFG.zoom);
+const map = L.map('map',{zoomControl:true,fadeAnimation:false});
 // Mapas base: OpenStreetMap (por defecto) o satelital de Esri World Imagery (gratis, sin clave; requiere el crédito)
-const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 const satelite = L.layerGroup([
   L.tileLayer(esri+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19, maxNativeZoom:18,
@@ -141,7 +170,7 @@ const capaVig = L.layerGroup().addTo(map), capaPrev = L.layerGroup().addTo(map);
 L.control.layers({'Mapa': osm, 'Satélite': satelite},
   {'<span style="color:#e03131">⚠️ Reportes vigentes</span>': capaVig, '<span style="color:#b08900">⚠️ Reportes previos</span>': capaPrev},
   {position:'topleft', collapsed:movilIni()}).addTo(map);
-function movilIni(){ return matchMedia('(max-width:600px)').matches; }
+function movilIni(){ return matchMedia('(max-width:600px),(max-height:520px)').matches; }
 
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
@@ -150,13 +179,40 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>'
 const VACIO = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 let IDX = null, todo = L.latLngBounds([]); const zonasCiudad = [];
 const existe = (z, x, y) => !!IDX && (IDX.teselas[z]?.[x] || []).includes(y);
-const Riesgo = L.TileLayer.extend({ getTileUrl(c){ const z = this._getZoomForUrl();
-  return existe(z, c.x, c.y) ? `${CFG.teselas}${z}/${c.x}/${c.y}.png` : VACIO; } });
+const mosaicos = new Map();
+function guardarMosaico(z, datos){
+  const info = IDX.mosaicos?.[z];
+  if (!datos) return;
+  // Si la caché aún tiene la versión anterior, volver a los PNG.
+  if (datos.sha256 !== info?.sha256) return datos.imagen.close();
+  mosaicos.set(z, {...info, imagen:datos.imagen});
+}
+function recorte(z, x, y){
+  const m = mosaicos.get(z);
+  if (!m) return;
+  const sx = (x - m.x) * 256, sy = (y - m.y) * 256;
+  if (sx >= 0 && sy >= 0 && sx < m.imagen.width && sy < m.imagen.height)
+    return {imagen:m.imagen, sx, sy};
+}
+const Riesgo = L.TileLayer.extend({
+  getTileUrl({z,x,y}){
+    return existe(z,x,y) ? `${CFG.teselas}${z}/${x}/${y}.png` : VACIO;
+  },
+  createTile(coords, done){
+    const c = recorte(coords.z, coords.x, coords.y);
+    if (!c) return L.TileLayer.prototype.createTile.call(this, coords, done);
+    const tile = document.createElement('canvas');
+    tile.width = tile.height = 256;
+    tile.getContext('2d').drawImage(c.imagen, c.sx, c.sy, 256, 256, 0, 0, 256, 256);
+    queueMicrotask(() => done(null, tile));
+    return tile;
+  }
+});
 const riesgo = new Riesgo('', {minZoom:3, maxZoom:19, minNativeZoom:6, maxNativeZoom:13, className:'riesgo', zIndex:5});
 const nav = document.getElementById('ciudades');
-(window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselas + 'indice.json').then(r => r.json())).then(idx => {
+const indice = window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselas + 'indice.json').then(r => r.json());
+indice.then(async idx => {
   IDX = idx; riesgo.options.minNativeZoom = idx.zmin; riesgo.options.maxNativeZoom = idx.zmax;
-  riesgo.addTo(map);
   idx.zonas.forEach(z => {
     const b = L.latLngBounds([z.b[0], z.b[1]], [z.b[2], z.b[3]]);
     zonasCiudad.push(b); todo.extend(b);
@@ -164,23 +220,60 @@ const nav = document.getElementById('ciudades');
     bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize(); map.fitBounds(b); };
   });
   if (idx.zonas.length < 2) nav.hidden = true;
-  map.invalidateSize(); if (zonasCiudad[0]) map.fitBounds(zonasCiudad[0]);   // abre en la primera zona (Encarnación)
-}).catch(() => mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.'));
+  map.invalidateSize(); if (zonasCiudad[0]) map.fitBounds(zonasCiudad[0], {animate:false});   // abre en la primera zona (Encarnación)
+  else map.setView(CFG.centro, CFG.zoom);
+  if (inicio && map.getZoom() === zoomInicial && idx.mosaicos?.[zoomInicial]) {
+    guardarMosaico(zoomInicial, await Promise.race([inicio, new Promise(ok => setTimeout(ok, 250))]));
+  }
+  if (!ahorrarDatos && idx.mosaicos?.[idx.zmax] && zonasCiudad[0]) {
+    riesgo.once('load', () => {
+      if (document.hidden || !map.getBounds().intersects(zonasCiudad[0])) return;
+      pedirMosaico(idx.zmax, 'low').then(m => guardarMosaico(idx.zmax, m));
+    });
+  }
+  riesgo.addTo(map);
+}).catch(() => {
+  map.setView(CFG.centro, CFG.zoom);
+  mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.');
+});
 
 // Consulta de un punto: lee el color del píxel en la tesela de máxima resolución
 const PALETA = {agua:[43,131,186], bajo:[255,255,191], medio:[253,174,97], alto:[215,25,28]};
-const imgs = {};
-function cargarImg(url){ return imgs[url] ||= new Promise((ok, mal) => { const im = new Image();
-  im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 256;
-    const g = c.getContext('2d', {willReadFrequently:true}); g.drawImage(im, 0, 0); ok(g); };
-  im.onerror = mal; im.src = url; }); }
+const muestra = document.createElement('canvas');
+muestra.width = muestra.height = 1;
+const pincel = muestra.getContext('2d', {willReadFrequently:true});
+const imagenes = new Map();
+function cargarImg(clave){
+  const anterior = imagenes.get(clave);
+  if (anterior) return anterior;
+  const im = new Image();
+  im.fetchPriority = 'high';
+  const carga = new Promise((ok, mal) => {
+    im.onload = () => ok(im);
+    im.onerror = () => {
+      // No repetir un error HTTP guardado en la caché al reintentar el punto.
+      if (imagenes.get(clave) === carga) imagenes.set(clave, null);
+      mal(new Error('No se pudo leer la tesela'));
+    };
+    im.src = CFG.teselas + clave + '.png' + (anterior === null ? '?reintento=' + Date.now() : '');
+  });
+  if (imagenes.size >= 8) imagenes.delete(imagenes.keys().next().value);
+  imagenes.set(clave, carga);
+  return carga;
+}
 async function consultar(lat, lng){
+  if (!IDX) await indice;
   const z = IDX.zmax, n = 2 ** z, r = lat * Math.PI / 180;
   const fx = (lng + 180) / 360 * n, fy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
   const x = Math.floor(fx), y = Math.floor(fy);
   if (!existe(z, x, y)) return null;
-  const g = await cargarImg(`${CFG.teselas}${z}/${x}/${y}.png`);
-  const [R, G, B, A] = g.getImageData(Math.floor((fx - x) * 256), Math.floor((fy - y) * 256), 1, 1).data;
+  const c = recorte(z, x, y);
+  const im = c ? c.imagen : await cargarImg(`${z}/${x}/${y}`);
+  const px = (c?.sx || 0) + Math.floor((fx - x) * 256);
+  const py = (c?.sy || 0) + Math.floor((fy - y) * 256);
+  pincel.clearRect(0, 0, 1, 1);
+  pincel.drawImage(im, px, py, 1, 1, 0, 0, 1, 1);
+  const [R, G, B, A] = pincel.getImageData(0, 0, 1, 1).data;
   if (A < 10) return null;
   let mejor = null, dmin = Infinity;
   for (const [k, [r2, g2, b2]] of Object.entries(PALETA)) { const d = (R-r2)**2 + (G-g2)**2 + (B-b2)**2; if (d < dmin) { dmin = d; mejor = k; } }
@@ -188,8 +281,8 @@ async function consultar(lat, lng){
 }
 
 // Móvil: barra superior compacta que se oculta al mover el mapa
-const movil = () => matchMedia('(max-width:600px)').matches;
-function plegar(si){ document.body.classList.toggle('compacto', si); setTimeout(() => map.invalidateSize(), 50); }
+const movil = movilIni;
+function plegar(si){ document.body.classList.toggle('compacto', si); }
 map.on('dragstart', () => { if (movil()) plegar(true); });
 document.getElementById('plegar').onclick = () => plegar(true);
 document.getElementById('abrir').onclick = () => plegar(false);
@@ -225,23 +318,44 @@ const fFecha = f => { const [a,m,d] = f.split('-'); return `${+d}/${+m}/${a}`; }
   if (a && R.actualizado) a.textContent = 'Reportes al ' + new Date(R.actualizado).toLocaleString('es-PY', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'});
 }).catch(() => {});
 
-let marca;
+let marca, consultaActual = 0;
 async function ubicar(lat, lng, etiqueta){
-  if (marca) map.removeLayer(marca);
-  if (movil()) { plegar(true); map.invalidateSize(); }
-  marca = L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:3,fillColor:'#10223a',fillOpacity:1}).addTo(map);
-  map.setView([lat,lng], 16);
-  if (zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng])))
+  const turno = ++consultaActual;
+  if (!IDX) {
+    try { await indice; } catch { return mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.'); }
+    if (turno !== consultaActual) return;
+  }
+  principal.classList.remove('con-estado');
+  const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
+  const respuesta = fuera ? null : consultar(lat, lng);
+  map.setView([lat,lng], 16, {animate:false});
+  if (marca) marca.setLatLng([lat,lng]);
+  else marca = L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:3,fillColor:'#10223a',fillOpacity:1}).addTo(map);
+  if (movil()) plegar(true);   // ResizeObserver conserva el centro tras el cambio.
+  if (fuera)
     return mostrar(`<b>Fuera del área analizada</b><br>${esc(etiqueta)} todavía no está cubierto por el mapa.`);
-  const k = await consultar(lat, lng).catch(() => null);
+  let k;
+  try { k = await respuesta; }
+  catch {
+    if (turno === consultaActual) mostrar('No se pudo consultar el riesgo. Probá de nuevo.');
+    return;
+  }
+  if (turno !== consultaActual) return;
   const c = k && CFG.clases[k];
   if (k === 'agua') return mostrar(`<b style="color:${c.color}">Río o espejo de agua</b><br>${esc(etiqueta)} está sobre un cauce o cuerpo de agua.`);
   mostrar(k
     ? `<b style="color:${c?c.color:CFG.colorDefecto}">⚠ ${esc(c?c.txt:'Zona inundable')}</b><br>${esc(etiqueta)} está dentro de una zona con potencial de inundación.`
     : `<b>Fuera de las zonas marcadas</b><br>${esc(etiqueta)} no cae en ninguna zona inundable del análisis. Igual mantenete atento a los avisos oficiales.`);
 }
-function mostrar(html){ document.getElementById('estadoTxt').innerHTML = html; document.getElementById('estado').style.display='block'; }
-document.getElementById('cerrar').onclick = () => document.getElementById('estado').style.display='none';
+const principal = document.querySelector('main');
+function mostrar(html){
+  document.getElementById('estadoTxt').innerHTML = html;
+  principal.classList.add('con-estado');
+}
+document.getElementById('cerrar').onclick = () => {
+  ++consultaActual;
+  principal.classList.remove('con-estado');
+};
 
 // Buscador (Nominatim / OpenStreetMap)
 const res = document.getElementById('res');
@@ -265,10 +379,11 @@ document.addEventListener('click', e => { if(!e.target.closest('#busca')) res.st
 // Mi ubicación
 document.getElementById('yo').onclick = () => {
   if(!navigator.geolocation) return mostrar('Tu navegador no permite obtener la ubicación.');
+  const turno = ++consultaActual;
   mostrar('Buscando tu ubicación…');
   navigator.geolocation.getCurrentPosition(
-    p => ubicar(p.coords.latitude, p.coords.longitude, 'Tu ubicación'),
-    () => mostrar('No pudimos obtener tu ubicación. Revisá el permiso de ubicación del navegador.'),
+    p => { if (turno === consultaActual) ubicar(p.coords.latitude, p.coords.longitude, 'Tu ubicación'); },
+    () => { if (turno === consultaActual) mostrar('No pudimos obtener tu ubicación. Revisá el permiso de ubicación del navegador.'); },
     {enableHighAccuracy:true, timeout:15000});
 };
 // Tocar el mapa también consulta

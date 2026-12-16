@@ -4,7 +4,8 @@ Web estática (Leaflet) donde la gente busca su dirección o usa su ubicación y
 Autor: Ing. Sebastián Fernández Romero.
 
 ## Estructura
-- `index.html`: toda la web. La configuración está en el bloque `CFG` (ciudades, colores, contador GoatCounter).
+- `index.html` contiene el mapa y el bloque `CFG` con los colores y el contador. El orden de las zonas se define en `herramientas/zonas_config.json`.
+- `vendor/leaflet-1.9.4/` incluye Leaflet, sus imágenes y su licencia para servir el mapa desde el mismo sitio.
 - `*.geojson`: una capa por zona, en la misma carpeta que `index.html` (EPSG:4326, campo `riesgo` = alto / medio / bajo).
   Encarnación, Coronel Bogado, General Delgado / San Cosme, Santiago / Ayolas / Corateí, Costa este.
 - `herramientas/`: scripts para convertir un ráster de QGIS (.tif, valores 0 = alto, 1 = medio, 2 = bajo) a GeoJSON.
@@ -13,19 +14,26 @@ Autor: Ing. Sebastián Fernández Romero.
 - `LEEME.md`: notas de publicación anteriores (Netlify, GoatCounter, ManyChat).
 
 ## Cómo se muestran las zonas
-La web no carga los GeoJSON: muestra `teselas/{z}/{x}/{y}.png`, imágenes pre-generadas por nivel de zoom
-(de lejos simplificadas, desde zoom 13 a resolución completa de 30 m). Así abre rápido en el celular.
-La consulta de un punto lee el color del píxel de la tesela de zoom 13.
+La web muestra imágenes preparadas por nivel de zoom en `teselas/{z}/{x}/{y}.png`.
+La consulta de un punto siempre usa el píxel de zoom 13, a la resolución del análisis de unos 30 m.
+Los niveles más alejados se calculan por mayoría de cuatro píxeles. Ante un empate gana el código más alto.
+
+Para abrir la primera zona, la página pide el índice y un mosaico WebP sin pérdida de zoom 10, 11 o 12 en paralelo.
+Una vez visible la capa, puede descargar en segundo plano el mosaico de zoom 13 para consultar esa zona.
+Omite esa descarga si el navegador indica ahorro de datos o una conexión 3G o más lenta.
+Si falta un mosaico, su SHA-256 difiere del índice o el punto cae fuera de él, usa los PNG correspondientes.
+Los reportes se siguen consultando por separado.
 
 ## Agregar o actualizar una zona
 1. Dejá la fuente en el repo: un `.geojson` (campo `riesgo` = alto / medio / bajo / agua) o una carpeta de teselas compactas (`indice.json` + `t_*.json` / `a_*.json`).
 2. Agregala en `herramientas/zonas_config.json` (el orden es el de los botones).
-3. Corré `pip install numpy pillow rasterio` (una vez) y `python herramientas/generar_teselas.py` (tarda ~2 min). Regenera toda la carpeta `teselas/`.
+3. Corré `pip install numpy pillow rasterio` (una vez) y `python herramientas/generar_teselas.py`. Regenera toda la carpeta `teselas/`, incluidos el índice y los mosaicos si Pillow admite WebP.
 4. Commit y push: GitHub Pages publica solo.
 
 ## Probar en tu PC
-Los GeoJSON se cargan con `fetch`, así que no alcanza con abrir el archivo con doble clic. Desde esta carpeta:
-`python -m http.server 8000` y abrí http://localhost:8000
+Si ya tenés las teselas, podés actualizar solo los mosaicos y sus referencias en el índice con `python herramientas/mosaicos.py`.
+Para probar la web, ejecutá `python -m http.server 8000` en esta carpeta y abrí http://localhost:8000.
+La verificación de los mosaicos requiere HTTPS o localhost.
 
 ## Publicación
 No necesita compilación: el directorio de salida es la raíz del repositorio (`/`).

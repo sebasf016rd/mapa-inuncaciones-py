@@ -10,10 +10,15 @@ Las clases se guardan en una grilla de 1 segundo de arco (~30 m, igual que el an
 z13 (~17 m/px) es la resolución completa y los zoom menores se arman por mayoría 2x2.
 """
 import json, math, os, shutil, sys
+from itertools import product
 import numpy as np
 from PIL import Image
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
+if __package__:
+    from .mosaicos import escribir_indice
+else:
+    from mosaicos import escribir_indice
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SALIDA = os.path.join(RAIZ, 'teselas')
@@ -22,6 +27,24 @@ PASO = 1 / 3600                       # 1 segundo de arco
 CODIGO = {'agua': 1, 'bajo': 2, 'medio': 3, 'alto': 4}
 # color y opacidad = CFG.clases del index.html
 PALETA = [(0, 0, 0, 0), (43, 131, 186, 153), (255, 255, 191, 130), (253, 174, 97, 107), (215, 25, 28, 89)]
+
+# Cada bloque de 2x2 tiene solo 5**4 combinaciones (incluido el fondo).
+# En caso de empate gana la clase de mayor código, igual que en la votación.
+VOTOS = np.array([
+    max(range(5), key=lambda k: (bloque.count(k), k))
+    for bloque in product(range(5), repeat=4)
+], dtype=np.uint8)
+
+def reducir_2x2(big):
+    # Índice en base 5 (0..624). Usar uint16 para evitar desbordamiento.
+    i = big[::2, ::2].astype(np.uint16)
+    i *= 5
+    i += big[::2, 1::2]
+    i *= 5
+    i += big[1::2, ::2]
+    i *= 5
+    i += big[1::2, 1::2]
+    return VOTOS[i]
 
 def compacto_a_geo(j):
     if 'type' in j: return j
@@ -65,7 +88,8 @@ def borrar_huella(G, ruta, W, N):
     print('huella', os.path.basename(ruta), int((dst > 0).sum()), 'celdas reemplazadas')
 
 def main():
-    conf = json.load(open(os.path.join(RAIZ, 'herramientas', 'zonas_config.json')))
+    with open(os.path.join(RAIZ, 'herramientas', 'zonas_config.json'), encoding='utf-8') as archivo:
+        conf = json.load(archivo)
     capas, zonas = [], []
     for z in conf['zonas']:
         cajas = []
@@ -127,10 +151,7 @@ def main():
                 for dy in (0, 1):
                     h = hijos.get((2 * x + dx, 2 * y + dy))
                     if h is not None: big[dy * 256:(dy + 1) * 256, dx * 256:(dx + 1) * 256] = h
-            b = big.reshape(256, 2, 256, 2).transpose(0, 2, 1, 3).reshape(256, 256, 4)
-            cuenta = np.stack([(b == k).sum(-1) for k in range(5)], -1)      # votos por clase
-            cuenta = cuenta * 8 + np.arange(5)                                # empate -> clase más alta
-            t = cuenta.argmax(-1).astype(np.uint8)
+            t = reducir_2x2(big)
             if t.any(): act[(x, y)] = t
         niveles[z] = act
     if os.path.isdir(SALIDA): shutil.rmtree(SALIDA)
@@ -148,7 +169,7 @@ def main():
         indice['teselas'][str(z)] = {x: sorted(v) for x, v in porx.items()}
         total += len(act)
         print('z', z, len(act), 'teselas')
-    json.dump(indice, open(os.path.join(SALIDA, 'indice.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    escribir_indice(SALIDA, indice)
     print('total', total)
 
 if __name__ == '__main__':
