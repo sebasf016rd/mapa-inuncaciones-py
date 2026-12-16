@@ -1,0 +1,109 @@
+#lluvia {
+  position:absolute;right:128px;top:10px;z-index:940;display:flex;align-items:center;gap:6px;
+  background:#fff;color:#075590;box-shadow:0 2px 8px #0004;font-family:inherit;
+}
+#lluvia:hover{background:#e7f5ff}
+.compacto #lluvia{top:58px}
+
+#pronostico {
+  --acento:#066ab0;--suave:#98d2f4;
+  position:fixed;inset:0;margin:0;border:0;padding:0;color:var(--ink);
+  width:100%;max-width:none;height:100%;max-height:none;background:#edf4f8;
+  grid-template-rows:auto minmax(155px,1fr) auto;
+}
+#pronostico[open]{display:grid}
+#pronostico[data-variable="temperature_2m"]{--acento:#ab4b0b;--suave:#ffbf80}
+#pronostico[data-variable="wind_speed_10m"]{--acento:#006864;--suave:#80d6cb}
+.tiempo-cabecera {
+  grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;
+  padding:6px 14px;background:var(--ink);color:white;gap:6px;
+}
+#volverMapa{background:#ffffff19;color:inherit;padding:4px 12px}
+#tituloTiempo{font-size:17px;line-height:1.2;margin:0}
+#mapaTiempo{isolation:isolate;background:#d8e7ef;cursor:crosshair}
+#mapaTiempo .leaflet-tile-pane{filter:saturate(.52)}
+#mapaTiempo .leaflet-control-attribution{font-size:10px}
+#mapaTiempo.zoom-horizontal .leaflet-control-zoom{display:flex}
+#mapaTiempo.zoom-horizontal .leaflet-control-zoom-in{border:0;border-right:1px solid #ccc;border-radius:2px 0 0 2px}
+#mapaTiempo.zoom-horizontal .leaflet-control-zoom-out{border-radius:0 2px 2px 0}
+.tiempo-punto {
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  background:var(--acento);color:white;border:1px solid #fff;border-radius:18px;
+  font:700 13px/1 system-ui,sans-serif;box-shadow:0 1px 6px #13365745;
+}
+.tiempo-punto.seco{color:#364e67;background:#fffffff2;border-color:#bbcbdc}
+.tiempo-punto.intenso{background:#47399a}
+.tiempo-punto.elegido{background:var(--ink);color:#fff;border:2px solid white;box-shadow:0 0 0 3px var(--acento),0 4px 12px #10223a66}
+.tiempo-punto.elegido::after {
+  content:"";position:absolute;top:100%;border:7px solid transparent;
+  border-top:10px solid var(--acento);margin-top:4px;
+}
+.tiempo-punto span{font-size:17px}
+.tiempo-panel {
+  z-index:1;box-shadow:0 -2px 14px #122e4a21;background:#fff;
+  padding:12px 16px max(10px,env(safe-area-inset-bottom));font-variant-numeric:tabular-nums;
+}
+.tiempo-ancho{max-width:800px;margin:auto}
+.tiempo-capas{display:flex;gap:3px;background:#eaf1f7;border-radius:11px;padding:3px}
+.tiempo-capas button{flex:1 1 auto;background:transparent;font:600 14px system-ui,sans-serif;padding:4px 7px;min-height:38px}
+.tiempo-capas button[aria-pressed="true"]{background:var(--acento);color:white}
+#datosTiempo,#cargaTiempo{min-height:168px}
+#cargaTiempo:not([hidden]){display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;text-align:center;font-size:15px}
+#reintentarTiempo,#reproducir{background:var(--ink);color:white}
+.tiempo-hora,.tiempo-datos,.tiempo-reproductor{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.tiempo-hora{padding-top:9px}
+#franja{font-size:17px}
+#acumulado{font-size:14px;color:#465b71}
+.tiempo-datos{margin:7px 0 5px}
+.tiempo-datos div{flex:1 1 auto}
+.tiempo-datos dt,.tiempo-nota,#marcasTiempo{color:#465b71;font-size:12px}
+.tiempo-datos dd{font-size:19px;font-weight:700;margin:0;white-space:nowrap}
+.tiempo-datos div:last-child{text-align:right}
+.tiempo-reproductor{gap:12px}
+#reproducir{width:44px;border-radius:50%;padding:0;flex:none;line-height:1;font-size:18px}
+.tiempo-eje{position:relative;flex:1}
+#graficoTiempo,#marcasTiempo{display:grid;grid-template-columns:repeat(24,1fr)}
+#graficoTiempo{height:46px;gap:2px;border-bottom:1px solid #d6e3ed}
+#graficoTiempo span{display:flex;align-items:end;border-radius:4px 4px 0 0;background:#f1f6fa}
+#graficoTiempo span::after{content:"";width:100%;height:var(--nivel);background:var(--suave);border-radius:4px 4px 0 0}
+#graficoTiempo .actual{background:color-mix(in srgb,var(--suave) 52%,white);outline:2px solid var(--acento)}
+#graficoTiempo .actual::after{background:var(--acento)}
+#graficoTiempo .sin-dato::after{background:repeating-linear-gradient(45deg,#dae3ee 0 2px,transparent 2px 5px);height:100%}
+#graficoTiempo.sin-lluvia{border-bottom:2px solid var(--suave)}
+#graficoTiempo.sin-lluvia::after{
+  content:"Sin lluvia prevista en 24 h";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  padding:3px 8px;border-radius:6px;white-space:nowrap;font-size:12px;color:#364e67;background:#fff;
+}
+#marcasTiempo{padding-top:3px;font-size:11px}
+#marcasTiempo span{grid-column:span 4}
+#horaTiempo {
+  position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;
+  cursor:ew-resize;opacity:0;touch-action:pan-y;
+}
+.tiempo-eje:focus-within{outline:2px solid var(--orange);outline-offset:3px}
+.tiempo-nota{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:6px;line-height:1.5}
+.tiempo-nota a{color:#095791}
+@media(max-width:500px),(max-height:540px){
+  .tiempo-panel{padding:9px 12px max(7px,env(safe-area-inset-bottom))}
+  .tiempo-cabecera{padding:4px 10px}
+  #tituloTiempo{font-size:15px}
+  #volverMapa{font-size:14px;min-height:40px}
+  .tiempo-nota{justify-content:center;text-align:center;font-size:11px}
+  .tiempo-datos dd{font-size:16px}
+  .tiempo-datos dt{font-size:11px}
+  #datosTiempo,#cargaTiempo{min-height:156px}
+  #franja{font-size:15px}
+  #acumulado{font-size:12px}
+  .tiempo-capas button{font-size:13px}
+}
+@media(max-width:350px){
+  .tiempo-nota{font-size:10px}
+  .tiempo-datos dd{font-size:14px}
+  .tiempo-datos dt{font-size:10px}
+  .tiempo-panel{padding-inline:8px}
+}
+@media(min-width:600px) and (max-height:540px){
+  #pronostico{grid-template-columns:1fr clamp(300px,44%,420px);grid-template-rows:auto minmax(268px,1fr)}
+  .tiempo-panel{display:grid;align-items:center}
+  .tiempo-ancho{width:100%}
+}

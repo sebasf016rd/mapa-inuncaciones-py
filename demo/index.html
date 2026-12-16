@@ -2,7 +2,7 @@
 <html lang="es-PY">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://nominatim.openstreetmap.org; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://nominatim.openstreetmap.org https://api.open-meteo.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="../teselas/indice.json" as="fetch" crossorigin>
 <link rel="preload" href="../vendor/leaflet-1.9.4/leaflet.min.js" as="script">
@@ -32,6 +32,7 @@ const inicio = window.INDICE ? null : pedirMosaico(zoomInicial, 'high');
 <title>Demo | Mapa de inundaciones</title>
 <link rel="stylesheet" href="comunidad/mapa.css">
 <link rel="stylesheet" href="publicidad.css">
+<link rel="stylesheet" href="pronostico.css">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta property="og:title" content="Prueba de reportes vecinales">
 <meta property="og:description" content="Los reportes de prueba se guardan solo en esta pestaña.">
@@ -133,6 +134,11 @@ footer a{color:inherit}
 <main>
   <div id="map"></div>
   <button id="abrir" type="button">🔍 Buscar / zonas</button>
+  <button id="lluvia" type="button" aria-haspopup="dialog" aria-controls="pronostico" aria-label="Lluvia y pronóstico por hora" disabled>
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 15a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12 2 4 4 0 1 1 0 8M9 13l-2 5m7-5-3 8m6-4-1 3"/>
+    </svg>Lluvia
+  </button>
   <div id="estado" role="status"><button type="button" aria-label="Cerrar" id="cerrar">×</button><div id="estadoTxt"></div></div>
 </main>
 <footer>
@@ -147,6 +153,48 @@ footer a{color:inherit}
     <span>Tu jardín empieza acá</span>
   </div>
 </aside>
+<dialog id="pronostico" aria-labelledby="tituloTiempo">
+  <div class="tiempo-cabecera">
+    <button id="volverMapa" type="button" autofocus>‹ Volver al mapa</button>
+    <h2 id="tituloTiempo">Pronóstico · 24 h</h2>
+  </div>
+  <div id="mapaTiempo" aria-label="Pronóstico por zona. Tocá el mapa o arrastralo para consultar otro punto."></div>
+  <section class="tiempo-panel" aria-label="Pronóstico del centro del mapa">
+    <div class="tiempo-ancho">
+      <div class="tiempo-capas" role="group" aria-label="Variable del mapa y del gráfico">
+        <button type="button" data-capa="precipitation" aria-pressed="true">Lluvia</button>
+        <button type="button" data-capa="temperature_2m" aria-pressed="false">Temperatura</button>
+        <button type="button" data-capa="wind_speed_10m" aria-pressed="false">Viento</button>
+      </div>
+      <div id="cargaTiempo" role="status">
+        <span id="mensajeTiempo">Consultando el pronóstico…</span>
+        <button type="button" id="reintentarTiempo" hidden>Reintentar</button>
+      </div>
+      <div id="datosTiempo" hidden>
+        <div class="tiempo-hora"><strong id="franja"></strong><span id="acumulado"></span></div>
+        <dl class="tiempo-datos">
+          <div><dt>Lluvia</dt><dd id="cantidad"></dd></div>
+          <div><dt>Probabilidad</dt><dd id="probabilidad"></dd></div>
+          <div><dt>Temp.</dt><dd id="temperatura"></dd></div>
+          <div><dt>Viento</dt><dd id="viento"></dd></div>
+        </dl>
+        <div class="tiempo-reproductor">
+          <button type="button" id="reproducir" aria-label="Reproducir pronóstico">▶</button>
+          <div class="tiempo-eje">
+            <div id="graficoTiempo" aria-hidden="true"></div>
+            <input id="horaTiempo" type="range" min="0" max="23" step="1" value="0" aria-label="Hora del pronóstico">
+            <div id="marcasTiempo" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+      <div class="tiempo-nota">
+        <span>Tocá el mapa para cambiar de zona · Hora de Paraguay</span>
+        <span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+        (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · Sin predicción de inundaciones</span>
+      </div>
+    </div>
+  </section>
+</dialog>
 
 <script src="../vendor/leaflet-1.9.4/leaflet.min.js"></script>
 <script>
@@ -177,6 +225,19 @@ document.getElementById('reiniciar').onclick = () => {
   location.replace('./');
 };
 const map = L.map('map',{zoomControl:true,fadeAnimation:false});
+const botonLluvia = document.getElementById('lluvia');
+const pronostico = document.getElementById('pronostico');
+map.whenReady(() => { botonLluvia.disabled = false; });
+document.getElementById('volverMapa').onclick = () => pronostico.close();
+botonLluvia.onclick = async () => {
+  pronostico.showModal();
+  try {
+    const tiempo = await import('./pronostico.js');
+    if (pronostico.open) tiempo.abrir(map.getCenter(), map.getZoom());
+  } catch {
+    document.getElementById('mensajeTiempo').textContent = 'No se pudo abrir el pronóstico. Recargá la página.';
+  }
+};
 // Mapas base: OpenStreetMap (por defecto) o satelital de Esri World Imagery (gratis, sin clave; requiere el crédito)
 const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
