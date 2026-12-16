@@ -67,6 +67,7 @@ footer a{color:inherit}
 @media(min-width:601px){#busca .prim .ico{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .leaflet-control-layers-expanded{padding:4px 8px;font-size:14px}.leaflet-control-layers-base label{margin:2px 0;cursor:pointer}
+.riesgo img{image-rendering:pixelated;image-rendering:crisp-edges}
 </style>
 <!-- Estadísticas privadas (Umami: ciudades de los visitantes) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="e079c457-73e0-4f6e-856b-472bd5234da7"></script>
@@ -101,23 +102,9 @@ footer a{color:inherit}
 // ====== CONFIGURACIÓN (editá esto) ======
 const CFG = {
   autor: "Ing. Sebastián Fernández Romero",
-  // Ciudades: agregá una línea por cada nuevo .tif convertido (archivo en la carpeta zonas/)
-  ciudades: [
-    {nombre: "Encarnación", archivo: "encarnacion.geojson"},
-    {nombre: "Coronel Bogado", archivo: "coronel-bogado.geojson"},
-    {nombre: "General Delgado / San Cosme", archivo: "delgado-sancosme.geojson"},
-    {nombre: "Santiago / Ayolas / Corateí", archivo: "zona-baja-yacyreta.geojson"},
-    {nombre: "Costa este (Nueva Alborada – Mayor Otaño)", archivo: "itapua-ribera-este.geojson"}
-  ],
-  // Zonas grandes a resolución completa (30 m), partidas en teselas que se bajan al acercarse.
-  // Cada carpeta tiene indice.json, general.json (vista lejana) y t_*.json (zonas) / a_*.json (ríos y espejos de agua),
-  // en formato compacto (coordenadas de píxel de 1 arcosegundo; ver aGeo más abajo).
-  teselas: [
-    {nombre: "Zona sur (hasta la Ruta 2)", carpeta: "zona-sur/"},
-    {nombre: "Zona norte", carpeta: "zona-norte/"}
-  ],
-  zoomTeselas: 11,                // desde este zoom se ve la geometría completa
-  campo: "riesgo",                // atributo con la clase de riesgo
+  // Las zonas se muestran como teselas de imagen (rápidas en el celular). Para sumar o cambiar una zona:
+  // editá herramientas/zonas_config.json y corré  python herramientas/generar_teselas.py  (ver README).
+  teselas: "teselas/",
   clases: {                       // valor del campo -> color y texto
     // colores y opacidad tomados del estilo de la v7 en QGIS (estilo_v7.qml: alpha 89/107/130 de 255)
     "alto":  {color:"#d7191c", op:.35, txt:"Riesgo alto"},
@@ -133,7 +120,7 @@ const CFG = {
 // ========================================
 
 document.getElementById('autor').textContent = CFG.autor;
-const map = L.map('map',{zoomControl:true, preferCanvas:true}).setView(CFG.centro, CFG.zoom);
+const map = L.map('map',{zoomControl:true}).setView(CFG.centro, CFG.zoom);
 // Mapas base: OpenStreetMap (por defecto) o satelital de Esri World Imagery (gratis, sin clave; requiere el crédito)
 const osm = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
@@ -144,93 +131,48 @@ const satelite = L.layerGroup([
 ]);
 L.control.layers({'Mapa': osm, 'Satélite': satelite}, null, {position:'topleft', collapsed:false}).addTo(map);
 
-const clase = p => CFG.clases[String(p?.[CFG.campo] ?? '').toLowerCase().trim()];
-const estilo = f => { const c = clase(f.properties); const col = c ? c.color : CFG.colorDefecto;
-  return {stroke:false, fillColor:col, fillOpacity:c ? c.op : .4}; };
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-let feats = [], todo = L.latLngBounds([]); const zonasCiudad = [];
+// Zonas de riesgo: teselas PNG pre-generadas por nivel de zoom (de lejos se ven simplificadas, de cerca a 30 m).
+// Solo se bajan las teselas de la parte del mapa que se está mirando.
+const VACIO = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+let IDX = null, todo = L.latLngBounds([]); const zonasCiudad = [];
+const existe = (z, x, y) => !!IDX && (IDX.teselas[z]?.[x] || []).includes(y);
+const Riesgo = L.TileLayer.extend({ getTileUrl(c){ const z = this._getZoomForUrl();
+  return existe(z, c.x, c.y) ? `${CFG.teselas}${z}/${c.x}/${c.y}.png` : VACIO; } });
+const riesgo = new Riesgo('', {minZoom:3, maxZoom:19, minNativeZoom:6, maxNativeZoom:13, className:'riesgo', zIndex:5});
 const nav = document.getElementById('ciudades');
-Promise.all(CFG.ciudades.map(c => { const bt = document.createElement('button'); bt.type='button'; bt.textContent = c.nombre; bt.disabled = true; nav.appendChild(bt);
-  return fetch(c.archivo).then(r => r.json()).then(gj => {
-  const capa = L.geoJSON(gj,{style:estilo, interactive:false}).addTo(map);
-  feats.push(...(gj.features||[]));
-  const b = capa.getBounds(); if (!b.isValid()) return;
-  zonasCiudad.push(b); todo.extend(b);
-  bt.disabled = false; bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize(); map.fitBounds(b); };
-}).catch(() => { bt.remove(); mostrar('No se pudo cargar la capa de ' + esc(c.nombre) + '.'); }); }))
-.then(() => Promise.all(grupos.map(iniciarGrupo)))
-.then(() => { map.invalidateSize(); if (todo.isValid()) map.fitBounds(todo); if (CFG.ciudades.length + grupos.length < 2) nav.hidden = true; actualizarTeselas(); });
-
-// Zonas grandes en teselas: vista general de lejos, geometría completa (30 m) al acercarse
-map.createPane('agua'); map.getPane('agua').style.zIndex = 390;   // ríos debajo de las zonas
-const grupos = (CFG.teselas||[]).map(z => ({...z, idx:[], cargadas:{}, gen:null, capa:L.layerGroup(), agua:L.layerGroup().addTo(map)}));
-// Formato compacto -> GeoJSON: {o:[lon0,lat0], d:[dlon,dlat], f:[[clase, [poligono...]]...]}, anillo = [x0,y0,dx1,dy1,...] en píxeles
-function aGeo(j){
-  if (j.type) return j;
-  const [ox, oy] = j.o, [dx, dy] = j.d;
-  const anillo = r => { const c = []; let x = 0, y = 0; for (let i = 0; i < r.length; i += 2){ x += r[i]; y += r[i+1]; c.push([ox + x*dx, oy - y*dy]); } return c; };
-  return {type:'FeatureCollection', features: j.f.map(([k, ps]) => ({type:'Feature', properties:{[CFG.campo]: k},
-    geometry:{type:'MultiPolygon', coordinates: ps.map(p => p.map(anillo))}}))};
-}
-function iniciarGrupo(z){
-  const bt = document.createElement('button'); bt.type='button'; bt.textContent = z.nombre; bt.disabled = true; nav.appendChild(bt);
-  return Promise.all([fetch(z.carpeta+'indice.json').then(r=>r.json()), fetch(z.carpeta+'general.json').then(r=>r.json()).then(aGeo)])
-  .then(([idx, gen]) => {
-    z.idx = idx; z.gen = L.geoJSON(gen,{style:estilo, interactive:false});
-    const b = z.gen.getBounds(); if (!b.isValid()) return;
+fetch(CFG.teselas + 'indice.json').then(r => r.json()).then(idx => {
+  IDX = idx; riesgo.options.minNativeZoom = idx.zmin; riesgo.options.maxNativeZoom = idx.zmax;
+  riesgo.addTo(map);
+  idx.zonas.forEach(z => {
+    const b = L.latLngBounds([z.b[0], z.b[1]], [z.b[2], z.b[3]]);
     zonasCiudad.push(b); todo.extend(b);
-    bt.disabled = false; bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize(); map.fitBounds(b); };
-  }).catch(() => { bt.remove(); mostrar('No se pudo cargar la capa de ' + esc(z.nombre) + '.'); });
-}
-function cargarTesela(z, e){
-  const k = e.t || e.a; if (z.cargadas[k]) return z.cargadas[k];
-  const ps = [];
-  if (e.t) ps.push(fetch(z.carpeta+e.t).then(r=>r.json()).then(aGeo).then(gj => { L.geoJSON(gj,{style:estilo, interactive:false}).addTo(z.capa); feats.push(...(gj.features||[])); }));
-  if (e.a) ps.push(fetch(z.carpeta+e.a).then(r=>r.json()).then(aGeo).then(gj => { L.geoJSON(gj,{pane:'agua', style:estilo, interactive:false}).addTo(z.agua); }));
-  return z.cargadas[k] = Promise.all(ps).catch(() => { delete z.cargadas[k]; });
-}
-const cruza = (b, v) => !(b[0] > v.getNorth() || b[2] < v.getSouth() || b[1] > v.getEast() || b[3] < v.getWest());   // b = [sur, oeste, norte, este]
-function actualizarTeselas(){
-  const lejos = map.getZoom() < CFG.zoomTeselas, v = map.getBounds().pad(0.3);
-  grupos.forEach(z => {
-    if (lejos) { if (z.gen) z.gen.addTo(map); z.capa.remove(); return; }
-    if (z.gen) z.gen.remove(); z.capa.addTo(map);
-    z.idx.filter(e => cruza(e.b, v)).forEach(e => cargarTesela(z, e));
+    const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = z.nombre; nav.appendChild(bt);
+    bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize(); map.fitBounds(b); };
   });
-}
-map.on('moveend', actualizarTeselas);
-const teselasEn = (lat, lng) => Promise.all(grupos.flatMap(z => z.idx.filter(e => lat>=e.b[0] && lat<=e.b[2] && lng>=e.b[1] && lng<=e.b[3]).map(e => cargarTesela(z, e))));
+  if (idx.zonas.length < 2) nav.hidden = true;
+  map.invalidateSize(); if (zonasCiudad[0]) map.fitBounds(zonasCiudad[0]);   // abre en la primera zona (Encarnación)
+}).catch(() => mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.'));
 
-// Móvil: barra superior compacta que se oculta al mover el mapa
-const movil = () => matchMedia('(max-width:600px)').matches;
-function plegar(si){ document.body.classList.toggle('compacto', si); setTimeout(() => map.invalidateSize(), 50); }
-map.on('dragstart', () => { if (movil()) plegar(true); });
-document.getElementById('plegar').onclick = () => plegar(true);
-document.getElementById('abrir').onclick = () => plegar(false);
-new ResizeObserver(() => map.invalidateSize()).observe(document.querySelector('main'));
-
-// Leyenda
-const ley = L.control({position:'bottomright'});
-ley.onAdd = () => { const d = L.DomUtil.create('div','leyenda');
-  d.innerHTML = Object.values(CFG.clases).map(c=>`<div><i style="background:${c.color};opacity:${Math.max(c.op,.25)}"></i>${esc(c.txt)}</div>`).join('');
-  return d; };
-ley.addTo(map);
-
-// Punto en polígono
-function enAnillo(pt, r){ let d=false; for(let i=0,j=r.length-1;i<r.length;j=i++){
-  const [xi,yi]=r[i],[xj,yj]=r[j];
-  if(((yi>pt[1])!==(yj>pt[1])) && pt[0] < (xj-xi)*(pt[1]-yi)/(yj-yi)+xi) d=!d; } return d; }
-const enPoli = (pt, p) => enAnillo(pt,p[0]) && !p.slice(1).some(h=>enAnillo(pt,h));
-function consultar(lat, lng){
-  const pt=[lng,lat]; let hit=null, orden=Object.keys(CFG.clases);
-  for (const f of feats){ const g=f.geometry; if(!g) continue;
-    const polys = g.type==='Polygon' ? [g.coordinates] : g.type==='MultiPolygon' ? g.coordinates : [];
-    if (polys.some(p=>enPoli(pt,p))){
-      const k=String(f.properties?.[CFG.campo]??'').toLowerCase().trim();
-      if(!hit || orden.indexOf(k) < orden.indexOf(hit)) hit = k || '?';
-    } }
-  return hit;
+// Consulta de un punto: lee el color del píxel en la tesela de máxima resolución
+const PALETA = {agua:[43,131,186], bajo:[255,255,191], medio:[253,174,97], alto:[215,25,28]};
+const imgs = {};
+function cargarImg(url){ return imgs[url] ||= new Promise((ok, mal) => { const im = new Image();
+  im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 256;
+    const g = c.getContext('2d', {willReadFrequently:true}); g.drawImage(im, 0, 0); ok(g); };
+  im.onerror = mal; im.src = url; }); }
+async function consultar(lat, lng){
+  const z = IDX.zmax, n = 2 ** z, r = lat * Math.PI / 180;
+  const fx = (lng + 180) / 360 * n, fy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
+  const x = Math.floor(fx), y = Math.floor(fy);
+  if (!existe(z, x, y)) return null;
+  const g = await cargarImg(`${CFG.teselas}${z}/${x}/${y}.png`);
+  const [R, G, B, A] = g.getImageData(Math.floor((fx - x) * 256), Math.floor((fy - y) * 256), 1, 1).data;
+  if (A < 10) return null;
+  let mejor = null, dmin = Infinity;
+  for (const [k, [r2, g2, b2]] of Object.entries(PALETA)) { const d = (R-r2)**2 + (G-g2)**2 + (B-b2)**2; if (d < dmin) { dmin = d; mejor = k; } }
+  return mejor;
 }
 
 let marca;
@@ -241,9 +183,9 @@ async function ubicar(lat, lng, etiqueta){
   map.setView([lat,lng], 16);
   if (zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng])))
     return mostrar(`<b>Fuera del área analizada</b><br>${esc(etiqueta)} todavía no está cubierto por el mapa.`);
-  await teselasEn(lat, lng);   // asegura la geometría completa del lugar antes de consultar
-  const k = consultar(lat,lng);
+  const k = await consultar(lat, lng).catch(() => null);
   const c = k && CFG.clases[k];
+  if (k === 'agua') return mostrar(`<b style="color:${c.color}">Río o espejo de agua</b><br>${esc(etiqueta)} está sobre un cauce o cuerpo de agua.`);
   mostrar(k
     ? `<b style="color:${c?c.color:CFG.colorDefecto}">⚠ ${esc(c?c.txt:'Zona inundable')}</b><br>${esc(etiqueta)} está dentro de una zona con potencial de inundación.`
     : `<b>Fuera de las zonas marcadas</b><br>${esc(etiqueta)} no cae en ninguna zona inundable del análisis. Igual mantenete atento a los avisos oficiales.`);

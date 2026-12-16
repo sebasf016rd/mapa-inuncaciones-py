@@ -1,0 +1,138 @@
+"""Convierte las capas de riesgo (GeoJSON y teselas compactas) en teselas PNG por nivel de zoom.
+
+Uso (desde la raíz del repo):  python herramientas/generar_teselas.py
+Necesita: numpy, pillow, rasterio  (pip install numpy pillow rasterio)
+
+Salida en teselas/:
+  {z}/{x}/{y}.png  imágenes de 256 px con los colores de la leyenda (solo donde hay datos)
+  indice.json      qué teselas existen por zoom (la web no pide las vacías) + zonas con su recuadro
+Las clases se guardan en una grilla de 1 segundo de arco (~30 m, igual que el análisis);
+z13 (~17 m/px) es la resolución completa y los zoom menores se arman por mayoría 2x2.
+"""
+import json, math, os, shutil, sys
+import numpy as np
+from PIL import Image
+from rasterio.features import rasterize
+from rasterio.transform import from_origin
+
+RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+SALIDA = os.path.join(RAIZ, 'teselas')
+ZMIN, ZMAX = 6, 13
+PASO = 1 / 3600                       # 1 segundo de arco
+CODIGO = {'agua': 1, 'bajo': 2, 'medio': 3, 'alto': 4}
+# color y opacidad = CFG.clases del index.html
+PALETA = [(0, 0, 0, 0), (43, 131, 186, 153), (255, 255, 191, 130), (253, 174, 97, 107), (215, 25, 28, 89)]
+
+def compacto_a_geo(j):
+    if 'type' in j: return j
+    ox, oy = j['o']; dx, dy = j['d']
+    def anillo(r):
+        c, x, y = [], 0, 0
+        for i in range(0, len(r), 2):
+            x += r[i]; y += r[i + 1]; c.append((ox + x * dx, oy - y * dy))
+        return c
+    return {'type': 'FeatureCollection', 'features': [
+        {'type': 'Feature', 'properties': {'riesgo': k}, 'geometry': {'type': 'MultiPolygon', 'coordinates': [[anillo(r) for r in p] for p in ps]}}
+        for k, ps in j['f']]}
+
+def archivos(fuente):
+    ruta = os.path.join(RAIZ, fuente)
+    if os.path.isdir(ruta):
+        for e in json.load(open(os.path.join(ruta, 'indice.json'))):
+            for k in ('a', 't'):              # agua primero; las zonas se imponen por máximo
+                if e.get(k): yield os.path.join(ruta, e[k])
+    else:
+        yield ruta
+
+def recuadro(gj):
+    xs, ys = [], []
+    def recorrer(c):
+        if isinstance(c[0], (int, float)): xs.append(c[0]); ys.append(c[1])
+        else: [recorrer(s) for s in c]
+    for f in gj['features']:
+        if f.get('geometry'): recorrer(f['geometry']['coordinates'])
+    return (min(xs), min(ys), max(xs), max(ys)) if xs else None
+
+def main():
+    conf = json.load(open(os.path.join(RAIZ, 'herramientas', 'zonas_config.json')))
+    capas, zonas = [], []
+    for z in conf['zonas']:
+        cajas = []
+        for a in archivos(z['fuente']):
+            gj = compacto_a_geo(json.load(open(a, encoding='utf-8')))
+            b = recuadro(gj)
+            if b: capas.append((gj, b)); cajas.append(b)
+        if not cajas: continue
+        sur = min(c[1] for c in cajas); oeste = min(c[0] for c in cajas); norte = max(c[3] for c in cajas); este = max(c[2] for c in cajas)
+        # recuadro = solo donde hay zonas de riesgo (sin el agua) si se puede
+        zonas.append({'nombre': z['nombre'], 'b': [round(sur, 5), round(oeste, 5), round(norte, 5), round(este, 5)]})
+        print(z['nombre'], len(cajas), 'archivos')
+    W = math.floor(min(b[0] for _, b in capas)) ; N = math.ceil(max(b[3] for _, b in capas))
+    E = math.ceil(max(b[2] for _, b in capas)); S = math.floor(min(b[1] for _, b in capas))
+    ancho, alto = round((E - W) / PASO), round((N - S) / PASO)
+    print('grilla', ancho, 'x', alto)
+    G = np.zeros((alto, ancho), np.uint8)
+    for gj, (x0, y0, x1, y1) in capas:
+        c0 = max(int((x0 - W) / PASO) - 1, 0); c1 = min(int((x1 - W) / PASO) + 2, ancho)
+        f0 = max(int((N - y1) / PASO) - 1, 0); f1 = min(int((N - y0) / PASO) + 2, alto)
+        tr = from_origin(W + c0 * PASO, N - f0 * PASO, PASO, PASO)
+        formas = [(f['geometry'], CODIGO[str(f['properties'].get('riesgo', '')).lower().strip()])
+                  for f in gj['features'] if f.get('geometry') and str(f['properties'].get('riesgo', '')).lower().strip() in CODIGO]
+        for geom, cod in formas:
+            m = rasterize([(geom, cod)], out_shape=(f1 - f0, c1 - c0), transform=tr, fill=0, dtype='uint8')
+            np.maximum(G[f0:f1, c0:c1], m, out=G[f0:f1, c0:c1])
+
+    def lon2x(lon, z): return (lon + 180) / 360 * 2 ** z
+    def lat2y(lat, z): return (1 - math.log(math.tan(math.radians(lat)) + 1 / math.cos(math.radians(lat))) / math.pi) / 2 * 2 ** z
+    def x2lon(x, z): return x / 2 ** z * 360 - 180
+    def y2lat(y, z): return math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / 2 ** z))))
+
+    niveles = {}
+    z = ZMAX
+    tx0, tx1 = int(lon2x(W, z)), int(lon2x(E, z))
+    ty0, ty1 = int(lat2y(N, z)), int(lat2y(S, z))
+    sub = (np.arange(256) + 0.5) / 256
+    act = {}
+    for tx in range(tx0, tx1 + 1):
+        cols = ((np.array([x2lon(tx + s, z) for s in sub]) - W) / PASO).astype(int)
+        cv = (cols >= 0) & (cols < ancho); cols = np.clip(cols, 0, ancho - 1)
+        for ty in range(ty0, ty1 + 1):
+            filas = ((N - np.array([y2lat(ty + s, z) for s in sub])) / PASO).astype(int)
+            fv = (filas >= 0) & (filas < alto); filas = np.clip(filas, 0, alto - 1)
+            t = G[np.ix_(filas, cols)] * (fv[:, None] & cv[None, :])
+            if t.any(): act[(tx, ty)] = t.astype(np.uint8)
+    niveles[z] = act
+    for z in range(ZMAX - 1, ZMIN - 1, -1):
+        hijos, act = niveles[z + 1], {}
+        for (x, y) in {(x // 2, y // 2) for (x, y) in hijos}:
+            big = np.zeros((512, 512), np.uint8)
+            for dx in (0, 1):
+                for dy in (0, 1):
+                    h = hijos.get((2 * x + dx, 2 * y + dy))
+                    if h is not None: big[dy * 256:(dy + 1) * 256, dx * 256:(dx + 1) * 256] = h
+            b = big.reshape(256, 2, 256, 2).transpose(0, 2, 1, 3).reshape(256, 256, 4)
+            cuenta = np.stack([(b == k).sum(-1) for k in range(5)], -1)      # votos por clase
+            cuenta = cuenta * 8 + np.arange(5)                                # empate -> clase más alta
+            t = cuenta.argmax(-1).astype(np.uint8)
+            if t.any(): act[(x, y)] = t
+        niveles[z] = act
+    if os.path.isdir(SALIDA): shutil.rmtree(SALIDA)
+    pal = sum([list(c[:3]) for c in PALETA], [])
+    trans = bytes(c[3] for c in PALETA)
+    indice = {'zmin': ZMIN, 'zmax': ZMAX, 'zonas': zonas, 'teselas': {}}
+    total = 0
+    for z, act in niveles.items():
+        porx = {}
+        for (x, y), t in act.items():
+            d = os.path.join(SALIDA, str(z), str(x)); os.makedirs(d, exist_ok=True)
+            im = Image.fromarray(t, 'P'); im.putpalette(pal)
+            im.save(os.path.join(d, f'{y}.png'), transparency=trans, bits=4)
+            porx.setdefault(str(x), []).append(y)
+        indice['teselas'][str(z)] = {x: sorted(v) for x, v in porx.items()}
+        total += len(act)
+        print('z', z, len(act), 'teselas')
+    json.dump(indice, open(os.path.join(SALIDA, 'indice.json'), 'w'), separators=(',', ':'), ensure_ascii=False)
+    print('total', total)
+
+if __name__ == '__main__':
+    main()

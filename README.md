@@ -12,10 +12,16 @@ Autor: Ing. Sebastián Fernández Romero.
   - `raster2geojson.py` (versión con rasterio + shapely).
 - `LEEME.md`: notas de publicación anteriores (Netlify, GoatCounter, ManyChat).
 
-## Agregar una zona
-1. Convertí el .tif con uno de los scripts de `herramientas/` y dejá el `.geojson` junto a `index.html`.
-2. En `index.html`, dentro de `ciudades:`, agregá una línea: `{nombre: "Nueva zona", archivo: "nueva-zona.geojson"},`
-3. Hacé commit y push: el sitio se vuelve a publicar solo (si está conectado a Cloudflare Pages o GitHub Pages).
+## Cómo se muestran las zonas
+La web no carga los GeoJSON: muestra `teselas/{z}/{x}/{y}.png`, imágenes pre-generadas por nivel de zoom
+(de lejos simplificadas, desde zoom 13 a resolución completa de 30 m). Así abre rápido en el celular.
+La consulta de un punto lee el color del píxel de la tesela de zoom 13.
+
+## Agregar o actualizar una zona
+1. Dejá la fuente en el repo: un `.geojson` (campo `riesgo` = alto / medio / bajo / agua) o una carpeta de teselas compactas (`indice.json` + `t_*.json` / `a_*.json`).
+2. Agregala en `herramientas/zonas_config.json` (el orden es el de los botones).
+3. Corré `pip install numpy pillow rasterio` (una vez) y `python herramientas/generar_teselas.py` (tarda ~2 min). Regenera toda la carpeta `teselas/`.
+4. Commit y push: GitHub Pages publica solo.
 
 ## Probar en tu PC
 Los GeoJSON se cargan con `fetch`, así que no alcanza con abrir el archivo con doble clic. Desde esta carpeta:
