@@ -66,8 +66,15 @@ footer a{color:inherit}
 }
 @media(min-width:601px){#busca .prim .ico{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.leaflet-control-layers-expanded{padding:4px 8px;font-size:14px}.leaflet-control-layers-base label{margin:2px 0;cursor:pointer}
+.leaflet-control-layers-expanded{padding:4px 8px;font-size:14px}.leaflet-control-layers input{flex:none;min-height:0;padding:0;margin:0 4px 0 0}.leaflet-control-layers-base label{margin:2px 0;cursor:pointer}
 .riesgo img{image-rendering:pixelated;image-rendering:crisp-edges}
+.aviso{position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;border:2px solid #fff;box-shadow:0 1px 5px #0007}
+.aviso.vigente{background:#e03131}.aviso.previo{background:#ffd43b}
+.aviso.vigente::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #e03131;animation:latido 1.6s ease-out infinite}
+@keyframes latido{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.4)}}
+.pop h3{font:700 15px/1.25 Outfit,sans-serif;margin:0 0 4px}.pop .et{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:1px 8px;margin-bottom:4px}
+.pop .vigente{background:#e03131;color:#fff}.pop .previo{background:#ffd43b;color:#10223a}.pop p{margin:4px 0;font-size:13px}.pop small{color:#667}
+.leyenda .av{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;font-size:10px;text-align:center;line-height:16px;vertical-align:-3px}
 </style>
 <!-- Estadísticas privadas (Umami: ciudades de los visitantes) -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="e079c457-73e0-4f6e-856b-472bd5234da7"></script>
@@ -115,7 +122,8 @@ const CFG = {
   colorDefecto: "#2b83ba",
   centro: [-27.33, -55.83], zoom: 13,   // Encarnación; se ajusta a la capa
   pais: "py",                     // limita el buscador a Paraguay
-  goatcounter: "sebasf13"              // ej. "mapainundaciones" (código de goatcounter.com)
+  goatcounter: "sebasf13",             // ej. "mapainundaciones" (código de goatcounter.com)
+  reportes: "reportes.json"       // rutas, puentes y barrios afectados según medios (lo actualiza el agente)
 };
 // ========================================
 
@@ -129,7 +137,11 @@ const satelite = L.layerGroup([
     attribution:'Imágenes © Esri, Maxar, Earthstar Geographics y la comunidad GIS'}),
   L.tileLayer(esri+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19, maxNativeZoom:18})  // nombres de ciudades y límites
 ]);
-L.control.layers({'Mapa': osm, 'Satélite': satelite}, null, {position:'topleft', collapsed:false}).addTo(map);
+const capaVig = L.layerGroup().addTo(map), capaPrev = L.layerGroup().addTo(map);
+L.control.layers({'Mapa': osm, 'Satélite': satelite},
+  {'<span style="color:#e03131">⚠️ Reportes vigentes</span>': capaVig, '<span style="color:#b08900">⚠️ Reportes previos</span>': capaPrev},
+  {position:'topleft', collapsed:movilIni()}).addTo(map);
+function movilIni(){ return matchMedia('(max-width:600px)').matches; }
 
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
@@ -142,7 +154,7 @@ const Riesgo = L.TileLayer.extend({ getTileUrl(c){ const z = this._getZoomForUrl
   return existe(z, c.x, c.y) ? `${CFG.teselas}${z}/${c.x}/${c.y}.png` : VACIO; } });
 const riesgo = new Riesgo('', {minZoom:3, maxZoom:19, minNativeZoom:6, maxNativeZoom:13, className:'riesgo', zIndex:5});
 const nav = document.getElementById('ciudades');
-fetch(CFG.teselas + 'indice.json').then(r => r.json()).then(idx => {
+(window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselas + 'indice.json').then(r => r.json())).then(idx => {
   IDX = idx; riesgo.options.minNativeZoom = idx.zmin; riesgo.options.maxNativeZoom = idx.zmax;
   riesgo.addTo(map);
   idx.zonas.forEach(z => {
@@ -186,9 +198,32 @@ new ResizeObserver(() => map.invalidateSize()).observe(document.querySelector('m
 // Leyenda
 const ley = L.control({position:'bottomright'});
 ley.onAdd = () => { const d = L.DomUtil.create('div','leyenda');
-  d.innerHTML = Object.values(CFG.clases).map(c=>`<div><i style="background:${c.color};opacity:${Math.max(c.op,.25)}"></i>${esc(c.txt)}</div>`).join('');
+  d.innerHTML = Object.values(CFG.clases).map(c=>`<div><i style="background:${c.color};opacity:${Math.max(c.op,.25)}"></i>${esc(c.txt)}</div>`).join('')
+    + '<div><span class="av" style="background:#e03131">⚠️</span>Reporte vigente</div><div><span class="av" style="background:#ffd43b">⚠️</span>Reporte previo</div>'
+    + '<div id="actRep" style="font-size:11px;color:#667"></div>';
   return d; };
 ley.addTo(map);
+
+// Reportes de medios: rutas/puentes cortados y barrios inundados. Rojo = vigente, amarillo = previo (con fecha).
+const fFecha = f => { const [a,m,d] = f.split('-'); return `${+d}/${+m}/${a}`; };
+(window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.reportes, {cache:'no-cache'}).then(r => r.json())).then(R => {
+  R.reportes.forEach(x => {
+    const ic = L.divIcon({className:'', html:`<div class="aviso ${x.estado}">⚠️</div>`, iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
+    const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio / zona inundada'}[x.tipo] || '';
+    const html = `<div class="pop"><span class="et ${x.estado}">${x.estado === 'vigente' ? 'VIGENTE' : 'Reporte previo'} · ${fFecha(x.fecha)}</span>
+      <h3>${esc(x.titulo)}</h3><p><b>${esc(x.lugar)}</b><br><small>${esc(tipo)}${x.aprox ? ' · ubicación aproximada' : ''}${x.ubicacion ? '<br>📍 ' + esc(x.ubicacion) : ''}</small></p>
+      ${x.detalle ? `<p>${esc(x.detalle)}</p>` : ''}
+      <p><small>Fuentes: ${x.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.medio)}${f.fecha ? ' (' + fFecha(f.fecha) + ')' : ''}</a>`).join(' · ')}</small></p></div>`;
+    L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: x.estado === 'vigente' ? 1000 : 0, title: x.titulo})
+      .bindPopup(html, {maxWidth: 300}).addTo(x.estado === 'vigente' ? capaVig : capaPrev);
+  });
+  const nv = R.reportes.filter(x => x.estado === 'vigente').length, bt = document.createElement('button');
+  bt.type = 'button'; bt.textContent = `⚠️ Reportes (${nv} vigentes)`; nav.prepend(bt); nav.hidden = false;
+  bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize();
+    map.fitBounds(L.latLngBounds(R.reportes.map(x => [x.lat, x.lon])).pad(0.1)); };
+  const a = document.getElementById('actRep');
+  if (a && R.actualizado) a.textContent = 'Reportes al ' + new Date(R.actualizado).toLocaleString('es-PY', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'});
+}).catch(() => {});
 
 let marca;
 async function ubicar(lat, lng, etiqueta){

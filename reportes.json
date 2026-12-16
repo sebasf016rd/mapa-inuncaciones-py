@@ -1,0 +1,570 @@
+{
+ "actualizado": "2026-12-16T12:45:00-03:00",
+ "nota": "vigente = reporte de las últimas 48 h sin aviso de reapertura (rojo). previo = reporte anterior o ya superado (amarillo). aprox = ubicación estimada por la descripción de la nota.",
+ "reportes": [
+  {
+   "id": "sp-mboi",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente sobre el arroyo Mbói colapsado",
+   "lugar": "Ruta D032, entre Liberación y Choré (San Pedro)",
+   "lat": -24.18955,
+   "lon": -56.50483,
+   "aprox": false,
+   "fecha": "2026-12-12",
+   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/el-mopc-clausura-puente-colapsado-entre-liberacion-y-chore-y-habilita-itinerario-alternativo"
+    },
+    {
+     "medio": "RDN",
+     "url": "https://www.rdn.com.py/2026/12/15/mopc-interviene-puentes-danados-y-anuncia-desvios",
+     "fecha": "2026-12-15"
+    }
+   ],
+   "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)"
+  },
+  {
+   "id": "sp-jejui-py08",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente sobre el río Jejuí (PY08 km 390) cortado",
+   "lugar": "Ruta PY08, entre Liberación y Gral. Resquín (San Pedro)",
+   "lat": -24.10108,
+   "lon": -56.44629,
+   "aprox": false,
+   "fecha": "2026-12-13",
+   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/14/como-llegar-al-norte-del-pais-habilitan-desvios-por-danos-en-puentes-de-san-pedro",
+     "fecha": "2026-12-14"
+    },
+    {
+     "medio": "Popular",
+     "url": "https://www.popular.com.py/2026/12/14/cedio-la-estructura-del-puente-que-cruza-el-rio-jejui-en-san-pedro/"
+    }
+   ],
+   "ubicacion": "cruce PY08 – río Jejuí Guazú (OSM)"
+  },
+  {
+   "id": "sp-jejui-d005",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Cruce del río Jejuí cortado (Pancholo–Maracaná)",
+   "lugar": "Ruta D005, San Vicente Pancholo (San Pedro) – Maracaná (Canindeyú)",
+   "lat": -24.07998,
+   "lon": -56.0842,
+   "aprox": true,
+   "fecha": "2026-12-13",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/13/colapsan-puentes-en-san-pedro-tras-crecida-e-intensas-lluvias"
+    },
+    {
+     "medio": "RDN",
+     "url": "https://www.rdn.com.py/2026/12/15/mopc-interviene-puentes-danados-y-anuncia-desvios",
+     "fecha": "2026-12-15"
+    }
+   ],
+   "ubicacion": "cruce del camino Pancholo–Maracaná con el río Jejuí (OSM; verificar)"
+  },
+  {
+   "id": "cn-yasycany",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Unos 50 puentes dañados en Canindeyú",
+   "lugar": "Yasy Cañy (11 puentes) y Marina Cue (6), Canindeyú",
+   "lat": -24.4,
+   "lon": -55.8,
+   "aprox": true,
+   "fecha": "2026-12-15",
+   "detalle": "Colonias aisladas y deslizamientos entre distritos. Más de 120 damnificados en Curuguaty.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/15/canindeyu-a-punto-de-quedar-aislado-reportan-unos-50-puentes-danados/"
+    }
+   ]
+  },
+  {
+   "id": "ce-sanantonio-puente",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente Arroyo Guasú clausurado",
+   "lugar": "Avenida San Antonio, San Antonio (Central)",
+   "lat": -25.40511,
+   "lon": -57.57195,
+   "aprox": false,
+   "fecha": "2026-12-15",
+   "detalle": "Clausura preventiva por riesgo de derrumbe tras el temporal y la crecida. Hay desvíos.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/15/clausuran-el-puente-arroyo-guasu-y-la-costanera-de-san-antonio-por-danos-del-temporal/"
+    }
+   ],
+   "ubicacion": "cruce Avenida San Antonio – arroyo Guasu (OSM)"
+  },
+  {
+   "id": "ce-sanantonio-costanera",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Paseo Costero de San Antonio cerrado",
+   "lugar": "Costanera de San Antonio (Central)",
+   "lat": -25.408,
+   "lon": -57.565,
+   "aprox": true,
+   "fecha": "2026-12-15",
+   "detalle": "Daños por lluvia y crecida del río Paraguay; cerrado hasta nuevo aviso.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/15/clausuran-el-puente-arroyo-guasu-y-la-costanera-de-san-antonio-por-danos-del-temporal/"
+    }
+   ]
+  },
+  {
+   "id": "as-banado-sur",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Bañado Sur inundado (crecida del río Paraguay)",
+   "lugar": "Bañado Sur y Tacumbú, Asunción",
+   "lat": -25.315,
+   "lon": -57.628,
+   "aprox": true,
+   "fecha": "2026-12-16",
+   "detalle": "Río a 7,10 m en Asunción (16-dic) y subiendo; más de 7.000 familias evacuadas en la capital. Proyección 7,72 m al 28-dic.",
+   "fuentes": [
+    {
+     "medio": "La Tribuna",
+     "url": "https://latribuna.com.py/nacionales/locales/2026/12/16/el-rio-llega-a-710-metros-y-amenaza-a-mas-familias",
+     "fecha": "2026-12-16"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/12/crecida-del-rio-paraguay-suman-4356-familias-evacuadas-en-asuncion/",
+     "fecha": "2026-12-12"
+    }
+   ]
+  },
+  {
+   "id": "as-chacarita",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Chacarita (Ricardo Brugada) con evacuados",
+   "lugar": "Barrio Ricardo Brugada, Asunción",
+   "lat": -25.279,
+   "lon": -57.637,
+   "aprox": true,
+   "fecha": "2026-12-16",
+   "detalle": "Zona ribereña afectada por la crecida del río Paraguay.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/12/crecida-del-rio-paraguay-suman-4356-familias-evacuadas-en-asuncion/",
+     "fecha": "2026-12-12"
+    },
+    {
+     "medio": "La Tribuna",
+     "url": "https://latribuna.com.py/nacionales/locales/2026/12/16/el-rio-llega-a-710-metros-y-amenaza-a-mas-familias",
+     "fecha": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "as-banado-norte",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Bañado Norte inundado",
+   "lugar": "Bañado Norte (Banco San Miguel, Santa Ana, San Cayetano), Asunción",
+   "lat": -25.258,
+   "lon": -57.6,
+   "aprox": true,
+   "fecha": "2026-12-16",
+   "detalle": "Evacuaciones desde el 6-dic; sigue el aumento del río.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/06/prosigue-mudanza-de-familias-afectadas-por-la-crecida-en-banados-de-asuncion",
+     "fecha": "2026-12-06"
+    },
+    {
+     "medio": "La Tribuna",
+     "url": "https://latribuna.com.py/nacionales/locales/2026/12/16/el-rio-llega-a-710-metros-y-amenaza-a-mas-familias",
+     "fecha": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "co-concepcion",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Concepción sobre el nivel de desastre",
+   "lugar": "Zona ribereña de Concepción",
+   "lat": -23.405,
+   "lon": -57.44,
+   "aprox": true,
+   "fecha": "2026-12-16",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios.",
+   "fuentes": [
+    {
+     "medio": "La Tribuna",
+     "url": "https://latribuna.com.py/nacionales/locales/2026/12/16/el-rio-llega-a-710-metros-y-amenaza-a-mas-familias",
+     "fecha": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "ne-pilar",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Pilar – Puerto Colonia Cano cerrado",
+   "lugar": "Puerto de Pilar (Ñeembucú)",
+   "lat": -26.858,
+   "lon": -58.305,
+   "aprox": true,
+   "fecha": "2026-12-16",
+   "detalle": "Cierre total del cruce por colapso de un puente de acceso del lado argentino. Balsa Villa Florida suspendida. Río a 7,27 m en Pilar.",
+   "fuentes": [
+    {
+     "medio": "Prensa Libre Formosa",
+     "url": "https://www.prensalibreformosa.com/41617-la-crecida-del-rio-paraguay-obligo-al-cierre-total-del-paso-fronterizo-entre-puerto-colonia-cano-y-pilar",
+     "fecha": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "id": "ap-cde",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Evacuación por crecida del Paraná",
+   "lugar": "Barrios San Agustín y San Rafael, Ciudad del Este",
+   "lat": -25.54,
+   "lon": -54.6,
+   "aprox": true,
+   "fecha": "2026-12-15",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itaipu-preve-evacuacion-de-familias-desde-hoy-ante-crecida-del-parana"
+    }
+   ]
+  },
+  {
+   "id": "it-py06-hgi",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Ruta PY06 cortada: acceso al Hospital General de Itapúa",
+   "lugar": "Ruta PY06, arroyo Porã, Cambyretá / Encarnación",
+   "lat": -27.27512,
+   "lon": -55.8209,
+   "aprox": false,
+   "fecha": "2026-12-14",
+   "detalle": "Desborde del arroyo Porã: hospital aislado unas 6 horas, más de 120 rescatados. Según La Nación (15-dic) el corte duró unas 6 horas; no hay confirmación oficial de reapertura.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/14/rescatan-a-40-personas-tras-la-inundacion-de-la-ruta-py06-que-aislo-al-hospital-de-itapua/"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/15/encarnacion-soporto-tres-temporales-en-15-dias-y-advierten-que-las-inundaciones-pueden-repetirse/"
+    }
+   ],
+   "ubicacion": "cruce del Acceso al Gran Hospital del Sur con la PY06 (OSM)"
+  },
+  {
+   "id": "it-cambyreta",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Barrios Fátima y 1 de Mayo inundados",
+   "lugar": "Cambyretá (Itapúa)",
+   "lat": -27.305,
+   "lon": -55.822,
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "120 viviendas afectadas en barrio Fátima y 20 en 1 de Mayo; albergue en el Polideportivo.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ]
+  },
+  {
+   "id": "it-encarnacion-barrios",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Viviendas inundadas en Encarnación",
+   "lugar": "Barrios Santa María (Parque Conavi), Fátima y San José, Encarnación",
+   "lat": -27.318,
+   "lon": -55.885,
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "13 viviendas en Parque Conavi, 4 en Fátima, 1 en San José. Más de 250 mm en el temporal.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ]
+  },
+  {
+   "id": "it-caraguata",
+   "estado": "previo",
+   "tipo": "puente",
+   "titulo": "Desborde del arroyo Caraguatá sobre la PY01",
+   "lugar": "Ruta PY01, Carmen del Paraná",
+   "lat": -27.21308,
+   "lon": -56.02217,
+   "aprox": false,
+   "fecha": "2026-12-14",
+   "detalle": "Desborde en el puente; una vivienda afectada.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ],
+   "ubicacion": "cruce PY01 – arroyo Caraguatá (OSM)"
+  },
+  {
+   "id": "it-bogado-py01",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Ruta PY01 inundada en Coronel Bogado",
+   "lugar": "Ruta PY01, Coronel Bogado",
+   "lat": -27.17,
+   "lon": -56.245,
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "Tránsito con precaución, no cerrada.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ]
+  },
+  {
+   "id": "it-kurunai",
+   "estado": "previo",
+   "tipo": "puente",
+   "titulo": "Arroyo Kuruñai: puente de la PY01 (km 297)",
+   "lugar": "Ruta PY01 km 297, entre Coronel Bogado y General Delgado",
+   "lat": -27.11014,
+   "lon": -56.42269,
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "14-dic-2026: comisaría 44ª evacuada y 20 viviendas afectadas en Curuñai. Antecedente: 7-dic-2024 el arroyo pasó sobre el puente y la ruta se cerró; colapsaron las banquinas.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2024/12/07/video-patrulla-caminera-reporta-cierre-de-la-ruta-py01-en-general-delgado-por-desborde-de-arroyo/",
+     "fecha": "2024-12-07"
+    },
+    {
+     "medio": "RDN",
+     "url": "https://www.rdn.com.py/2024/12/09/desbordes-del-arroyo-kurunai-afectan-la-ruta-py01-en-itapua/",
+     "fecha": "2024-12-09"
+    }
+   ],
+   "ubicacion": "PY01 a la altura de Curuñai; el arroyo Kuruñai no figura en OSM"
+  },
+  {
+   "id": "it-d022-sancosme",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Ruta D022 km 9 afectada",
+   "lugar": "Ruta D022, San Cosme y Damián",
+   "lat": -27.25,
+   "lon": -56.31,
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "Desborde con afectación al tránsito (zona despoblada).",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ]
+  },
+  {
+   "id": "it-d022-sanrafael",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Desborde de arroyo sobre la D022",
+   "lugar": "Compañía San Rafael, Coronel Bogado",
+   "lat": -27.1198,
+   "lon": -56.3474,
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "Zona despoblada.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ],
+   "ubicacion": "compañía San Rafael"
+  },
+  {
+   "id": "it-federicochavez",
+   "estado": "previo",
+   "tipo": "puente",
+   "titulo": "Puente inundado en Federico Chávez",
+   "lugar": "Compañía Federico Chávez, Capitán Miranda",
+   "lat": -27.1422,
+   "lon": -55.8288,
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "Zona despoblada.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ],
+   "ubicacion": "compañía Federico Chávez (Ruta D054)"
+  },
+  {
+   "id": "am-guavira",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Arroyo Guavirá cubrió la Ruta PY05",
+   "lugar": "Ruta PY05, Cerro Corá, cerca de Pedro Juan Caballero",
+   "lat": -22.65949,
+   "lon": -56.11016,
+   "aprox": false,
+   "fecha": "2026-12-15",
+   "detalle": "Tránsito interrumpido y Pedro Juan Caballero aislada temporalmente; filas de varios km. Sin aviso de reapertura en la nota.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/video-lluvia-provoca-el-desborde-del-arroyo-guavira-y-deja-aislada-a-pedro-juan-caballero",
+     "fecha": "2026-12-15"
+    },
+    {
+     "medio": "Popular",
+     "url": "https://www.popular.com.py/2026/12/15/la-torrencial-lluvia-hacia-el-norte-del-pais-esta-dejando-aislada-a-la-ciudad-de-pedro-juan/",
+     "fecha": "2026-12-15"
+    }
+   ],
+   "ubicacion": "cruce PY05 – arroyo Guavirá (OSM)"
+  },
+  {
+   "id": "co-tapytagua",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Desborde del arroyo Tapytagua en la PY05",
+   "lugar": "Ruta PY05, tramo Yby Yaú – Arroyito",
+   "lat": -23.07939,
+   "lon": -56.65181,
+   "aprox": true,
+   "fecha": "2026-12-15",
+   "detalle": "Desborde sobre la ruta.",
+   "fuentes": [
+    {
+     "medio": "Popular",
+     "url": "https://www.popular.com.py/2026/12/15/la-torrencial-lluvia-hacia-el-norte-del-pais-esta-dejando-aislada-a-la-ciudad-de-pedro-juan/",
+     "fecha": "2026-12-15"
+    }
+   ],
+   "ubicacion": "sobre la PY05 entre Arroyito e Yby Yaú; el arroyo Tapytagua no figura en OSM"
+  },
+  {
+   "id": "am-capitanbado",
+   "estado": "previo",
+   "tipo": "puente",
+   "titulo": "Puentes urbanos y rurales colapsados",
+   "lugar": "Capitán Bado (Amambay)",
+   "lat": -23.265,
+   "lon": -55.537,
+   "aprox": true,
+   "fecha": "2026-12-12",
+   "detalle": "Colonias y comunidades aisladas; emergencia departamental en Amambay.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/12/emergencia-departamental-en-amambay-ante-avance-de-inundaciones-y-crecida-de-rios/"
+    }
+   ]
+  },
+  {
+   "id": "am-bellavista",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Barrios anegados por el río Apa",
+   "lugar": "Bella Vista Norte (Amambay)",
+   "lat": -22.13,
+   "lon": -56.52,
+   "aprox": true,
+   "fecha": "2026-12-12",
+   "detalle": "Barrios céntricos y periféricos anegados; familias evacuadas a zonas altas.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/12/emergencia-departamental-en-amambay-ante-avance-de-inundaciones-y-crecida-de-rios/"
+    }
+   ]
+  },
+  {
+   "id": "cn-curuguaty",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Casas inundadas y puentes de madera caídos",
+   "lugar": "Yasy Cañy y Curuguaty (Canindeyú)",
+   "lat": -24.47,
+   "lon": -55.7,
+   "aprox": true,
+   "fecha": "2026-12-09",
+   "detalle": "Temporal del 9-dic: dos puentes de madera derrumbados y sectores de Curuguaty anegados.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/09/lluvias-intensas-y-vientos-derrumban-dos-puentes-de-madera-e-inundan-casas-en-canindeyu/"
+    }
+   ]
+  },
+  {
+   "id": "mi-barretocue",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Barreto Cué y barrios de Ayolas inundados (crecida del Paraná)",
+   "lugar": "Barreto Cué, Ayolas (Misiones)",
+   "lat": -27.40479,
+   "lon": -56.87882,
+   "aprox": false,
+   "ubicacion": "localidad Barreto-Cué (OSM)",
+   "fecha": "2026-10-16",
+   "detalle": "686 familias evacuadas en Ayolas (San Josemi, María Auxiliadora, San Rafael, Barreto Cué y Atingy); a fin de octubre más de 1.090 familias damnificadas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/el-avance-del-parana-en-ayolas-ya-son-686-las-familias-evacuadas",
+     "fecha": "2026-10-16"
+    },
+    {
+     "medio": "La Tribuna",
+     "url": "https://www.latribuna.com.py/nacionales/locales/2026/10/27/inundacion-en-ayolas-deja-a-mas-de-1090-familias-damnificadas/",
+     "fecha": "2026-10-27"
+    }
+   ]
+  }
+ ]
+}
