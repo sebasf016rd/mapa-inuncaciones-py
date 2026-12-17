@@ -45,11 +45,13 @@ export default {
       return error(403, 'verificacion_invalida');
     try {
       const r = await fetch(verificar, {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
+        method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000),
         body: new URLSearchParams({secret: env.TURNSTILE_SECRET, response: respuesta})
       });
       if (!r.ok) return error(503, 'verificacion_no_disponible');
       const prueba = await r.json();
+      if (prueba['error-codes']?.some(c => ['invalid-input-secret', 'missing-input-secret', 'internal-error'].includes(c)))
+        return error(503, 'verificacion_no_disponible');
       // El mismo token sólo puede corresponder a un ID, incluso en envíos simultáneos.
       if (prueba.success !== true || prueba.action !== accion ||
           prueba.hostname !== new URL(origen).hostname || prueba.cdata !== id)
@@ -57,7 +59,7 @@ export default {
 
       // Supabase valida el JWT del usuario y mantiene las políticas y límites existentes.
       const guardado = await fetch(supabaseURL + '/rest/v1/reportes_vecinales', {
-        method: 'POST', redirect: 'error', signal: AbortSignal.timeout(10000),
+        method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(10000),
         headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal',
           Authorization: sesion, apikey: clavePublica, 'X-Verificacion-Mapa': env.REPORTES_CLAVE },
         body: JSON.stringify({id, fila, columna, incidente, via, origen: tipo, descripcion})
@@ -67,6 +69,7 @@ export default {
       if (['zona_repetida', 'limite_horario'].includes(message)) return error(429, message);
       return error(guardado.status === 401 ? 401 : 502, 'envio_fallido');
     } catch {
+      console.error({ evento: 'fallo_servicio_reportes' });
       return error(503, 'envio_fallido');
     }
   }

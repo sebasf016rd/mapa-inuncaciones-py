@@ -1,4 +1,4 @@
-// Prueba de lectura contra Wrangler local o el subdominio publicado.
+// Prueba contra Wrangler local o el subdominio publicado. No guarda reportes.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { validar, ventana } from '../demo/campo.js';
@@ -45,3 +45,16 @@ assert.ok(Array.isArray(noticias.reportes));
 const grilla = validar(await (await pedir('/demo/gfs.json')).json());
 assert.ok(ventana(grilla, Date.now()), 'No hay 24 horas de pronóstico vigentes');
 console.log(noticias.reportes.length, 'avisos. Ciclo GFS', new Date(grilla.ciclo * 1000).toISOString());
+
+// Comprobar también la llamada real a Siteverify, sin sesión ni desafío válidos.
+if (origen === 'https://demo.mapainundacionespy.org') {
+  const r = await fetch(origen + '/api/reportes', {
+    method: 'POST', signal: AbortSignal.timeout(15000),
+    headers: { Origin: origen, 'Content-Type': 'application/json', Authorization: 'Bearer prueba' },
+    body: JSON.stringify({ id: crypto.randomUUID(), fila: -21864, columna: -41873, incidente: 'camino',
+      via: 'parcial', origen: 'manual', descripcion: null, respuesta: 'invalida' })
+  });
+  assert.equal(r.status, 403);
+  assert.equal((await r.json()).message, 'verificacion_invalida');
+  console.log('Turnstile rechaza el desafío inválido.');
+}
