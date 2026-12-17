@@ -1,5 +1,5 @@
 {
- "nota": "Reportes reales que NO se muestran porque falta la ubicación exacta. Pasarlos a reportes.json solo con coordenadas verificadas.",
+ "nota": "Historial permanente: reportes reales que no se muestran en el mapa porque falta la ubicación exacta. Nunca se borran; pasan a reportes.json cuando hay coordenadas verificadas.",
  "reportes": [
   {
    "id": "co-tapytagua",
@@ -65,6 +65,196 @@
      "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
     }
    ]
+  },
+  {
+   "id": "am-capitanbado",
+   "estado": "previo",
+   "tipo": "puente",
+   "titulo": "Puentes urbanos y rurales colapsados",
+   "lugar": "Capitán Bado (Amambay)",
+   "aprox": true,
+   "fecha": "2026-12-12",
+   "detalle": "Colonias y comunidades aisladas; emergencia departamental en Amambay.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/12/emergencia-departamental-en-amambay-ante-avance-de-inundaciones-y-crecida-de-rios/"
+    }
+   ],
+   "falta": "los medios no nombran cada puente colapsado"
+  },
+  {
+   "id": "am-bellavista",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Barrios anegados por el río Apa",
+   "lugar": "Bella Vista Norte (Amambay)",
+   "aprox": true,
+   "fecha": "2026-12-12",
+   "detalle": "Barrios céntricos y periféricos anegados; familias evacuadas a zonas altas.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/12/emergencia-departamental-en-amambay-ante-avance-de-inundaciones-y-crecida-de-rios/"
+    }
+   ],
+   "falta": "barrios no nombrados"
+  },
+  {
+   "id": "co-concepcion",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Concepción sobre el nivel de desastre",
+   "lugar": "Zona ribereña de Concepción",
+   "aprox": true,
+   "fecha": "2026-12-16",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios.",
+   "fuentes": [
+    {
+     "medio": "La Tribuna",
+     "url": "https://latribuna.com.py/nacionales/locales/2026/12/16/el-rio-llega-a-710-metros-y-amenaza-a-mas-familias",
+     "fecha": "2026-12-16"
+    }
+   ],
+   "falta": "la nota no nombra barrios"
+  },
+  {
+   "id": "cn-curuguaty",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Casas inundadas y puentes de madera caídos",
+   "lugar": "Yasy Cañy y Curuguaty (Canindeyú)",
+   "aprox": true,
+   "fecha": "2026-12-09",
+   "detalle": "Temporal del 9-dic: dos puentes de madera derrumbados y sectores de Curuguaty anegados.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/09/lluvias-intensas-y-vientos-derrumban-dos-puentes-de-madera-e-inundan-casas-en-canindeyu/"
+    }
+   ],
+   "falta": "sectores no nombrados"
+  },
+  {
+   "id": "it-bogado-py01",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Ruta PY01 inundada en Coronel Bogado",
+   "lugar": "Ruta PY01, Coronel Bogado",
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "Tránsito con precaución, no cerrada.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ],
+   "falta": "tramo exacto no indicado"
+  },
+  {
+   "id": "it-d022-sancosme",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Ruta D022 km 9 afectada",
+   "lugar": "Ruta D022, San Cosme y Damián",
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "Desborde con afectación al tránsito (zona despoblada).",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ],
+   "falta": "km 9 de la D022 sin cruce identificado"
+  },
+  {
+   "id": "it-d022-sanrafael",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Desborde de arroyo sobre la D022",
+   "lugar": "Compañía San Rafael, Coronel Bogado",
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "Zona despoblada.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ],
+   "ubicacion": "compañía San Rafael",
+   "falta": "cruce exacto no indicado"
+  },
+  {
+   "id": "it-federicochavez",
+   "estado": "previo",
+   "tipo": "puente",
+   "titulo": "Puente inundado en Federico Chávez",
+   "lugar": "Compañía Federico Chávez, Capitán Miranda",
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "Zona despoblada.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ],
+   "ubicacion": "compañía Federico Chávez (Ruta D054)",
+   "falta": "puente sin identificar"
+  },
+  {
+   "id": "cn-yasycany",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Unos 50 puentes dañados en Canindeyú",
+   "lugar": "Yasy Cañy (11 puentes) y Marina Cue (6), Canindeyú",
+   "aprox": true,
+   "fecha": "2026-12-15",
+   "detalle": "Colonias aisladas y deslizamientos entre distritos. Más de 120 damnificados en Curuguaty.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/15/canindeyu-a-punto-de-quedar-aislado-reportan-unos-50-puentes-danados/"
+    }
+   ],
+   "falta": "puentes no identificados"
+  },
+  {
+   "id": "it-encarnacion-barrios",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Viviendas inundadas en Encarnación",
+   "lugar": "Barrios Santa María (Parque Conavi), Fátima y San José, Encarnación",
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "13 viviendas en Parque Conavi, 4 en Fátima, 1 en San José. Más de 250 mm en el temporal.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ],
+   "falta": "Parque Conavi sin ubicar (Fátima y San José ya publicados)"
+  },
+  {
+   "id": "ap-cde",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Evacuación por crecida del Paraná",
+   "lugar": "Barrios San Agustín y San Rafael, Ciudad del Este",
+   "aprox": true,
+   "fecha": "2026-12-15",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itaipu-preve-evacuacion-de-familias-desde-hoy-ante-crecida-del-parana"
+    }
+   ],
+   "falta": "barrio San Rafael sin ubicar (San Agustín ya publicado)"
   }
  ]
 }
