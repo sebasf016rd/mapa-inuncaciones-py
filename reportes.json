@@ -520,6 +520,25 @@
      "url": "https://sebasf016rd.github.io/mapa-inuncaciones-py/"
     }
    ]
+  },
+  {
+   "id": "it-bogado-crecer",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Barrio Crecer inundado",
+   "lugar": "Barrio Crecer, Coronel Bogado (Itapúa)",
+   "lat": -27.17394,
+   "lon": -56.23878,
+   "aprox": false,
+   "ubicacion": "ubicación del barrio indicada por Sebastián (27°10'26.2\"S 56°14'19.6\"W)",
+   "fecha": "2026-12-13",
+   "detalle": "Temporal del fin de semana pasado: inundación en el barrio.",
+   "fuentes": [
+    {
+     "medio": "Reporte de Sebastián Fernández Romero",
+     "url": "https://sebasf016rd.github.io/mapa-inuncaciones-py/"
+    }
+   ]
   }
  ]
 }
