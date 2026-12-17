@@ -294,7 +294,9 @@ async function cambiarVista() {
       (await comunidad)?.ver(zona);
     // Para marcar a mano, empieza en el punto consultado o en lo que se estaba mirando.
     }, () => ({punto: consultado || map.getCenter(), nivel: map.getZoom()}),
-    punto => { lugarReporte = punto; mostrarMarcas(); }));
+    punto => { lugarReporte = punto; mostrarMarcas(); },
+    // La ficha del punto ya cumplió su función y podría tapar el reporte nuevo.
+    () => { cerrarEstado(); comunidad.then(c => c?.actualizar()); }));
     const elegido = pasarPunto && consultado;
     pasarPunto = false;
     if (elegido) formulario.then(f => f.usar(elegido));

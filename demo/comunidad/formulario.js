@@ -9,7 +9,7 @@ const ICONOS = {
   vivienda: 'm4 11 8-7 8 7v9H4zM10 20v-6h4v6'
 };
 const ZOOM_MINIMO = 15; // Para marcar un lugar hay que distinguir las calles.
-let zona, origen, fijada, foto, mapa, circulo, zoom, ultima, inicioMapa, alMover, intento = 0, preparando = false, enviando = false;
+let zona, origen, fijada, foto, mapa, circulo, zoom, ultima, inicioMapa, alMover, alGuardar, intento = 0, preparando = false, enviando = false;
 
 function opciones(contenedor, nombre, valores) {
   for (const [id, texto] of Object.entries(valores)) {
@@ -222,6 +222,7 @@ async function enviar(e) {
       return;
     }
     registrar({ ...zona, origen, incidente: form.elements.incidente.value, via: form.elements.via.value });
+    alGuardar();
     ultima = zona;
     reiniciar();
     form.hidden = true;
@@ -237,9 +238,11 @@ async function enviar(e) {
 }
 
 // `desde` indica el punto y el zoom donde empieza el mapa para marcar. `mover` recibe el lugar marcado, o null.
-export function iniciar(alVer, desde, mover) {
+// `guardado` avisa que hay un reporte nuevo para dibujar en el mapa.
+export function iniciar(alVer, desde, mover, guardado) {
   inicioMapa = desde;
   alMover = mover;
+  alGuardar = guardado;
   opciones('incidentes', 'incidente', incidentes);
   opciones('vias', 'via', vias);
   $('localizar').onclick = () => localizar();
