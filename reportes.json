@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T00:30:00-03:00",
+ "actualizado": "2026-12-17T00:35:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. vigente = reporte ≤48 h sin aviso de reapertura (rojo); previo = anterior o superado (amarillo). Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
  "reportes": [
   {
@@ -447,6 +447,25 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06",
      "fecha": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "it-d054-sanroque",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Arroyo San Roque sobrepasó la calzada de la D054",
+   "lugar": "Ruta Departamental D054 \"Graneros del Sur\" (Itapúa)",
+   "lat": -27.09039,
+   "lon": -55.88714,
+   "aprox": false,
+   "ubicacion": "cruce indicado por Sebastián (27°05'25.4\"S 55°53'13.7\"W)",
+   "fecha": "2026-12-13",
+   "detalle": "Temporal del fin de semana pasado: el desborde del arroyo San Roque pasó sobre la calzada e inhabilitó el tránsito por horas.",
+   "fuentes": [
+    {
+     "medio": "Reporte de Sebastián Fernández Romero",
+     "url": "https://sebasf016rd.github.io/mapa-inuncaciones-py/"
     }
    ]
   }
