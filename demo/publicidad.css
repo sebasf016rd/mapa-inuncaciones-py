@@ -1,6 +1,13 @@
-/* Un solo espacio, al final de la lista de avisos. La muestra no es interactiva. */
-.publicidad {display:grid;justify-items:center;gap:4px;padding:10px 0 14px;border-bottom:1px solid var(--line);background:var(--suave-fondo)}
-.publicidad small {font-size:12px}
+/* Un anuncio por vista: fijo en Mapa y Pronóstico, entre los avisos en Avisos y ninguno en Reportar.
+   Lejos de las pestañas para evitar toques accidentales. La muestra no es interactiva. */
+.publicidad {display:grid;justify-items:center;gap:2px;padding:4px 0 8px;background:var(--suave-fondo)}
+.publicidad small {font-size:12px;line-height:1.3}
+#anuncio {grid-area:anuncio;z-index:4;border-bottom:1px solid var(--line)}
+[data-vista=avisos] #anuncio, [data-vista=reportar] #anuncio {display:none}
+#listaAvisos .publicidad {padding:10px 0 14px}
+/* Con poca altura el mapa tiene prioridad. */
+@media (max-height:639px) {#anuncio {display:none}}
+@media (min-width:900px) {#anuncio {border-top:1px solid var(--line);border-bottom:0}}
 .anuncio {
   width:300px;height:50px;display:flex;align-items:center;gap:10px;padding:0 92px 0 12px;
   background:#fff0d4 url("vivero.svg") no-repeat right center / auto 100%;

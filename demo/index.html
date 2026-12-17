@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://nominatim.openstreetmap.org https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preload" href="../teselas/indice.json" as="fetch" crossorigin>
+<link rel="preload" href="teselas/indice.json" as="fetch" crossorigin>
 <link rel="preload" href="../vendor/leaflet-1.9.4/leaflet.min.js" as="script">
 <link rel="preconnect" href="https://tile.openstreetmap.org">
 <script>
@@ -15,7 +15,7 @@ const zoomInicial = 13; // La demo abre a nivel de calles y reutiliza este mosai
 async function pedirMosaico(z, prioridad){
   if (!crypto.subtle || !window.createImageBitmap) return null;
   try {
-    const r = await fetch('../teselas/inicio-' + z + '.webp', {priority:prioridad});
+    const r = await fetch('teselas/inicio-' + z + '.webp', {priority:prioridad});
     if (!r.ok) return null;
     const blob = await r.blob();
     const [hash, imagen] = await Promise.all([
@@ -41,6 +41,14 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 </head>
 <body data-vista="mapa">
 <div id="avisoDemo"><b>DEMO</b><span>Los reportes de prueba no se publican</span><button id="reiniciar" type="button">Borrar pruebas</button></div>
+<!-- Muestra local, sin solicitudes a redes publicitarias. -->
+<aside class="publicidad" id="anuncio" aria-label="Vista previa de Google AdSense">
+  <small>Publicidad de ejemplo</small>
+  <div class="anuncio">
+    <strong>Patio Sur</strong>
+    <span>Tu jardín empieza acá</span>
+  </div>
+</aside>
 <header class="marca"><h1>Mapa de inundaciones</h1></header>
 <nav class="pestanas" aria-label="Secciones">
   <a href="#mapa" aria-current="page"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg></span>Mapa</a>
@@ -146,15 +154,8 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
     </div>
   </div>
   <ul id="listaAvisos"></ul>
-  <!-- Muestra local, sin solicitudes a redes publicitarias. -->
-  <aside class="publicidad" aria-label="Vista previa de Google AdSense">
-    <small>Publicidad de ejemplo</small>
-    <div class="anuncio">
-      <strong>Patio Sur</strong>
-      <span>Tu jardín empieza acá</span>
-    </div>
-  </aside>
   <p class="nota">Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>. Autor: <span class="autor"></span></p>
+  <p class="nota credito">Ríos y embalses: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.</p>
 </section>
 
 <section id="reportar" aria-labelledby="tituloReportar" hidden>
@@ -207,6 +208,8 @@ const CFG = {
   // Las zonas se muestran como teselas de imagen (rápidas en el celular). Para sumar o cambiar una zona:
   // editá herramientas/zonas_config.json y corré  python herramientas/generar_teselas.py  (ver README).
   teselas: "../teselas/",
+  // La demo muestra los ríos como agua. Solo las teselas que cambian están en esta carpeta (ver AGUA.md).
+  teselasAgua: "teselas/",
   clases: {                       // valor del campo -> color y texto
     // colores y opacidad tomados del estilo de la v7 en QGIS (estilo_v7.qml: alpha 89/107/130 de 255)
     "alto":  {color:"#d7191c", op:.35, txt:"Riesgo alto"},
@@ -231,7 +234,8 @@ $('reiniciar').onclick = () => {
   location.replace('./');
 };
 const map = L.map('map',{zoomControl:false,attributionControl:false,fadeAnimation:false}).setView(CFG.centro, CFG.zoom);
-L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autor).addTo(map);
+L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autor)
+  .addAttribution('Agua: <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a>').addTo(map);
 
 // Cada vista tiene su enlace (#avisos), así el botón Atrás del celular vuelve al mapa.
 const VISTAS = {mapa:'inundaciones', pronostico:'pronostico', avisos:'avisos', reportar:'reportar'};
@@ -305,6 +309,7 @@ const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>'
 const VACIO = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
 let IDX = null, todo = L.latLngBounds([]); const zonasCiudad = [];
 const existe = (z, x, y) => !!IDX && (IDX.teselas[z]?.[x] || []).includes(y);
+const tesela = (z, x, y) => `${IDX.propias[z]?.[x]?.includes(y) ? CFG.teselasAgua : CFG.teselas}${z}/${x}/${y}.png`;
 const mosaicos = new Map();
 function guardarMosaico(z, datos){
   const info = IDX.mosaicos?.[z];
@@ -323,7 +328,7 @@ function recorte(z, x, y){
 
 const Riesgo = L.TileLayer.extend({
   getTileUrl({z,x,y}){
-    return existe(z,x,y) ? `${CFG.teselas}${z}/${x}/${y}.png` : VACIO;
+    return existe(z,x,y) ? tesela(z,x,y) : VACIO;
   },
   createTile(coords, done){
     const c = recorte(coords.z, coords.x, coords.y);
@@ -341,7 +346,7 @@ zona.onchange = () => { cerrarEstado(); map.closePopup(); map.fitBounds(zonasCiu
 map.on('moveend', () => {
   if (zona.value !== '' && !zonasCiudad[zona.value].contains(map.getCenter())) zona.value = '';
 });
-const indice = window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselas + 'indice.json').then(r => r.json());
+const indice = window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselasAgua + 'indice.json').then(r => r.json());
 indice.then(async idx => {
   IDX = idx; riesgo.options.minNativeZoom = idx.zmin; riesgo.options.maxNativeZoom = idx.zmax;
   idx.zonas.forEach((z, i) => {
@@ -378,7 +383,7 @@ function cargarImg(clave){
       if (imagenes.get(clave) === carga) imagenes.set(clave, null);
       mal(new Error('No se pudo leer la tesela'));
     };
-    im.src = CFG.teselas + clave + '.png' + (anterior === null ? '?reintento=' + Date.now() : '');
+    im.src = clave + (anterior === null ? '?reintento=' + Date.now() : '');
   });
   if (imagenes.size >= 8) imagenes.delete(imagenes.keys().next().value);
   imagenes.set(clave, carga);
@@ -391,7 +396,7 @@ async function consultar(lat, lng){
   const x = Math.floor(fx), y = Math.floor(fy);
   if (!existe(z, x, y)) return null;
   const c = recorte(z, x, y);
-  const im = c ? c.imagen : await cargarImg(`${z}/${x}/${y}`);
+  const im = c ? c.imagen : await cargarImg(tesela(z, x, y));
   const px = (c?.sx || 0) + Math.floor((fx - x) * 256);
   const py = (c?.sy || 0) + Math.floor((fy - y) * 256);
   pincel.clearRect(0, 0, 1, 1);
@@ -465,6 +470,11 @@ function listar(estado) {
     li.firstChild.onclick = () => verAviso(x);
     return li;
   }));
+  // Un anuncio entre el cuarto y el quinto aviso.
+  const publicidad = document.createElement('li');
+  publicidad.className = 'publicidad';
+  publicidad.append(...[...$('anuncio').children].map(e => e.cloneNode(true)));
+  $('listaAvisos').children[3]?.after(publicidad);
   $('avisos').scrollTop = 0;
 }
 function verAviso(x) {

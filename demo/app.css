@@ -15,7 +15,7 @@
 html{height:100%}
 body{
   margin:0;height:100vh;height:100dvh;overflow:hidden;font:16px/1.4 var(--texto);color:var(--ink);background:#fff;
-  display:grid;grid-template:"demo" auto "cuerpo" minmax(0,1fr) "tabs" auto / minmax(0,1fr);
+  display:grid;grid-template:"demo" auto "anuncio" auto "cuerpo" minmax(0,1fr) "tabs" auto / minmax(0,1fr);
 }
 h1,h2{font-family:var(--titulo);font-weight:700;line-height:1.12;margin:0;text-wrap:balance}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -154,7 +154,7 @@ footer{display:none}
   #map .leaflet-control-attribution{max-width:130px}
 }
 @media(min-width:900px),(min-width:600px) and (max-height:520px){
-  body{grid-template:"demo demo" auto "marca cuerpo" auto "tabs cuerpo" auto "panel cuerpo" minmax(0,1fr) "pie cuerpo" auto / 400px minmax(0,1fr)}
+  body{grid-template:"demo demo" auto "marca cuerpo" auto "tabs cuerpo" auto "panel cuerpo" minmax(0,1fr) "anuncio cuerpo" auto "pie cuerpo" auto / 400px minmax(0,1fr)}
   .marca{grid-area:marca;padding:18px 20px 8px}
   body>section{grid-area:panel}
   .pestanas{border:0;border-bottom:1px solid var(--line);padding:0 12px}
@@ -179,7 +179,7 @@ footer{display:none}
   .con-estado #ayuda{display:none}
   #estado{order:3;grid-column:1/-1;width:100%;max-height:none;margin:0;padding:10px 0 0;border-radius:0;overflow:visible}
   #estadoTxt h2{font-size:36px}
-  #avisos .nota{display:none}
+  #avisos .nota:not(.credito){display:none}
   footer{grid-area:pie;display:block;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--gris)}
 }
 @media(min-width:600px) and (max-height:520px){
@@ -199,7 +199,12 @@ footer{display:none}
   .con-estado .leyenda,.con-estado #yo,.con-globo #map .leaflet-top{display:none}
   body:has(.leaflet-control-layers-expanded) #zona{visibility:hidden}
 }
+@media(max-width:599px){
+  /* La ficha deja poco mapa: solo quedan el buscador y el punto. */
+  .con-estado #zona,.con-estado #map .leaflet-top{display:none}
+  .con-estado #map .leaflet-control-attribution{max-width:calc(50vw - 36px)}
+}
 @media(max-width:599px) and (max-height:620px){
-  .con-estado #zona,.con-estado #map .leaflet-top,.con-globo #zona,.con-globo #yo,.con-globo .leyenda{display:none}
+  .con-globo #zona,.con-globo #yo,.con-globo .leyenda{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
