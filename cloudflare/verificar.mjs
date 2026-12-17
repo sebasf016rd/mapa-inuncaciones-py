@@ -1,9 +1,24 @@
 // Prueba contra Wrangler local o el subdominio publicado. No guarda reportes.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { setTimeout as esperar } from 'node:timers/promises';
 import { validar, ventana } from '../demo/campo.js';
 
 const origen = process.argv[2] || 'http://127.0.0.1:8787';
+const version = process.argv[3];
+if (version) {
+  // El despliegue puede tardar unos segundos en llegar al centro de datos del ejecutor.
+  let publicada;
+  for (let intento = 0; intento < 18; intento++) {
+    const r = await fetch(origen + '/api/reportes', {
+      method: 'OPTIONS', headers: { Origin: origen }, signal: AbortSignal.timeout(10000)
+    });
+    publicada = r.headers.get('X-Version-Mapa');
+    if (publicada === version) break;
+    await esperar(5000);
+  }
+  assert.equal(publicada, version, 'El servidor todavía no responde con la versión publicada');
+}
 async function pedir(ruta, estado = 200) {
   const r = await fetch(new URL(ruta, origen), { signal: AbortSignal.timeout(30000) });
   assert.equal(r.status, estado, ruta + ' -> ' + r.url);

@@ -25,6 +25,7 @@ export default {
       'Access-Control-Allow-Origin': origen,
       'Access-Control-Allow-Methods': 'POST',
       'Access-Control-Allow-Headers': 'authorization, content-type',
+      'X-Version-Mapa': env.CF_VERSION_METADATA?.tag || 'local',
       'Vary': 'Origin',
       'Cache-Control': 'no-store'
     };

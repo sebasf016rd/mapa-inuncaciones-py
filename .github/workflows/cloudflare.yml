@@ -44,4 +44,4 @@ jobs:
           "$wrangler" versions upload --tag "$tag" --message "$GITHUB_SHA"
           "$wrangler" versions deploy --version-tag "$tag" --yes --message "$GITHUB_SHA"
       - name: Verificar la demo publicada
-        run: node cloudflare/verificar.mjs https://demo.mapainundacionespy.org
+        run: node cloudflare/verificar.mjs https://demo.mapainundacionespy.org "gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
