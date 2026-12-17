@@ -43,7 +43,7 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 <div id="avisoDemo"><b>DEMO</b><span>Los reportes de prueba no se publican</span><a id="ejemplo" href="?ejemplo" hidden>Ver ejemplo</a><button id="reiniciar" type="button">Borrar pruebas</button></div>
 <!-- Muestra local, sin solicitudes a redes publicitarias. -->
 <aside class="publicidad" id="anuncio" aria-label="Vista previa de Google AdSense">
-  <small>Publicidad de ejemplo</small>
+  <small>Publicidad<span> de ejemplo</span></small>
   <div class="anuncio">
     <strong>Patio Sur</strong>
     <span>Tu jardín empieza acá</span>
@@ -137,8 +137,8 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
         </div>
       </div>
       <div class="tiempo-nota">
-        <span><a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast" target="_blank" rel="noopener noreferrer">NOAA GFS</a><span id="ciclo"></span> · Interpolación de ~25 km</span>
-        <span>Hora de Paraguay · No predice inundaciones</span>
+        <span><a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast" target="_blank" rel="noopener noreferrer">NOAA GFS</a><span id="ciclo"></span><span class="detalle"> · Interpolación de ~25 km</span></span>
+        <span><span class="detalle">Hora de Paraguay · </span>No predice inundaciones</span>
       </div>
     </div>
   </div>
@@ -318,6 +318,7 @@ const botonCapas = controlCapas.getContainer().querySelector('.leaflet-control-l
 botonCapas.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg>Capas';
 botonCapas.removeAttribute('title');
 L.control.zoom({position:'topright', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(map);
+import('./despejar.js').then(m => m.despejar(map));
 
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 

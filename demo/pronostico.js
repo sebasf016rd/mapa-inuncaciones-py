@@ -1,5 +1,6 @@
 import {HORA, escalas, muestra, validar, ventana} from './campo.js';
 import {crearCapas} from './capas.js';
+import {despejar} from './despejar.js';
 
 const el = id => document.getElementById(id);
 const panel = el('pronostico');
@@ -11,7 +12,7 @@ const zona = {timeZone:'America/Asuncion'};
 const reloj = new Intl.DateTimeFormat('es-PY', {...zona, hour:'2-digit', hourCycle:'h23'});
 const fecha = new Intl.DateTimeFormat('es-PY', {...zona, day:'numeric', month:'short'});
 const decimal = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
-let mapa, capas, tamano, punto, pedido, descarga, actualizar, animacion, grilla, periodo, serie;
+let mapa, capas, tamano, repintar, punto, pedido, descarga, actualizar, animacion, grilla, periodo, serie;
 let variable = 'viento';
 let flujo = true;
 let ajustando = false, conZoom = false, movido = false;
@@ -55,9 +56,9 @@ function valor(n, clave) {
   return Math.round(n) + ' ' + escalas[clave].unidad;
 }
 
-function pintar() {
+function pintar(conFlujo = flujo) {
   if (document.hidden) return;
-  capas.pintar(grilla, periodo.horas[selector.valueAsNumber], variable, flujo, movimiento.matches);
+  capas.pintar(grilla, periodo.horas[selector.valueAsNumber], variable, conFlujo, movimiento.matches);
 }
 
 function dibujarHora() {
@@ -245,6 +246,7 @@ export function abrir(centro) {
   }).addTo(mapa);
   L.control.zoom({position:'topleft', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(mapa);
   capas = crearCapas(mapa);
+  despejar(mapa);
   // El panel cambia de alto al cargar los datos y el mapa ocupa lo que queda.
   tamano = new ResizeObserver(() => mapa.invalidateSize({animate:false}));
   tamano.observe(el('mapaTiempo'));
@@ -263,7 +265,13 @@ export function abrir(centro) {
     capas.detener();
     el('lectura').hidden = true;
   });
+  // Durante el gesto se repintan los colores, sin el flujo, para que no queden bordes vacíos.
+  mapa.on('move', () => {
+    cancelAnimationFrame(repintar);
+    if (periodo) repintar = requestAnimationFrame(() => pintar(false));
+  });
   mapa.on('moveend', () => {
+    cancelAnimationFrame(repintar);
     if (movido || !mapa.getBounds().contains(punto)) punto = mapa.getCenter();
     movido = conZoom = false;
     if (!periodo) return;
@@ -276,6 +284,7 @@ export function abrir(centro) {
 export function cerrar() {
   if (!mapa) return;
   suspender();
+  cancelAnimationFrame(repintar);
   tamano.disconnect();
   periodo = null;
   mapa.remove();

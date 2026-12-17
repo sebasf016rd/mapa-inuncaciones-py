@@ -210,4 +210,15 @@ footer{display:none}
 @media(max-width:599px) and (max-height:620px){
   .con-globo #zona,.con-globo #yo,.con-globo .leyenda{display:none}
 }
+/* Al mover o acercar el mapa se despeja lo que lo tapa (despejar.js). Quedan los botones de zoom. */
+@media(max-width:899px),(max-height:520px){
+  .leyenda,#map .leaflet-control-layers,#map .leaflet-control-attribution,#flujo,#escala{transition:opacity .18s}
+  .moviendo :is(.leyenda,#flujo,#escala),.moviendo #map :is(.leaflet-control-layers,.leaflet-control-attribution){opacity:0;pointer-events:none}
+}
+@media(max-width:899px) and (min-height:521px),(max-width:599px){
+  #busca,#zona,#yo{transition:opacity .18s}
+  #estado{transition:transform .2s}
+  .moviendo #inundaciones :is(#busca,#zona,#yo){opacity:0;pointer-events:none}
+  .moviendo #estado{transform:translateY(105%);pointer-events:none}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
