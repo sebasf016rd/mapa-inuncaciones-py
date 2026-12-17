@@ -1,0 +1,85 @@
+{
+ "nota": "Reportes reales que NO se muestran porque falta la ubicación exacta. Pasarlos a reportes.json solo con coordenadas verificadas.",
+ "reportes": [
+  {
+   "id": "it-kurunai",
+   "estado": "previo",
+   "tipo": "puente",
+   "titulo": "Arroyo Kuruñai: puente de la PY01 (km 297)",
+   "lugar": "Ruta PY01 km 297, entre Coronel Bogado y General Delgado",
+   "lat": -27.11014,
+   "lon": -56.42269,
+   "aprox": true,
+   "fecha": "2026-12-14",
+   "detalle": "14-dic-2026: comisaría 44ª evacuada y 20 viviendas afectadas en Curuñai. Antecedente: 7-dic-2024 el arroyo pasó sobre el puente y la ruta se cerró; colapsaron las banquinas.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2024/12/07/video-patrulla-caminera-reporta-cierre-de-la-ruta-py01-en-general-delgado-por-desborde-de-arroyo/",
+     "fecha": "2024-12-07"
+    },
+    {
+     "medio": "RDN",
+     "url": "https://www.rdn.com.py/2024/12/09/desbordes-del-arroyo-kurunai-afectan-la-ruta-py01-en-itapua/",
+     "fecha": "2024-12-09"
+    }
+   ],
+   "ubicacion": "PY01 a la altura de Curuñai; el arroyo Kuruñai no figura en OSM"
+  },
+  {
+   "id": "co-tapytagua",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Desborde del arroyo Tapytagua en la PY05",
+   "lugar": "Ruta PY05, tramo Yby Yaú – Arroyito",
+   "lat": -23.07939,
+   "lon": -56.65181,
+   "aprox": true,
+   "fecha": "2026-12-15",
+   "detalle": "Desborde sobre la ruta.",
+   "fuentes": [
+    {
+     "medio": "Popular",
+     "url": "https://www.popular.com.py/2026/12/15/la-torrencial-lluvia-hacia-el-norte-del-pais-esta-dejando-aislada-a-la-ciudad-de-pedro-juan/",
+     "fecha": "2026-12-15"
+    }
+   ],
+   "ubicacion": "sobre la PY05 entre Arroyito e Yby Yaú; el arroyo Tapytagua no figura en OSM"
+  },
+  {
+   "id": "cn-acaray-koepora",
+   "tipo": "puente",
+   "titulo": "Puente sobre el río Acaray/Aparay con la cabecera desmoronándose",
+   "lugar": "Ko'ẽ Porã, entre Villa Ygatimí e Ypejhú (Canindeyú)",
+   "fecha": "2026-12-16",
+   "falta": "cruce exacto (OSM no tiene ese río con nombre en la zona)",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/16/canindeyu-puentes-en-ypehu-y-villa-ygatimi-estan-en-peligro-de-derrumbe-por-la-crecida-del-agua/"
+    }
+   ]
+  },
+  {
+   "id": "cn-yasycany-varios",
+   "tipo": "puente",
+   "titulo": "11 puentes caídos en Yasy Cañy, 6 en Marina Cue, fisuras en puentes de la PY03 y puente de madera en Acepar 5ª línea",
+   "fecha": "2026-12-15",
+   "falta": "los medios no identifican cada puente",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/15/canindeyu-a-punto-de-quedar-aislado-reportan-unos-50-puentes-danados/"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/declaran-emergencia-departamental-en-canindeyu-al-menos-50-puentes-colapsaron"
+    }
+   ]
+  }
+ ]
+}
