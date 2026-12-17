@@ -1,5 +1,6 @@
 import { zonaGPS, celda, centro, enArea, incidentes, vias } from './zonas.js';
 import { enLinea, guardar } from './datos.js';
+import { crearVerificacion } from './verificacion.js';
 
 const $ = id => document.getElementById(id);
 const form = $('reporte');
@@ -10,6 +11,7 @@ const ICONOS = {
   vivienda: 'm4 11 8-7 8 7v9H4zM10 20v-6h4v6'
 };
 const ZOOM_MINIMO = 15; // Para marcar un lugar hay que distinguir las calles.
+let verificacion, prueba;
 let zona, origen, fijada, foto, mapa, circulo, zoom, ultima, inicioMapa, alMover, alGuardar, intento = 0, preparando = false, enviando = false;
 
 function opciones(contenedor, nombre, valores) {
@@ -29,7 +31,7 @@ function opciones(contenedor, nombre, valores) {
 }
 
 function actualizar() {
-  $('enviar').disabled = !zona || preparando || enviando;
+  $('enviar').disabled = !zona || preparando || enviando || (enLinea && !prueba);
   $('enviar').textContent = enviando ? 'Enviando…' : preparando ? 'Preparando foto…' : enLinea ? 'Enviar reporte' : 'Probar reporte';
 }
 
@@ -98,8 +100,10 @@ function elegirUbicacion() {
 // Recibe un punto del mapa principal. Uno tocado de cerca queda listo. Los demás se revisan y confirman de cerca.
 function usar({ lat, lng, tipo, nivel }) {
   if (enviando) return;
+  const nuevo = form.hidden;
   $('resultado').hidden = true;
   form.hidden = false;
+  if (nuevo) verificacion?.iniciar();
   if (tipo === 'gps') return void localizar();
   ++intento;
   zona = null;
@@ -204,7 +208,7 @@ function reiniciar() {
 
 async function enviar(e) {
   e.preventDefault();
-  if (enviando || preparando || !zona) return;
+  if (enviando || preparando || !zona || (enLinea && !prueba)) return;
   enviando = true;
   actualizar();
   $('error').textContent = '';
@@ -216,7 +220,8 @@ async function enviar(e) {
     }
     form.inert = true;
     const conFoto = await guardar({ ...zona, origen, incidente: form.elements.incidente.value, via: form.elements.via.value,
-      descripcion: $('descripcion').value.trim() }, foto);
+      descripcion: $('descripcion').value.trim() }, foto, prueba);
+    verificacion?.quitar();
     alGuardar();
     ultima = zona;
     reiniciar();
@@ -226,7 +231,10 @@ async function enviar(e) {
       : 'Listo. Tu reporte ya se ve en el mapa como “sin verificar”.' + (conFoto ? '' : ' La foto no se pudo guardar. No hace falta que lo reenvíes.');
     $('ver').focus();
   } catch (e) {
+    verificacion?.iniciar();
     $('error').textContent = {
+      verificacion_invalida: 'La verificación no fue válida. Esperá a que se renueve y probá de nuevo.',
+      verificacion_no_disponible: 'No pudimos verificar el envío. Probá de nuevo en unos minutos.',
       zona_repetida: 'Ya enviaste un reporte para esta zona en los últimos 10 minutos.',
       limite_horario: 'Alcanzaste el límite de seis reportes por hora. Probá más tarde.'
     }[e.message] || (enLinea ? 'No pudimos confirmar el envío. Revisá tu conexión y probá de nuevo.'
@@ -244,7 +252,11 @@ export function iniciar(alVer, desde, mover, guardado) {
   inicioMapa = desde;
   alMover = mover;
   alGuardar = guardado;
-  if (enLinea) document.querySelector('.aviso-prueba').textContent = 'Demo: todos ven tu reporte en el mapa. La foto y el texto quedan privados.';
+  if (enLinea) {
+    document.querySelector('.aviso-prueba').textContent = 'Demo: todos ven tu reporte en el mapa. La foto y el texto quedan privados.';
+    verificacion = crearVerificacion(valor => { prueba = valor; actualizar(); });
+    verificacion.iniciar();
+  }
   opciones('incidentes', 'incidente', incidentes);
   opciones('vias', 'via', vias);
   $('localizar').onclick = () => localizar();
@@ -289,6 +301,7 @@ export function iniciar(alVer, desde, mover, guardado) {
   $('otro').onclick = () => {
     $('resultado').hidden = true;
     form.hidden = false;
+    verificacion?.iniciar();
     $('localizar').focus();
   };
   return { usar };

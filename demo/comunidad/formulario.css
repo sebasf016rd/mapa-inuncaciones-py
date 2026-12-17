@@ -40,6 +40,8 @@
 #descripcion{display:block;width:100%;padding:10px 12px;border:1px solid #9db0af;border-radius:10px;background:#fff;resize:vertical}
 #vista{display:flex;align-items:center;gap:12px}
 #vista img{width:96px;height:72px;object-fit:cover;border-radius:8px}
+#desafio:not(:empty){margin-top:14px;display:flex;justify-content:center}
+#verificacion:not(:empty),#reintentarVerificacion{margin-top:10px}
 #enviar{width:100%;min-height:50px;margin:18px 0 8px}
 #enviar:disabled{background:#5c7072;border-color:#5c7072;cursor:default}
 #error,.fallo{color:#a5292e;font-weight:600}

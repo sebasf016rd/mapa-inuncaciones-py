@@ -1,7 +1,5 @@
 // Base de datos de los reportes. Con los dos campos vacíos, los reportes quedan solo en esta pestaña.
-// Solo van datos públicos. Si cambia la URL, actualizala también a connect-src en index.html.
-const supabaseURL = 'https://ednqlbtpltyflissutgn.supabase.co';
-const clavePublica = 'sb_publishable_d-Xn-4kMwm1BRlmJ6hxVYw_krabP5hk';
+import { supabaseURL, clavePublica, sitio } from './config.js';
 
 // Con ?ejemplo se ven reportes inventados y nada se envía a la base.
 export const ejemplo = new URLSearchParams(location.search).has('ejemplo');
@@ -9,10 +7,12 @@ export const enLinea = !ejemplo && Boolean(supabaseURL && clavePublica.startsWit
 const PRUEBAS = 'mapa-inuncaciones-py/demo/v1', SESION = 'mapa-inuncaciones-py/sesion';
 
 async function pedir(ruta, { token, espera = 15000, ...opciones } = {}) {
-  const headers = { apikey: clavePublica, ...opciones.headers };
+  const destino = ruta === '/api/reportes' ? sitio : supabaseURL;
+  const headers = { ...opciones.headers };
+  if (destino === supabaseURL) headers.apikey = clavePublica;
   if (token) headers.Authorization = 'Bearer ' + token;
   if (typeof opciones.body === 'string') headers['Content-Type'] = 'application/json';
-  const res = await fetch(supabaseURL + ruta, { cache: 'no-store', ...opciones, headers, signal: AbortSignal.timeout(espera) });
+  const res = await fetch(destino + ruta, { cache: 'no-store', ...opciones, headers, signal: AbortSignal.timeout(espera) });
   if (res.ok) return res;
   const { message } = await res.json().catch(() => ({}));
   throw Object.assign(new Error(message || 'Error ' + res.status), { estado: res.status });
@@ -61,14 +61,15 @@ export async function leerZonas() {
 }
 
 // Devuelve false si el reporte se guardó pero la foto no.
-export async function guardar({ descripcion, ...reporte }, foto) {
+export async function guardar({ descripcion, ...reporte }, foto, prueba) {
   if (!enLinea) {
     sessionStorage.setItem(PRUEBAS, JSON.stringify([...recientes(), { ...reporte, creado: new Date().toISOString(), revision: 'pendiente' }]));
     return true;
   }
-  const token = await sesion(), id = crypto.randomUUID();
-  await pedir('/rest/v1/reportes_vecinales', { method: 'POST', token, headers: { Prefer: 'return=minimal' },
-    body: JSON.stringify({ id, ...reporte, descripcion: descripcion || null }) });
+  if (!prueba?.respuesta) throw new Error('verificacion_invalida');
+  const token = await sesion(), {id, respuesta} = prueba;
+  await pedir('/api/reportes', { method: 'POST', token, espera: 25000,
+    body: JSON.stringify({ id, respuesta, ...reporte, descripcion: descripcion || null }) });
   if (!foto) return true;
   return pedir(`/storage/v1/object/fotos-vecinales/${id}.jpg`, { method: 'POST', token, espera: 60000,
     headers: { 'Content-Type': 'image/jpeg' }, body: foto }).then(() => true, () => false);

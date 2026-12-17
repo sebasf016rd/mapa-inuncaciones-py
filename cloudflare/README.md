@@ -59,3 +59,33 @@ y, en caso contrario, la original. Verifica el mosaico y los
   Para probar sin escribir en Supabase, abrí
   [la demo con ejemplos](https://demo.mapainundacionespy.org/?ejemplo).
 - Las actualizaciones de avisos y grillas no ejecutan el despliegue.
+
+## Verificación de envíos
+
+Al abrir **Reportar**, la demo carga Turnstile en modo administrado.
+El widget admite `demo.mapainundacionespy.org` y `sebasf016rd.github.io`.
+Ambos sitios envían los reportes a `https://demo.mapainundacionespy.org/api/reportes`.
+El Worker valida el token con Siteverify, comprueba el dominio, la acción y
+el ID del reporte y usa la sesión del autor para insertar una sola fila.
+La foto se sube después al almacenamiento privado con los permisos del autor.
+Las consultas del mapa y el modo de ejemplo no necesitan Turnstile.
+
+Para mantener la instalación existente, conservá estos valores fuera del repositorio.
+
+- En el Worker, `TURNSTILE_SECRET` es la clave privada del widget de
+  [Turnstile](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/).
+  La clave de sitio pública está en `demo/comunidad/config.js`.
+- `REPORTES_CLAVE` es un secreto independiente generado con 32 bytes aleatorios.
+  En Supabase Vault, `reportes_worker_sha256` guarda únicamente el hash
+  SHA-256 del texto UTF-8 de esa clave en hexadecimal minúsculo, sin salto de línea.
+  No se necesita la clave de servicio de Supabase.
+- La migración `verificar_envios` requiere las tablas de reportes existentes y
+  el hash en Vault. Activala después de comprobar el Worker y los dos formularios.
+  El disparador bloquea los envíos directos incluso si se omite la interfaz.
+  Si volvés a una versión anterior a Turnstile, esos formularios no podrán enviar.
+
+Las pruebas de `pruebas/worker.test.mjs` simulan los servicios externos.
+Para probar el disparador en una base descartable con las tablas de reportes,
+ejecutá una transacción con el hash de `solo-prueba` en Vault, la migración
+`verificar_envios` y `pruebas/verificar_envios.sql`. Terminá con `rollback`.
+Nunca uses la clave de prueba en la instalación pública.
