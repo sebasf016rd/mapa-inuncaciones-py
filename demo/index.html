@@ -80,7 +80,7 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
       <button type="button" class="fila" id="avisoCerca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <a class="fila" id="tiempoCerca" href="#pronostico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg><span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <div class="acciones">
-        <a class="boton prim" href="#reportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Reportar</a>
+        <a class="boton prim" id="reportarPunto" href="#reportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Reportar</a>
         <button class="boton" type="button" id="compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 6.9 7.4 4.5"/></svg><span>Compartir</span></button>
       </div>
       <small>Información orientativa. No reemplaza los avisos oficiales. Emergencias: <b>911</b></small>
@@ -168,6 +168,7 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
       <div id="ubicar">
         <button class="boton prim" id="localizar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg><span>Usar mi ubicación</span></button>
         <button class="boton" id="marcar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-7.5 7-12.5a7 7 0 0 0-14 0c0 5 7 12.5 7 12.5z"/><circle cx="12" cy="9" r="2.5"/></svg>Marcar en el mapa</button>
+        <small id="tocarMapa">O tocá el lugar en el mapa grande.</small>
       </div>
       <div id="mapaReporte" role="application" aria-label="Mapa para marcar el lugar. Movelo con las flechas y acercá con más o menos." aria-hidden="true" hidden></div>
       <div id="marcado" hidden>
@@ -245,6 +246,8 @@ L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zon
 // Cada vista tiene su enlace (#avisos), así el botón Atrás del celular vuelve al mapa.
 const VISTAS = {mapa:'inundaciones', pronostico:'pronostico', avisos:'avisos', reportar:'reportar'};
 let vista = 'mapa', tiempo, formulario;
+// Punto de la ficha. Uno tocado en el mapa pasa solo a Reportar la próxima vez que se abre; el botón de la ficha lo pasa siempre.
+let consultado = null, pasarPunto = false, lugarReporte = null;
 // Lugar que ocupan los controles. Los globos leen estos márgenes cada vez que se abren.
 const margenArriba = [12, 130], margenAbajo = [12, 90];
 const margenes = {autoPanPaddingTopLeft: margenArriba, autoPanPaddingBottomRight: margenAbajo};
@@ -271,6 +274,7 @@ async function cambiarVista() {
   }
   document.body.dataset.vista = vista;
   acomodar();
+  mostrarMarcas();
   if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
   if (punto) ubicar(+punto[1], +punto[2], 'Punto compartido');
   if (vista === 'pronostico') {
@@ -278,7 +282,7 @@ async function cambiarVista() {
       const modulo = await import('./pronostico.js');
       if (vista !== 'pronostico') return;
       tiempo = modulo;
-      tiempo.abrir($('estado').classList.contains('con-punto') ? marca.getLatLng() : map.getCenter());
+      tiempo.abrir(consultado ? L.latLng(consultado) : map.getCenter());
     } catch {
       $('mensajeTiempo').textContent = 'No se pudo abrir el pronóstico. Recargá la página.';
     }
@@ -289,7 +293,11 @@ async function cambiarVista() {
       if (!dosColumnas.matches) location.hash = 'mapa';
       (await comunidad)?.ver(zona);
     // Para marcar a mano, empieza en el punto consultado o en lo que se estaba mirando.
-    }, () => ({punto: $('estado').classList.contains('con-punto') ? marca.getLatLng() : map.getCenter(), nivel: map.getZoom()})));
+    }, () => ({punto: consultado || map.getCenter(), nivel: map.getZoom()}),
+    punto => { lugarReporte = punto; mostrarMarcas(); }));
+    const elegido = pasarPunto && consultado;
+    pasarPunto = false;
+    if (elegido) formulario.then(f => f.usar(elegido));
     formulario.catch(() => { $('gps').textContent = 'No se pudo abrir el formulario. Recargá la página.'; });
   }
 }
@@ -496,9 +504,19 @@ map.on('popupopen', () => { document.body.classList.add('con-globo'); if (!dosCo
 map.on('popupclose', () => document.body.classList.remove('con-globo'));
 
 let marca, consultaActual = 0;
-// Al tocar el mapa, la vista queda quieta. Una búsqueda, el GPS o un enlace sí llevan el mapa hasta el punto.
-async function ubicar(lat, lng, etiqueta, quieto = false){
-  const turno = ++consultaActual;
+const crearMarca = punto => L.marker(punto, {interactive:false, keyboard:false, zIndexOffset:2000, icon: L.divIcon({className:'punto', iconSize:[40,50], iconAnchor:[20,48],
+  html:'<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48S37 29 37 18A17 17 0 0 0 3 18c0 11 17 30 17 30Z"/><circle cx="20" cy="18" r="6" style="fill:#fff"/></svg>'})});
+// En Reportar se ve el lugar del reporte. En las otras vistas, el punto consultado.
+function mostrarMarcas() {
+  const punto = vista === 'reportar' ? lugarReporte : consultado;
+  if (!punto) return void marca?.remove();
+  marca ??= crearMarca(punto);
+  marca.setLatLng(punto).addTo(map);
+}
+// Tipo: 'toque' en el mapa, 'gps' o 'lugar' (búsqueda o enlace).
+// Al tocar el mapa, la vista queda quieta. Los otros sí llevan el mapa hasta el punto.
+async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
+  const turno = ++consultaActual, quieto = tipo === 'toque';
   map.closePopup();
   if (!IDX) {
     try { await indice; } catch { return mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.'); }
@@ -507,9 +525,9 @@ async function ubicar(lat, lng, etiqueta, quieto = false){
   const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
   const respuesta = fuera ? null : consultar(lat, lng);
   if (!quieto) map.setView([lat,lng], 16, {animate:false});
-  if (marca) marca.setLatLng([lat,lng]).addTo(map);
-  else marca = L.marker([lat,lng], {interactive:false, keyboard:false, zIndexOffset:2000, icon: L.divIcon({className:'punto', iconSize:[40,50], iconAnchor:[20,48],
-    html:'<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48S37 29 37 18A17 17 0 0 0 3 18c0 11 17 30 17 30Z"/><circle cx="20" cy="18" r="6" style="fill:#fff"/></svg>'})}).addTo(map);
+  consultado = {lat, lng, tipo, nivel: map.getZoom()};
+  pasarPunto = quieto;
+  mostrarMarcas();
   const ficha = (titulo, texto, nivel) => {
     mostrar(`<p class="lugar">${esc(etiqueta)}</p><h2>${titulo}</h2>` + (nivel ? '<ul class="escala">' + ['bajo','medio','alto'].map(k =>
       `<li style="--nivel:${CFG.clases[k].color}"${k === nivel ? ' class="actual" aria-current="true"' : ''}>${k[0].toUpperCase() + k.slice(1)}</li>`).join('') + '</ul>' : '') + `<p>${texto}</p>`);
@@ -531,7 +549,6 @@ async function ubicar(lat, lng, etiqueta, quieto = false){
 // Segunda parte de la ficha: aviso más cercano, pronóstico y enlace para compartir
 function completar(lat, lng, turno, quieto) {
   const vigente = () => turno === consultaActual;
-  $('estado').classList.add('con-punto');
   $('estadoMas').hidden = false;
   const [tituloTiempo, detalleTiempo] = $('tiempoCerca').querySelectorAll('b,small');
   tituloTiempo.textContent = 'Pronóstico de 24 h';
@@ -581,16 +598,15 @@ function completar(lat, lng, turno, quieto) {
 function mostrar(html){
   $('estadoTxt').innerHTML = html;
   $('estadoMas').hidden = true;
-  $('estado').classList.remove('con-punto');
   $('estado').hidden = false;
   document.body.classList.add('con-estado');
 }
 function cerrarEstado(){
   ++consultaActual;
   $('estado').hidden = true;
-  $('estado').classList.remove('con-punto');
   document.body.classList.remove('con-estado');
-  marca?.remove();
+  consultado = null;
+  mostrarMarcas();
 }
 $('cerrar').onclick = cerrarEstado;
 
@@ -632,14 +648,19 @@ $('yo').onclick = () => {
     p => {
       if (turno === consultaActual) {
         const lat = Math.round(p.coords.latitude*800)/800, lon = Math.round(p.coords.longitude*750)/750;
-        ubicar(lat, lon, 'Tu zona aproximada');
+        ubicar(lat, lon, 'Tu zona aproximada', 'gps');
       }
     },
     () => { if (turno === consultaActual) mostrar('No pudimos obtener tu ubicación. Revisá el permiso de ubicación del navegador.'); },
     {enableHighAccuracy:true, timeout:15000});
 };
-// Tocar el mapa también consulta
-map.on('click', e => ubicar(e.latlng.lat, e.latlng.lng, 'Punto elegido en el mapa', true));
+// Tocar el mapa consulta el punto. Con Reportar abierto al lado, marca el lugar del reporte.
+map.on('click', ({latlng: {lat, lng}}) => {
+  if (vista !== 'reportar') return ubicar(lat, lng, 'Punto elegido en el mapa', 'toque');
+  const nivel = map.getZoom();
+  formulario?.then(f => f.usar({lat, lng, tipo: 'toque', nivel})).catch(() => {});
+});
+$('reportarPunto').onclick = () => { pasarPunto = true; };
 
 // La demo consulta los reportes de prueba solo en esta pestaña.
 const comunidad = import('./comunidad/mapa.js').then(m => m.iniciar(map, controlCapas, margenes))

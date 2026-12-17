@@ -9,7 +9,7 @@ const ICONOS = {
   vivienda: 'm4 11 8-7 8 7v9H4zM10 20v-6h4v6'
 };
 const ZOOM_MINIMO = 15; // Para marcar un lugar hay que distinguir las calles.
-let zona, origen, fijada, foto, mapa, circulo, zoom, ultima, inicioMapa, intento = 0, preparando = false, enviando = false;
+let zona, origen, fijada, foto, mapa, circulo, zoom, ultima, inicioMapa, alMover, intento = 0, preparando = false, enviando = false;
 
 function opciones(contenedor, nombre, valores) {
   for (const [id, texto] of Object.entries(valores)) {
@@ -74,8 +74,10 @@ function fijar(nuevaZona, tipo) {
   $('gps').classList.remove('fallo');
   $('ubicar').hidden = $('marcado').hidden = true;
   $('cambiar').hidden = false;
-  if (tipo === 'gps') abrirMapa(centro(zona), 16, false);
-  else permitirMover(false);
+  if (tipo === 'gps') {
+    abrirMapa(centro(zona), 16, false);
+    alMover(L.latLng(centro(zona)));
+  } else permitirMover(false);
   actualizar();
 }
 
@@ -88,7 +90,26 @@ function elegirUbicacion() {
   $('localizar').disabled = false;
   $('ubicar').hidden = false;
   $('marcado').hidden = $('cambiar').hidden = $('mapaReporte').hidden = true;
+  alMover(null);
   actualizar();
+}
+
+// Recibe un punto del mapa principal. Uno tocado de cerca queda listo. Los demás se revisan y confirman de cerca.
+function usar({ lat, lng, tipo, nivel }) {
+  if (enviando) return;
+  $('resultado').hidden = true;
+  form.hidden = false;
+  if (tipo === 'gps') return void localizar();
+  ++intento;
+  zona = null;
+  $('localizar').disabled = false;
+  $('ubicar').hidden = $('cambiar').hidden = true;
+  $('marcado').hidden = false;
+  const listo = tipo === 'toque' && nivel >= ZOOM_MINIMO && enArea(lat, lng);
+  abrirMapa([lat, lng], Math.max(nivel, 16), true);
+  revisarLugar();
+  actualizar();
+  if (listo) fijar(celda(lat, lng), 'manual');
 }
 
 function marcar() {
@@ -111,6 +132,7 @@ function marcar() {
 function revisarLugar() {
   if ($('marcado').hidden) return;
   const { lat, lng } = mapa.getCenter();
+  alMover(L.latLng(lat, lng));
   const dentro = enArea(lat, lng), cerca = mapa.getZoom() >= ZOOM_MINIMO;
   $('gps').textContent = !dentro ? 'Ese lugar está fuera del área de reportes de Paraguay.'
     : cerca ? 'Mové el mapa hasta el lugar' : 'Acercá el mapa hasta ver las calles';
@@ -214,9 +236,10 @@ async function enviar(e) {
   }
 }
 
-// `desde` indica el punto y el zoom donde empieza el mapa para marcar.
-export function iniciar(alVer, desde) {
+// `desde` indica el punto y el zoom donde empieza el mapa para marcar. `mover` recibe el lugar marcado, o null.
+export function iniciar(alVer, desde, mover) {
   inicioMapa = desde;
+  alMover = mover;
   opciones('incidentes', 'incidente', incidentes);
   opciones('vias', 'via', vias);
   $('localizar').onclick = () => localizar();
@@ -263,4 +286,5 @@ export function iniciar(alVer, desde) {
     form.hidden = false;
     $('localizar').focus();
   };
+  return { usar };
 }
