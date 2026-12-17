@@ -163,13 +163,18 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
   <p class="aviso-prueba">Prueba: el reporte queda en esta pestaña. La foto y el texto no se suben.</p>
   <form id="reporte">
     <div class="ubicacion">
-      <div id="mapaReporte" aria-hidden="true" hidden></div>
-      <p><b id="gps" role="status">Ubicación del dispositivo</b>
+      <p><b id="gps" role="status">¿Dónde es la inundación?</b>
       <small id="gpsDetalle">Solo se muestra una zona de unos 100 m de radio.</small></p>
       <div id="ubicar">
-        <button class="boton" id="localizar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg><span>Usar mi ubicación</span></button>
-        <button id="simular" type="button">Simular en Encarnación</button>
+        <button class="boton prim" id="localizar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg><span>Usar mi ubicación</span></button>
+        <button class="boton" id="marcar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-7.5 7-12.5a7 7 0 0 0-14 0c0 5 7 12.5 7 12.5z"/><circle cx="12" cy="9" r="2.5"/></svg>Marcar en el mapa</button>
       </div>
+      <div id="mapaReporte" role="application" aria-label="Mapa para marcar el lugar. Movelo con las flechas y acercá con más o menos." aria-hidden="true" hidden></div>
+      <div id="marcado" hidden>
+        <button class="boton prim" id="confirmar" type="button">Confirmar lugar</button>
+        <button class="boton" id="cancelar" type="button">Cancelar</button>
+      </div>
+      <button id="cambiar" type="button" hidden>Cambiar ubicación</button>
     </div>
     <fieldset><legend>¿Qué se inundó?</legend><div id="incidentes" class="opciones"></div></fieldset>
     <fieldset><legend>¿Se puede pasar?</legend><div id="vias" class="opciones"></div></fieldset>
@@ -242,6 +247,7 @@ const VISTAS = {mapa:'inundaciones', pronostico:'pronostico', avisos:'avisos', r
 let vista = 'mapa', tiempo, formulario;
 // Lugar que ocupan los controles. Los globos leen estos márgenes cada vez que se abren.
 const margenArriba = [12, 130], margenAbajo = [12, 90];
+const margenes = {autoPanPaddingTopLeft: margenArriba, autoPanPaddingBottomRight: margenAbajo};
 function acomodar() {
   principal.inert = vista === 'pronostico' || (vista !== 'mapa' && !dosColumnas.matches);
   // Alto tapado por la ficha o la leyenda. Ubica el crédito y el botón de ubicación.
@@ -282,7 +288,9 @@ async function cambiarVista() {
       cerrarEstado();
       if (!dosColumnas.matches) location.hash = 'mapa';
       (await comunidad)?.ver(zona);
-    }));
+    // Para marcar a mano, empieza en el punto consultado o en lo que se estaba mirando.
+    }, () => $('estado').classList.contains('con-punto') ? {punto: marca.getLatLng(), nivel: 17}
+      : {punto: map.getCenter(), nivel: map.getZoom()}));
     formulario.catch(() => { $('gps').textContent = 'No se pudo abrir el formulario. Recargá la página.'; });
   }
 }
@@ -442,7 +450,7 @@ const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.r
       ${x.detalle ? `<p>${esc(x.detalle)}</p>` : ''}
       <p><small>Fuentes: ${x.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.medio)}${f.fecha ? ' (' + fFecha(f.fecha) + ')' : ''}</a>`).join(' · ')}</small></p></div>`;
     x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: x.estado === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
-      .bindPopup(html, {maxWidth: 300, maxHeight: 260, autoPanPaddingTopLeft: margenArriba, autoPanPaddingBottomRight: margenAbajo})
+      .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes})
       .addTo(x.estado === 'vigente' ? capaVig : capaPrev);
   });
   for (const b of document.querySelectorAll('[data-estado]')) {
@@ -624,7 +632,7 @@ $('yo').onclick = () => {
 map.on('click', e => ubicar(e.latlng.lat, e.latlng.lng, 'Punto elegido en el mapa'));
 
 // La demo consulta los reportes de prueba solo en esta pestaña.
-const comunidad = import('./comunidad/mapa.js').then(m => m.iniciar(map, controlCapas))
+const comunidad = import('./comunidad/mapa.js').then(m => m.iniciar(map, controlCapas, margenes))
   .catch(() => console.warn('No se pudo iniciar la capa vecinal.'));
 
 addEventListener('hashchange', cambiarVista);

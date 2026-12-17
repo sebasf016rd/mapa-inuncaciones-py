@@ -13,7 +13,7 @@ function consultarZonas() {
   return [...grupos.values()];
 }
 
-function dibujar(z, capa) {
+function dibujar(z, capa, margenes) {
   const punto = centro(z);
   const titulo = cantidadVecinal(z.cantidad);
   const popup = document.createElement('div');
@@ -23,7 +23,7 @@ function dibujar(z, capa) {
   const tiempo = document.createElement('small');
   tiempo.textContent = 'Radio aprox. de 100 m · Últimas 48 h';
   const ultimo = document.createElement('p');
-  ultimo.textContent = 'Último aviso · ' + horaPY(z.ultimo);
+  ultimo.textContent = 'Último aviso · ' + horaPY(z.ultimo) + (z.origen === 'manual' ? ' · Lugar marcado en el mapa' : '');
   const detalle = document.createElement('b');
   detalle.textContent = incidentes[z.incidente] + ' · ' + vias[z.via];
   popup.append(cabecera, tiempo, ultimo, detalle);
@@ -32,14 +32,14 @@ function dibujar(z, capa) {
   etiqueta.textContent = String(z.cantidad);
   L.marker(punto, { title: titulo, alt: titulo,
     icon: L.divIcon({ className: 'zona-vecinal', html: etiqueta, iconSize: [34, 34] })
-  }).bindPopup(popup, { offset: [0, -10] }).addTo(capa);
+  }).bindPopup(popup, { offset: [0, -10], ...margenes }).addTo(capa);
 }
 
 function cantidadVecinal(n) {
   return n + (n === 1 ? ' reporte vecinal' : ' reportes vecinales');
 }
 
-export function iniciar(map, control) {
+export function iniciar(map, control, margenes) {
   const capa = L.layerGroup().addTo(map);
   control.addOverlay(capa, 'Reportes vecinales');
   const info = document.createElement('div');
@@ -55,7 +55,7 @@ export function iniciar(map, control) {
       let total = 0;
       for (const zona of zonas) {
         conteos.set(zona.fila + '/' + zona.columna, Number(zona.cantidad));
-        dibujar(zona, capa);
+        dibujar(zona, capa, margenes);
         total += Number(zona.cantidad);
       }
       info.textContent = 'Reportes de prueba · ' + total + ' en 48 h';
