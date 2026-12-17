@@ -255,6 +255,27 @@
     }
    ],
    "falta": "barrio San Rafael sin ubicar (San Agustín ya publicado)"
+  },
+  {
+   "id": "ph-nanawa",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Casco urbano de Nanawa bajo el agua",
+   "lugar": "Nanawa (Presidente Hayes)",
+   "lat": null,
+   "lon": null,
+   "aprox": true,
+   "ubicacion": "",
+   "fecha": "2026-12-15",
+   "detalle": "Cerca del 80 % del casco urbano bajo el agua; los habitantes debieron abandonar sus viviendas. Puerto Pinasco aislado por tierra.",
+   "fuentes": [
+    {
+     "medio": "Perfil (NEA)",
+     "url": "https://www.perfil.com/nea/el-nino-golpea-a-paraguay-17-muertos-24.300-familias-desplazadas-y-rutas-cortadas-arPwN7J8j8Fn",
+     "fecha": "2026-12-15"
+    }
+   ],
+   "falta": "la nota no nombra barrios de Nanawa"
   }
  ]
 }

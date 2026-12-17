@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T00:40:00-03:00",
+ "actualizado": "2026-12-17T09:45:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
  "reportes": [
   {
@@ -36,8 +36,8 @@
    "lat": -24.18955,
    "lon": -56.50483,
    "aprox": false,
-   "fecha": "2026-12-12",
-   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción.",
+   "fecha": "2026-12-16",
+   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.)",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -47,6 +47,16 @@
      "medio": "RDN",
      "url": "https://www.rdn.com.py/2026/12/15/mopc-interviene-puentes-danados-y-anuncia-desvios",
      "fecha": "2026-12-15"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-anuncia-medidas-para-recuperar-la-conectividad-tras-los-danos-en-puentes-de-san-pedro/",
+     "fecha": "2026-12-15"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-activa-comite-de-crisis-vial-para-proteger-vidas-y-restablecer-la-conectividad-ante-emergencias-climaticas/",
+     "fecha": "2026-12-16"
     }
    ],
    "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)"
@@ -60,8 +70,8 @@
    "lat": -24.10108,
    "lon": -56.44629,
    "aprox": false,
-   "fecha": "2026-12-13",
-   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní.",
+   "fecha": "2026-12-16",
+   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní. 15/12 MOPC: la estructura no colapsó; erosión y socavación de los terraplenes en ambas cabeceras del aliviadero norte; TOCSA recompone los accesos según baje el río. 16/12 MOPC: 2.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.)",
    "fuentes": [
     {
      "medio": "HOY",
@@ -71,6 +81,16 @@
     {
      "medio": "Popular",
      "url": "https://www.popular.com.py/2026/12/14/cedio-la-estructura-del-puente-que-cruza-el-rio-jejui-en-san-pedro/"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-anuncia-medidas-para-recuperar-la-conectividad-tras-los-danos-en-puentes-de-san-pedro/",
+     "fecha": "2026-12-15"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-activa-comite-de-crisis-vial-para-proteger-vidas-y-restablecer-la-conectividad-ante-emergencias-climaticas/",
+     "fecha": "2026-12-16"
     }
    ],
    "ubicacion": "cruce PY08 – río Jejuí Guazú (OSM)"
@@ -84,8 +104,8 @@
    "lat": -24.07998,
    "lon": -56.0842,
    "aprox": true,
-   "fecha": "2026-12-13",
-   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic.",
+   "fecha": "2026-12-16",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.)",
    "fuentes": [
     {
      "medio": "HOY",
@@ -95,6 +115,16 @@
      "medio": "RDN",
      "url": "https://www.rdn.com.py/2026/12/15/mopc-interviene-puentes-danados-y-anuncia-desvios",
      "fecha": "2026-12-15"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-anuncia-medidas-para-recuperar-la-conectividad-tras-los-danos-en-puentes-de-san-pedro/",
+     "fecha": "2026-12-15"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-activa-comite-de-crisis-vial-para-proteger-vidas-y-restablecer-la-conectividad-ante-emergencias-climaticas/",
+     "fecha": "2026-12-16"
     }
    ],
    "ubicacion": "cruce del camino Pancholo–Maracaná con el río Jejuí (OSM; verificar)"
@@ -108,12 +138,17 @@
    "lat": -25.40511,
    "lon": -57.57195,
    "aprox": false,
-   "fecha": "2026-12-15",
-   "detalle": "Clausura preventiva por riesgo de derrumbe tras el temporal y la crecida. Hay desvíos.",
+   "fecha": "2026-12-17",
+   "detalle": "Clausura preventiva por riesgo de derrumbe tras el temporal y la crecida. Hay desvíos. 16/12 MOPC: comenzó la restauración. 17/12 MOPC: siguen las obras (refuerzo de un estribo con placas premoldeadas; falta el repavimentado para rehabilitar el paso). Desvío: livianos entran por Av. Central y salen por calle Río Jejuí; pesados por PY01 (ex Acceso Sur). (Primer reporte: 15/12.)",
    "fuentes": [
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/15/clausuran-el-puente-arroyo-guasu-y-la-costanera-de-san-antonio-por-danos-del-temporal/"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/ministro-de-obras-verifica-rehabilitacion-del-puente-sobre-el-arroyo-guasu-en-san-antonio/",
+     "fecha": "2026-12-17"
     }
    ],
    "ubicacion": "cruce Avenida San Antonio – arroyo Guasu (OSM)"
@@ -415,8 +450,8 @@
    "lon": -56.86331,
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
-   "fecha": "2026-12-15",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido.",
+   "fecha": "2026-12-16",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -427,6 +462,16 @@
      "medio": "RDN",
      "url": "https://www.rdn.com.py/2026/12/15/mopc-interviene-puentes-danados-y-anuncia-desvios",
      "fecha": "2026-12-15"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-anuncia-medidas-para-recuperar-la-conectividad-tras-los-danos-en-puentes-de-san-pedro/",
+     "fecha": "2026-12-15"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-activa-comite-de-crisis-vial-para-proteger-vidas-y-restablecer-la-conectividad-ante-emergencias-climaticas/",
+     "fecha": "2026-12-16"
     }
    ]
   },
