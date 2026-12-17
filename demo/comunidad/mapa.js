@@ -12,15 +12,22 @@ function crear(etiqueta, texto, clase) {
   return e;
 }
 
-function dibujar({ fila, columna, reportes }, margenes) {
+function dibujar({ fila, columna, reportes }, margenes, anterior) {
   const punto = centro({ fila, columna }), cantidad = reportes.length, [ultimo] = reportes;
   const verificados = reportes.filter(r => r.revision === 'aprobado').length;
+  const recientes = reportes.slice(0, VISIBLES).map(r => ({
+    titulo: incidentes[r.incidente] + ' · ' + vias[r.via],
+    detalle: hora.format(Date.parse(r.creado)) + (r.revision === 'aprobado' ? ' · Verificado' : ' · Sin verificar'),
+    manual: r.origen === 'manual'
+  }));
+  const clave = [fila, columna, cantidad, verificados, JSON.stringify(recientes)].join();
+  // agrupar.js conserva la marca anterior si no cambió la clave. Avisos debe abrir esa misma marca.
+  if (anterior?.clave === clave) return anterior;
   const titulo = cantidadVecinal(cantidad);
   const popup = crear('div', '', 'pop'), lista = crear('ul', '', 'vecinales');
-  for (const r of reportes.slice(0, VISIBLES)) {
+  for (const r of recientes) {
     const item = crear('li');
-    item.append(crear('b', incidentes[r.incidente] + ' · ' + vias[r.via]), crear('small', hora.format(Date.parse(r.creado))
-      + (r.revision === 'aprobado' ? ' · Verificado' : ' · Sin verificar') + (r.origen === 'manual' ? ' · Marcado en el mapa' : '')));
+    item.append(crear('b', r.titulo), crear('small', r.detalle + (r.manual ? ' · Marcado en el mapa' : '')));
     lista.append(item);
   }
   popup.append(crear('h3', titulo + ' en esta zona'), crear('small', 'Radio aprox. de 100 m · Últimas 48 h'), lista);
@@ -35,42 +42,51 @@ function dibujar({ fila, columna, reportes }, margenes) {
   const marca = L.marker(punto, { title: titulo, alt: titulo,
     icon: L.divIcon({ className: 'zona-vecinal' + (verificados ? '' : ' sin-verificar'), html: icono, iconSize: [34, 34] })
   }).bindPopup(popup, { offset: [0, -10], ...margenes });
-  return { clave: [fila, columna, cantidad, verificados, ultimo.creado].join(), posicion: L.latLng(punto), tipo: 'vecinal', cantidad,
-    dibujo: L.layerGroup([circulo, marca]), etiqueta };
+  return { clave, posicion: L.latLng(punto), tipo: 'vecinal', cantidad,
+    dibujo: L.layerGroup([circulo, marca]), etiqueta, marca, aviso: recientes[0] };
 }
 
 function cantidadVecinal(n) {
   return n + (n === 1 ? ' reporte vecinal' : ' reportes vecinales');
 }
 
-export function iniciar(map, control, margenes, grupos) {
+export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
   const capa = L.layerGroup().addTo(map);
   control.addOverlay(capa, 'Reportes vecinales');
   const info = document.createElement('div');
   info.className = 'info-vecinal';
   document.querySelector('.leyenda').append(info);
-  let conteos, puntos = new Map(), pedido = 0;
+  let puntos, pedido = 0;
   let actualizarConsulta = () => {};
   async function actualizar() {
     const turno = ++pedido;
     const zonas = await leerZonas().catch(() => null);
     if (turno !== pedido) return; // Ya hay una consulta más nueva en curso.
     if (!zonas) { // Sin señal se conservan los reportes que ya estaban en el mapa.
-      conteos ??= null;
-      info.textContent = 'Reportes vecinales no disponibles';
+      puntos ??= null;
+      info.textContent = puntos?.size ? 'Sin conexión. Se muestran los últimos reportes disponibles.' : 'Reportes vecinales no disponibles';
       info.hidden = false;
+      actualizarAvisos(null);
       return actualizarConsulta();
     }
-    conteos = new Map();
-    puntos = new Map();
+    const nuevos = new Map();
     let total = 0;
     for (const zona of zonas) {
       const clave = zona.fila + '/' + zona.columna;
-      conteos.set(clave, zona.reportes.length);
-      puntos.set(clave, dibujar(zona, margenes));
+      nuevos.set(clave, dibujar(zona, margenes, puntos?.get(clave)));
       total += zona.reportes.length;
     }
+    puntos = nuevos;
     grupos.poner(capa, [...puntos.values()]);
+    actualizarAvisos(Array.from(puntos.values(), p => ({
+      titulo: p.aviso.titulo, detalle: p.aviso.detalle, cantidad: p.cantidad, posicion: p.posicion,
+      abrir() {
+        map.closePopup();
+        if (!map.hasLayer(capa)) capa.addTo(map);
+        map.setView(p.posicion, 16, { animate: false });
+        p.marca.openPopup();
+      }
+    })));
     info.textContent = `${local?.titulo ?? 'Reportes vecinales'} · ${total} en 48 h`;
     info.hidden = !total;
     actualizarConsulta();
@@ -86,9 +102,9 @@ export function iniciar(map, control, margenes, grupos) {
     dato.className = 'info-vecinal';
     salida.append(dato);
     actualizarConsulta = () => {
-      dato.textContent = conteos
-        ? cantidadVecinal(conteos.get(fila + '/' + columna) || 0) + ' en esta zona · Últimas 48 h'
-        : conteos === null ? 'Reportes vecinales no disponibles' : 'Consultando reportes vecinales…';
+      dato.textContent = puntos
+        ? cantidadVecinal(puntos.get(fila + '/' + columna)?.cantidad || 0) + ' en esta zona · Últimas 48 h'
+        : puntos === null ? 'Reportes vecinales no disponibles' : 'Consultando reportes vecinales…';
     };
     actualizarConsulta();
   }
@@ -98,7 +114,7 @@ export function iniciar(map, control, margenes, grupos) {
     map.closePopup();
     if (!map.hasLayer(capa)) capa.addTo(map);
     // Si la zona ya se ve bien y por separado, el mapa no se mueve.
-    const punto = puntos.get(zona.fila + '/' + zona.columna), nivel = map.getZoom();
+    const punto = puntos?.get(zona.fila + '/' + zona.columna), nivel = map.getZoom();
     if (nivel < 14 || (punto && grupos.nivelSolo(punto.clave, nivel) > nivel) || !map.getBounds().pad(-0.25).contains(centro(zona))) map.setView(centro(zona), 16, {animate:false});
   }
   return {contar, ver, actualizar};

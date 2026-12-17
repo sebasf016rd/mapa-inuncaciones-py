@@ -151,10 +151,12 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 <section id="avisos" aria-labelledby="tituloAvisos" hidden>
   <div class="vista-cabecera">
     <h2 id="tituloAvisos">Rutas y barrios afectados</h2>
-    <small id="actRep">Cargando los avisos…</small>
-    <div class="segmentos" role="group" aria-label="Estado del aviso">
+    <small id="actRep" role="status">Cargando los avisos…</small>
+    <small id="actVecinal" role="status" hidden>Cargando los reportes vecinales…</small>
+    <div class="segmentos" role="group" aria-label="Filtrar avisos">
       <button type="button" data-estado="vigente" aria-pressed="true">Vigentes</button>
       <button type="button" data-estado="previo" aria-pressed="false">Previos</button>
+      <button type="button" data-estado="vecinal" aria-pressed="false">Vecinales</button>
     </div>
   </div>
   <ul id="listaAvisos"></ul>
@@ -448,16 +450,21 @@ const ICONOS = {
   ruta: dibujo('M7 3 4 21M17 3l3 18M12 4v3m0 4v3m0 4v3'),
   puente: dibujo('M2 9h20M2 15c4 0 4-6 10-6s6 6 10 6M6 9v9m12-9v9'),
   barrio: dibujo('m4 11 8-7 8 7v9H4zM10 20v-6h4v6'),
+  vecinal: dibujo('M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0'),
   aviso: dibujo('M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1')
 };
 const fFecha = f => { const [a,m,d] = f.split('-'); return `${+d}/${+m}/${a}`; };
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
-let reportes = [];
+let reportes = [], vecinales = [], filtro = 'vigente';
+const filtros = document.querySelectorAll('#avisos [data-estado]');
+for (const b of filtros) b.onclick = () => listar(b.dataset.estado);
 // Las capas solo guardan qué se quiere ver. Los marcadores los dibuja agrupar.js, juntos o separados según el zoom.
 const grupos = import('./agrupar.js').then(m => m.iniciar(map, margenArriba, margenAbajo));
-const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.reportes, {cache:'no-cache'}).then(r => r.json())).then(R => {
-  reportes = R.reportes;
-  reportes.forEach(x => {
+const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.reportes, {cache:'no-cache'}).then(r => {
+  if (!r.ok) throw new Error('Error ' + r.status);
+  return r.json();
+})).then(R => {
+  R.reportes.forEach(x => {
     const ic = L.divIcon({className:'', html:`<div class="aviso ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
     const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio o zona inundada'}[x.tipo] || '';
     const html = `<div class="pop"><span class="et ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${x.estado === 'vigente' ? 'Vigente' : 'Previo'} · ${fFecha(x.fecha)}</span>
@@ -467,16 +474,17 @@ const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.r
     x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: x.estado === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
       .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes});
   });
+  reportes = R.reportes;
   grupos.then(g => {
     for (const [estado, capa] of [['vigente', capaVig], ['previo', capaPrev]]) {
       g.poner(capa, reportes.filter(x => (x.estado === 'vigente' ? 'vigente' : 'previo') === estado)
         .map(x => ({clave: 'aviso ' + x.id, posicion: x.marca.getLatLng(), tipo: estado, cantidad: 1, dibujo: x.marca})));
     }
   });
-  for (const b of document.querySelectorAll('[data-estado]')) {
+  for (const b of filtros) {
+    if (b.dataset.estado === 'vecinal') continue;
     const n = reportes.filter(x => x.estado === b.dataset.estado).length;
     b.textContent += ' · ' + n;
-    b.onclick = () => listar(b.dataset.estado);
     if (b.dataset.estado === 'vigente' && n) {
       $('numAvisos').textContent = n;
       $('numAvisos').hidden = false;
@@ -484,12 +492,17 @@ const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.r
   }
   $('actRep').textContent = 'Según medios.' + (R.actualizado ? ' Actualizado el ' + new Date(R.actualizado).toLocaleString('es-PY',
     {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '');
-  listar('vigente');
+  if (filtro !== 'vecinal') listar(filtro);
 });
 avisos.catch(() => { $('actRep').textContent = 'No se pudieron cargar los avisos. Recargá la página.'; });
 
 function listar(estado) {
-  for (const b of document.querySelectorAll('[data-estado]')) b.setAttribute('aria-pressed', String(b.dataset.estado === estado));
+  filtro = estado;
+  for (const b of filtros) b.setAttribute('aria-pressed', String(b.dataset.estado === estado));
+  $('actRep').hidden = estado === 'vecinal';
+  $('actVecinal').hidden = estado !== 'vecinal';
+  $('avisos').scrollTop = 0;
+  if (estado === 'vecinal') return listarVecinales();
   $('listaAvisos').replaceChildren(...reportes.filter(x => x.estado === estado).map(x => {
     const li = document.createElement('li');
     li.className = estado;
@@ -504,16 +517,59 @@ function listar(estado) {
   publicidad.append(...[...$('anuncio').children].map(e => e.cloneNode(true)));
   $('listaAvisos').children[3]?.after(publicidad);
   /* /solo-demo */
-  $('avisos').scrollTop = 0;
+}
+
+function actualizarVecinales(zonas) {
+  if (!zonas) {
+    $('actVecinal').textContent = vecinales.length
+      ? 'Sin conexión. Se muestran los últimos reportes disponibles.'
+      : 'No se pudieron cargar los reportes vecinales. Revisá tu conexión.';
+    return;
+  }
+  vecinales = zonas;
+  $('actVecinal').textContent = zonas.length
+    ? `${zonas.length} ${zonas.length === 1 ? 'zona' : 'zonas'} · Radio aprox. de 100 m · Hora de Paraguay`
+    : 'No hay reportes vecinales en las últimas 48 h.';
+  if (filtro === 'vecinal') listarVecinales();
+}
+
+function listarVecinales() {
+  $('listaAvisos').replaceChildren(...vecinales.map(z => {
+    const li = document.createElement('li');
+    li.className = 'vecinal';
+    li.innerHTML = `<button type="button" class="fila"><i>${ICONOS.vecinal}</i>
+      <span><b>${esc(z.titulo)}</b><small>${esc(z.detalle)}</small>
+      <small>${z.cantidad} ${z.cantidad === 1 ? 'reporte' : 'reportes'} en 48 h</small><small class="distancia"></small></span></button>`;
+    li.firstChild.onclick = () => abrirEnMapa(z.abrir);
+    return li;
+  }));
+  actualizarDistancias();
+}
+function actualizarDistancias() {
+  if (filtro !== 'vecinal') return;
+  const centro = map.getCenter();
+  document.querySelectorAll('#listaAvisos .distancia').forEach((e, i) => {
+    const metros = centro.distanceTo(vecinales[i].posicion);
+    e.textContent = (metros < 100 ? 'A menos de 100 m' : 'A ' + numero.format(metros / 1000) + ' km') + ' del centro del mapa';
+  });
+}
+map.on('moveend', actualizarDistancias);
+
+function abrirEnMapa(abrir) {
+  cerrarEstado();
+  if (dosColumnas.matches || vista === 'mapa') return abrir();
+  // En el celular, esperar a que cambiarVista ajuste el mapa antes de ubicar el globo.
+  addEventListener('hashchange', abrir, {once:true});
+  location.hash = 'mapa';
 }
 async function verAviso(x) {
   const g = await grupos;
-  cerrarEstado();
-  if (!dosColumnas.matches) location.hash = 'mapa';
-  const capa = x.estado === 'vigente' ? capaVig : capaPrev;
-  if (!map.hasLayer(capa)) capa.addTo(map);
-  map.setView([x.lat, x.lon], g.nivelSolo('aviso ' + x.id, 13), {animate:false});
-  x.marca.openPopup();
+  abrirEnMapa(() => {
+    const capa = x.estado === 'vigente' ? capaVig : capaPrev;
+    if (!map.hasLayer(capa)) capa.addTo(map);
+    map.setView([x.lat, x.lon], g.nivelSolo('aviso ' + x.id, 13), {animate:false});
+    x.marca.openPopup();
+  });
 }
 map.on('popupopen', () => { document.body.classList.add('con-globo'); if (!dosColumnas.matches) cerrarEstado(); });
 map.on('popupclose', () => document.body.classList.remove('con-globo'));
@@ -695,8 +751,9 @@ import('./comunidad/datos.js').then(({local, envioConfigurado}) => {
   };
 });
 /* /solo-demo */
-const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos]).then(([m, g]) => m.iniciar(map, controlCapas, margenes, g))
-  .catch(() => console.warn('No se pudo iniciar la capa vecinal.'));
+const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos])
+  .then(([m, g]) => m.iniciar(map, controlCapas, margenes, g, actualizarVecinales))
+  .catch(() => { actualizarVecinales(null); console.warn('No se pudo iniciar la capa vecinal.'); });
 
 addEventListener('hashchange', cambiarVista);
 cambiarVista();
