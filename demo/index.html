@@ -160,7 +160,8 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
     </div>
   </div>
   <ul id="listaAvisos"></ul>
-  <p class="nota">Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>. Autor: <span class="autor"></span></p>
+  <p class="nota">Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.<br>
+    <span class="creditos"></span></p>
   <p class="nota credito">Ríos y embalses: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.</p>
 </section>
 
@@ -211,7 +212,7 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 
 <footer>
   Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.
-  Autor: <span class="autor"></span>
+  <br><span class="creditos"></span>
 </footer>
 
 <script src="../vendor/leaflet-1.9.4/leaflet.min.js"></script>
@@ -219,7 +220,8 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 {
 // ====== CONFIGURACIÓN (editá esto) ======
 const CFG = {
-  autor: "Ing. Sebastián Fernández Romero",
+  autorZonas: "Ing. Sebastián Fernández Romero",
+  web: "Steven Kuo",
   // Las zonas se muestran como teselas de imagen (rápidas en el celular). Para sumar o cambiar una zona:
   // editá herramientas/zonas_config.json y corré  python herramientas/generar_teselas.py  (ver README).
   teselas: "../teselas/",
@@ -242,9 +244,13 @@ const $ = id => document.getElementById(id);
 const principal = document.querySelector('main');
 // Panel lateral en pantallas anchas o apaisadas. La misma condición está en app.css.
 const dosColumnas = matchMedia('(min-width:900px),(min-width:600px) and (max-height:520px)');
-for (const a of document.querySelectorAll('.autor')) a.textContent = CFG.autor;
+const creditoWeb = 'Web: ' + CFG.web;
+for (const creditos of document.querySelectorAll('.creditos')) {
+  creditos.append(`Autores: ${CFG.autorZonas} y ${CFG.web}`, document.createElement('br'), creditoWeb);
+}
 const map = L.map('map',{zoomControl:false,attributionControl:false,fadeAnimation:false}).setView(CFG.centro, CFG.zoom);
-L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autor)
+L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autorZonas)
+  .addAttribution(creditoWeb)
   .addAttribution('Agua: <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a>').addTo(map);
 
 // Cada vista tiene su enlace (#avisos), así el botón Atrás del celular vuelve al mapa.
