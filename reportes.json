@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T00:35:00-03:00",
+ "actualizado": "2026-12-17T00:40:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. vigente = reporte ≤48 h sin aviso de reapertura (rojo); previo = anterior o superado (amarillo). Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
  "reportes": [
   {
@@ -457,11 +457,63 @@
    "titulo": "Arroyo San Roque sobrepasó la calzada de la D054",
    "lugar": "Ruta Departamental D054 \"Graneros del Sur\" (Itapúa)",
    "lat": -27.09039,
-   "lon": -55.88714,
+   "lon": -55.88708,
    "aprox": false,
-   "ubicacion": "cruce indicado por Sebastián (27°05'25.4\"S 55°53'13.7\"W)",
+   "ubicacion": "cruce indicado por Sebastián (27°05'25.4\"S 55°53'13.5\"W)",
    "fecha": "2026-12-13",
    "detalle": "Temporal del fin de semana pasado: el desborde del arroyo San Roque pasó sobre la calzada e inhabilitó el tránsito por horas.",
+   "fuentes": [
+    {
+     "medio": "Reporte de Sebastián Fernández Romero",
+     "url": "https://sebasf016rd.github.io/mapa-inuncaciones-py/"
+    }
+   ]
+  },
+  {
+   "id": "it-kurunai",
+   "estado": "previo",
+   "tipo": "puente",
+   "titulo": "Arroyo Kuruñai sobrepasó la calzada de la PY01",
+   "lugar": "Ruta PY01 km 297, entre Coronel Bogado y General Delgado",
+   "lat": -27.08419,
+   "lon": -56.47503,
+   "aprox": false,
+   "fecha": "2026-12-14",
+   "detalle": "Temporal del fin de semana pasado: el desborde pasó sobre la calzada e inhabilitó el tránsito un par de horas; comisaría 44ª evacuada y 20 viviendas afectadas en Curuñai. Antecedente: 7-dic-2024 la ruta se cerró por el mismo arroyo.",
+   "fuentes": [
+    {
+     "medio": "Reporte de Sebastián Fernández Romero",
+     "url": "https://sebasf016rd.github.io/mapa-inuncaciones-py/"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2024/12/07/video-patrulla-caminera-reporta-cierre-de-la-ruta-py01-en-general-delgado-por-desborde-de-arroyo/",
+     "fecha": "2024-12-07"
+    },
+    {
+     "medio": "RDN",
+     "url": "https://www.rdn.com.py/2024/12/09/desbordes-del-arroyo-kurunai-afectan-la-ruta-py01-en-itapua/",
+     "fecha": "2024-12-09"
+    }
+   ],
+   "ubicacion": "cruce indicado por Sebastián (27°05'03.1\"S 56°28'30.1\"W)"
+  },
+  {
+   "id": "it-py06-capiibary",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Arroyo Capiibary sobrepasó la calzada de la PY06",
+   "lugar": "Ruta PY06, arroyo Capiibary (Itapúa)",
+   "lat": -27.114,
+   "lon": -55.68183,
+   "aprox": false,
+   "ubicacion": "cruce indicado por Sebastián (27°06'50.4\"S 55°40'54.6\"W)",
+   "fecha": "2026-12-13",
+   "detalle": "Temporal del fin de semana pasado: el desborde pasó sobre la calzada e inhabilitó el tránsito por horas.",
    "fuentes": [
     {
      "medio": "Reporte de Sebastián Fernández Romero",
