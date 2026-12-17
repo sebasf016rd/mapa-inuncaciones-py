@@ -1,0 +1,82 @@
+# Preparar el mapa para producción
+
+El paquete de producción abre el mapa en `/`. La versión de GitHub Pages
+conserva su portada. El Worker `mapa-inundaciones` no tiene rutas asignadas
+en el repositorio. Los comandos de prueba no publican el mapa.
+
+## Probar la versión local
+
+Usá los [requisitos de la demo](README.md#probar-y-publicar). Desde la raíz del
+repositorio, ejecutá el servidor en el puerto 8787.
+
+```sh
+npm ci --prefix cloudflare --ignore-scripts
+node cloudflare/node_modules/wrangler/bin/wrangler.js dev --local --config wrangler.produccion.jsonc --port 8787
+```
+
+Wrangler ejecuta `python cloudflare/preparar.py --produccion` y sirve
+`cloudflare/dist-produccion/`. La demo usa `cloudflare/dist/`.
+Con el servidor abierto, comprobá las rutas, los permisos de origen,
+las teselas, los avisos de medios y el pronóstico.
+
+```sh
+node cloudflare/verificar.mjs --produccion
+node --test pruebas/worker.test.mjs pruebas/agrupar.test.mjs pruebas/pronostico.test.mjs
+```
+
+Para probar el formulario sin enviar datos a terceros, usá Playwright CLI
+con Chrome en una sesión nueva. La prueba simula Turnstile y Supabase.
+El primer envío falla. El segundo debe aparecer tanto en **Avisos**,
+en la sección **Vecinales**, como en el mapa, incluso si los medios fallan.
+
+```sh
+playwright-cli -s=mapa-prod open about:blank --browser chrome
+playwright-cli -s=mapa-prod resize 320 568
+playwright-cli -s=mapa-prod run-code --filename pruebas/produccion.playwright.js
+playwright-cli -s=mapa-prod close
+```
+
+El origen local no puede enviar reportes reales. En producción, `?ejemplo`
+no activa ninguna simulación. Para practicar, usá [la demo con ejemplos](https://demo.mapainundacionespy.org/?ejemplo).
+
+## Preparar Supabase
+
+1. Revisá el historial del proyecto antes de publicar cambios en las dos demos.
+   El proyecto existente ya tiene `reportes_vecinales`, `mostrar_sin_verificar`
+   y `verificar_envios`. Las dos primeras figuran en Supabase con las versiones
+   `20261217034150` y `20261217034553`. Evitá volver a aplicar esas migraciones
+   si encontrás copias locales con otra fecha.
+2. Aplicá únicamente [separar_canales](../supabase/migrations/20261217140000_separar_canales.sql)
+   sobre esa base. Los registros anteriores quedan en `demo`. El Worker anterior
+   puede seguir enviando al mismo canal.
+3. Antes de subir código a `main`, ejecutá `node cloudflare/verificar-base.mjs`.
+   La consulta comprueba el filtro con la clave pública sin descargar reportes.
+   El flujo de Cloudflare detiene la publicación si falla. GitHub Pages
+   se publica por separado y no tiene esa protección.
+4. Actualizá los dos clientes de la demo antes de habilitar envíos de producción.
+   Ambos deben consultar `canal=eq.demo`. El sitio principal usa
+   `canal=eq.produccion`. Los dos conjuntos de datos se pueden consultar
+   públicamente. Solo el Worker puede elegir el canal de un envío.
+   La descripción, la foto y el autor se mantienen privados.
+5. Generá una clave nueva para `REPORTES_CLAVE` del Worker de producción.
+   Usá 32 bytes aleatorios. Guardá en Vault el hash SHA-256 del texto UTF-8,
+   sin salto de línea, en hexadecimal minúsculo con el nombre
+   `reportes_produccion_sha256`. Conservá `reportes_worker_sha256` para la demo.
+   Si los hashes coinciden o falta el de producción, se bloquean los envíos
+   de producción.
+
+Para probar la separación, usá una base descartable con las tablas de reportes.
+La [prueba SQL](../pruebas/separar_canales.sql) necesita una transacción y
+una tabla de prueba en lugar de Vault. Nunca la ejecutes en el proyecto en uso.
+
+## Configurar Cloudflare para el lanzamiento
+
+1. Autorizá `mapainundacionespy.org` en el [widget de Turnstile](https://developers.cloudflare.com/turnstile/additional-configuration/hostname-management/).
+   Conservá el acceso de GitHub Pages. El Worker comprueba el dominio exacto
+   de cada [verificación](https://developers.cloudflare.com/turnstile/get-started/server-side-validation/).
+2. Configurá `TURNSTILE_SECRET` y la nueva `REPORTES_CLAVE` en el Worker
+   `mapa-inundaciones`. Mantené `CANAL=produccion` en la configuración.
+   No reutilices el token de despliegue de la demo ni publiques secretos en Git.
+3. Al aprobar el lanzamiento, asociá el dominio principal al Worker de producción.
+   Verificá la publicación con `node cloudflare/verificar.mjs --produccion https://mapainundacionespy.org`.
+   El dominio `www` queda fuera de esta configuración.

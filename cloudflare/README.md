@@ -1,4 +1,9 @@
-# Demo en Cloudflare
+# Mapa en Cloudflare
+
+La [versión de producción](PRODUCCION.md) tiene su propio paquete y Worker.
+El flujo automático de GitHub solo publica la demo.
+
+## Demo
 
 El Worker `mapa-inundaciones-demo` sirve la demo en
 <https://demo.mapainundacionespy.org/>. La raíz redirige a `/demo/` y
@@ -54,8 +59,9 @@ y, en caso contrario, la original. Verifica el mosaico y los
 - `_redirects` dirige `/demo/gfs.json` a la rama `datos-gfs` del repositorio
   original y `/reportes.json` a los avisos de `main`. El navegador necesita
   acceso a `raw.githubusercontent.com`. Si cambia el repositorio, actualizá ambas rutas.
-- Los reportes vecinales se leen y envían al mismo proyecto de Supabase que
-  usa la demo en GitHub Pages. Las sesiones anónimas se guardan por dominio.
+- Las dos demos usan el canal `demo` de Supabase. Antes de actualizar los
+  clientes, aplicá [la migración de canales](PRODUCCION.md#preparar-supabase).
+  Las sesiones anónimas se guardan por dominio.
   Para probar sin escribir en Supabase, abrí
   [la demo con ejemplos](https://demo.mapainundacionespy.org/?ejemplo).
 - Las actualizaciones de avisos y grillas no ejecutan el despliegue.

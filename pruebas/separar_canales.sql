@@ -20,7 +20,6 @@ set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000091';
 select pg_temp.exigir_rechazo('{"x-canal-mapa":"produccion","x-verificacion-mapa":"solo-prueba"}');
 select pg_temp.exigir_rechazo('{"x-canal-mapa":"produccion","x-verificacion-mapa":"otra-prueba"}');
 
--- El Worker anterior sigue funcionando sin cabecera de canal ni clave de producción.
 set local request.headers = '{"x-verificacion-mapa":"solo-prueba"}';
 insert into public.reportes_vecinales (id, fila, columna, incidente, via)
   values (gen_random_uuid(), -21001, -42000, 'camino', 'parcial');
@@ -32,7 +31,6 @@ end;
 $$;
 reset role;
 
--- Copiar la clave de demo en producción no debe habilitar el canal.
 insert into vault.decrypted_secrets (name, decrypted_secret)
   select 'reportes_produccion_sha256', decrypted_secret from vault.decrypted_secrets
   where name = 'reportes_worker_sha256';

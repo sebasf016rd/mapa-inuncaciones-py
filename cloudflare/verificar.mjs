@@ -1,18 +1,28 @@
-// Prueba contra Wrangler local o el subdominio publicado. No guarda reportes.
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { setTimeout as esperar } from 'node:timers/promises';
+import { parseArgs } from 'node:util';
 import { validar, ventana } from '../demo/campo.js';
 
-const origen = process.argv[2] || 'http://127.0.0.1:8787';
-const version = process.argv[3];
+const { values: { produccion }, positionals } = parseArgs({
+  options: { produccion: { type: 'boolean' } }, allowPositionals: true
+});
+const [origen = 'http://127.0.0.1:8787', version] = positionals;
+const base = produccion ? '' : '/demo';
+const publico = 'https://mapainundacionespy.org';
+const demo = 'https://demo.mapainundacionespy.org';
+const permitido = produccion ? publico : demo;
+if (new URL(origen).origin === permitido) await import('./verificar-base.mjs');
+async function preflight(dominio) {
+  return fetch(new URL('/api/reportes', origen), {
+    method: 'OPTIONS', headers: { Origin: dominio }, signal: AbortSignal.timeout(10000)
+  });
+}
 if (version) {
   // El despliegue puede tardar unos segundos en llegar al centro de datos del ejecutor.
   let publicada;
   for (let intento = 0; intento < 18; intento++) {
-    const r = await fetch(origen + '/api/reportes', {
-      method: 'OPTIONS', headers: { Origin: origen }, signal: AbortSignal.timeout(10000)
-    });
+    const r = await preflight(permitido);
     publicada = r.headers.get('X-Version-Mapa');
     if (publicada === version) break;
     await esperar(5000);
@@ -26,21 +36,37 @@ async function pedir(ruta, estado = 200) {
 }
 
 const pagina = await pedir('/?ejemplo');
-assert.equal(pagina.url, new URL('/demo/?ejemplo', origen).href);
-assert.match(pagina.headers.get('x-robots-tag') || '', /noindex/);
-assert.match(await pagina.text(), /id="avisoDemo"/);
-for (const ruta of ['/README.md', '/reportes-pendientes.json', '/wrangler.jsonc', '/.git/config']) {
+assert.equal(pagina.url, new URL(base + '/?ejemplo', origen).href);
+const html = await pagina.text();
+const robots = pagina.headers.get('x-robots-tag') || '';
+if (produccion) {
+  assert.doesNotMatch(robots, /noindex/i);
+  assert.match(html, /id="reportar"/);
+  assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org/i);
+  for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg']) {
+    await pedir(ruta, 404);
+  }
+} else {
+  assert.match(robots, /noindex/);
+  assert.match(html, /id="avisoDemo"/);
+}
+for (const ruta of ['/README.md', '/reportes-pendientes.json', '/wrangler.jsonc', '/wrangler.produccion.jsonc', '/.git/config']) {
   await pedir(ruta, 404);
 }
-console.log('La raíz abre la demo y conserva ?ejemplo. Los archivos internos no se publican.');
+const origenPrueba = produccion ? publico : 'https://sebasf016rd.github.io';
+const respuesta = await preflight(origenPrueba);
+assert.equal(respuesta.status, 204);
+assert.equal(respuesta.headers.get('Access-Control-Allow-Origin'), origenPrueba);
+assert.equal((await preflight(produccion ? demo : publico)).status, 403);
+console.log('Portada, archivos privados y origen de envíos comprobados para', permitido);
 
-const indice = await (await pedir('/demo/teselas/indice.json')).json();
+const indice = await (await pedir(base + '/teselas/indice.json')).json();
 const muestras = new Map();
 for (const [z, columnas] of Object.entries(indice.teselas)) {
   for (const [x, filas] of Object.entries(columnas)) {
     for (const y of filas) {
       const prefijo = indice.propias[z]?.[x]?.includes(y) ? '/demo' : '';
-      muestras.set(prefijo + '/' + z, prefijo + '/teselas/' + z + '/' + x + '/' + y + '.png');
+      muestras.set(prefijo + '/' + z, (produccion ? '' : prefijo) + '/teselas/' + z + '/' + x + '/' + y + '.png');
     }
   }
 }
@@ -50,19 +76,19 @@ await Promise.all([...muestras.values()].map(async ruta => {
   assert.equal(r.headers.get('content-type'), 'image/png', ruta);
   assert.equal(Buffer.from(await r.arrayBuffer()).readUInt32BE(), 0x89504e47, ruta);
 }));
-const imagen = await pedir('/demo/teselas/inicio-13.webp');
+const imagen = await pedir(base + '/teselas/inicio-13.webp');
 const hash = createHash('sha256').update(Buffer.from(await imagen.arrayBuffer())).digest('hex');
 assert.equal(hash, indice.mosaicos[13].sha256);
 console.log('Teselas de riesgo y agua disponibles en los niveles del índice. Mosaico íntegro.');
 
 const noticias = await (await pedir('/reportes.json')).json();
 assert.ok(Array.isArray(noticias.reportes));
-const grilla = validar(await (await pedir('/demo/gfs.json')).json());
+const grilla = validar(await (await pedir(base + '/gfs.json')).json());
 assert.ok(ventana(grilla, Date.now()), 'No hay 24 horas de pronóstico vigentes');
 console.log(noticias.reportes.length, 'avisos. Ciclo GFS', new Date(grilla.ciclo * 1000).toISOString());
 
 // Comprobar también la llamada real a Siteverify, sin sesión ni desafío válidos.
-if (origen === 'https://demo.mapainundacionespy.org') {
+if (origen === demo) {
   const r = await fetch(origen + '/api/reportes', {
     method: 'POST', signal: AbortSignal.timeout(15000),
     headers: { Origin: origen, 'Content-Type': 'application/json', Authorization: 'Bearer prueba' },

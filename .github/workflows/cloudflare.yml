@@ -32,6 +32,8 @@ jobs:
           node-version: '22.24.0'
       - run: npm ci --prefix cloudflare --ignore-scripts --no-audit --no-fund
       - run: node --test pruebas/worker.test.mjs pruebas/agrupar.test.mjs pruebas/pronostico.test.mjs
+      - name: Comprobar el filtro de reportes antes de publicar
+        run: node cloudflare/verificar-base.mjs
       - name: Publicar la versión sin modificar dominios ni rutas
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
