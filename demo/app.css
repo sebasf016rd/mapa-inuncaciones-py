@@ -198,7 +198,7 @@ footer{display:none}
   #yo{padding:0 8px;font-size:14px;white-space:nowrap}
   .leyenda p{display:block}
   .con-globo .leyenda,.con-globo #map .leaflet-top{display:none}
-  #avisos .nota{display:block}
+  #avisos .nota:not(.credito){display:block}
   .vista-cabecera{position:static}
   #map .leaflet-control-attribution{max-width:150px;min-width:0}
 }
