@@ -82,6 +82,8 @@ main{position:relative;z-index:0;isolation:isolate}
 .aviso.previo{background:var(--amarillo);color:var(--ink)}
 .aviso.vigente::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--rojo);animation:latido 1.6s ease-out infinite}
 @keyframes latido{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.4)}}
+.grupo{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 6px #0007;cursor:pointer}
+.grupo b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);font:700 16px/1 var(--texto)}
 .punto svg{width:40px;height:50px;stroke-width:2.5;stroke:#fff;fill:var(--ink)}
 #map .leaflet-popup-content{max-width:calc(100vw - 72px)}
 .pop{font:14px/1.4 var(--texto)}

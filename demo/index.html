@@ -449,6 +449,8 @@ const ICONOS = {
 const fFecha = f => { const [a,m,d] = f.split('-'); return `${+d}/${+m}/${a}`; };
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
 let reportes = [];
+// Las capas solo guardan qué se quiere ver. Los marcadores los dibuja agrupar.js, juntos o separados según el zoom.
+const grupos = import('./agrupar.js').then(m => m.iniciar(map, margenArriba, margenAbajo));
 const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.reportes, {cache:'no-cache'}).then(r => r.json())).then(R => {
   reportes = R.reportes;
   reportes.forEach(x => {
@@ -459,8 +461,13 @@ const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.r
       ${x.detalle ? `<p>${esc(x.detalle)}</p>` : ''}
       <p><small>Fuentes: ${x.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.medio)}${f.fecha ? ' (' + fFecha(f.fecha) + ')' : ''}</a>`).join(' · ')}</small></p></div>`;
     x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: x.estado === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
-      .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes})
-      .addTo(x.estado === 'vigente' ? capaVig : capaPrev);
+      .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes});
+  });
+  grupos.then(g => {
+    for (const [estado, capa] of [['vigente', capaVig], ['previo', capaPrev]]) {
+      g.poner(capa, reportes.filter(x => (x.estado === 'vigente' ? 'vigente' : 'previo') === estado)
+        .map(x => ({clave: 'aviso ' + x.id, posicion: x.marca.getLatLng(), tipo: estado, cantidad: 1, dibujo: x.marca})));
+    }
   });
   for (const b of document.querySelectorAll('[data-estado]')) {
     const n = reportes.filter(x => x.estado === b.dataset.estado).length;
@@ -494,12 +501,13 @@ function listar(estado) {
   $('listaAvisos').children[3]?.after(publicidad);
   $('avisos').scrollTop = 0;
 }
-function verAviso(x) {
+async function verAviso(x) {
+  const g = await grupos;
   cerrarEstado();
   if (!dosColumnas.matches) location.hash = 'mapa';
   const capa = x.estado === 'vigente' ? capaVig : capaPrev;
   if (!map.hasLayer(capa)) capa.addTo(map);
-  map.setView([x.lat, x.lon], 13, {animate:false});
+  map.setView([x.lat, x.lon], g.nivelSolo('aviso ' + x.id, 13), {animate:false});
   x.marca.openPopup();
 }
 map.on('popupopen', () => { document.body.classList.add('con-globo'); if (!dosColumnas.matches) cerrarEstado(); });
@@ -670,7 +678,7 @@ import('./comunidad/datos.js').then(({enLinea}) => {
   document.querySelector('#avisoDemo span').textContent = 'Los reportes de prueba los ven todos';
   $('reiniciar').hidden = true;
 });
-const comunidad = import('./comunidad/mapa.js').then(m => m.iniciar(map, controlCapas, margenes))
+const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos]).then(([m, g]) => m.iniciar(map, controlCapas, margenes, g))
   .catch(() => console.warn('No se pudo iniciar la capa vecinal.'));
 
 addEventListener('hashchange', cambiarVista);
