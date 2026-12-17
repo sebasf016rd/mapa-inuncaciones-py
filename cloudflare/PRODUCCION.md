@@ -1,8 +1,9 @@
-# Preparar el mapa para producción
+# Publicar el mapa de producción
 
 El paquete de producción abre el mapa en `/`. La versión de GitHub Pages
-conserva su portada. El Worker `mapa-inundaciones` no tiene rutas asignadas
-en el repositorio. Los comandos de prueba no publican el mapa.
+conserva su portada. Cloudflare administra el dominio personalizado del Worker
+`mapa-inundaciones` por separado. El flujo automático de GitHub solo publica
+la demo. Los comandos de prueba no publican el mapa.
 
 ## Probar la versión local
 
@@ -46,9 +47,9 @@ no activa ninguna simulación. Para practicar, usá [la demo con ejemplos](https
    y `verificar_envios`. Las dos primeras figuran en Supabase con las versiones
    `20261217034150` y `20261217034553`. Evitá volver a aplicar esas migraciones
    si encontrás copias locales con otra fecha.
-2. Aplicá únicamente [separar_canales](../supabase/migrations/20261217140000_separar_canales.sql)
-   sobre esa base. Los registros anteriores quedan en `demo`. El Worker anterior
-   puede seguir enviando al mismo canal.
+2. El proyecto actual ya tiene [separar_canales](../supabase/migrations/20261217151056_separar_canales.sql).
+   Los registros anteriores quedan en `demo`. El Worker anterior puede seguir
+   enviando al mismo canal.
 3. Antes de subir código a `main`, ejecutá `node cloudflare/verificar-base.mjs`.
    La consulta comprueba el filtro con la clave pública sin descargar reportes.
    El flujo de Cloudflare detiene la publicación si falla. GitHub Pages
@@ -77,6 +78,22 @@ una tabla de prueba en lugar de Vault. Nunca la ejecutes en el proyecto en uso.
 2. Configurá `TURNSTILE_SECRET` y la nueva `REPORTES_CLAVE` en el Worker
    `mapa-inundaciones`. Mantené `CANAL=produccion` en la configuración.
    No reutilices el token de despliegue de la demo ni publiques secretos en Git.
-3. Al aprobar el lanzamiento, asociá el dominio principal al Worker de producción.
+3. Para el primer lanzamiento, asociá el dominio principal al Worker de producción.
    Verificá la publicación con `node cloudflare/verificar.mjs --produccion https://mapainundacionespy.org`.
    El dominio `www` queda fuera de esta configuración.
+
+## Publicar otra versión
+
+Desde el commit aprobado, usá credenciales limitadas al Worker de producción.
+Subí primero la versión. Confirmá el identificador antes de desplegarla.
+Reemplazá `VERSION_ID` por el identificador que devolvió el primer comando de Wrangler.
+
+```sh
+node cloudflare/verificar-base.mjs
+node cloudflare/node_modules/wrangler/bin/wrangler.js versions upload --config wrangler.produccion.jsonc
+node cloudflare/node_modules/wrangler/bin/wrangler.js versions deploy VERSION_ID@100% --config wrangler.produccion.jsonc
+node cloudflare/verificar.mjs --produccion https://mapainundacionespy.org
+```
+
+Si falla la versión, volvé a desplegar el identificador de la última versión
+que funcionaba. Conservá la migración de canales y los secretos.
