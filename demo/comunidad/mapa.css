@@ -5,7 +5,13 @@
   box-shadow:0 1px 4px #0005;border:2px solid white;padding:0 4px;
 }
 .zona-vecinal.sin-verificar span{background:#fff;color:#006864;border:2px dashed #006864}
-.pop .revision{margin:4px 0 0;color:#4b5d60}
+.zona-vecinal>div{position:relative}
+.zona-vecinal em{position:absolute;pointer-events:none;top:calc(100% + 3px);left:50%;transform:translateX(-50%);padding:2px 8px;border-radius:7px;background:#fffffff0;box-shadow:0 1px 4px #0004;color:#14282b;font:400 12px/1.25 var(--texto);text-align:center;white-space:nowrap}
+.zona-vecinal em b{display:block;font-weight:600}
+.vecinales{margin:8px 0 4px;padding:0;list-style:none}
+.vecinales li{padding:5px 0;border-top:1px solid #d5dedc}
+.vecinales b,.vecinales small{display:block;font-weight:600}
+.vecinales small{font-weight:400}
 .info-vecinal{color:#006864;font-weight:600}
 #estadoTxt .info-vecinal{margin-bottom:10px;font-size:14px}
 .info-vecinal::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:#006864;margin-right:7px;vertical-align:-1px}

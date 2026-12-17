@@ -1,12 +1,13 @@
 # Pronóstico de Paraguay
 
 En `/demo/`, la pestaña **Pronóstico** abre un mapa regional centrado en el punto
-que estabas mirando en **Mapa**. Si consultaste una dirección, se centra en ella. Tocá o arrastrá para mover el centro.
+que estabas mirando en **Mapa**. Si consultaste una dirección, se centra en ella. Tocá un lugar para consultarlo sin
+mover el mapa, o arrastrá para consultar el centro. El mapa no sale del área con datos.
 Elegí Viento, Lluvia, Sol o Temp. para cambiar el color del mapa y el gráfico.
 El botón Flujo de viento muestra u oculta las estelas sobre cualquier capa.
 Si el dispositivo pide menos movimiento, aparecen flechas fijas.
 
-Las 24 franjas corresponden a la hora de Paraguay. El gráfico y el valor central
+Las 24 franjas corresponden a la hora de Paraguay. El gráfico y el valor del punto
 usan la misma interpolación que el mapa. La fecha junto a NOAA GFS identifica
 el ciclo de origen. La grilla de 0,25° tiene puntos separados por unos 25 km.
 Acercar la vista no agrega detalle meteorológico. No es radar ni predicción de inundaciones.

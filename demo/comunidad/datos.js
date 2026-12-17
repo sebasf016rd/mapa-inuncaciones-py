@@ -3,7 +3,9 @@
 const supabaseURL = 'https://ednqlbtpltyflissutgn.supabase.co';
 const clavePublica = 'sb_publishable_d-Xn-4kMwm1BRlmJ6hxVYw_krabP5hk';
 
-export const enLinea = Boolean(supabaseURL && clavePublica.startsWith('sb_publishable_'));
+// Con ?ejemplo se ven reportes inventados y nada se envía a la base.
+export const ejemplo = new URLSearchParams(location.search).has('ejemplo');
+export const enLinea = !ejemplo && Boolean(supabaseURL && clavePublica.startsWith('sb_publishable_'));
 const PRUEBAS = 'mapa-inuncaciones-py/demo/v1', SESION = 'mapa-inuncaciones-py/sesion';
 
 async function pedir(ruta, { token, espera = 15000, ...opciones } = {}) {
@@ -34,30 +36,34 @@ async function sesion() {
 }
 
 const recientes = () => JSON.parse(sessionStorage.getItem(PRUEBAS) || '[]')
-  .filter(z => Date.now() - Date.parse(z.ultimo) < 48 * 3600000);
+  .filter(r => Date.now() - Date.parse(r.creado) < 48 * 3600000);
 
-// Una fila por zona, con la cantidad de reportes de 48 h y el último estado informado.
+async function leerReportes() {
+  if (!enLinea) return ejemplo ? [...(await import('./ejemplo.js')).reportes(), ...recientes()] : recientes();
+  const reportes = [];
+  for (let offset = 0; ; offset += 500) {
+    const pagina = await (await pedir('/rest/v1/reportes_vecinales?select=fila,columna,incidente,via,origen,creado,revision'
+      + '&order=creado&limit=500&offset=' + offset)).json();
+    reportes.push(...pagina);
+    if (pagina.length < 500) return reportes;
+  }
+}
+
+// Agrupa los reportes de 48 h por zona, del más nuevo al más viejo.
 export async function leerZonas() {
-  if (enLinea) {
-    const zonas = [];
-    for (let offset = 0; ; offset += 500) {
-      const pagina = await (await pedir('/rest/v1/zonas_vecinales?select=*&order=fila,columna&limit=500&offset=' + offset)).json();
-      zonas.push(...pagina);
-      if (pagina.length < 500) return zonas;
-    }
+  const zonas = new Map();
+  for (const r of (await leerReportes()).sort((a, b) => Date.parse(b.creado) - Date.parse(a.creado))) {
+    const clave = r.fila + '/' + r.columna;
+    if (!zonas.has(clave)) zonas.set(clave, { fila: r.fila, columna: r.columna, reportes: [] });
+    zonas.get(clave).reportes.push(r);
   }
-  const grupos = new Map();
-  for (const z of recientes()) {
-    const clave = z.fila + '/' + z.columna;
-    grupos.set(clave, { ...z, cantidad: (grupos.get(clave)?.cantidad || 0) + 1, verificados: 0 });
-  }
-  return [...grupos.values()];
+  return [...zonas.values()];
 }
 
 // Devuelve false si el reporte se guardó pero la foto no.
 export async function guardar({ descripcion, ...reporte }, foto) {
   if (!enLinea) {
-    sessionStorage.setItem(PRUEBAS, JSON.stringify([...recientes(), { ...reporte, ultimo: new Date().toISOString() }]));
+    sessionStorage.setItem(PRUEBAS, JSON.stringify([...recientes(), { ...reporte, creado: new Date().toISOString(), revision: 'pendiente' }]));
     return true;
   }
   const token = await sesion(), id = crypto.randomUUID();

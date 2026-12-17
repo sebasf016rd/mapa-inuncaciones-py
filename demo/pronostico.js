@@ -11,9 +11,10 @@ const zona = {timeZone:'America/Asuncion'};
 const reloj = new Intl.DateTimeFormat('es-PY', {...zona, hour:'2-digit', hourCycle:'h23'});
 const fecha = new Intl.DateTimeFormat('es-PY', {...zona, day:'numeric', month:'short'});
 const decimal = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
-let mapa, capas, pedido, descarga, actualizar, animacion, grilla, periodo, serie;
+let mapa, capas, tamano, punto, pedido, descarga, actualizar, animacion, grilla, periodo, serie;
 let variable = 'viento';
 let flujo = true;
+let ajustando = false, conZoom = false, movido = false;
 
 function pausa() {
   clearInterval(animacion);
@@ -74,13 +75,38 @@ function dibujarHora() {
     texto += ' ' + ['↑','↗','→','↘','↓','↙','←','↖'][(rumbo + 8) % 8];
   }
   el('lectura').textContent = texto;
+  ubicarLectura();
   selector.setAttribute('aria-valuetext', tramo + ', ' + texto);
   Array.from(el('graficoTiempo').children).forEach((b,j) => b.classList.toggle('actual', j === i));
   pintar();
 }
 
+// El globo señala el punto consultado sin salirse del mapa.
+function ubicarLectura() {
+  const {x, y} = mapa.latLngToContainerPoint(punto), lectura = el('lectura');
+  const borde = lectura.offsetWidth / 2 + 4, corrido = Math.max(borde, Math.min(mapa.getSize().x - borde, x)) - x;
+  lectura.style.left = x + 'px';
+  lectura.style.top = y + 'px';
+  lectura.style.setProperty('--corrido', corrido + 'px');
+  lectura.classList.toggle('abajo', y < 60);
+}
+
+// El mapa no sale de la grilla: en pantallas grandes se aleja hasta donde hay datos.
+function limitar() {
+  const {norte, oeste, paso, nx, ny} = grilla, margen = .01;
+  const limites = L.latLngBounds([norte - (ny-1)*paso + margen, oeste + margen], [norte - margen, oeste + (nx-1)*paso - margen]);
+  const total = mapa.project(limites.getSouthEast(), 0).subtract(mapa.project(limites.getNorthWest(), 0));
+  const {x, y} = mapa.getSize();
+  ajustando = true;
+  // Leaflet redondea el zoom a cuartos (zoomSnap).
+  mapa.setMinZoom(Math.max(6, Math.ceil(4 * Math.log2(Math.max(x / total.x, y / total.y))) / 4));
+  mapa.panInsideBounds(limites, {animate:false});
+  mapa.setMaxBounds(limites);
+  ajustando = false;
+}
+
 function dibujar() {
-  const {lat, lng} = mapa.getCenter();
+  const {lat, lng} = punto;
   serie = periodo.horas.map(h => muestra(grilla, h, lat, lng));
   const escala = escalas[variable];
   el('unidad').textContent = escala.unidad;
@@ -184,6 +210,7 @@ async function consultar() {
   const ciclo = grilla.ciclo * 1000;
   el('ciclo').textContent = ' · ' + fecha.format(ciclo) + ', ' + reloj.format(ciclo) + ' h';
   mapa.invalidateSize({animate:false});
+  limitar();
   dibujar();
   programarActualizacion();
 }
@@ -208,21 +235,37 @@ document.addEventListener('visibilitychange', () => {
 export function abrir(centro) {
   if (mapa) return;
   mapa = L.map('mapaTiempo', {
-    minZoom:6, maxZoom:10, zoomControl:false, zoomAnimation:false
+    minZoom:6, maxZoom:10, zoomControl:false, zoomAnimation:false, zoomSnap:.25, maxBoundsViscosity:1
   }).setView(centro, 8);
+  mapa.attributionControl.setPrefix(false);
+  punto = L.latLng(centro);
   L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     noWrap:true,
     attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   }).addTo(mapa);
   L.control.zoom({position:'topleft', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(mapa);
   capas = crearCapas(mapa);
-  mapa.on('click', e => mapa.panTo(e.latlng));
+  // El panel cambia de alto al cargar los datos y el mapa ocupa lo que queda.
+  tamano = new ResizeObserver(() => mapa.invalidateSize({animate:false}));
+  tamano.observe(el('mapaTiempo'));
+  // Tocar consulta ese punto sin mover el mapa. Al arrastrar se consulta el centro.
+  mapa.on('click', e => {
+    if (!periodo) return;
+    pausa();
+    punto = e.latlng;
+    dibujar();
+  });
+  mapa.on('resize', () => { if (periodo) limitar(); });
+  mapa.on('zoomstart', () => { conZoom = true; });
   mapa.on('movestart', () => {
+    movido = !ajustando && !conZoom;
     pausa();
     capas.detener();
     el('lectura').hidden = true;
   });
   mapa.on('moveend', () => {
+    if (movido || !mapa.getBounds().contains(punto)) punto = mapa.getCenter();
+    movido = conZoom = false;
     if (!periodo) return;
     el('lectura').hidden = false;
     dibujar();
@@ -233,6 +276,7 @@ export function abrir(centro) {
 export function cerrar() {
   if (!mapa) return;
   suspender();
+  tamano.disconnect();
   periodo = null;
   mapa.remove();
   mapa = null;

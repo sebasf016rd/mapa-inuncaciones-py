@@ -40,7 +40,7 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 <meta property="og:description" content="Los reportes de prueba se guardan solo en esta pestaña.">
 </head>
 <body data-vista="mapa">
-<div id="avisoDemo"><b>DEMO</b><span>Los reportes de prueba no se publican</span><button id="reiniciar" type="button">Borrar pruebas</button></div>
+<div id="avisoDemo"><b>DEMO</b><span>Los reportes de prueba no se publican</span><a id="ejemplo" href="?ejemplo" hidden>Ver ejemplo</a><button id="reiniciar" type="button">Borrar pruebas</button></div>
 <!-- Muestra local, sin solicitudes a redes publicitarias. -->
 <aside class="publicidad" id="anuncio" aria-label="Vista previa de Google AdSense">
   <small>Publicidad de ejemplo</small>
@@ -673,9 +673,15 @@ map.on('click', ({latlng: {lat, lng}}) => {
 $('reportarPunto').onclick = () => { pasarPunto = true; };
 
 // Sin base de datos configurada en comunidad/datos.js, los reportes de prueba quedan solo en esta pestaña.
-import('./comunidad/datos.js').then(({enLinea}) => {
-  if (!enLinea) return;
-  document.querySelector('#avisoDemo span').textContent = 'Los reportes de prueba los ven todos';
+import('./comunidad/datos.js').then(({enLinea, ejemplo}) => {
+  if (!enLinea && !ejemplo) return;
+  document.querySelector('#avisoDemo span').textContent = ejemplo ? 'Reportes inventados, no son reales' : 'Los reportes de prueba los ven todos';
+  if (ejemplo) {
+    document.querySelector('#avisoDemo b').textContent = 'EJEMPLO';
+    $('ejemplo').textContent = 'Salir';
+    $('ejemplo').href = './';
+  }
+  $('ejemplo').hidden = false;
   $('reiniciar').hidden = true;
 });
 const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos]).then(([m, g]) => m.iniciar(map, controlCapas, margenes, g))

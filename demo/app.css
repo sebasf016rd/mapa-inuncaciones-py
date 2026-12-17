@@ -35,7 +35,8 @@ small{font-size:14px;color:var(--gris)}
 
 #avisoDemo{grid-area:demo;display:flex;align-items:center;gap:8px;padding:3px 12px;background:#fff0ca;color:#573413;font-size:13px;line-height:1.25}
 #avisoDemo>:first-child{flex:none}
-#reiniciar{margin-left:auto;flex:none;min-height:32px;padding:3px 8px;background:transparent;border:1px solid #a88a57;border-radius:8px;font-size:12px;font-weight:600}
+#ejemplo{display:flex;align-items:center;color:inherit;text-decoration:none}
+#reiniciar,#ejemplo{margin-left:auto;flex:none;min-height:32px;padding:3px 8px;background:transparent;border:1px solid #a88a57;border-radius:8px;font-size:12px;font-weight:600}
 .marca h1{font-size:23px}
 main,body>section{grid-area:cuerpo}
 body>section:not(#inundaciones):not(#pronostico){background:#fff;z-index:3;overflow:auto;overscroll-behavior:contain}

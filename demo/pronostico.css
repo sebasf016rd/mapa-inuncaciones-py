@@ -17,12 +17,15 @@
 #flujo:not([hidden]) {top:12px;right:12px;display:flex;align-items:center;gap:6px;padding:6px 14px;min-height:44px;border:0;border-radius:10px}
 #flujo[aria-pressed="true"] {color:white;background:var(--ink)}
 #lectura {
-  left:50%;top:50%;transform:translate(-50%,calc(-100% - 13px));background:var(--ink);
+  transform:translate(calc(-50% + var(--corrido,0px)),calc(-100% - 13px));background:var(--ink);
   color:white;padding:6px 10px;font-size:15px;pointer-events:none;white-space:nowrap;
 }
-#lectura::before, #lectura::after {content:"";position:absolute;left:50%;transform:translate(-50%,-50%)}
+#lectura.abajo {transform:translate(calc(-50% + var(--corrido,0px)),13px)}
+#lectura::before, #lectura::after {content:"";position:absolute;left:calc(50% - var(--corrido,0px));transform:translate(-50%,-50%)}
 #lectura::before {top:100%;border:7px solid transparent;border-top-color:var(--ink);transform:translateX(-50%)}
 #lectura::after {top:calc(100% + 13px);width:9px;height:9px;border-radius:50%;border:2px solid white;background:var(--ink);box-shadow:0 1px 4px #0006}
+#lectura.abajo::before {top:auto;bottom:100%;border-color:transparent transparent var(--ink)}
+#lectura.abajo::after {top:-13px}
 #escala {left:10px;bottom:42px;padding:6px 10px;pointer-events:none;font-size:11px;background:#fffffff2}
 #escala>div, #niveles {display:flex;align-items:center;justify-content:space-between;gap:9px}
 #niveles {width:190px}

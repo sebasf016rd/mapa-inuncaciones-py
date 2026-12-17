@@ -1,6 +1,7 @@
 // De lejos, los avisos y reportes cercanos se juntan en un círculo con el total. Al acercar se separan.
 const RADIO = 60;    // Distancia en píxeles para juntar dos puntos.
 const DETALLE = 16;  // Desde este zoom cada punto se ve por separado.
+const ETIQUETA = { zoom: 15, ancho: 104, alto: 74 };  // Desde qué zoom y con cuánto lugar libre se lee el detalle.
 const TIPOS = {
   vigente: ['var(--rojo)', 'aviso vigente', 'avisos vigentes'],
   previo: ['var(--amarillo)', 'aviso previo', 'avisos previos'],
@@ -33,15 +34,22 @@ export function iniciar(map, arriba, abajo) {
     const orden = Object.keys(TIPOS);
     visibles = [...conjuntos].flatMap(([capa, puntos]) => map.hasLayer(capa) ? puntos : [])
       .sort((a, b) => orden.indexOf(a.tipo) - orden.indexOf(b.tipo) || (a.clave < b.clave ? -1 : 1));
-    const nuevos = new Map();
-    for (const puntos of agrupar(visibles, map.getZoom(), proyectar)) {
+    const nuevos = new Map(), nivel = map.getZoom(), grupos = agrupar(visibles, nivel, proyectar);
+    for (const puntos of grupos) {
       // Lo que no cambió sigue en el mapa, con su globo abierto.
       const clave = puntos.map(p => p.clave).join();
-      nuevos.set(clave, dibujados.get(clave) || (puntos.length > 1 ? circulo(puntos) : puntos[0].dibujo));
+      nuevos.set(clave, dibujados.get(clave) || (puntos.length > 1 ? { dibujo: circulo(puntos) } : puntos[0]));
     }
-    for (const [clave, capa] of dibujados) if (!nuevos.has(clave)) dibujo.removeLayer(capa);
-    for (const [clave, capa] of nuevos) if (!dibujados.has(clave)) dibujo.addLayer(capa);
+    for (const [clave, p] of dibujados) if (!nuevos.has(clave)) dibujo.removeLayer(p.dibujo);
+    for (const [clave, p] of nuevos) if (!dibujados.has(clave)) dibujo.addLayer(p.dibujo);
     dibujados = nuevos;
+    const lugares = grupos.map(puntos => proyectar(puntos[0], nivel));
+    for (const { etiqueta, posicion } of nuevos.values()) {
+      if (!etiqueta) continue;
+      const { x, y } = map.project(posicion, nivel);
+      etiqueta.hidden = nivel < ETIQUETA.zoom || lugares.some(l => (l.x !== x || l.y !== y)
+        && Math.abs(l.x - x) < ETIQUETA.ancho && Math.abs(l.y - y) < ETIQUETA.alto);
+    }
   }
 
   function circulo(puntos) {
@@ -82,6 +90,7 @@ export function iniciar(map, arriba, abajo) {
   map.on('zoomend', actualizar);
   return {
     // Cada punto tiene clave, posicion, tipo, cantidad y dibujo (la capa que se ve cuando está solo).
+    // `etiqueta` es opcional: un elemento del dibujo que se muestra de cerca.
     poner(capa, puntos) {
       if (!conjuntos.has(capa)) capa.on('add remove', actualizar);
       conjuntos.set(capa, puntos);
