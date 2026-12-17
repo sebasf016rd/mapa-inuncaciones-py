@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-17T00:40:00-03:00",
+ "actualizado": "2026-12-17T00:30:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. vigente = reporte ≤48 h sin aviso de reapertura (rojo); previo = anterior o superado (amarillo). Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
  "reportes": [
   {
@@ -426,6 +426,26 @@
     {
      "medio": "RDN",
      "url": "https://www.rdn.com.py/2026/12/15/mopc-interviene-puentes-danados-y-anuncia-desvios",
+     "fecha": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "it-cambyreta-1demayo",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Barrio 1 de Mayo inundado",
+   "lugar": "Barrio 1 de Mayo (Primero de Mayo), Cambyretá",
+   "lat": -27.34269,
+   "lon": -55.80883,
+   "aprox": false,
+   "ubicacion": "ubicación del barrio indicada por Sebastián (27°20'33.7\"S 55°48'31.8\"W)",
+   "fecha": "2026-12-14",
+   "detalle": "20 viviendas afectadas; familias reubicadas en el Polideportivo Nene Penzkofer.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06",
      "fecha": "2026-12-15"
     }
    ]

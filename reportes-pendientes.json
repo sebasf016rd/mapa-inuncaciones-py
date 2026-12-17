@@ -84,10 +84,10 @@
   {
    "id": "it-cambyreta-barrios",
    "tipo": "barrio",
-   "titulo": "Barrios Fátima (120 viviendas) y 1 de Mayo (20 viviendas) inundados",
+   "titulo": "Barrio Fátima de Cambyretá (120 viviendas) inundado",
    "lugar": "Cambyretá",
    "fecha": "2026-12-14",
-   "falta": "OSM no tiene el límite de esos barrios de Cambyretá (solo una calle '1 de Mayo')",
+   "falta": "ni OSM ni Google Maps tienen un barrio Fátima en Cambyretá (Google devuelve el Fátima de Encarnación); confirmar con Sebastián",
    "fuentes": [
     {
      "medio": "HOY",
