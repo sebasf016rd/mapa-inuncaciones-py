@@ -1,7 +1,10 @@
 import { accion, clavePublica, sitio, supabaseURL } from '../demo/comunidad/config.js';
 import { incidentes, vias } from '../demo/comunidad/zonas.js';
 
-const origenes = new Set([sitio, 'https://sebasf016rd.github.io']);
+const origenesPorCanal = new Map([
+  ['demo', new Set([sitio, 'https://sebasf016rd.github.io'])],
+  ['produccion', new Set(['https://mapainundacionespy.org'])]
+]);
 const verificar = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 
@@ -19,6 +22,9 @@ function validar(d) {
 export default {
   async fetch(request, env) {
     if (new URL(request.url).pathname !== '/api/reportes') return new Response(null, {status: 404});
+    const { CANAL: canal = 'demo' } = env;
+    const origenes = origenesPorCanal.get(canal);
+    if (!origenes) return new Response(null, {status: 503});
     const origen = request.headers.get('Origin');
     if (!origenes.has(origen)) return new Response(null, {status: 403});
     const headers = {
@@ -62,7 +68,8 @@ export default {
       const guardado = await fetch(supabaseURL + '/rest/v1/reportes_vecinales', {
         method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(10000),
         headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal',
-          Authorization: sesion, apikey: clavePublica, 'X-Verificacion-Mapa': env.REPORTES_CLAVE },
+          Authorization: sesion, apikey: clavePublica,
+          'X-Canal-Mapa': canal, 'X-Verificacion-Mapa': env.REPORTES_CLAVE },
         body: JSON.stringify({id, fila, columna, incidente, via, origen: tipo, descripcion})
       });
       if (guardado.ok) return new Response(null, {status: 201, headers});

@@ -4,19 +4,73 @@ import worker from '../cloudflare/worker.mjs';
 import { sitio, supabaseURL } from '../demo/comunidad/config.js';
 
 const env = { TURNSTILE_SECRET: 'prueba', REPORTES_CLAVE: 'prueba-interna' };
+const demo = { ...env, CANAL: 'demo' };
+const produccion = { ...env, CANAL: 'produccion', REPORTES_CLAVE: 'prueba-produccion' };
+const principal = 'https://mapainundacionespy.org';
+const github = 'https://sebasf016rd.github.io';
 const dato = {
   id: 'd5784bb7-7999-41c5-9895-da7da7a5c409', fila: -21864, columna: -41873,
   incidente: 'camino', via: 'parcial', origen: 'manual', descripcion: null
 };
 const cuerpo = { ...dato, respuesta: 'desafio' };
 const exito = { success: true, hostname: new URL(sitio).hostname, action: 'reportar', cdata: dato.id };
-function pedir(datos = cuerpo, origen = sitio, metodo = 'POST', claves = env) {
+function pedir(datos = cuerpo, origen = sitio, metodo = 'POST', claves = env, cabeceras = {}) {
   const body = metodo === 'POST' ? JSON.stringify(datos) : undefined;
-  return worker.fetch(new Request(sitio + '/api/reportes', {
+  const destino = claves.CANAL === 'produccion' ? principal : sitio;
+  return worker.fetch(new Request(destino + '/api/reportes', {
     method: metodo, body, headers: { Origin: origen, Authorization: 'Bearer sesion',
-      'Content-Type': 'application/json', 'Content-Length': String(body?.length || 0) }
+      'Content-Type': 'application/json', 'Content-Length': String(body?.length || 0), ...cabeceras }
   }), claves);
 }
+
+test('cada despliegue rechaza los otros orígenes y los canales desconocidos antes de verificar', async t => {
+  const red = t.mock.method(globalThis, 'fetch', () => assert.fail('llamada de red'));
+  for (const metodo of ['OPTIONS', 'POST']) {
+    for (const [claves, origen] of [
+      [env, principal], [demo, principal], [produccion, sitio], [produccion, github],
+      [produccion, 'https://www.mapainundacionespy.org']
+    ]) {
+      const r = await pedir(cuerpo, origen, metodo, claves);
+      assert.equal(r.status, 403);
+      assert.equal(r.headers.has('Access-Control-Allow-Origin'), false);
+    }
+    for (const CANAL of ['', 'otro', null]) {
+      assert.equal((await pedir(cuerpo, sitio, metodo, {...env, CANAL})).status, 503);
+    }
+  }
+  assert.equal(red.mock.callCount(), 0);
+});
+
+for (const [claves, origen, canal] of [
+  [env, sitio, 'demo'], [demo, github, 'demo'], [produccion, principal, 'produccion']
+]) {
+  test(`${origen} usa el canal y la clave del despliegue aunque el cliente envíe otros`, async t => {
+    const opciones = await pedir(null, origen, 'OPTIONS', claves);
+    assert.equal(opciones.status, 204);
+    assert.equal(opciones.headers.get('Access-Control-Allow-Origin'), origen);
+    const red = t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
+      ? new Response(null, {status: 201}) : Response.json({...exito, hostname: new URL(origen).hostname}));
+    const falso = canal === 'demo' ? 'produccion' : 'demo';
+    const r = await pedir({...cuerpo, canal: falso, revision: 'aprobado', autor: 'otro', lat: 1}, origen, 'POST', claves,
+      {'X-Canal-Mapa': falso, 'X-Verificacion-Mapa': 'clave-del-cliente'});
+    assert.equal(r.status, 201);
+    assert.equal(red.mock.callCount(), 2);
+    const validacion = red.mock.calls[0].arguments[1];
+    assert.deepEqual(Object.fromEntries(validacion.body), {secret: claves.TURNSTILE_SECRET, response: 'desafio'});
+    const [url, alta] = red.mock.calls[1].arguments;
+    assert.equal(url, supabaseURL + '/rest/v1/reportes_vecinales');
+    assert.equal(alta.headers['X-Canal-Mapa'], canal);
+    assert.equal(alta.headers['X-Verificacion-Mapa'], claves.REPORTES_CLAVE);
+    assert.equal(alta.headers.Authorization, 'Bearer sesion');
+    assert.deepEqual(JSON.parse(alta.body), dato);
+  });
+}
+
+test('producción no acepta un desafío de la demo aunque el origen diga producción', async t => {
+  const red = t.mock.method(globalThis, 'fetch', () => Response.json(exito));
+  assert.equal((await pedir(cuerpo, principal, 'POST', produccion)).status, 403);
+  assert.equal(red.mock.callCount(), 1);
+});
 
 test('rechaza envíos inválidos antes de pedir la verificación', async t => {
   const red = t.mock.method(globalThis, 'fetch', () => assert.fail('llamada de red'));
@@ -49,26 +103,19 @@ test('la caída de Siteverify bloquea el envío', async t => {
   assert.equal(red.mock.callCount(), 1);
 });
 
-test('conserva autor y límites, envía sólo los campos públicos y el detalle privado', async t => {
-  const origen = 'https://sebasf016rd.github.io';
-  const opciones = await pedir(null, origen, 'OPTIONS');
-  assert.equal(opciones.headers.get('Access-Control-Allow-Origin'), origen);
-  assert.equal(opciones.status, 204);
-  let respuesta = new Response(null, {status: 201});
-  const red = t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
-    ? respuesta : Response.json({...exito, hostname: new URL(origen).hostname}));
-  const r = await pedir({...cuerpo, revision: 'aprobado', autor: 'otro', lat: 1}, origen);
-  assert.equal(r.status, 201);
-  assert.equal(red.mock.callCount(), 2);
-  const [validacion, alta] = red.mock.calls.map(c => c.arguments[1]);
-  assert.deepEqual(Object.fromEntries(validacion.body), {secret: env.TURNSTILE_SECRET, response: 'desafio'});
-  assert.deepEqual(JSON.parse(alta.body), dato);
-  assert.equal(alta.headers.Authorization, 'Bearer sesion');
-  assert.equal(alta.headers['X-Verificacion-Mapa'], env.REPORTES_CLAVE);
+test('conserva los límites y rechazos de Supabase sin revelar errores internos', async t => {
+  let respuesta;
+  t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL) ? respuesta : Response.json(exito));
   for (const message of ['zona_repetida', 'limite_horario']) {
     respuesta = Response.json({ message }, {status: 400});
-    const limitado = await pedir(cuerpo, origen);
+    const limitado = await pedir();
     assert.equal(limitado.status, 429);
     assert.equal((await limitado.json()).message, message);
+  }
+  for (const [status, esperado] of [[401, 401], [403, 502]]) {
+    respuesta = Response.json({message: 'verificacion_requerida'}, {status});
+    const rechazo = await pedir();
+    assert.equal(rechazo.status, esperado);
+    assert.equal((await rechazo.json()).message, 'envio_fallido');
   }
 });
