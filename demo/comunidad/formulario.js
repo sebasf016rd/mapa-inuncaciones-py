@@ -251,8 +251,10 @@ export function iniciar(alVer, desde, mover, guardado) {
   inicioMapa = desde;
   alMover = mover;
   alGuardar = guardado;
+  $('privacidad').textContent = local?.privacidad ??
+    'Durante 48 h, todos pueden ver la zona aproximada, la hora, qué se inundó y si se puede pasar. La foto y el texto quedan privados para revisión.';
+  form.hidden = false;
   if (local) {
-    $('privacidad').textContent = local.privacidad;
     actualizar();
   } else if (envioConfigurado) {
     verificacion = crearVerificacion(valor => { desafio = valor; actualizar(); });

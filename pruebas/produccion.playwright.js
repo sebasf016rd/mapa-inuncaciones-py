@@ -1,0 +1,73 @@
+async page => {
+  const sitio = 'http://127.0.0.1:8787';
+  const contexto = page.context();
+  const comprobar = (ok, mensaje) => { if (!ok) throw new Error(mensaje); };
+  const errores = [], envios = [], consultas = [];
+  page.on('pageerror', error => errores.push(error.message));
+  page.setDefaultTimeout(10000);
+  await contexto.grantPermissions(['geolocation'], {origin: sitio});
+  await contexto.setGeolocation({latitude: -27.318, longitude: -55.885, accuracy: 20});
+  const reportes = [];
+  await page.route('**/*', async ruta => {
+    const req = ruta.request(), url = req.url();
+    if (url.startsWith('https://challenges.cloudflare.com/turnstile/v0/api.js')) {
+      return ruta.fulfill({contentType: 'text/javascript', body:
+        'window.turnstile = {render(el, o) { setTimeout(() => o.callback("prueba"), 0); return "widget"; }, remove() {}};'});
+    }
+    if (url.includes('/rest/v1/reportes_vecinales?') && req.method() === 'GET') {
+      consultas.push(url);
+      return ruta.fulfill({json: reportes, headers: {'access-control-allow-origin': '*'}});
+    }
+    if (url.endsWith('/auth/v1/signup')) {
+      return ruta.fulfill({json: {access_token: 'local', expires_in: 3600, refresh_token: 'local'},
+        headers: {'access-control-allow-origin': '*'}});
+    }
+    if (url === sitio + '/api/reportes' && req.method() === 'POST') {
+      const datos = req.postDataJSON();
+      envios.push(datos);
+      if (envios.length === 1) return ruta.fulfill({status: 503, json: {message: 'envio_fallido'}});
+      const {fila, columna, incidente, via, origen} = datos;
+      reportes.push({fila, columna, incidente, via, origen, creado: new Date().toISOString(), revision: 'pendiente'});
+      return ruta.fulfill({status: 201, body: ''});
+    }
+    if (req.method() !== 'GET' || url.includes('.supabase.co/')) {
+      errores.push(req.method() + ' ' + url);
+      return ruta.abort();
+    }
+    if (url === sitio + '/reportes.json') return ruta.fulfill({status: 503, json: {}});
+    if (req.resourceType() === 'image' && !url.startsWith(sitio + '/')) {
+      return ruta.fulfill({contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>'});
+    }
+    if (!url.startsWith(sitio + '/')) return ruta.abort();
+    return ruta.continue();
+  });
+
+  await page.goto(sitio + '/?ejemplo#reportar', {waitUntil: 'domcontentloaded'});
+  comprobar(await page.locator('#avisoDemo, #anuncio').count() === 0, 'Quedó contenido de prueba');
+  await page.locator('#localizar').click();
+  await page.locator('#incidentes label').first().click();
+  await page.locator('#vias label').nth(1).click();
+  await page.locator('#descripcion').fill('Detalle privado');
+  await page.locator('#enviar').click();
+  await page.locator('#error:not(:empty)').waitFor();
+  comprobar(await page.locator('#descripcion').inputValue() === 'Detalle privado', 'Se perdió el texto al fallar');
+  await page.locator('#enviar').click();
+  await page.locator('#resultado').waitFor();
+  comprobar(envios.length === 2 && envios[0].id !== envios[1].id, 'El reintento necesita otra verificación');
+  const datos = envios[1];
+  comprobar(datos.fila === -21854 && datos.columna === -41914 && datos.via === 'parcial', 'Zona o estado incorrectos');
+  comprobar(!/27\.318|55\.885/.test(JSON.stringify(datos)), 'Se enviaron coordenadas exactas');
+
+  await page.locator('.pestanas a[href="#avisos"]').click();
+  await page.getByRole('button', {name: /Vecinales/i}).click();
+  const fila = page.getByRole('button', {name: /Corte parcial/i});
+  await fila.waitFor();
+  comprobar(/sin verificar/i.test(await fila.innerText()), 'El reporte pendiente no está identificado');
+  comprobar(!(await page.locator('#avisos').innerText()).includes('Detalle privado'), 'Texto privado visible');
+  await fila.click();
+  await page.locator('#map .leaflet-popup .vecinales').waitFor();
+  comprobar(consultas.length > 0 && consultas.every(c => /[?&]canal=eq\.produccion(&|$)/.test(c)), 'Consulta sin filtro de producción');
+  comprobar(!errores.length, errores.join(', '));
+  comprobar(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Desborde horizontal');
+  return 'Envío, reintento, privacidad, lista vecinal y mapa correctos';
+}

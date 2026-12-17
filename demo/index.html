@@ -166,8 +166,8 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 
 <section id="reportar" aria-labelledby="tituloReportar" hidden>
   <h2 id="tituloReportar">Reportar inundación</h2>
-  <p id="privacidad">Todos pueden ver la zona, qué se inundó y si se puede pasar. Si agregás una foto o un detalle, se envían para revisión y no se muestran en el mapa.</p>
-  <form id="reporte">
+  <p id="privacidad" role="status">Cargando el formulario…</p>
+  <form id="reporte" hidden>
     <div class="ubicacion">
       <p><b id="gps" role="status">¿Dónde es la inundación?</b>
       <small id="gpsDetalle">Solo se muestra una zona de unos 100 m de radio.</small></p>
@@ -223,7 +223,6 @@ const CFG = {
   // Las zonas se muestran como teselas de imagen (rápidas en el celular). Para sumar o cambiar una zona:
   // editá herramientas/zonas_config.json y corré  python herramientas/generar_teselas.py  (ver README).
   teselas: "../teselas/",
-  // El índice de agua indica qué teselas sustituyen a las originales.
   teselasAgua: "teselas/",
   clases: {                       // valor del campo -> color y texto
     // colores y opacidad tomados del estilo de la v7 en QGIS (estilo_v7.qml: alpha 89/107/130 de 255)
@@ -304,8 +303,12 @@ async function cambiarVista() {
     () => { cerrarEstado(); comunidad.then(c => c?.actualizar()); }));
     const elegido = pasarPunto && consultado;
     pasarPunto = false;
-    if (elegido) formulario.then(f => f.usar(elegido));
-    formulario.catch(() => { $('gps').textContent = 'No se pudo abrir el formulario. Recargá la página.'; });
+    try {
+      const reporte = await formulario;
+      if (elegido) reporte.usar(elegido);
+    } catch {
+      $('privacidad').textContent = 'No se pudo abrir el formulario. Recargá la página.';
+    }
   }
 }
 // Mapas base: OpenStreetMap (por defecto) o satelital de Esri World Imagery (gratis, sin clave; requiere el crédito)
