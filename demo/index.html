@@ -2,7 +2,7 @@
 <html lang="es-PY">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://nominatim.openstreetmap.org https://api.open-meteo.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://nominatim.openstreetmap.org https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="../teselas/indice.json" as="fetch" crossorigin>
 <link rel="preload" href="../vendor/leaflet-1.9.4/leaflet.min.js" as="script">
@@ -11,8 +11,7 @@
 // En paralelo con Leaflet. Si la vista real difiere, se usan los PNG normales.
 const red = navigator.connection;
 const ahorrarDatos = red?.saveData || ['slow-2g','2g','3g'].includes(red?.effectiveType);
-const zoomInicial = innerWidth >= 837 && innerHeight >= 1000 ? 12
-  : innerWidth < 419 || innerHeight < 600 ? 10 : 11;
+const zoomInicial = 13; // La demo abre a nivel de calles y reutiliza este mosaico en las consultas.
 async function pedirMosaico(z, prioridad){
   if (!crypto.subtle || !window.createImageBitmap) return null;
   try {
@@ -26,158 +25,100 @@ async function pedirMosaico(z, prioridad){
     return {imagen, sha256};
   } catch { return null; } // Sin WebP, se conservan las teselas individuales.
 }
-const inicio = window.INDICE ? null : pedirMosaico(zoomInicial, 'high');
+const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 'high');
 </script>
 <link rel="stylesheet" href="../vendor/leaflet-1.9.4/leaflet.min.css">
 <title>Demo | Mapa de inundaciones</title>
+<link rel="preload" href="fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="comunidad/mapa.css">
+<link rel="stylesheet" href="comunidad/formulario.css">
 <link rel="stylesheet" href="publicidad.css">
 <link rel="stylesheet" href="pronostico.css">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta property="og:title" content="Prueba de reportes vecinales">
 <meta property="og:description" content="Los reportes de prueba se guardan solo en esta pestaña.">
-<style>
-:root{--sky:#1f8fd6;--ink:#10223a;--bg:#fff;--line:#d8e2ec;--orange:#ff7a1a}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%;margin:0}
-body{font:16px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);display:flex;flex-direction:column}
-header{background:var(--ink);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-h1{font:700 22px/1.1 Outfit,sans-serif;margin:0;flex:1 1 220px}
-#visitas{font-size:14px;opacity:.85;white-space:nowrap}
-#sub{font-size:14px;opacity:.85;margin:4px 0 0}
-#ciudades[hidden]{display:none}
-#ciudades{display:flex;gap:6px;flex-wrap:wrap;width:100%}
-#ciudades button{background:#ffffff22;color:#fff;font-size:14px;padding:6px 12px;min-height:36px;border-radius:99px}
-#ciudades button:hover{background:#ffffff44}
-#barra{position:relative;z-index:1100;display:flex;gap:8px;padding:10px 16px;background:var(--sky);flex-wrap:wrap}
-#busca{flex:1 1 220px;display:flex;gap:8px;position:relative}
-input{flex:1;font:16px Inter,sans-serif;padding:10px 12px;border:0;border-radius:8px;min-height:44px}
-button{font:600 15px Inter,sans-serif;border:0;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer;background:#fff;color:var(--ink)}
-button.prim{background:var(--orange);color:#fff}
-button:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
-#res{position:absolute;top:50px;left:0;right:0;background:#fff;border-radius:8px;box-shadow:0 6px 20px #0003;z-index:1000;list-style:none;margin:0;padding:4px 0;display:none}
-#res li{padding:10px 12px;cursor:pointer;font-size:14px}
-#res li:hover,#res li:focus{background:#eef5fb}
-main{flex:1;position:relative;z-index:0;isolation:isolate}
-#map{position:absolute;inset:0;isolation:isolate}
-#estado{position:absolute;left:12px;right:12px;bottom:28px;z-index:1050;background:#fff;border-radius:10px;padding:12px 14px;box-shadow:0 6px 20px #0003;display:none;max-width:460px;max-height:calc(100% - 40px);overflow:auto;overflow-wrap:anywhere}
-#estado b{font-family:Outfit,sans-serif;font-size:18px}
-#estado button{float:right;background:none;padding:0;min-height:40px;width:40px;margin:-6px -8px 0 4px;font-size:22px;line-height:1}
-main.con-estado #estado{display:block}
-@media(max-width:720px){
-  main.con-estado .leyenda{display:none}
-  #estado{bottom:max(24px,env(safe-area-inset-bottom));left:8px;right:8px}
-}
-.leyenda{background:#fff;padding:8px 10px;border-radius:8px;box-shadow:0 2px 8px #0002;font-size:13px;line-height:1.7}
-.leyenda i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
-footer{font-size:13px;padding:8px 16px;background:#f3f6f9;color:#445}
-footer a{color:inherit}
-#abrir{display:none;position:absolute;top:10px;right:10px;z-index:950;background:var(--ink);color:#fff;box-shadow:0 2px 8px #0004;font-size:14px;min-height:40px;padding:8px 12px}
-#plegar{display:none}
-@media(max-width:600px),(max-height:520px){
-  h1{font-size:16px;flex:1 1 auto}
-  header{padding:8px 10px;gap:6px;flex-wrap:nowrap;flex-direction:column;align-items:stretch}
-  header>div{display:flex;align-items:center;gap:8px;flex:0 0 auto!important}
-  h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #visitas:empty{display:none}
-  #plegar{display:block;flex:none;white-space:nowrap;background:#ffffff22;color:#fff;min-height:32px;padding:4px 10px;font-size:13px}
-  .leyenda{font-size:12px;line-height:1.5;padding:6px 8px}
-  #ciudades{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-  #ciudades::-webkit-scrollbar{display:none}
-  #ciudades button{flex:0 0 auto;white-space:nowrap;font-size:13px;min-height:32px;padding:4px 10px}
-  #barra{padding:6px 10px;flex-wrap:nowrap;gap:6px}
-  #busca{flex:1 1 auto;gap:6px}
-  input{min-height:40px;padding:8px 10px;font-size:16px}
-  #barra button{min-height:40px;padding:8px 10px}
-  #yo{flex:0 0 auto}
-  #yo .txt,#busca .prim .txt{display:none}
-  footer{font-size:11px;line-height:1.35;padding:4px 10px}
-  body.compacto header,body.compacto #barra,body.compacto footer{display:none}
-  body.compacto #abrir{display:block}
-}
-@media(min-width:601px) and (min-height:521px){#busca .prim .ico{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.leaflet-control-layers-expanded{padding:4px 8px;font-size:14px}.leaflet-control-layers input{flex:none;min-height:0;padding:0;margin:0 4px 0 0}.leaflet-control-layers-base label{margin:2px 0;cursor:pointer}
-.riesgo .leaflet-tile{image-rendering:pixelated;image-rendering:crisp-edges}
-.aviso{position:relative;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;border:2px solid #fff;box-shadow:0 1px 5px #0007}
-.aviso.vigente{background:#e03131}.aviso.previo{background:#ffd43b}
-.aviso.vigente::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid #e03131;animation:latido 1.6s ease-out infinite}
-@keyframes latido{from{opacity:.9;transform:scale(.7)}to{opacity:0;transform:scale(1.4)}}
-.pop h3{font:700 15px/1.25 Outfit,sans-serif;margin:0 0 4px}.pop .et{display:inline-block;font-size:12px;font-weight:600;border-radius:99px;padding:1px 8px;margin-bottom:4px}
-.pop .vigente{background:#e03131;color:#fff}.pop .previo{background:#ffd43b;color:#10223a}.pop p{margin:4px 0;font-size:13px}.pop small{color:#667}
-.leyenda .av{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:6px;font-size:10px;text-align:center;line-height:16px;vertical-align:-3px}
-#avisoDemo{display:flex;flex:none;align-items:center;gap:8px;padding:5px 12px;background:#fff0ca;color:#573413;font-size:13px;line-height:1.3}
-#avisoDemo b{letter-spacing:.5px}
-#reiniciar{font-size:12px;font-weight:600;min-height:32px;color:inherit;flex:none;padding:4px 8px;background:transparent;border:1px solid #a88a57;margin-left:auto}
-@media(max-width:450px){#avisoDemo{font-size:12px;padding:3px 8px;gap:6px}#reiniciar{font-size:11px;padding:4px}}
-@media(max-height:520px){
-  body:not(.compacto) .leyenda{display:none}
-  .compacto .leyenda{max-height:calc(100dvh - 180px);overflow:auto}
-}
-</style>
 </head>
-<body>
+<body data-vista="mapa">
 <div id="avisoDemo"><b>DEMO</b><span>Los reportes de prueba no se publican</span><button id="reiniciar" type="button">Borrar pruebas</button></div>
-<header>
-  <div style="flex:1 1 220px"><h1 style="margin:0">Mapa de inundaciones</h1><button id="plegar" type="button" aria-label="Ocultar barra">▲ Ocultar</button></div>
-  <span id="visitas"></span>
-  <nav id="ciudades" aria-label="Ir a ciudad"></nav>
-</header>
-<div id="barra">
-  <form id="busca" autocomplete="off">
-    <input id="q" type="search" placeholder="Buscá tu dirección o barrio" aria-label="Buscar dirección">
-    <button class="prim" type="submit" aria-label="Buscar"><span class="ico">🔍</span><span class="txt">Buscar</span></button>
-    <ul id="res" role="listbox"></ul>
-  </form>
-  <button id="yo" type="button" aria-label="Mi ubicación">📍<span class="txt"> Mi ubicación</span></button>
-</div>
-<main>
+<header class="marca"><h1>Mapa de inundaciones</h1></header>
+<nav class="pestanas" aria-label="Secciones">
+  <a href="#mapa" aria-current="page"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg></span>Mapa</a>
+  <a href="#pronostico"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg></span>Pronóstico</a>
+  <a href="#avisos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><b id="numAvisos" hidden></b></span>Avisos</a>
+  <a href="#reportar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Reportar</a>
+</nav>
+<main aria-label="Mapa de zonas inundables">
   <div id="map"></div>
-  <button id="abrir" type="button">🔍 Buscar / zonas</button>
-  <button id="lluvia" type="button" aria-haspopup="dialog" aria-controls="pronostico" aria-label="Lluvia y pronóstico por hora" disabled>
-    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-      <path d="M6 15a5 5 0 0 1 0-10 6.5 6.5 0 0 1 12 2 4 4 0 1 1 0 8M9 13l-2 5m7-5-3 8m6-4-1 3"/>
-    </svg>Lluvia
-  </button>
-  <div id="estado" role="status"><button type="button" aria-label="Cerrar" id="cerrar">×</button><div id="estadoTxt"></div></div>
+  <div class="leyenda">
+    <div id="niveles-mapa"><b>Riesgo</b></div>
+    <p>Información orientativa. Emergencias: <b>911</b></p>
+  </div>
 </main>
-<footer>
-  Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.
-  Autor: <span id="autor"></span> · Mapa base © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>
-</footer>
-<!-- Muestra local, sin solicitudes a redes publicitarias. -->
-<aside class="publicidad" aria-label="Vista previa de Google AdSense">
-  <small>Publicidad de ejemplo</small>
-  <div class="anuncio">
-    <strong>Patio Sur</strong>
-    <span>Tu jardín empieza acá</span>
-  </div>
-</aside>
-<dialog id="pronostico" aria-labelledby="tituloTiempo">
-  <div class="tiempo-cabecera">
-    <button id="volverMapa" type="button" autofocus>‹ Volver al mapa</button>
-    <h2 id="tituloTiempo">Pronóstico · 24 h</h2>
-  </div>
-  <div id="mapaTiempo" aria-label="Pronóstico por zona. Tocá el mapa o arrastralo para consultar otro punto."></div>
-  <section class="tiempo-panel" aria-label="Pronóstico del centro del mapa">
-    <div class="tiempo-ancho">
-      <div class="tiempo-capas" role="group" aria-label="Variable del mapa y del gráfico">
-        <button type="button" data-capa="precipitation" aria-pressed="true">Lluvia</button>
-        <button type="button" data-capa="temperature_2m" aria-pressed="false">Temperatura</button>
-        <button type="button" data-capa="wind_speed_10m" aria-pressed="false">Viento</button>
+
+<section id="inundaciones" aria-label="Buscar y consultar">
+  <form id="busca" autocomplete="off">
+    <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+    <input id="q" type="search" placeholder="Buscá tu dirección o barrio" aria-label="Buscar dirección o barrio">
+    <ul id="res" aria-label="Resultados" hidden></ul>
+  </form>
+  <select id="zona" aria-label="Ir a una zona" disabled><option value="" hidden>Elegir zona</option></select>
+  <button id="yo" class="boton prim" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg>Mi ubicación</button>
+  <p id="ayuda">Buscá una dirección, usá tu ubicación o tocá un punto del mapa para ver su riesgo.</p>
+  <div id="estado" hidden>
+    <button type="button" aria-label="Cerrar" id="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <div id="estadoTxt" role="status"></div>
+    <div id="estadoMas" hidden>
+      <button type="button" class="fila" id="avisoCerca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+      <a class="fila" id="tiempoCerca" href="#pronostico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg><span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <div class="acciones">
+        <a class="boton prim" href="#reportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Reportar</a>
+        <button class="boton" type="button" id="compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 6.9 7.4 4.5"/></svg><span>Compartir</span></button>
       </div>
+      <small>Información orientativa. No reemplaza los avisos oficiales. Emergencias: <b>911</b></small>
+    </div>
+  </div>
+</section>
+
+<section id="pronostico" aria-label="Pronóstico" hidden>
+  <div class="tiempo-vista">
+    <div id="mapaTiempo" aria-label="Tocá o arrastrá el mapa para consultar otra zona"></div>
+    <button type="button" id="flujo" aria-pressed="true" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3"/></svg>
+      Flujo de viento
+    </button>
+    <div id="lectura" aria-hidden="true" hidden></div>
+    <div id="escala" hidden>
+      <div><b id="unidad"></b><span id="niveles"></span></div>
+      <div id="gradiente"></div>
+    </div>
+  </div>
+  <div class="tiempo-panel">
+    <div class="tiempo-ancho">
       <div id="cargaTiempo" role="status">
         <span id="mensajeTiempo">Consultando el pronóstico…</span>
         <button type="button" id="reintentarTiempo" hidden>Reintentar</button>
       </div>
       <div id="datosTiempo" hidden>
         <div class="tiempo-hora"><strong id="franja"></strong><span id="acumulado"></span></div>
-        <dl class="tiempo-datos">
-          <div><dt>Lluvia</dt><dd id="cantidad"></dd></div>
-          <div><dt>Probabilidad</dt><dd id="probabilidad"></dd></div>
-          <div><dt>Temp.</dt><dd id="temperatura"></dd></div>
-          <div><dt>Viento</dt><dd id="viento"></dd></div>
-        </dl>
+        <div class="tiempo-capas" role="group" aria-label="Capa del mapa y del gráfico en el punto central">
+          <button type="button" data-capa="viento" aria-pressed="true">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M4 16h10a3 3 0 1 1-3 3"/></svg>Viento</span>
+            <strong id="viento"></strong>
+          </button>
+          <button type="button" data-capa="mm" aria-pressed="false">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 14a4 4 0 0 1 0-8 6 6 0 0 1 12 1 4 4 0 1 1 1 8M10 13l-2 5m7-5-3 8m6-4-1 3"/></svg>Lluvia</span>
+            <strong id="mm"></strong>
+          </button>
+          <button type="button" data-capa="sol" aria-pressed="false">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>Sol</span>
+            <strong id="sol"></strong>
+          </button>
+          <button type="button" data-capa="t" aria-pressed="false">
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 12V5a3 3 0 0 1 6 0v7a5.5 5.5 0 1 1-6 0M12 9v8"/><circle cx="12" cy="17" r="1.5"/></svg>Temp.</span>
+            <strong id="t"></strong>
+          </button>
+        </div>
         <div class="tiempo-reproductor">
           <button type="button" id="reproducir" aria-label="Reproducir pronóstico">▶</button>
           <div class="tiempo-eje">
@@ -188,13 +129,74 @@ footer a{color:inherit}
         </div>
       </div>
       <div class="tiempo-nota">
-        <span>Tocá el mapa para cambiar de zona · Hora de Paraguay</span>
-        <span><a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
-        (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>) · Sin predicción de inundaciones</span>
+        <span><a href="https://www.ncei.noaa.gov/products/weather-climate-models/global-forecast" target="_blank" rel="noopener noreferrer">NOAA GFS</a><span id="ciclo"></span> · Interpolación de ~25 km</span>
+        <span>Hora de Paraguay · No predice inundaciones</span>
       </div>
     </div>
-  </section>
-</dialog>
+  </div>
+</section>
+
+<section id="avisos" aria-labelledby="tituloAvisos" hidden>
+  <div class="vista-cabecera">
+    <h2 id="tituloAvisos">Rutas y barrios afectados</h2>
+    <small id="actRep">Cargando los avisos…</small>
+    <div class="segmentos" role="group" aria-label="Estado del aviso">
+      <button type="button" data-estado="vigente" aria-pressed="true">Vigentes</button>
+      <button type="button" data-estado="previo" aria-pressed="false">Previos</button>
+    </div>
+  </div>
+  <ul id="listaAvisos"></ul>
+  <!-- Muestra local, sin solicitudes a redes publicitarias. -->
+  <aside class="publicidad" aria-label="Vista previa de Google AdSense">
+    <small>Publicidad de ejemplo</small>
+    <div class="anuncio">
+      <strong>Patio Sur</strong>
+      <span>Tu jardín empieza acá</span>
+    </div>
+  </aside>
+  <p class="nota">Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>. Autor: <span class="autor"></span></p>
+</section>
+
+<section id="reportar" aria-labelledby="tituloReportar" hidden>
+  <h2 id="tituloReportar">Reportar inundación</h2>
+  <p class="aviso-prueba">Prueba: el reporte queda en esta pestaña. La foto y el texto no se suben.</p>
+  <form id="reporte">
+    <div class="ubicacion">
+      <div id="mapaReporte" aria-hidden="true" hidden></div>
+      <p><b id="gps" role="status">Ubicación del dispositivo</b>
+      <small id="gpsDetalle">Solo se muestra una zona de unos 100 m de radio.</small></p>
+      <div id="ubicar">
+        <button class="boton" id="localizar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg><span>Usar mi ubicación</span></button>
+        <button id="simular" type="button">Simular en Encarnación</button>
+      </div>
+    </div>
+    <fieldset><legend>¿Qué se inundó?</legend><div id="incidentes" class="opciones"></div></fieldset>
+    <fieldset><legend>¿Se puede pasar?</legend><div id="vias" class="opciones"></div></fieldset>
+    <label for="descripcion">Detalle <small>Opcional</small></label>
+    <textarea rows="2" maxlength="400" id="descripcion" placeholder="El agua cubre un carril cerca del puente."></textarea>
+    <div class="etiqueta">Foto <small>Opcional</small></div>
+    <div id="adjuntar">
+      <button class="boton" type="button" id="camara"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg>Cámara</button>
+      <input type="file" hidden accept="image/*" capture="environment" id="tomar">
+      <button class="boton" type="button" id="galeria"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m4 17 5-5 4 4 3-3 5 5"/><circle cx="15" cy="8" r="1"/></svg>Galería</button>
+      <input type="file" hidden accept="image/*" id="elegir">
+    </div>
+    <div id="vista" hidden><img alt="Foto adjunta"><button class="boton" type="button" id="quitar">Quitar foto</button></div>
+    <p id="error" role="alert"></p>
+    <button class="boton prim" type="submit" id="enviar" disabled>Probar reporte</button>
+    <small>La hora se registra al enviar. Evitá caras, chapas y datos personales.</small>
+  </form>
+  <div id="resultado" hidden>
+    <p role="status"></p>
+    <button class="boton prim" type="button" id="ver">Ver en el mapa</button>
+    <button class="boton" type="button" id="otro">Hacer otro reporte</button>
+  </div>
+</section>
+
+<footer>
+  Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.
+  Autor: <span class="autor"></span>
+</footer>
 
 <script src="../vendor/leaflet-1.9.4/leaflet.min.js"></script>
 <script>
@@ -213,33 +215,75 @@ const CFG = {
     "agua":  {color:"#2b83ba", op:.6, txt:"Ríos y espejos de agua"}
   },
   colorDefecto: "#2b83ba",
-  centro: [-27.33, -55.83], zoom: 13,   // Encarnación; se ajusta a la capa
+  centro: [-27.333, -55.862], zoom: zoomInicial,   // Encarnación, donde abre el mapa
   pais: "py",                     // limita el buscador a Paraguay
   reportes: "../reportes.json"       // rutas, puentes y barrios afectados según medios (lo actualiza el agente)
 };
 // ========================================
 
-document.getElementById('autor').textContent = CFG.autor;
-document.getElementById('reiniciar').onclick = () => {
+const $ = id => document.getElementById(id);
+const principal = document.querySelector('main');
+// Panel lateral en pantallas anchas o apaisadas. La misma condición está en app.css.
+const dosColumnas = matchMedia('(min-width:900px),(min-width:600px) and (max-height:520px)');
+for (const a of document.querySelectorAll('.autor')) a.textContent = CFG.autor;
+$('reiniciar').onclick = () => {
   sessionStorage.removeItem('mapa-inuncaciones-py/demo/v1');
   location.replace('./');
 };
-const map = L.map('map',{zoomControl:true,fadeAnimation:false});
-const botonLluvia = document.getElementById('lluvia');
-const pronostico = document.getElementById('pronostico');
-map.whenReady(() => { botonLluvia.disabled = false; });
-document.getElementById('volverMapa').onclick = () => pronostico.close();
-botonLluvia.onclick = async () => {
-  pronostico.showModal();
-  try {
-    const tiempo = await import('./pronostico.js');
-    if (pronostico.open) tiempo.abrir(map.getCenter(), map.getZoom());
-  } catch {
-    document.getElementById('mensajeTiempo').textContent = 'No se pudo abrir el pronóstico. Recargá la página.';
+const map = L.map('map',{zoomControl:false,attributionControl:false,fadeAnimation:false}).setView(CFG.centro, CFG.zoom);
+L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autor).addTo(map);
+
+// Cada vista tiene su enlace (#avisos), así el botón Atrás del celular vuelve al mapa.
+const VISTAS = {mapa:'inundaciones', pronostico:'pronostico', avisos:'avisos', reportar:'reportar'};
+let vista = 'mapa', tiempo, formulario;
+// Lugar que ocupan los controles. Los globos leen estos márgenes cada vez que se abren.
+const margenArriba = [12, 130], margenAbajo = [12, 90];
+function acomodar() {
+  principal.inert = vista === 'pronostico' || (vista !== 'mapa' && !dosColumnas.matches);
+  // Alto tapado por la ficha o la leyenda. Ubica el crédito y el botón de ubicación.
+  const tapado = dosColumnas.matches ? 0
+    : $('estado').offsetHeight || document.querySelector('.leyenda').offsetHeight + 12;
+  document.body.style.setProperty('--tapado', tapado + 'px');
+  const baja = innerHeight <= 620;  // pantalla chica: el globo reemplaza a la leyenda y los botones
+  margenArriba[1] = dosColumnas.matches ? 12 : baja ? 76 : 130;
+  margenAbajo[1] = baja ? 12 : 90;
+  map.invalidateSize();
+}
+async function cambiarVista() {
+  const punto = location.hash.match(/^#punto=(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
+  const clave = location.hash.slice(1);
+  const anterior = vista;
+  vista = Object.hasOwn(VISTAS, clave) ? clave : 'mapa';
+  for (const [v, id] of Object.entries(VISTAS)) $(id).hidden = v !== vista;
+  for (const a of document.querySelectorAll('.pestanas a')) {
+    if (a.hash === '#' + vista) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
   }
-};
+  document.body.dataset.vista = vista;
+  acomodar();
+  if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
+  if (punto) ubicar(+punto[1], +punto[2], 'Punto compartido');
+  if (vista === 'pronostico') {
+    try {
+      const modulo = await import('./pronostico.js');
+      if (vista !== 'pronostico') return;
+      tiempo = modulo;
+      tiempo.abrir($('estado').classList.contains('con-punto') ? marca.getLatLng() : map.getCenter());
+    } catch {
+      $('mensajeTiempo').textContent = 'No se pudo abrir el pronóstico. Recargá la página.';
+    }
+  }
+  if (vista === 'reportar') {
+    formulario ??= import('./comunidad/formulario.js').then(m => m.iniciar(async zona => {
+      cerrarEstado();
+      if (!dosColumnas.matches) location.hash = 'mapa';
+      (await comunidad)?.ver(zona);
+    }));
+    formulario.catch(() => { $('gps').textContent = 'No se pudo abrir el formulario. Recargá la página.'; });
+  }
+}
 // Mapas base: OpenStreetMap (por defecto) o satelital de Esri World Imagery (gratis, sin clave; requiere el crédito)
-const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
+const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, className:'base', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 const satelite = L.layerGroup([
   L.tileLayer(esri+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19, maxNativeZoom:18,
@@ -248,9 +292,11 @@ const satelite = L.layerGroup([
 ]);
 const capaVig = L.layerGroup().addTo(map), capaPrev = L.layerGroup().addTo(map);
 const controlCapas = L.control.layers({'Mapa': osm, 'Satélite': satelite},
-  {'<span style="color:#e03131">⚠️ Avisos de muestra</span>': capaVig, '<span style="color:#b08900">⚠️ Reportes previos</span>': capaPrev},
-  {position:'topleft', collapsed:movilIni()}).addTo(map);
-function movilIni(){ return matchMedia('(max-width:600px),(max-height:520px)').matches; }
+  {'Avisos vigentes': capaVig, 'Avisos previos': capaPrev}, {position:'topright', collapsed:true}).addTo(map);
+const botonCapas = controlCapas.getContainer().querySelector('.leaflet-control-layers-toggle');
+botonCapas.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg>Capas';
+botonCapas.removeAttribute('title');
+L.control.zoom({position:'topright', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(map);
 
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
@@ -290,32 +336,27 @@ const Riesgo = L.TileLayer.extend({
   }
 });
 const riesgo = new Riesgo('', {minZoom:3, maxZoom:19, minNativeZoom:6, maxNativeZoom:13, className:'riesgo', zIndex:5});
-const nav = document.getElementById('ciudades');
+const zona = $('zona');
+zona.onchange = () => { cerrarEstado(); map.closePopup(); map.fitBounds(zonasCiudad[zona.value]); };
+map.on('moveend', () => {
+  if (zona.value !== '' && !zonasCiudad[zona.value].contains(map.getCenter())) zona.value = '';
+});
 const indice = window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselas + 'indice.json').then(r => r.json());
 indice.then(async idx => {
   IDX = idx; riesgo.options.minNativeZoom = idx.zmin; riesgo.options.maxNativeZoom = idx.zmax;
-  idx.zonas.forEach(z => {
+  idx.zonas.forEach((z, i) => {
     const b = L.latLngBounds([z.b[0], z.b[1]], [z.b[2], z.b[3]]);
     zonasCiudad.push(b); todo.extend(b);
-    const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = z.nombre; nav.appendChild(bt);
-    bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize(); map.fitBounds(b); };
+    zona.add(new Option(z.nombre, i));
   });
-  if (idx.zonas.length < 2) nav.hidden = true;
-  if (location.hash === '#prueba' && movil()) plegar(true);
-  map.invalidateSize(); if (zonasCiudad[0]) map.fitBounds(zonasCiudad[0], {animate:false});   // abre en la primera zona (Encarnación)
-  else map.setView(CFG.centro, CFG.zoom);
-  if (inicio && map.getZoom() === zoomInicial && idx.mosaicos?.[zoomInicial]) {
-    guardarMosaico(zoomInicial, await Promise.race([inicio, new Promise(ok => setTimeout(ok, 250))]));
-  }
-  if (!ahorrarDatos && idx.mosaicos?.[idx.zmax] && zonasCiudad[0]) {
-    riesgo.once('load', () => {
-      if (document.hidden || !map.getBounds().intersects(zonasCiudad[0])) return;
-      pedirMosaico(idx.zmax, 'low').then(m => guardarMosaico(idx.zmax, m));
-    });
+  if (zonasCiudad[0]?.contains(map.getCenter())) zona.value = '0';
+  zona.disabled = false;
+  if (inicio && idx.mosaicos?.[zoomInicial]) {
+    const guardado = inicio.then(m => guardarMosaico(zoomInicial, m));
+    await Promise.race([guardado, new Promise(ok => setTimeout(ok, 250))]);
   }
   riesgo.addTo(map);
 }).catch(() => {
-  map.setView(CFG.centro, CFG.zoom);
   mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.');
 });
 
@@ -362,43 +403,80 @@ async function consultar(lat, lng){
   return mejor;
 }
 
-// Móvil: barra superior compacta que se oculta al mover el mapa
-const movil = movilIni;
-function plegar(si){ document.body.classList.toggle('compacto', si); }
-map.on('dragstart', () => { if (movil()) plegar(true); });
-document.getElementById('plegar').onclick = () => plegar(true);
-document.getElementById('abrir').onclick = () => plegar(false);
-new ResizeObserver(() => map.invalidateSize()).observe(document.querySelector('main'));
+// Leyenda, con cada color mezclado sobre blanco como se ve en el mapa
+const mezcla = c => 'rgb(' + [1,3,5].map(i => Math.round(255 + (parseInt(c.color.slice(i,i+2),16) - 255) * Math.min(1, c.op + .2))).join(',') + ')';
+for (const [k, nombre] of [['bajo','Bajo'],['medio','Medio'],['alto','Alto'],['agua','Agua']]) {
+  const item = document.createElement('span'), color = document.createElement('i');
+  color.style.background = mezcla(CFG.clases[k]);
+  color.style.borderColor = '#14282b80';
+  item.append(color, nombre);
+  $('niveles-mapa').append(item);
+}
+const medidas = new ResizeObserver(acomodar);
+for (const e of [principal, $('estado'), document.querySelector('.leyenda')]) medidas.observe(e);
+dosColumnas.addEventListener('change', acomodar);
 
-// Leyenda
-const ley = L.control({position:'bottomright'});
-ley.onAdd = () => { const d = L.DomUtil.create('div','leyenda');
-  d.innerHTML = Object.values(CFG.clases).map(c=>`<div><i style="background:${c.color};opacity:${Math.max(c.op,.25)}"></i>${esc(c.txt)}</div>`).join('')
-    + '<div><span class="av" style="background:#e03131">⚠️</span>Aviso de muestra</div><div><span class="av" style="background:#ffd43b">⚠️</span>Reporte previo</div>'
-    + '<div id="actRep" style="font-size:11px;color:#667"></div>';
-  return d; };
-ley.addTo(map);
-
-// Reportes de medios: rutas/puentes cortados y barrios inundados. Rojo = vigente, amarillo = previo (con fecha).
+// Avisos de medios: rutas o puentes cortados y barrios inundados. Rojo = vigente, amarillo = previo.
+const dibujo = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
+const ICONOS = {
+  ruta: dibujo('M7 3 4 21M17 3l3 18M12 4v3m0 4v3m0 4v3'),
+  puente: dibujo('M2 9h20M2 15c4 0 4-6 10-6s6 6 10 6M6 9v9m12-9v9'),
+  barrio: dibujo('m4 11 8-7 8 7v9H4zM10 20v-6h4v6'),
+  aviso: dibujo('M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1')
+};
 const fFecha = f => { const [a,m,d] = f.split('-'); return `${+d}/${+m}/${a}`; };
-(window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.reportes, {cache:'no-cache'}).then(r => r.json())).then(R => {
-  R.reportes.forEach(x => {
-    const ic = L.divIcon({className:'', html:`<div class="aviso ${x.estado}">⚠️</div>`, iconSize:[30,30], iconAnchor:[15,15], popupAnchor:[0,-14]});
-    const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio / zona inundada'}[x.tipo] || '';
-    const html = `<div class="pop"><span class="et ${x.estado}">${x.estado === 'vigente' ? 'MUESTRA' : 'Reporte previo'} · ${fFecha(x.fecha)}</span>
-      <h3>${esc(x.titulo)}</h3><p><b>${esc(x.lugar)}</b><br><small>${esc(tipo)}${x.aprox ? ' · ubicación aproximada' : ''}${x.ubicacion ? '<br>📍 ' + esc(x.ubicacion) : ''}</small></p>
+const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
+let reportes = [];
+const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.reportes, {cache:'no-cache'}).then(r => r.json())).then(R => {
+  reportes = R.reportes;
+  reportes.forEach(x => {
+    const ic = L.divIcon({className:'', html:`<div class="aviso ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
+    const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio o zona inundada'}[x.tipo] || '';
+    const html = `<div class="pop"><span class="et ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${x.estado === 'vigente' ? 'Vigente' : 'Previo'} · ${fFecha(x.fecha)}</span>
+      <h3>${esc(x.titulo)}</h3><p><b>${esc(x.lugar)}</b><br><small>${esc(tipo)}${x.aprox ? ' · ubicación aproximada' : ''}${x.ubicacion ? '<br>' + esc(x.ubicacion) : ''}</small></p>
       ${x.detalle ? `<p>${esc(x.detalle)}</p>` : ''}
       <p><small>Fuentes: ${x.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.medio)}${f.fecha ? ' (' + fFecha(f.fecha) + ')' : ''}</a>`).join(' · ')}</small></p></div>`;
-    L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: x.estado === 'vigente' ? 1000 : 0, title: x.titulo})
-      .bindPopup(html, {maxWidth: 300}).addTo(x.estado === 'vigente' ? capaVig : capaPrev);
+    x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: x.estado === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
+      .bindPopup(html, {maxWidth: 300, maxHeight: 260, autoPanPaddingTopLeft: margenArriba, autoPanPaddingBottomRight: margenAbajo})
+      .addTo(x.estado === 'vigente' ? capaVig : capaPrev);
   });
-  const nv = R.reportes.filter(x => x.estado === 'vigente').length, bt = document.createElement('button');
-  bt.type = 'button'; bt.textContent = `⚠️ Reportes (${nv} de muestra)`; nav.prepend(bt); nav.hidden = false;
-  bt.onclick = () => { if (movil()) plegar(true); map.invalidateSize();
-    map.fitBounds(L.latLngBounds(R.reportes.map(x => [x.lat, x.lon])).pad(0.1)); };
-  const a = document.getElementById('actRep');
-  if (a && R.actualizado) a.textContent = 'Reportes al ' + new Date(R.actualizado).toLocaleString('es-PY', {day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit'});
-}).catch(() => {});
+  for (const b of document.querySelectorAll('[data-estado]')) {
+    const n = reportes.filter(x => x.estado === b.dataset.estado).length;
+    b.textContent += ' · ' + n;
+    b.onclick = () => listar(b.dataset.estado);
+    if (b.dataset.estado === 'vigente' && n) {
+      $('numAvisos').textContent = n;
+      $('numAvisos').hidden = false;
+    }
+  }
+  $('actRep').textContent = 'Según medios.' + (R.actualizado ? ' Actualizado el ' + new Date(R.actualizado).toLocaleString('es-PY',
+    {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '');
+  listar('vigente');
+});
+avisos.catch(() => { $('actRep').textContent = 'No se pudieron cargar los avisos. Recargá la página.'; });
+
+function listar(estado) {
+  for (const b of document.querySelectorAll('[data-estado]')) b.setAttribute('aria-pressed', String(b.dataset.estado === estado));
+  $('listaAvisos').replaceChildren(...reportes.filter(x => x.estado === estado).map(x => {
+    const li = document.createElement('li');
+    li.className = estado;
+    li.innerHTML = `<button type="button" class="fila"><i>${ICONOS[x.tipo] || ICONOS.aviso}</i><span><b>${esc(x.titulo)}</b>
+      <small>${esc(x.lugar)}</small><small>${fFecha(x.fecha)}${x.fuentes[0] ? ' · ' + esc(x.fuentes[0].medio) : ''}</small></span></button>`;
+    li.firstChild.onclick = () => verAviso(x);
+    return li;
+  }));
+  $('avisos').scrollTop = 0;
+}
+function verAviso(x) {
+  cerrarEstado();
+  if (!dosColumnas.matches) location.hash = 'mapa';
+  const capa = x.estado === 'vigente' ? capaVig : capaPrev;
+  if (!map.hasLayer(capa)) capa.addTo(map);
+  map.setView([x.lat, x.lon], 13, {animate:false});
+  x.marca.openPopup();
+}
+map.on('popupopen', () => { document.body.classList.add('con-globo'); if (!dosColumnas.matches) cerrarEstado(); });
+map.on('popupclose', () => document.body.classList.remove('con-globo'));
 
 let marca, consultaActual = 0;
 async function ubicar(lat, lng, etiqueta){
@@ -408,65 +486,117 @@ async function ubicar(lat, lng, etiqueta){
     try { await indice; } catch { return mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.'); }
     if (turno !== consultaActual) return;
   }
-  function resultado(html) {
-    mostrar(html);
-    comunidad.then(mostrarConteo => {
-      if (turno === consultaActual) mostrarConteo?.(lat, lng, document.getElementById('estadoTxt'));
-    });
-  }
-  principal.classList.remove('con-estado');
   const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
   const respuesta = fuera ? null : consultar(lat, lng);
   map.setView([lat,lng], 16, {animate:false});
-  if (marca) marca.setLatLng([lat,lng]);
-  else marca = L.circleMarker([lat,lng],{radius:9,color:'#fff',weight:3,fillColor:'#10223a',fillOpacity:1}).addTo(map);
-  if (movil()) plegar(true);   // ResizeObserver conserva el centro tras el cambio.
-  if (fuera)
-    return resultado(`<b>Fuera del área analizada</b><br>${esc(etiqueta)} todavía no está cubierto por el mapa.`);
+  if (marca) marca.setLatLng([lat,lng]).addTo(map);
+  else marca = L.marker([lat,lng], {interactive:false, keyboard:false, zIndexOffset:2000, icon: L.divIcon({className:'punto', iconSize:[40,50], iconAnchor:[20,48],
+    html:'<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48S37 29 37 18A17 17 0 0 0 3 18c0 11 17 30 17 30Z"/><circle cx="20" cy="18" r="6" style="fill:#fff"/></svg>'})}).addTo(map);
+  const ficha = (titulo, texto, nivel) => {
+    mostrar(`<p class="lugar">${esc(etiqueta)}</p><h2>${titulo}</h2>` + (nivel ? '<ul class="escala">' + ['bajo','medio','alto'].map(k =>
+      `<li style="--nivel:${CFG.clases[k].color}"${k === nivel ? ' class="actual" aria-current="true"' : ''}>${k[0].toUpperCase() + k.slice(1)}</li>`).join('') + '</ul>' : '') + `<p>${texto}</p>`);
+    completar(lat, lng, turno);
+  };
+  if (fuera) return ficha('Fuera del área analizada', 'Este punto todavía no está cubierto por el mapa.');
   let k;
   try { k = await respuesta; }
   catch {
-    if (turno === consultaActual) resultado('No se pudo consultar el riesgo. Probá de nuevo.');
+    if (turno === consultaActual) mostrar('No se pudo consultar el riesgo. Probá de nuevo.');
     return;
   }
   if (turno !== consultaActual) return;
-  const c = k && CFG.clases[k];
-  if (k === 'agua') return resultado(`<b style="color:${c.color}">Río o espejo de agua</b><br>${esc(etiqueta)} está sobre un cauce o cuerpo de agua.`);
-  resultado(k
-    ? `<b style="color:${c?c.color:CFG.colorDefecto}">⚠ ${esc(c?c.txt:'Zona inundable')}</b><br>${esc(etiqueta)} está dentro de una zona con potencial de inundación.`
-    : `<b>Fuera de las zonas marcadas</b><br>${esc(etiqueta)} no cae en ninguna zona inundable del análisis. Igual mantenete atento a los avisos oficiales.`);
+  if (k === 'agua') return ficha('Río o espejo de agua', 'Este punto está sobre un cauce o cuerpo de agua.');
+  if (k) return ficha(CFG.clases[k].txt, 'Este punto está en una zona con potencial de inundación ante lluvias extremas.', k);
+  ficha('Fuera de las zonas marcadas', 'Este punto no cae en ninguna zona inundable del análisis. Igual mantenete atento a los avisos oficiales.');
 }
-const principal = document.querySelector('main');
+
+// Segunda parte de la ficha: aviso más cercano, pronóstico y enlace para compartir
+function completar(lat, lng, turno) {
+  const vigente = () => turno === consultaActual;
+  $('estado').classList.add('con-punto');
+  $('estadoMas').hidden = false;
+  const [tituloTiempo, detalleTiempo] = $('tiempoCerca').querySelectorAll('b,small');
+  tituloTiempo.textContent = 'Pronóstico de 24 h';
+  detalleTiempo.textContent = 'Lluvia, viento, sol y temperatura';
+  $('avisoCerca').hidden = true;
+  avisos.then(() => {
+    if (!vigente()) return;
+    const [cerca] = reportes.map(x => ({x, d: map.distance([lat,lng], [x.lat,x.lon])})).filter(c => c.d < 3000)
+      .sort((a, b) => (b.x.estado === 'vigente') - (a.x.estado === 'vigente') || a.d - b.d);
+    if (!cerca) return;
+    const {x, d} = cerca, [titulo, detalle] = $('avisoCerca').querySelectorAll('b,small');
+    titulo.textContent = x.titulo;
+    detalle.textContent = `Aviso ${x.estado} · ${fFecha(x.fecha)} · ` + (d < 500 ? 'a menos de 500 m' : `a unos ${numero.format(d / 1000)} km`) + (x.aprox ? ' (ubicación aproximada)' : '');
+    $('avisoCerca').onclick = () => verAviso(x);
+    $('avisoCerca').hidden = false;
+  }).catch(() => {});
+  // La grilla pesa unos 0,6 MB comprimida y se reutiliza en la pestaña Pronóstico.
+  if (!ahorrarDatos) import('./pronostico.js').then(m => m.resumen(lat, lng)).then(p => {
+    if (!p || !vigente()) return;
+    tituloTiempo.textContent = p.mm < .05 ? 'Sin lluvia prevista en 24 h' : `${numero.format(p.mm)} mm de lluvia en 24 h`;
+    detalleTiempo.textContent = `Entre ${Math.round(p.min)} y ${Math.round(p.max)} °C`;
+  }).catch(() => {});
+  comunidad.then(c => { if (vigente()) c?.contar(lat, lng, $('estadoTxt')); });
+  const textoCompartir = $('compartir').querySelector('span');
+  textoCompartir.textContent = 'Compartir';
+  $('compartir').onclick = async () => {
+    const url = location.href.split('#')[0] + `#punto=${lat.toFixed(5)},${lng.toFixed(5)}`;
+    try {
+      if (navigator.share) await navigator.share({title:'Mapa de inundaciones', url});
+      else { await navigator.clipboard.writeText(url); textoCompartir.textContent = 'Enlace copiado'; }
+    } catch (e) { if (e.name !== 'AbortError') textoCompartir.textContent = 'No se pudo compartir'; }
+  };
+  // Centrar el punto en la parte del mapa que queda visible sobre la ficha.
+  acomodar();
+  if (!dosColumnas.matches) map.panBy([0, Math.max(0, ($('estado').offsetHeight - 70) / 2)], {animate:false});
+}
 function mostrar(html){
-  document.getElementById('estadoTxt').innerHTML = html;
-  principal.classList.add('con-estado');
+  $('estadoTxt').innerHTML = html;
+  $('estadoMas').hidden = true;
+  $('estado').classList.remove('con-punto');
+  $('estado').hidden = false;
+  document.body.classList.add('con-estado');
 }
-document.getElementById('cerrar').onclick = () => {
+function cerrarEstado(){
   ++consultaActual;
-  principal.classList.remove('con-estado');
-};
+  $('estado').hidden = true;
+  $('estado').classList.remove('con-punto');
+  document.body.classList.remove('con-estado');
+  marca?.remove();
+}
+$('cerrar').onclick = cerrarEstado;
 
 // Buscador (Nominatim / OpenStreetMap)
-const res = document.getElementById('res');
-document.getElementById('busca').addEventListener('submit', async e => {
+const res = $('res');
+function mensajeBusqueda(texto) {
+  res.innerHTML = `<li><p role="status">${texto}</p></li>`;
+  res.hidden = false;
+}
+$('busca').addEventListener('submit', async e => {
   e.preventDefault();
-  const q = document.getElementById('q').value.trim(); if(!q) return;
-  res.innerHTML='<li>Buscando…</li>'; res.style.display='block';
+  const q = $('q').value.trim(); if(!q) return;
+  mensajeBusqueda('Buscando…');
   try{
     const b = todo.isValid() ? todo.pad(0.3) : null;
     let url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=${CFG.pais}&accept-language=es&q=${encodeURIComponent(q)}`;
     if (b) url += `&viewbox=${b.getWest()},${b.getNorth()},${b.getEast()},${b.getSouth()}`;
     const r = await (await fetch(url)).json();
-    if(!r.length){ res.innerHTML='<li>Sin resultados. Probá con calle y ciudad, o tocá el mapa.</li>'; return; }
-    res.innerHTML = r.map((x,i)=>`<li tabindex="0" data-i="${i}">${esc(x.display_name)}</li>`).join('');
-    res.querySelectorAll('li').forEach(li => { const go=()=>{ const x=r[li.dataset.i]; res.style.display='none'; ubicar(+x.lat,+x.lon,x.display_name.split(',').slice(0,2).join(',')); };
-      li.onclick=go; li.onkeydown=ev=>{ if(ev.key==='Enter') go(); }; });
-  }catch{ res.innerHTML='<li>El buscador no respondió. Intentá de nuevo o tocá el mapa.</li>'; }
+    if(!r.length) return mensajeBusqueda('Sin resultados. Probá con calle y ciudad, o tocá el mapa.');
+    res.replaceChildren(...r.map(x => {
+      const li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = x.display_name;
+      b.onclick = () => { res.hidden = true; ubicar(+x.lat, +x.lon, x.display_name.split(',').slice(0,2).join(',')); };
+      li.append(b);
+      return li;
+    }));
+  }catch{ mensajeBusqueda('El buscador no respondió. Intentá de nuevo o tocá el mapa.'); }
 });
-document.addEventListener('click', e => { if(!e.target.closest('#busca')) res.style.display='none'; });
+document.addEventListener('click', e => { if(!e.target.closest('#busca')) res.hidden = true; });
+$('busca').addEventListener('keydown', e => { if (e.key === 'Escape') res.hidden = true; });
 
 // Mi ubicación
-document.getElementById('yo').onclick = () => {
+$('yo').onclick = () => {
   if(!navigator.geolocation) return mostrar('Tu navegador no permite obtener la ubicación.');
   const turno = ++consultaActual;
   mostrar('Buscando tu ubicación…');
@@ -481,11 +611,14 @@ document.getElementById('yo').onclick = () => {
     {enableHighAccuracy:true, timeout:15000});
 };
 // Tocar el mapa también consulta
-map.on('click', e => ubicar(e.latlng.lat, e.latlng.lng, 'Ese punto'));
+map.on('click', e => ubicar(e.latlng.lat, e.latlng.lng, 'Punto elegido en el mapa'));
 
 // La demo consulta los reportes de prueba solo en esta pestaña.
 const comunidad = import('./comunidad/mapa.js').then(m => m.iniciar(map, controlCapas))
   .catch(() => console.warn('No se pudo iniciar la capa vecinal.'));
+
+addEventListener('hashchange', cambiarVista);
+cambiarVista();
 }
 </script>
 </body>

@@ -1,0 +1,75 @@
+# Pronóstico de Paraguay
+
+En `/demo/`, la pestaña **Pronóstico** abre un mapa regional centrado en el punto
+que estabas mirando en **Mapa**. Si consultaste una dirección, se centra en ella. Tocá o arrastrá para mover el centro.
+Elegí Viento, Lluvia, Sol o Temp. para cambiar el color del mapa y el gráfico.
+El botón Flujo de viento muestra u oculta las estelas sobre cualquier capa.
+Si el dispositivo pide menos movimiento, aparecen flechas fijas.
+
+Las 24 franjas corresponden a la hora de Paraguay. El gráfico y el valor central
+usan la misma interpolación que el mapa. La fecha junto a NOAA GFS identifica
+el ciclo de origen. La grilla de 0,25° tiene puntos separados por unos 25 km.
+Acercar la vista no agrega detalle meteorológico. No es radar ni predicción de inundaciones.
+
+- **Viento** muestra la rapidez a 10 m sobre el suelo en km/h. Las flechas apuntan
+  hacia donde se mueve el aire. Las estelas indican el flujo en la hora elegida.
+- **Lluvia** muestra los mm de esa hora y el acumulado de las 24 h en el centro.
+  El fondo queda transparente en las zonas secas. El GFS determinista no da
+  una probabilidad de lluvia por hora.
+- **Sol** muestra el promedio horario de radiación solar que llega a la superficie
+  en W/m². Puede valer cero de noche.
+- **Temp.** muestra la temperatura del aire a 2 m en °C.
+
+## Prueba local
+
+Desde la raíz del proyecto, con Python 3.13 en un entorno virtual:
+
+```sh
+python -m pip install -r herramientas/requirements-pronostico.txt
+python herramientas/pronostico.py
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+Abrí <http://127.0.0.1:8000/demo/>. Para renovar el pronóstico, repetí el
+segundo comando en otra terminal. El archivo local `demo/gfs.json` queda
+fuera de Git. El navegador descarga una sola grilla al abrir la pestaña o al
+mostrar el resumen de una dirección. Con ahorro de datos, el resumen no la descarga.
+El movimiento del mapa y la reproducción se calculan localmente.
+
+## Actualización en GitHub Pages
+
+El flujo [pronostico.yml](../.github/workflows/pronostico.yml) se ejecuta al
+publicar el generador en `main`, cada seis horas y a pedido desde Actions.
+Necesita permiso de escritura en la rama de datos. El flujo conserva sólo
+el ciclo más reciente en `datos-gfs`, en un commit sin padres. No guardes
+trabajo manual en esa rama. Si cambia la firma del commit automático, el
+contenido esperado o la referencia durante la actualización, se detiene.
+
+En la URL de proyecto de GitHub Pages se lee `gfs.json` de esa rama por
+`raw.githubusercontent.com`. En otros dominios se usa `./gfs.json`, que
+debe renovarse con el generador en el servidor de publicación. Si faltan
+horas, la interfaz ofrece reintentar y oculta los valores vencidos.
+Si falla la actualización, revisá la última ejecución en Actions antes de
+volver a ejecutar **Pronóstico de Paraguay**.
+
+## Fuente y pruebas
+
+El [programa de datos abiertos de NOAA](https://www.noaa.gov/big-data-project-frequently-asked-questions)
+ofrece los datos sin costo de acceso ni restricciones de uso. El [GFS](https://www.noaa.gov/nodd/datasets)
+se descarga de su réplica pública en AWS sin clave. El procesamiento y el
+alojamiento dependen de las cuotas de la plataforma que los ejecute.
+La publicidad de la demo sigue siendo una muestra local.
+
+El generador descarga por rangos HTTP únicamente los mensajes necesarios del
+[archivo GRIB2](https://www.nco.ncep.noaa.gov/pmb/products/gfs/gfs.t00z.pgrb2.0p25.f003.shtml).
+Resta acumulados de precipitación y convierte promedios de radiación en
+valores por hora, respetando los reinicios cada seis horas. Cada elemento de
+`horas` empieza en `ciclo + (índice + 1) × 3600` segundos Unix. Los arreglos
+van de norte a sur y oeste a este. Las componentes u y v se guardan en
+décimas de m/s, la temperatura en décimas de °C, la lluvia en décimas de mm
+y la radiación en W/m².
+
+```sh
+node --test pruebas/pronostico.test.mjs
+python -m unittest discover -s pruebas -p "test_pronostico.py"
+```

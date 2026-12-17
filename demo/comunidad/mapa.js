@@ -40,13 +40,6 @@ function cantidadVecinal(n) {
 }
 
 export function iniciar(map, control) {
-  const enlace = document.createElement('a');
-  enlace.className = 'reportar';
-  enlace.href = 'comunidad/';
-  enlace.textContent = 'Reportar';
-  enlace.setAttribute('aria-label', 'Reportar inundación');
-  document.querySelector('main').append(enlace);
-
   const capa = L.layerGroup().addTo(map);
   control.addOverlay(capa, 'Reportes vecinales');
   const info = document.createElement('div');
@@ -57,11 +50,6 @@ export function iniciar(map, control) {
   function actualizar() {
     try {
       const zonas = consultarZonas();
-      if (location.hash === '#prueba' && zonas.length) {
-        const ultima = zonas[zonas.length-1];
-        history.replaceState(null, '', location.pathname);
-        map.setView(centro(ultima),16,{animate:false});
-      }
       capa.clearLayers();
       conteos = new Map();
       let total = 0;
@@ -70,11 +58,13 @@ export function iniciar(map, control) {
         dibujar(zona, capa);
         total += Number(zona.cantidad);
       }
-      info.textContent = 'Demo · ' + total + ' en 48 h';
+      info.textContent = 'Reportes de prueba · ' + total + ' en 48 h';
+      info.hidden = !total;
     } catch {
       capa.clearLayers();
       conteos = null;
       info.textContent = 'Pruebas no disponibles';
+      info.hidden = false;
     } finally {
       actualizarConsulta();
     }
@@ -84,7 +74,7 @@ export function iniciar(map, control) {
   window.addEventListener('pageshow', e => { if (e.persisted) actualizar(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) actualizar(); });
   // La consulta lee la misma cuadrícula en memoria sin enviar el punto consultado.
-  return (lat, lng, salida) => {
+  function contar(lat, lng, salida) {
     const { fila, columna } = celda(lat, lng);
     const dato = document.createElement('div');
     dato.className = 'info-vecinal';
@@ -95,5 +85,13 @@ export function iniciar(map, control) {
         : conteos === null ? 'Pruebas no disponibles' : 'Consultando reportes vecinales…';
     };
     actualizarConsulta();
-  };
+  }
+  // Muestra en el mapa la zona de un reporte recién guardado.
+  function ver(zona) {
+    actualizar();
+    map.closePopup();
+    if (!map.hasLayer(capa)) capa.addTo(map);
+    map.setView(centro(zona), 16, {animate:false});
+  }
+  return {contar, ver};
 }
