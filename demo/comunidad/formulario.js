@@ -1,4 +1,5 @@
 import { zonaGPS, celda, centro, enArea, incidentes, vias } from './zonas.js';
+import { enLinea, guardar } from './datos.js';
 
 const $ = id => document.getElementById(id);
 const form = $('reporte');
@@ -29,7 +30,7 @@ function opciones(contenedor, nombre, valores) {
 
 function actualizar() {
   $('enviar').disabled = !zona || preparando || enviando;
-  $('enviar').textContent = enviando ? 'Guardando…' : preparando ? 'Preparando foto…' : 'Probar reporte';
+  $('enviar').textContent = enviando ? 'Enviando…' : preparando ? 'Preparando foto…' : enLinea ? 'Enviar reporte' : 'Probar reporte';
 }
 
 // El mismo mapa muestra la zona del GPS o permite moverlo para marcar un lugar.
@@ -194,14 +195,6 @@ function quitarFoto() {
   $('adjuntar').hidden = false;
 }
 
-function registrar({ fila, columna, origen, incidente, via }) {
-  const ahora = Date.now();
-  const registros = JSON.parse(sessionStorage.getItem('mapa-inuncaciones-py/demo/v1') || '[]')
-    .filter(z => ahora - Date.parse(z.ultimo) < 48 * 3600000);
-  registros.push({ fila, columna, origen, incidente, via, ultimo: new Date(ahora).toISOString() });
-  sessionStorage.setItem('mapa-inuncaciones-py/demo/v1', JSON.stringify(registros));
-}
-
 function reiniciar() {
   form.reset();
   quitarFoto();
@@ -221,17 +214,25 @@ async function enviar(e) {
       $('localizar').focus();
       return;
     }
-    registrar({ ...zona, origen, incidente: form.elements.incidente.value, via: form.elements.via.value });
+    form.inert = true;
+    const conFoto = await guardar({ ...zona, origen, incidente: form.elements.incidente.value, via: form.elements.via.value,
+      descripcion: $('descripcion').value.trim() }, foto);
     alGuardar();
     ultima = zona;
     reiniciar();
     form.hidden = true;
     $('resultado').hidden = false;
-    $('resultado').querySelector('p').textContent = 'Prueba completada. Solo vos ves este reporte, en esta pestaña.';
+    $('resultado').querySelector('p').textContent = !enLinea ? 'Prueba completada. Solo vos ves este reporte, en esta pestaña.'
+      : 'Listo. Tu reporte ya se ve en el mapa como “sin verificar”.' + (conFoto ? '' : ' La foto no se pudo guardar. No hace falta que lo reenvíes.');
     $('ver').focus();
-  } catch {
-    $('error').textContent = 'No pudimos guardar la prueba en esta pestaña. Permití el almacenamiento del sitio y probá de nuevo.';
+  } catch (e) {
+    $('error').textContent = {
+      zona_repetida: 'Ya enviaste un reporte para esta zona en los últimos 10 minutos.',
+      limite_horario: 'Alcanzaste el límite de seis reportes por hora. Probá más tarde.'
+    }[e.message] || (enLinea ? 'No pudimos confirmar el envío. Revisá tu conexión y probá de nuevo.'
+      : 'No pudimos guardar la prueba en esta pestaña. Permití el almacenamiento del sitio y probá de nuevo.');
   } finally {
+    form.inert = false;
     enviando = false;
     actualizar();
   }
@@ -243,6 +244,7 @@ export function iniciar(alVer, desde, mover, guardado) {
   inicioMapa = desde;
   alMover = mover;
   alGuardar = guardado;
+  if (enLinea) document.querySelector('.aviso-prueba').textContent = 'Demo: todos ven tu reporte en el mapa. La foto y el texto quedan privados.';
   opciones('incidentes', 'incidente', incidentes);
   opciones('vias', 'via', vias);
   $('localizar').onclick = () => localizar();

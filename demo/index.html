@@ -2,7 +2,7 @@
 <html lang="es-PY">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://nominatim.openstreetmap.org https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://ednqlbtpltyflissutgn.supabase.co https://nominatim.openstreetmap.org https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="teselas/indice.json" as="fetch" crossorigin>
 <link rel="preload" href="../vendor/leaflet-1.9.4/leaflet.min.js" as="script">
@@ -664,7 +664,12 @@ map.on('click', ({latlng: {lat, lng}}) => {
 });
 $('reportarPunto').onclick = () => { pasarPunto = true; };
 
-// La demo consulta los reportes de prueba solo en esta pestaña.
+// Sin base de datos configurada en comunidad/datos.js, los reportes de prueba quedan solo en esta pestaña.
+import('./comunidad/datos.js').then(({enLinea}) => {
+  if (!enLinea) return;
+  document.querySelector('#avisoDemo span').textContent = 'Los reportes de prueba los ven todos';
+  $('reiniciar').hidden = true;
+});
 const comunidad = import('./comunidad/mapa.js').then(m => m.iniciar(map, controlCapas, margenes))
   .catch(() => console.warn('No se pudo iniciar la capa vecinal.'));
 

@@ -4,6 +4,8 @@
   background:#006864;color:white;font-size:15px;font-weight:700;
   box-shadow:0 1px 4px #0005;border:2px solid white;padding:0 4px;
 }
+.zona-vecinal.sin-verificar span{background:#fff;color:#006864;border:2px dashed #006864}
+.pop .revision{margin:4px 0 0;color:#4b5d60}
 .info-vecinal{color:#006864;font-weight:600}
 #estadoTxt .info-vecinal{margin-bottom:10px;font-size:14px}
 .info-vecinal::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:#006864;margin-right:7px;vertical-align:-1px}

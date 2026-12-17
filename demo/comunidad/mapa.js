@@ -1,17 +1,5 @@
 import { celda, centro, vias, incidentes, horaPY } from './zonas.js';
-
-function consultarZonas() {
-  const grupos = new Map();
-  const registros = JSON.parse(sessionStorage.getItem('mapa-inuncaciones-py/demo/v1') || '[]');
-  for (const z of registros) {
-    if (Date.now() - Date.parse(z.ultimo) >= 48*3600000) continue;
-    const clave = z.fila + '/' + z.columna;
-    const cantidad = (grupos.get(clave)?.cantidad || 0) + 1;
-    grupos.delete(clave);
-    grupos.set(clave, {...z,cantidad});
-  }
-  return [...grupos.values()];
-}
+import { enLinea, leerZonas } from './datos.js';
 
 function dibujar(z, capa, margenes) {
   const punto = centro(z);
@@ -26,12 +14,17 @@ function dibujar(z, capa, margenes) {
   ultimo.textContent = 'Último aviso · ' + horaPY(z.ultimo) + (z.origen === 'manual' ? ' · Lugar marcado en el mapa' : '');
   const detalle = document.createElement('b');
   detalle.textContent = incidentes[z.incidente] + ' · ' + vias[z.via];
-  popup.append(cabecera, tiempo, ultimo, detalle);
-  L.circle(punto, { radius: 100, color: '#006864', weight: 2, fillOpacity: 0.12, interactive: false }).addTo(capa);
+  const revision = document.createElement('p');
+  revision.className = 'revision';
+  revision.textContent = !z.verificados ? 'Sin verificar'
+    : z.verificados === z.cantidad ? 'Verificado' : `${z.verificados} de ${z.cantidad} verificados`;
+  popup.append(cabecera, tiempo, ultimo, detalle, revision);
+  L.circle(punto, { radius: 100, color: '#006864', weight: 2, fillOpacity: 0.12, interactive: false,
+    dashArray: z.verificados ? null : '6 6' }).addTo(capa);
   const etiqueta = document.createElement('span');
   etiqueta.textContent = String(z.cantidad);
   L.marker(punto, { title: titulo, alt: titulo,
-    icon: L.divIcon({ className: 'zona-vecinal', html: etiqueta, iconSize: [34, 34] })
+    icon: L.divIcon({ className: 'zona-vecinal' + (z.verificados ? '' : ' sin-verificar'), html: etiqueta, iconSize: [34, 34] })
   }).bindPopup(popup, { offset: [0, -10], ...margenes }).addTo(capa);
 }
 
@@ -45,29 +38,29 @@ export function iniciar(map, control, margenes) {
   const info = document.createElement('div');
   info.className = 'info-vecinal';
   document.querySelector('.leyenda').append(info);
-  let conteos;
+  let conteos, pedido = 0;
   let actualizarConsulta = () => {};
-  function actualizar() {
-    try {
-      const zonas = consultarZonas();
-      capa.clearLayers();
-      conteos = new Map();
-      let total = 0;
-      for (const zona of zonas) {
-        conteos.set(zona.fila + '/' + zona.columna, Number(zona.cantidad));
-        dibujar(zona, capa, margenes);
-        total += Number(zona.cantidad);
-      }
-      info.textContent = 'Reportes de prueba · ' + total + ' en 48 h';
-      info.hidden = !total;
-    } catch {
-      capa.clearLayers();
-      conteos = null;
-      info.textContent = 'Pruebas no disponibles';
+  async function actualizar() {
+    const turno = ++pedido;
+    const zonas = await leerZonas().catch(() => null);
+    if (turno !== pedido) return; // Ya hay una consulta más nueva en curso.
+    if (!zonas) { // Sin señal se conservan los reportes que ya estaban en el mapa.
+      conteos ??= null;
+      info.textContent = enLinea ? 'Reportes vecinales sin conexión' : 'Pruebas no disponibles';
       info.hidden = false;
-    } finally {
-      actualizarConsulta();
+      return actualizarConsulta();
     }
+    capa.clearLayers();
+    conteos = new Map();
+    let total = 0;
+    for (const zona of zonas) {
+      conteos.set(zona.fila + '/' + zona.columna, zona.cantidad);
+      dibujar(zona, capa, margenes);
+      total += zona.cantidad;
+    }
+    info.textContent = `${enLinea ? 'Reportes vecinales' : 'Reportes de prueba'} · ${total} en 48 h`;
+    info.hidden = !total;
+    actualizarConsulta();
   }
   map.whenReady(actualizar);
   setInterval(() => { if (!document.hidden) actualizar(); }, 300000);
@@ -82,7 +75,7 @@ export function iniciar(map, control, margenes) {
     actualizarConsulta = () => {
       dato.textContent = conteos
         ? cantidadVecinal(conteos.get(fila + '/' + columna) || 0) + ' en esta zona · Últimas 48 h'
-        : conteos === null ? 'Pruebas no disponibles' : 'Consultando reportes vecinales…';
+        : conteos === null ? 'Reportes vecinales no disponibles' : 'Consultando reportes vecinales…';
     };
     actualizarConsulta();
   }
