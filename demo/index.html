@@ -289,8 +289,7 @@ async function cambiarVista() {
       if (!dosColumnas.matches) location.hash = 'mapa';
       (await comunidad)?.ver(zona);
     // Para marcar a mano, empieza en el punto consultado o en lo que se estaba mirando.
-    }, () => $('estado').classList.contains('con-punto') ? {punto: marca.getLatLng(), nivel: 17}
-      : {punto: map.getCenter(), nivel: map.getZoom()}));
+    }, () => ({punto: $('estado').classList.contains('con-punto') ? marca.getLatLng() : map.getCenter(), nivel: map.getZoom()})));
     formulario.catch(() => { $('gps').textContent = 'No se pudo abrir el formulario. Recargá la página.'; });
   }
 }
@@ -497,7 +496,8 @@ map.on('popupopen', () => { document.body.classList.add('con-globo'); if (!dosCo
 map.on('popupclose', () => document.body.classList.remove('con-globo'));
 
 let marca, consultaActual = 0;
-async function ubicar(lat, lng, etiqueta){
+// Al tocar el mapa, la vista queda quieta. Una búsqueda, el GPS o un enlace sí llevan el mapa hasta el punto.
+async function ubicar(lat, lng, etiqueta, quieto = false){
   const turno = ++consultaActual;
   map.closePopup();
   if (!IDX) {
@@ -506,14 +506,14 @@ async function ubicar(lat, lng, etiqueta){
   }
   const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
   const respuesta = fuera ? null : consultar(lat, lng);
-  map.setView([lat,lng], 16, {animate:false});
+  if (!quieto) map.setView([lat,lng], 16, {animate:false});
   if (marca) marca.setLatLng([lat,lng]).addTo(map);
   else marca = L.marker([lat,lng], {interactive:false, keyboard:false, zIndexOffset:2000, icon: L.divIcon({className:'punto', iconSize:[40,50], iconAnchor:[20,48],
     html:'<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48S37 29 37 18A17 17 0 0 0 3 18c0 11 17 30 17 30Z"/><circle cx="20" cy="18" r="6" style="fill:#fff"/></svg>'})}).addTo(map);
   const ficha = (titulo, texto, nivel) => {
     mostrar(`<p class="lugar">${esc(etiqueta)}</p><h2>${titulo}</h2>` + (nivel ? '<ul class="escala">' + ['bajo','medio','alto'].map(k =>
       `<li style="--nivel:${CFG.clases[k].color}"${k === nivel ? ' class="actual" aria-current="true"' : ''}>${k[0].toUpperCase() + k.slice(1)}</li>`).join('') + '</ul>' : '') + `<p>${texto}</p>`);
-    completar(lat, lng, turno);
+    completar(lat, lng, turno, quieto);
   };
   if (fuera) return ficha('Fuera del área analizada', 'Este punto todavía no está cubierto por el mapa.');
   let k;
@@ -529,7 +529,7 @@ async function ubicar(lat, lng, etiqueta){
 }
 
 // Segunda parte de la ficha: aviso más cercano, pronóstico y enlace para compartir
-function completar(lat, lng, turno) {
+function completar(lat, lng, turno, quieto) {
   const vigente = () => turno === consultaActual;
   $('estado').classList.add('con-punto');
   $('estadoMas').hidden = false;
@@ -564,9 +564,19 @@ function completar(lat, lng, turno) {
       else { await navigator.clipboard.writeText(url); textoCompartir.textContent = 'Enlace copiado'; }
     } catch (e) { if (e.name !== 'AbortError') textoCompartir.textContent = 'No se pudo compartir'; }
   };
-  // Centrar el punto en la parte del mapa que queda visible sobre la ficha.
   acomodar();
-  if (!dosColumnas.matches) map.panBy([0, Math.max(0, ($('estado').offsetHeight - 70) / 2)], {animate:false});
+  if (dosColumnas.matches) return;
+  // Centrar el punto en la parte del mapa que queda visible sobre la ficha.
+  if (!quieto) return void map.panBy([0, Math.max(0, ($('estado').offsetHeight - 70) / 2)], {animate:false});
+  // Con la ficha completa, deslizar lo mínimo y una sola vez si la ficha o el buscador tapan el punto.
+  const lista = Promise.allSettled([avisos, comunidad]);
+  Promise.race([lista, new Promise(ok => setTimeout(ok, 500))]).then(() => {
+    if (!vigente()) return;
+    const y = map.latLngToContainerPoint([lat, lng]).y;
+    const abajo = map.getSize().y - $('estado').offsetHeight - 12, arriba = $('busca').offsetTop + $('busca').offsetHeight + 56;
+    const falta = y > abajo ? y - abajo : Math.min(0, y - arriba);
+    if (falta) map.panBy([0, falta], {duration:.3, animate:!matchMedia('(prefers-reduced-motion:reduce)').matches});
+  });
 }
 function mostrar(html){
   $('estadoTxt').innerHTML = html;
@@ -629,7 +639,7 @@ $('yo').onclick = () => {
     {enableHighAccuracy:true, timeout:15000});
 };
 // Tocar el mapa también consulta
-map.on('click', e => ubicar(e.latlng.lat, e.latlng.lng, 'Punto elegido en el mapa'));
+map.on('click', e => ubicar(e.latlng.lat, e.latlng.lng, 'Punto elegido en el mapa', true));
 
 // La demo consulta los reportes de prueba solo en esta pestaña.
 const comunidad = import('./comunidad/mapa.js').then(m => m.iniciar(map, controlCapas, margenes))

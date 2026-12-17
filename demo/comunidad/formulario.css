@@ -10,10 +10,11 @@
 #marcado{display:flex;gap:8px}
 #confirmar{flex:2}
 #confirmar:disabled{background:#5c7072;border-color:#5c7072;cursor:default}
-#cambiar{min-height:44px;margin:-8px 0 0;padding:0;border:0;background:none;color:var(--verde);font-size:15px;text-decoration:underline}
+/* Mide lo mismo que los botones de marcar para que nada se mueva al confirmar. */
+#cambiar{display:block;min-height:48px;margin:0;padding:0;border:0;background:none;color:var(--verde);font-size:15px;text-decoration:underline}
 /* El marcador queda fijo y el mapa se mueve debajo. */
-#mapaReporte.marcando{height:clamp(190px,40vh,300px)}
-#mapaReporte.marcando::after{
+#mapaReporte.con-marcador{height:clamp(190px,40vh,300px)}
+#mapaReporte.con-marcador::after{
   content:"";position:absolute;z-index:500;left:50%;top:50%;width:40px;height:50px;margin:-48px 0 0 -20px;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 50'%3E%3Cpath d='M20 48S37 29 37 18A17 17 0 0 0 3 18c0 11 17 30 17 30Z' fill='%2314282b' stroke='%23fff' stroke-width='2.5'/%3E%3Ccircle cx='20' cy='18' r='6' fill='%23fff'/%3E%3C/svg%3E") no-repeat;
 }

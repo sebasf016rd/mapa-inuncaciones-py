@@ -91,7 +91,8 @@ export function iniciar(map, control, margenes) {
     actualizar();
     map.closePopup();
     if (!map.hasLayer(capa)) capa.addTo(map);
-    map.setView(centro(zona), 16, {animate:false});
+    // Si la zona ya se ve bien, el mapa no se mueve.
+    if (map.getZoom() < 14 || !map.getBounds().pad(-0.25).contains(centro(zona))) map.setView(centro(zona), 16, {animate:false});
   }
   return {contar, ver};
 }

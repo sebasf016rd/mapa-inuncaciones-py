@@ -32,11 +32,11 @@ function actualizar() {
   $('enviar').textContent = enviando ? 'Guardando…' : preparando ? 'Preparando foto…' : 'Probar reporte';
 }
 
-// El mismo mapa muestra la zona fija o permite moverlo para marcar un lugar.
+// El mismo mapa muestra la zona del GPS o permite moverlo para marcar un lugar.
 function abrirMapa(punto, nivel, marcando) {
   const caja = $('mapaReporte');
   caja.hidden = false;
-  caja.classList.toggle('marcando', marcando);
+  caja.classList.toggle('con-marcador', marcando);
   if (!mapa) {
     // Acercar desde el centro mantiene el lugar debajo del marcador.
     mapa = L.map(caja, {
@@ -49,15 +49,21 @@ function abrirMapa(punto, nivel, marcando) {
     zoom = L.control.zoom({ position: 'topright', zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' });
     mapa.on('moveend', revisarLugar);
   }
-  for (const gesto of ['dragging', 'touchZoom', 'scrollWheelZoom', 'doubleClickZoom', 'keyboard']) {
-    mapa[gesto][marcando ? 'enable' : 'disable']();
-  }
-  caja.tabIndex = marcando ? 0 : -1;
-  caja.setAttribute('aria-hidden', String(!marcando));
-  if (marcando) zoom.addTo(mapa); else zoom.remove();
+  permitirMover(marcando);
   mapa.invalidateSize();
   mapa.setView(punto, nivel, { animate: false });
   if (marcando) circulo.remove(); else circulo.setLatLng(punto).addTo(mapa);
+}
+
+// No cambia la vista, el tamaño ni el marcador.
+function permitirMover(si) {
+  const caja = $('mapaReporte');
+  for (const gesto of ['dragging', 'touchZoom', 'scrollWheelZoom', 'doubleClickZoom', 'keyboard']) {
+    mapa[gesto][si ? 'enable' : 'disable']();
+  }
+  caja.tabIndex = si ? 0 : -1;
+  caja.setAttribute('aria-hidden', String(!si));
+  if (si) zoom.addTo(mapa); else zoom.remove();
 }
 
 function fijar(nuevaZona, tipo) {
@@ -66,10 +72,10 @@ function fijar(nuevaZona, tipo) {
   fijada = Date.now();
   $('gps').textContent = tipo === 'gps' ? 'Ubicación de tu dispositivo' : 'Lugar marcado en el mapa';
   $('gps').classList.remove('fallo');
-  $('gpsDetalle').hidden = false;
   $('ubicar').hidden = $('marcado').hidden = true;
   $('cambiar').hidden = false;
-  abrirMapa(centro(zona), 16, false);
+  if (tipo === 'gps') abrirMapa(centro(zona), 16, false);
+  else permitirMover(false);
   actualizar();
 }
 
@@ -78,7 +84,6 @@ function elegirUbicacion() {
   zona = null;
   $('gps').textContent = '¿Dónde es la inundación?';
   $('gps').classList.remove('fallo');
-  $('gpsDetalle').hidden = false;
   $('localizar').querySelector('span').textContent = 'Usar mi ubicación';
   $('localizar').disabled = false;
   $('ubicar').hidden = false;
@@ -88,12 +93,19 @@ function elegirUbicacion() {
 
 function marcar() {
   ++intento; // Descarta una búsqueda del GPS que siga en curso.
-  const { punto, nivel } = inicioMapa();
-  $('gpsDetalle').hidden = $('ubicar').hidden = true;
+  // Al cambiar un lugar ya marcado, el mapa sigue donde estaba.
+  const cambiando = zona && origen === 'manual';
+  zona = null;
+  $('ubicar').hidden = $('cambiar').hidden = true;
   $('marcado').hidden = false;
-  abrirMapa(punto, nivel, true);
+  if (cambiando) permitirMover(true);
+  else {
+    const { punto, nivel } = inicioMapa();
+    abrirMapa(punto, nivel, true);
+  }
   revisarLugar();
-  $('mapaReporte').focus();
+  actualizar();
+  $('mapaReporte').focus({ preventScroll: cambiando });
 }
 
 function revisarLugar() {
@@ -101,7 +113,7 @@ function revisarLugar() {
   const { lat, lng } = mapa.getCenter();
   const dentro = enArea(lat, lng), cerca = mapa.getZoom() >= ZOOM_MINIMO;
   $('gps').textContent = !dentro ? 'Ese lugar está fuera del área de reportes de Paraguay.'
-    : cerca ? 'Mové el mapa hasta que el marcador quede en el lugar.' : 'Acercá el mapa hasta ver las calles.';
+    : cerca ? 'Mové el mapa hasta el lugar' : 'Acercá el mapa hasta ver las calles';
   $('gps').classList.toggle('fallo', !dentro);
   $('confirmar').disabled = !dentro || !cerca;
 }
@@ -210,12 +222,17 @@ export function iniciar(alVer, desde) {
   $('localizar').onclick = () => localizar();
   $('marcar').onclick = marcar;
   $('confirmar').onclick = () => {
+    mapa.stop();
     const { lat, lng } = mapa.getCenter();
     fijar(celda(lat, lng), 'manual');
-    $('cambiar').focus();
+    $('cambiar').focus({ preventScroll: true });
   };
   $('cancelar').onclick = () => { elegirUbicacion(); $('marcar').focus(); };
-  $('cambiar').onclick = () => { elegirUbicacion(); $('localizar').focus(); };
+  $('cambiar').onclick = () => {
+    if (origen === 'manual') return marcar();
+    elegirUbicacion();
+    $('localizar').focus();
+  };
   $('camara').onclick = () => $('tomar').click();
   $('galeria').onclick = () => $('elegir').click();
   $('quitar').onclick = quitarFoto;
