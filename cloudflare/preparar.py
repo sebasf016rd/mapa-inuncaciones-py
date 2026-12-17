@@ -1,8 +1,10 @@
-"""Prepara solo los archivos públicos de la demo para Workers Static Assets."""
+"""Prepara la demo o el sitio de producción para Workers Static Assets."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -10,10 +12,11 @@ import tempfile
 
 CARPETA = Path(__file__).resolve().parent
 RAIZ = CARPETA.parent
-DESTINO = CARPETA / "dist"
 MAX_ARCHIVOS = 20_000
 MAX_BYTES = 25 * 1024 * 1024
 INDICE = "demo/teselas/indice.json"
+SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
+             "demo/comunidad/index.html"}
 
 
 def teselas(indice):
@@ -51,10 +54,43 @@ def archivos_publicos():
     return archivos
 
 
-def preparar():
+def para_produccion(origen):
+    """El código fuente funciona directamente en GitHub Pages, sin compilar la demo."""
+    texto = origen.read_text(encoding="utf-8")
+    texto = re.sub(r"(?ms)^[ \t]*<!-- solo-demo -->.*?<!-- /solo-demo -->\n?", "", texto)
+    texto = re.sub(r"(?ms)^[ \t]*/\* solo-demo \*/.*?/\* /solo-demo \*/\n?", "", texto)
+    if origen.name == "index.html":
+        texto = texto.replace("Demo | ", "").replace(" https://demo.mapainundacionespy.org", "")
+        texto = texto.replace("../", "/")
+    elif origen.name == "config.js":
+        texto += "export const canal = 'produccion';\nexport const sitio = '';\n"
+    if re.search(r"\bdemo\b", texto, re.IGNORECASE):
+        raise ValueError(f"Quedaron referencias a la demo en {origen}")
+    return texto.encode("utf-8")
+
+
+def reglas(sitio, produccion):
+    for nombre in ("_headers", "_redirects"):
+        origen = CARPETA / nombre
+        if not produccion:
+            shutil.copyfile(origen, sitio / nombre)
+            continue
+        lineas = origen.read_text(encoding="utf-8").splitlines()
+        if nombre == "_headers":
+            lineas = [linea for linea in lineas if not linea.lstrip().startswith("X-Robots-Tag:")]
+        else:
+            lineas = [linea.replace("/demo/gfs.json", "/gfs.json") for linea in lineas
+                      if not re.match(r"^\s*/\s+", linea)]
+        (sitio / nombre).write_text("\n".join(lineas) + "\n", encoding="utf-8")
+
+
+def preparar(produccion=False):
+    salida = CARPETA / ("dist-produccion" if produccion else "dist")
     archivos = archivos_publicos()
+    if produccion:
+        archivos -= SOLO_DEMO
     if len(archivos) > MAX_ARCHIVOS:
-        raise ValueError(f"La demo supera el límite de {MAX_ARCHIVOS} archivos del plan gratuito")
+        raise ValueError(f"El sitio supera el límite de {MAX_ARCHIVOS} archivos del plan gratuito")
     total = 0
     # Una falla al copiar o validar no debe dejar una publicación a medias.
     with tempfile.TemporaryDirectory(dir=CARPETA, prefix=".dist-") as temporal:
@@ -64,20 +100,25 @@ def preparar():
             tamano = origen.stat().st_size
             if not 0 < tamano <= MAX_BYTES or origen.is_symlink():
                 raise ValueError(f"Archivo inválido o demasiado grande: {ruta}")
-            total += tamano
-            destino = sitio / ruta
+            destino = sitio / (ruta.removeprefix("demo/") if produccion else ruta)
             destino.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(origen, destino)
-        for nombre in ("_headers", "_redirects"):
-            shutil.copyfile(CARPETA / nombre, sitio / nombre)
-        if DESTINO.exists():
-            if DESTINO.resolve() != DESTINO:
-                raise ValueError(f"Destino redirigido: {DESTINO}")
-            shutil.rmtree(DESTINO)
-        sitio.rename(DESTINO)
-    print(f"Demo: {len(archivos)} archivos, {total / 1024**2:.1f} MiB. "
+            if produccion and ruta in {"demo/index.html", "demo/comunidad/config.js", "demo/comunidad/datos.js"}:
+                tamano = destino.write_bytes(para_produccion(origen))
+            else:
+                shutil.copyfile(origen, destino)
+            total += tamano
+        reglas(sitio, produccion)
+        if salida.exists():
+            if salida.resolve() != salida:
+                raise ValueError(f"Destino redirigido: {salida}")
+            shutil.rmtree(salida)
+        sitio.rename(salida)
+    nombre = "Producción" if produccion else "Demo"
+    print(f"{nombre}: {len(archivos)} archivos, {total / 1024**2:.1f} MiB. "
           f"Quedan {MAX_ARCHIVOS - len(archivos)} archivos disponibles.")
 
 
 if __name__ == "__main__":
-    preparar()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--produccion", action="store_true", help="preparar la aplicación para la raíz del sitio")
+    preparar(parser.parse_args().produccion)

@@ -1,5 +1,5 @@
 import { zonaGPS, celda, centro, enArea, incidentes, vias } from './zonas.js';
-import { enLinea, guardar } from './datos.js';
+import { envioConfigurado, guardar, local } from './datos.js';
 import { crearVerificacion } from './verificacion.js';
 
 const $ = id => document.getElementById(id);
@@ -11,7 +11,7 @@ const ICONOS = {
   vivienda: 'm4 11 8-7 8 7v9H4zM10 20v-6h4v6'
 };
 const ZOOM_MINIMO = 15; // Para marcar un lugar hay que distinguir las calles.
-let verificacion, prueba;
+let verificacion, desafio;
 let zona, origen, fijada, foto, mapa, circulo, zoom, ultima, inicioMapa, alMover, alGuardar, intento = 0, preparando = false, enviando = false;
 
 function opciones(contenedor, nombre, valores) {
@@ -31,8 +31,8 @@ function opciones(contenedor, nombre, valores) {
 }
 
 function actualizar() {
-  $('enviar').disabled = !zona || preparando || enviando || (enLinea && !prueba);
-  $('enviar').textContent = enviando ? 'Enviando…' : preparando ? 'Preparando foto…' : enLinea ? 'Enviar reporte' : 'Probar reporte';
+  $('enviar').disabled = !zona || preparando || enviando || (!local && !desafio);
+  $('enviar').textContent = enviando ? 'Enviando…' : preparando ? 'Preparando foto…' : local?.boton ?? 'Enviar reporte';
 }
 
 // El mismo mapa muestra la zona del GPS o permite moverlo para marcar un lugar.
@@ -199,7 +199,7 @@ function quitarFoto() {
   $('adjuntar').hidden = false;
 }
 
-function reiniciar() {
+function limpiarFormulario() {
   form.reset();
   quitarFoto();
   $('error').textContent = '';
@@ -208,7 +208,7 @@ function reiniciar() {
 
 async function enviar(e) {
   e.preventDefault();
-  if (enviando || preparando || !zona || (enLinea && !prueba)) return;
+  if (enviando || preparando || !zona || (!local && !desafio)) return;
   enviando = true;
   actualizar();
   $('error').textContent = '';
@@ -220,15 +220,15 @@ async function enviar(e) {
     }
     form.inert = true;
     const conFoto = await guardar({ ...zona, origen, incidente: form.elements.incidente.value, via: form.elements.via.value,
-      descripcion: $('descripcion').value.trim() }, foto, prueba);
+      descripcion: $('descripcion').value.trim() }, foto, desafio);
     verificacion?.quitar();
     alGuardar();
     ultima = zona;
-    reiniciar();
+    limpiarFormulario();
     form.hidden = true;
     $('resultado').hidden = false;
-    $('resultado').querySelector('p').textContent = !enLinea ? 'Prueba completada. Solo vos ves este reporte, en esta pestaña.'
-      : 'Listo. Tu reporte ya se ve en el mapa como “sin verificar”.' + (conFoto ? '' : ' La foto no se pudo guardar. No hace falta que lo reenvíes.');
+    $('resultado').querySelector('p').textContent = local?.exito ??
+      'Listo. Tu reporte ya se ve en el mapa como “sin verificar”.' + (conFoto ? '' : ' La foto no se pudo guardar. No hace falta que lo reenvíes.');
     $('ver').focus();
   } catch (e) {
     verificacion?.iniciar();
@@ -237,8 +237,7 @@ async function enviar(e) {
       verificacion_no_disponible: 'No pudimos verificar el envío. Probá de nuevo en unos minutos.',
       zona_repetida: 'Ya enviaste un reporte para esta zona en los últimos 10 minutos.',
       limite_horario: 'Alcanzaste el límite de seis reportes por hora. Probá más tarde.'
-    }[e.message] || (enLinea ? 'No pudimos confirmar el envío. Revisá tu conexión y probá de nuevo.'
-      : 'No pudimos guardar la prueba en esta pestaña. Permití el almacenamiento del sitio y probá de nuevo.');
+    }[e.message] || local?.error || 'No pudimos confirmar el envío. Revisá tu conexión y probá de nuevo.';
   } finally {
     form.inert = false;
     enviando = false;
@@ -252,10 +251,14 @@ export function iniciar(alVer, desde, mover, guardado) {
   inicioMapa = desde;
   alMover = mover;
   alGuardar = guardado;
-  if (enLinea) {
-    document.querySelector('.aviso-prueba').textContent = 'Demo: todos ven tu reporte en el mapa. La foto y el texto quedan privados.';
-    verificacion = crearVerificacion(valor => { prueba = valor; actualizar(); });
+  if (local) {
+    $('privacidad').textContent = local.privacidad;
+    actualizar();
+  } else if (envioConfigurado) {
+    verificacion = crearVerificacion(valor => { desafio = valor; actualizar(); });
     verificacion.iniciar();
+  } else {
+    $('verificacion').textContent = 'El envío de reportes no está configurado. No se puede enviar el reporte.';
   }
   opciones('incidentes', 'incidente', incidentes);
   opciones('vias', 'via', vias);

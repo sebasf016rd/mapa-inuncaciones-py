@@ -1,5 +1,5 @@
 import { celda, centro, vias, incidentes } from './zonas.js';
-import { ejemplo, enLinea, leerZonas } from './datos.js';
+import { local, leerZonas } from './datos.js';
 
 const hora = new Intl.DateTimeFormat('es-PY', { timeZone: 'America/Asuncion', day: 'numeric', month: 'short',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -57,7 +57,7 @@ export function iniciar(map, control, margenes, grupos) {
     if (turno !== pedido) return; // Ya hay una consulta más nueva en curso.
     if (!zonas) { // Sin señal se conservan los reportes que ya estaban en el mapa.
       conteos ??= null;
-      info.textContent = enLinea ? 'Reportes vecinales sin conexión' : 'Pruebas no disponibles';
+      info.textContent = 'Reportes vecinales no disponibles';
       info.hidden = false;
       return actualizarConsulta();
     }
@@ -71,7 +71,7 @@ export function iniciar(map, control, margenes, grupos) {
       total += zona.reportes.length;
     }
     grupos.poner(capa, [...puntos.values()]);
-    info.textContent = `${ejemplo ? 'Reportes inventados' : enLinea ? 'Reportes vecinales' : 'Reportes de prueba'} · ${total} en 48 h`;
+    info.textContent = `${local?.titulo ?? 'Reportes vecinales'} · ${total} en 48 h`;
     info.hidden = !total;
     actualizarConsulta();
   }

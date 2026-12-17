@@ -14,7 +14,26 @@ const FILAS = [
   [-27.0800, -55.6400, 'camino', 'parcial', 20, 0], [-27.0350, -55.5500, 'puente', 'sin_corte', 26, 0]
 ];
 
+const PRUEBAS = 'mapa-inuncaciones-py/demo/v1';
+const recientes = () => JSON.parse(sessionStorage.getItem(PRUEBAS) || '[]')
+  .filter(r => Date.now() - Date.parse(r.creado) < 48 * 3600000);
+
+export const titulo = 'Reportes inventados';
+export const privacidad = 'Solo vos ves tu prueba en esta pestaña. La foto y el texto no se envían ni se guardan.';
+export const boton = 'Probar reporte';
+export const exito = 'Prueba completada. Solo vos ves este reporte en esta pestaña.';
+export const error = 'No pudimos guardar la prueba en esta pestaña. Permití el almacenamiento del sitio y probá de nuevo.';
+
+export function borrar() {
+  sessionStorage.removeItem(PRUEBAS);
+}
+
+export function guardar(reporte) {
+  sessionStorage.setItem(PRUEBAS, JSON.stringify([...recientes(), { ...reporte, creado: new Date().toISOString(), revision: 'pendiente' }]));
+  return true;
+}
+
 export const reportes = () => FILAS.map(([lat, lng, incidente, via, horas, verificado]) => ({
   fila: Math.round(lat * 800), columna: Math.round(lng * 750), incidente, via, origen: 'manual',
   creado: new Date(Date.now() - horas * 3600000).toISOString(), revision: verificado ? 'aprobado' : 'pendiente'
-}));
+})).concat(recientes());

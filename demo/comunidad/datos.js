@@ -1,10 +1,15 @@
-// Base de datos de los reportes. Con los dos campos vacíos, los reportes quedan solo en esta pestaña.
-import { supabaseURL, clavePublica, sitio } from './config.js';
+import { supabaseURL, clavePublica, sitio, canal, claveSitio, accion } from './config.js';
 
-// Con ?ejemplo se ven reportes inventados y nada se envía a la base.
-export const ejemplo = new URLSearchParams(location.search).has('ejemplo');
-export const enLinea = !ejemplo && Boolean(supabaseURL && clavePublica.startsWith('sb_publishable_'));
-const PRUEBAS = 'mapa-inuncaciones-py/demo/v1', SESION = 'mapa-inuncaciones-py/sesion';
+export let local = null;
+/* solo-demo */
+if (canal === 'demo' && new URLSearchParams(location.search).has('ejemplo')) {
+  local = await import('./ejemplo.js');
+}
+/* /solo-demo */
+const SESION = 'mapa-inuncaciones-py/sesion';
+const baseConfigurada = Boolean(canal && supabaseURL && clavePublica?.startsWith('sb_publishable_'));
+export const envioConfigurado = Boolean(baseConfigurada && claveSitio && accion &&
+  (canal === 'produccion' ? sitio === '' : sitio));
 
 async function pedir(ruta, { token, espera = 15000, ...opciones } = {}) {
   const destino = ruta === '/api/reportes' ? sitio : supabaseURL;
@@ -35,15 +40,13 @@ async function sesion() {
   return actual.token;
 }
 
-const recientes = () => JSON.parse(sessionStorage.getItem(PRUEBAS) || '[]')
-  .filter(r => Date.now() - Date.parse(r.creado) < 48 * 3600000);
-
 async function leerReportes() {
-  if (!enLinea) return ejemplo ? [...(await import('./ejemplo.js')).reportes(), ...recientes()] : recientes();
+  if (local) return local.reportes();
+  if (!baseConfigurada) throw new Error('base_no_configurada');
   const reportes = [];
   for (let offset = 0; ; offset += 500) {
     const pagina = await (await pedir('/rest/v1/reportes_vecinales?select=fila,columna,incidente,via,origen,creado,revision'
-      + '&order=creado&limit=500&offset=' + offset)).json();
+      + '&canal=eq.' + canal + '&order=creado&limit=500&offset=' + offset)).json();
     reportes.push(...pagina);
     if (pagina.length < 500) return reportes;
   }
@@ -61,15 +64,14 @@ export async function leerZonas() {
 }
 
 // Devuelve false si el reporte se guardó pero la foto no.
-export async function guardar({ descripcion, ...reporte }, foto, prueba) {
-  if (!enLinea) {
-    sessionStorage.setItem(PRUEBAS, JSON.stringify([...recientes(), { ...reporte, creado: new Date().toISOString(), revision: 'pendiente' }]));
-    return true;
-  }
-  if (!prueba?.respuesta) throw new Error('verificacion_invalida');
-  const token = await sesion(), {id, respuesta} = prueba;
-  await pedir('/api/reportes', { method: 'POST', token, espera: 25000,
+export async function guardar({ descripcion, ...reporte }, foto, desafio) {
+  if (local) return local.guardar(reporte);
+  if (!envioConfigurado) throw new Error('envio_no_configurado');
+  if (!desafio?.respuesta) throw new Error('verificacion_invalida');
+  const token = await sesion(), {id, respuesta} = desafio;
+  const envio = await pedir('/api/reportes', { method: 'POST', token, espera: 25000,
     body: JSON.stringify({ id, respuesta, ...reporte, descripcion: descripcion || null }) });
+  if (envio.status !== 201) throw new Error('envio_fallido');
   if (!foto) return true;
   return pedir(`/storage/v1/object/fotos-vecinales/${id}.jpg`, { method: 'POST', token, espera: 60000,
     headers: { 'Content-Type': 'image/jpeg' }, body: foto }).then(() => true, () => false);

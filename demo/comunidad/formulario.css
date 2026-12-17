@@ -1,7 +1,7 @@
 /* Pestaña Reportar */
 #reportar{padding:16px}
 #reportar>*{max-width:560px;margin-inline:auto}
-.aviso-prueba{margin:8px auto 14px;padding:8px 10px;border-radius:8px;background:#fff0ca;color:#573413;font-size:14px}
+#privacidad{margin:8px auto 14px;padding:8px 10px;border-radius:8px;background:#fff0ca;color:#573413;font-size:14px}
 #mapaReporte{height:132px;margin-bottom:8px;border-radius:12px;isolation:isolate}
 #mapaReporte .leaflet-control-attribution{font-size:11px}
 .ubicacion p{margin:0 0 10px}

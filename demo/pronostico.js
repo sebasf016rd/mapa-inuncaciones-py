@@ -140,11 +140,11 @@ function dibujar() {
   dibujarHora();
 }
 
-// GitHub Pages sirve la demo desde main. La grilla se actualiza por separado.
+// En GitHub Pages la carpeta superior contiene el nombre del repositorio.
 function fuente() {
   const dominio = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/);
-  const repo = location.pathname.split('/')[1];
-  if (dominio && repo && repo !== 'demo')
+  const repo = new URL('../', location.href).pathname.split('/')[1];
+  if (dominio && repo)
     return 'https://raw.githubusercontent.com/' + dominio[1] + '/' + repo + '/datos-gfs/gfs.json';
   return './gfs.json';
 }

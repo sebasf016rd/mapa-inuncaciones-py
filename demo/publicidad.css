@@ -1,9 +1,14 @@
+#avisoDemo{grid-area:aviso;display:flex;align-items:center;gap:8px;padding:3px 12px;background:#fff0ca;color:#573413;font-size:13px;line-height:1.25}
+#avisoDemo>:first-child{flex:none}
+#ejemplo{display:flex;align-items:center;color:inherit;text-decoration:none}
+#reiniciar,#ejemplo{margin-left:auto;flex:none;min-height:32px;padding:3px 8px;background:transparent;border:1px solid #a88a57;border-radius:8px;font-size:12px;font-weight:600}
+
 /* Un anuncio por vista: fijo en Mapa, entre los avisos en Avisos y ninguno en Reportar.
    En Pronóstico se muestra solo donde sobra lugar: en el celular el mapa tiene prioridad.
    Lejos de las pestañas para evitar toques accidentales. La muestra no es interactiva. */
 .publicidad {display:grid;justify-items:center;gap:2px;padding:4px 0 8px;background:var(--suave-fondo)}
 .publicidad small {font-size:12px;line-height:1.3}
-#anuncio {grid-area:anuncio;z-index:4;border-bottom:1px solid var(--line)}
+#anuncio {grid-area:extra;z-index:4;border-bottom:1px solid var(--line)}
 [data-vista=avisos] #anuncio, [data-vista=reportar] #anuncio {display:none}
 #listaAvisos .publicidad {padding:10px 0 14px}
 /* En el celular es una franja baja, con la etiqueta al costado. */
