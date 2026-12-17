@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-17T00:30:00-03:00",
- "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. vigente = reporte ≤48 h sin aviso de reapertura (rojo); previo = anterior o superado (amarillo). Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran).",
+ "actualizado": "2026-12-17T00:40:00-03:00",
+ "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. vigente = reporte ≤48 h sin aviso de reapertura (rojo); previo = anterior o superado (amarillo). Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
  "reportes": [
   {
    "id": "co-juandemena",
@@ -141,11 +141,11 @@
    "id": "as-banado-sur",
    "estado": "vigente",
    "tipo": "barrio",
-   "titulo": "Bañado Sur inundado (crecida del río Paraguay)",
-   "lugar": "Bañado Sur y Tacumbú, Asunción",
-   "lat": -25.315,
-   "lon": -57.628,
-   "aprox": true,
+   "titulo": "Barrio Tacumbú (Bañado Sur) inundado",
+   "lugar": "Barrio Tacumbú, Asunción",
+   "lat": -25.29962,
+   "lon": -57.65287,
+   "aprox": false,
    "fecha": "2026-12-16",
    "detalle": "Río a 7,10 m en Asunción (16-dic) y subiendo; más de 7.000 familias evacuadas en la capital. Proyección 7,72 m al 28-dic.",
    "fuentes": [
@@ -159,7 +159,8 @@
      "url": "https://www.abc.com.py/nacionales/2026/12/12/crecida-del-rio-paraguay-suman-4356-familias-evacuadas-en-asuncion/",
      "fecha": "2026-12-12"
     }
-   ]
+   ],
+   "ubicacion": "dentro del límite del barrio Tacumbú (OSM)"
   },
   {
    "id": "as-chacarita",
@@ -167,9 +168,9 @@
    "tipo": "barrio",
    "titulo": "Chacarita (Ricardo Brugada) con evacuados",
    "lugar": "Barrio Ricardo Brugada, Asunción",
-   "lat": -25.279,
-   "lon": -57.637,
-   "aprox": true,
+   "lat": -25.28225,
+   "lon": -57.62217,
+   "aprox": false,
    "fecha": "2026-12-16",
    "detalle": "Zona ribereña afectada por la crecida del río Paraguay.",
    "fuentes": [
@@ -183,17 +184,18 @@
      "url": "https://latribuna.com.py/nacionales/locales/2026/12/16/el-rio-llega-a-710-metros-y-amenaza-a-mas-familias",
      "fecha": "2026-12-16"
     }
-   ]
+   ],
+   "ubicacion": "dentro del límite del barrio Ricardo Brugada (OSM)"
   },
   {
    "id": "as-banado-norte",
    "estado": "vigente",
    "tipo": "barrio",
-   "titulo": "Bañado Norte inundado",
-   "lugar": "Bañado Norte (Banco San Miguel, Santa Ana, San Cayetano), Asunción",
-   "lat": -25.258,
-   "lon": -57.6,
-   "aprox": true,
+   "titulo": "Tablada Nueva (Bañado Norte) inundado",
+   "lugar": "Barrio Tablada Nueva, Asunción",
+   "lat": -25.25724,
+   "lon": -57.60016,
+   "aprox": false,
    "fecha": "2026-12-16",
    "detalle": "Evacuaciones desde el 6-dic; sigue el aumento del río.",
    "fuentes": [
@@ -207,7 +209,8 @@
      "url": "https://latribuna.com.py/nacionales/locales/2026/12/16/el-rio-llega-a-710-metros-y-amenaza-a-mas-familias",
      "fecha": "2026-12-16"
     }
-   ]
+   ],
+   "ubicacion": "dentro del límite del barrio Tablada Nueva (OSM)"
   },
   {
    "id": "ne-pilar",
@@ -331,8 +334,8 @@
    "tipo": "barrio",
    "titulo": "Barrio San Agustín: evacuación por crecida del Paraná",
    "lugar": "Barrio San Agustín, Ciudad del Este",
-   "lat": -25.5029,
-   "lon": -54.6167,
+   "lat": -25.5018,
+   "lon": -54.61654,
    "aprox": false,
    "fecha": "2026-12-15",
    "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues.",
@@ -342,26 +345,7 @@
      "url": "https://www.hoy.com.py/nacionales/2026/12/15/itaipu-preve-evacuacion-de-familias-desde-hoy-ante-crecida-del-parana"
     }
    ],
-   "ubicacion": "barrio San Agustín (OSM)"
-  },
-  {
-   "id": "it-cambyreta-1demayo",
-   "estado": "previo",
-   "tipo": "barrio",
-   "titulo": "Barrio 1 de Mayo inundado",
-   "lugar": "Barrio 1 de Mayo, Cambyretá",
-   "lat": -27.33847,
-   "lon": -55.84847,
-   "aprox": false,
-   "fecha": "2026-12-14",
-   "detalle": "20 viviendas afectadas; familias reubicadas en el Polideportivo Nene Penzkofer.",
-   "fuentes": [
-    {
-     "medio": "HOY",
-     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
-    }
-   ],
-   "ubicacion": "barrio 1 de Mayo (OSM)"
+   "ubicacion": "dentro del barrio San Agustín (OSM)"
   },
   {
    "id": "it-enc-fatima",
@@ -369,8 +353,8 @@
    "tipo": "barrio",
    "titulo": "Barrio Fátima: viviendas inundadas",
    "lugar": "Barrio Fátima, Encarnación",
-   "lat": -27.36811,
-   "lon": -55.83239,
+   "lat": -27.36548,
+   "lon": -55.8322,
    "aprox": false,
    "fecha": "2026-12-14",
    "detalle": "4 viviendas inundadas; familias reubicadas en un predio de la iglesia Dios en el Paraguay.",
@@ -380,7 +364,7 @@
      "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
     }
    ],
-   "ubicacion": "barrio Fátima (OSM)"
+   "ubicacion": "dentro del límite del barrio Fátima (OSM)"
   },
   {
    "id": "it-enc-sanjose",
@@ -388,8 +372,8 @@
    "tipo": "barrio",
    "titulo": "Barrio San José: vivienda inundada",
    "lugar": "Barrio San José, Encarnación",
-   "lat": -27.34255,
-   "lon": -55.86827,
+   "lat": -27.34214,
+   "lon": -55.86855,
    "aprox": false,
    "fecha": "2026-12-14",
    "detalle": "1 vivienda inundada.",
@@ -399,7 +383,7 @@
      "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
     }
    ],
-   "ubicacion": "barrio San José (OSM)"
+   "ubicacion": "dentro del límite del barrio San José (OSM)"
   },
   {
    "id": "cn-jejuimi-py13",

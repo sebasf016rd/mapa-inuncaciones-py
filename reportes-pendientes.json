@@ -80,6 +80,20 @@
      "url": "https://www.hoy.com.py/nacionales/2026/12/15/declaran-emergencia-departamental-en-canindeyu-al-menos-50-puentes-colapsaron"
     }
    ]
+  },
+  {
+   "id": "it-cambyreta-barrios",
+   "tipo": "barrio",
+   "titulo": "Barrios Fátima (120 viviendas) y 1 de Mayo (20 viviendas) inundados",
+   "lugar": "Cambyretá",
+   "fecha": "2026-12-14",
+   "falta": "OSM no tiene el límite de esos barrios de Cambyretá (solo una calle '1 de Mayo')",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/15/itapua-mas-de-120-rescatados-en-la-ruta-py-06"
+    }
+   ]
   }
  ]
 }
