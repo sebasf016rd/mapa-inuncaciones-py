@@ -1,0 +1,61 @@
+# Demo en Cloudflare
+
+El Worker `mapa-inundaciones-demo` sirve la demo en
+<https://demo.mapainundacionespy.org/>. La raíz redirige a `/demo/` y
+conserva `?ejemplo`. No se configura el dominio principal, `www` ni
+`workers.dev`. GitHub Pages sigue funcionando por separado.
+
+## Probar y publicar
+
+Cada cambio en `main` que afecte la demo, sus teselas o el Worker ejecuta
+[Demo en Cloudflare](../.github/workflows/cloudflare.yml). El flujo valida
+el código, sube una versión identificada por la ejecución, publica solo
+esa versión y verifica el sitio. No configura DNS. Para repetir un despliegue,
+usá **Run workflow** en la rama `main`. Para volver a una versión anterior,
+usá **Deployments** en el panel del Worker y revertí el cambio en Git.
+
+GitHub Actions usa la variable `CLOUDFLARE_ACCOUNT_ID` y el secreto
+`CLOUDFLARE_API_TOKEN` con el rol Individual Workers Editor limitado a este Worker.
+Los secretos del Worker se administran en Cloudflare, fuera del repositorio.
+
+Desde la raíz del repositorio, con Git, Python 3.13 y Node.js 22.19 o superior,
+ejecutá la vista local y dejala abierta.
+
+```sh
+npm ci --prefix cloudflare --ignore-scripts
+node cloudflare/node_modules/wrangler/bin/wrangler.js dev --local
+```
+
+En otra terminal, verificá las rutas, las dos capas de teselas y las fuentes.
+La prueba necesita internet y no envía reportes.
+
+```sh
+node cloudflare/verificar.mjs
+```
+
+Para validar el paquete local y comprobar la versión pública por separado,
+ejecutá los siguientes comandos.
+
+```sh
+node cloudflare/node_modules/wrangler/bin/wrangler.js versions upload --dry-run
+node cloudflare/verificar.mjs https://demo.mapainundacionespy.org
+```
+
+Wrangler ejecuta `python cloudflare/preparar.py` antes de servir o publicar.
+La carpeta `cloudflare/dist/` se reemplaza por completo. El programa toma
+los archivos públicos de la demo y Leaflet incluidos en Git, con su contenido
+local. Al agregar recursos nuevos, revisá la selección en `preparar.py`.
+Para cada tesela del índice usa la versión de agua si existe en `propias`
+y, en caso contrario, la original. Verifica el mosaico y los
+[límites del plan gratuito](https://developers.cloudflare.com/workers/platform/limits/#static-assets).
+
+## Datos que se actualizan sin volver a publicar
+
+- `_redirects` dirige `/demo/gfs.json` a la rama `datos-gfs` del repositorio
+  original y `/reportes.json` a los avisos de `main`. El navegador necesita
+  acceso a `raw.githubusercontent.com`. Si cambia el repositorio, actualizá ambas rutas.
+- Los reportes vecinales se leen y envían al mismo proyecto de Supabase que
+  usa la demo en GitHub Pages. Las sesiones anónimas se guardan por dominio.
+  Para probar sin escribir en Supabase, abrí
+  [la demo con ejemplos](https://demo.mapainundacionespy.org/?ejemplo).
+- Las actualizaciones de avisos y grillas no ejecutan el despliegue.

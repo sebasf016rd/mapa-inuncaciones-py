@@ -1,0 +1,47 @@
+// Prueba de lectura contra Wrangler local o el subdominio publicado.
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { validar, ventana } from '../demo/campo.js';
+
+const origen = process.argv[2] || 'http://127.0.0.1:8787';
+async function pedir(ruta, estado = 200) {
+  const r = await fetch(new URL(ruta, origen), { signal: AbortSignal.timeout(30000) });
+  assert.equal(r.status, estado, ruta + ' -> ' + r.url);
+  return r;
+}
+
+const pagina = await pedir('/?ejemplo');
+assert.equal(pagina.url, new URL('/demo/?ejemplo', origen).href);
+assert.match(pagina.headers.get('x-robots-tag') || '', /noindex/);
+assert.match(await pagina.text(), /id="avisoDemo"/);
+for (const ruta of ['/README.md', '/reportes-pendientes.json', '/wrangler.jsonc', '/.git/config']) {
+  await pedir(ruta, 404);
+}
+console.log('La raíz abre la demo y conserva ?ejemplo. Los archivos internos no se publican.');
+
+const indice = await (await pedir('/demo/teselas/indice.json')).json();
+const muestras = new Map();
+for (const [z, columnas] of Object.entries(indice.teselas)) {
+  for (const [x, filas] of Object.entries(columnas)) {
+    for (const y of filas) {
+      const prefijo = indice.propias[z]?.[x]?.includes(y) ? '/demo' : '';
+      muestras.set(prefijo + '/' + z, prefijo + '/teselas/' + z + '/' + x + '/' + y + '.png');
+    }
+  }
+}
+assert.ok(muestras.has('/13') && muestras.has('/demo/13'));
+await Promise.all([...muestras.values()].map(async ruta => {
+  const r = await pedir(ruta);
+  assert.equal(r.headers.get('content-type'), 'image/png', ruta);
+  assert.equal(Buffer.from(await r.arrayBuffer()).readUInt32BE(), 0x89504e47, ruta);
+}));
+const imagen = await pedir('/demo/teselas/inicio-13.webp');
+const hash = createHash('sha256').update(Buffer.from(await imagen.arrayBuffer())).digest('hex');
+assert.equal(hash, indice.mosaicos[13].sha256);
+console.log('Teselas de riesgo y agua disponibles en los niveles del índice. Mosaico íntegro.');
+
+const noticias = await (await pedir('/reportes.json')).json();
+assert.ok(Array.isArray(noticias.reportes));
+const grilla = validar(await (await pedir('/demo/gfs.json')).json());
+assert.ok(ventana(grilla, Date.now()), 'No hay 24 horas de pronóstico vigentes');
+console.log(noticias.reportes.length, 'avisos. Ciclo GFS', new Date(grilla.ciclo * 1000).toISOString());

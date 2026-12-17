@@ -1,0 +1,6 @@
+// Configuración pública compartida por la demo y el Worker.
+export const supabaseURL = 'https://ednqlbtpltyflissutgn.supabase.co';
+export const clavePublica = 'sb_publishable_d-Xn-4kMwm1BRlmJ6hxVYw_krabP5hk';
+export const sitio = 'https://demo.mapainundacionespy.org';
+export const accion = 'reportar';
+export const claveSitio = '0x4AAAAAAG0QkO_hz0YnSkLF';

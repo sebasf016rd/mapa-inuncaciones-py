@@ -1,0 +1,47 @@
+name: Demo en Cloudflare
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/cloudflare.yml'
+      - 'cloudflare/**'
+      - 'wrangler.jsonc'
+      - 'demo/**'
+      - 'teselas/**'
+      - 'vendor/leaflet-1.9.4/**'
+      - 'pruebas/worker.test.mjs'
+
+permissions:
+  contents: read
+concurrency:
+  group: cloudflare-demo
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    if: github.repository == 'sebasf016rd/mapa-inuncaciones-py' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.24.0'
+      - run: npm ci --prefix cloudflare --ignore-scripts --no-audit --no-fund
+      - run: node --test pruebas/worker.test.mjs pruebas/agrupar.test.mjs pruebas/pronostico.test.mjs
+      - name: Publicar la versión sin modificar dominios ni rutas
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          tag="gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          wrangler=cloudflare/node_modules/.bin/wrangler
+          "$wrangler" versions upload --tag "$tag" --message "$GITHUB_SHA"
+          "$wrangler" versions deploy --version-tag "$tag" --yes --message "$GITHUB_SHA"
+      - name: Verificar la demo publicada
+        run: node cloudflare/verificar.mjs https://demo.mapainundacionespy.org
