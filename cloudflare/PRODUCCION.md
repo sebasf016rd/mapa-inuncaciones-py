@@ -132,12 +132,15 @@ usa la misma base descartable que la prueba de separación.
 Desde el commit aprobado, usá credenciales limitadas al Worker de producción.
 Subí primero la versión. Confirmá el identificador antes de desplegarla.
 Reemplazá `VERSION_ID` por el identificador que devolvió el primer comando de Wrangler.
+Etiquetá la versión con el commit. El Worker devuelve la etiqueta en `X-Version-Mapa`
+y la verificación final espera hasta que el sitio responda con ella.
 
 ```sh
+etiqueta="prod-$(git rev-parse --short=12 HEAD)"
 node cloudflare/verificar-base.mjs
-node cloudflare/node_modules/wrangler/bin/wrangler.js versions upload --config wrangler.produccion.jsonc
+node cloudflare/node_modules/wrangler/bin/wrangler.js versions upload --config wrangler.produccion.jsonc --tag "$etiqueta" --message "$(git rev-parse HEAD)"
 node cloudflare/node_modules/wrangler/bin/wrangler.js versions deploy VERSION_ID@100% --config wrangler.produccion.jsonc
-node cloudflare/verificar.mjs --produccion https://mapainundacionespy.org
+node cloudflare/verificar.mjs --produccion https://mapainundacionespy.org "$etiqueta"
 ```
 
 Si falla la versión, volvé a desplegar el identificador de la última versión
