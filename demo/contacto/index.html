@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://demo.mapainundacionespy.org https://ednqlbtpltyflissutgn.supabase.co; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- solo-demo -->
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <!-- /solo-demo -->
+  <title>Demo | Contacto | Mapa de inundaciones de Paraguay</title>
+  <link rel="preload" href="../fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="contacto.css">
+  <script type="module" src="contacto.js"></script>
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <div class="marca">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M18 24S9 16.5 9 11a9 9 0 0 1 18 0c0 5.5-9 13-9 13Z"/>
+          <circle cx="18" cy="11" r="3.5" fill="#f5ab45" stroke="none"/>
+          <path d="M2 26q4-3 8 0t8 0q4-3 8 0t8 0M2 32q4-3 8 0t8 0q4-3 8 0t8 0"/>
+        </svg>
+        Mapa de inundaciones
+      </div>
+      <a href="../">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+        Volver al mapa
+      </a>
+    </div>
+  </header>
+  <!-- solo-demo -->
+  <p class="aviso"><strong>Demo</strong> El equipo recibe tus mensajes.</p>
+  <!-- /solo-demo -->
+
+  <main>
+    <div class="intro">
+      <h1>Contacto</h1>
+      <p>Escribinos si tenés una consulta o querés corregir un dato del mapa.</p>
+      <div class="reportes">
+        <a href="../#reportar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 11 7-6 7 6v4M2 16q2.5-2 5 0t5 0 5 0 5 0M2 20q2.5-2 5 0t5 0 5 0 5 0"/></svg>
+          Reportar una inundación
+        </a>
+        <p>No atendemos emergencias por este medio.</p>
+      </div>
+    </div>
+
+    <div class="panel">
+      <form id="contacto" method="post" aria-label="Mensaje privado">
+        <fieldset id="campos">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" autocomplete="email" maxlength="254" pattern="(?=.{1,64}@)[^.@]+(?:\.[^.@]+)*@.+\.[a-zA-Z]{2,}" required
+                 placeholder="nombre@ejemplo.com" aria-describedby="privacidad">
+          <p id="privacidad">Tu mensaje es privado. Solo usamos tu correo para responderte.</p>
+
+          <label for="motivo">Motivo</label>
+          <select id="motivo" required>
+            <option value="consulta">Consulta general</option>
+            <option value="correccion">Corrección de datos</option>
+            <option value="publicidad">Publicidad</option>
+          </select>
+
+          <div class="rotulo">
+            <label for="mensaje">Mensaje</label>
+            <small id="limite"><span id="cantidad">0</span> / 1200</small>
+          </div>
+          <textarea id="mensaje" rows="5" maxlength="1200" required aria-describedby="limite"
+                    placeholder="Contanos en qué podemos ayudarte."></textarea>
+
+          <div id="desafio"></div>
+          <p id="verificacion" role="status">Para enviar, activá JavaScript y recargá la página.</p>
+          <button id="reintentarVerificacion" type="button" hidden>Reintentar verificación</button>
+          <p id="error" role="alert"></p>
+          <button id="enviar" type="submit" disabled>
+            <span>Enviar mensaje</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></svg>
+          </button>
+        </fieldset>
+      </form>
+      <section id="resultado" role="status" tabindex="-1" aria-labelledby="recibido" hidden>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14"/><path d="m9 16 5 5 9-10"/></svg>
+        <h2 id="recibido">Recibimos tu mensaje</h2>
+        <p>Gracias por escribirnos. Tu mensaje queda en privado con el equipo del mapa.</p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

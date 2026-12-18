@@ -3,29 +3,20 @@
 #ejemplo{display:flex;align-items:center;color:inherit;text-decoration:none}
 #reiniciar,#ejemplo{margin-left:auto;flex:none;min-height:32px;padding:3px 8px;background:transparent;border:1px solid #a88a57;border-radius:8px;font-size:12px;font-weight:600}
 
-/* Un anuncio por vista: fijo en Mapa, entre los avisos en Avisos y ninguno en Reportar.
-   En Pronóstico se muestra solo donde sobra lugar: en el celular el mapa tiene prioridad.
-   Lejos de las pestañas para evitar toques accidentales. La muestra no es interactiva. */
-.publicidad {display:grid;justify-items:center;gap:2px;padding:4px 0 8px;background:var(--suave-fondo)}
-.publicidad small {font-size:12px;line-height:1.3}
+.publicidad {
+  container-type:inline-size;display:flex;align-items:center;justify-content:center;
+  gap:10px;min-height:30px;padding:2px 4px;background:var(--suave-fondo)
+}
+.publicidad small {font-size:12px;line-height:1.1}
 #anuncio {grid-area:extra;z-index:4;border-bottom:1px solid var(--line)}
 [data-vista=avisos] #anuncio, [data-vista=reportar] #anuncio {display:none}
-#listaAvisos .publicidad {padding:10px 0 14px}
-/* En el celular es una franja baja, con la etiqueta al costado. */
-@media (max-width:899px) {
-  #anuncio {display:flex;justify-content:center;align-items:center;gap:4px;padding:1px 0}
-  #anuncio small {font-size:10px;line-height:1;writing-mode:vertical-rl;transform:rotate(180deg)}
-  #anuncio small span {display:none}
-}
-@media (max-width:599px) {[data-vista=pronostico] #anuncio {display:none}}
-/* Con poca altura el mapa tiene prioridad. */
-@media (max-height:639px) {#anuncio {display:none}}
+@media (max-height:520px), (orientation:landscape) and (max-height:639px) {.publicidad {display:none}}
 @media (min-width:900px) {#anuncio {border-top:1px solid var(--line);border-bottom:0}}
 .anuncio {
-  width:300px;height:50px;display:flex;align-items:center;gap:10px;padding:0 92px 0 12px;
+  min-height:24px;display:flex;align-items:center;gap:8px;padding:0 52px 0 10px;
   background:#fff0d4 url("vivero.svg") no-repeat right center / auto 100%;
-  color:#144e3d;font:600 13px/1.12 system-ui,sans-serif;
+  color:#144e3d;font-size:12px;font-weight:600;
 }
-.anuncio strong {flex:none;display:flex;align-items:center;gap:.28em;font:bold 18px/1 Georgia,serif;letter-spacing:-.04em}
-.anuncio strong::before {content:"";width:.64em;height:1em;background:#277158;border-radius:100% 0;transform:rotate(10deg)}
-.anuncio span {border-left:1px solid #144e3d55;padding-left:10px;text-wrap:balance}
+.anuncio strong {flex:none;font:bold 15px/1 Georgia,serif;letter-spacing:-.03em}
+.anuncio span {display:none;border-left:1px solid #144e3d55;padding-left:8px}
+@container (min-width:390px) {.anuncio span {display:block}}

@@ -12,7 +12,7 @@ export const envioConfigurado = Boolean(baseConfigurada && claveSitio && accion 
   (canal === 'produccion' ? sitio === '' : sitio));
 
 async function pedir(ruta, { token, espera = 15000, ...opciones } = {}) {
-  const destino = ruta === '/api/reportes' ? sitio : supabaseURL;
+  const destino = ruta.startsWith('/api/') ? sitio : supabaseURL;
   const headers = { ...opciones.headers };
   if (destino === supabaseURL) headers.apikey = clavePublica;
   if (token) headers.Authorization = 'Bearer ' + token;
@@ -23,7 +23,6 @@ async function pedir(ruta, { token, espera = 15000, ...opciones } = {}) {
   throw Object.assign(new Error(message || 'Error ' + res.status), { estado: res.status });
 }
 
-// Sesión anónima, creada al enviar el primer reporte. Sirve para limitar los envíos repetidos.
 async function sesion() {
   let actual = JSON.parse(localStorage.getItem(SESION) || 'null');
   if (actual?.vence > Date.now() + 60000) return actual.token;
@@ -63,16 +62,25 @@ export async function leerZonas() {
   return [...zonas.values()];
 }
 
-// Devuelve false si el reporte se guardó pero la foto no.
-export async function guardar({ descripcion, ...reporte }, foto, desafio) {
-  if (local) return local.guardar(reporte);
+async function enviar(ruta, datos, desafio) {
   if (!envioConfigurado) throw new Error('envio_no_configurado');
   if (!desafio?.respuesta) throw new Error('verificacion_invalida');
   const token = await sesion(), {id, respuesta} = desafio;
-  const envio = await pedir('/api/reportes', { method: 'POST', token, espera: 25000,
-    body: JSON.stringify({ id, respuesta, ...reporte, descripcion: descripcion || null }) });
+  const envio = await pedir(ruta, { method: 'POST', token, espera: 25000,
+    body: JSON.stringify({ id, respuesta, ...datos }) });
   if (envio.status !== 201) throw new Error('envio_fallido');
+  return token;
+}
+
+export async function enviarContacto({ correo, motivo, mensaje }, desafio) {
+  await enviar('/api/contacto', { correo, motivo, mensaje }, desafio);
+}
+
+// Devuelve false si el reporte se guardó pero la foto no.
+export async function guardar({ descripcion, ...reporte }, foto, desafio) {
+  if (local) return local.guardar(reporte);
+  const token = await enviar('/api/reportes', { ...reporte, descripcion: descripcion || null }, desafio);
   if (!foto) return true;
-  return pedir(`/storage/v1/object/fotos-vecinales/${id}.jpg`, { method: 'POST', token, espera: 60000,
+  return pedir(`/storage/v1/object/fotos-vecinales/${desafio.id}.jpg`, { method: 'POST', token, espera: 60000,
     headers: { 'Content-Type': 'image/jpeg' }, body: foto }).then(() => true, () => false);
 }

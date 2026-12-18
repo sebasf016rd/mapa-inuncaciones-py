@@ -13,8 +13,8 @@ function cargarTurnstile() {
   });
 }
 
-// El ID viaja en cData y en el reporte. Siteverify debe devolver el mismo ID.
-export function crearVerificacion(cambiar) {
+// El ID viaja en cData y en el envío. Siteverify debe devolver el mismo ID.
+export function crearVerificacion(cambiar, action = accion) {
   const caja = document.getElementById('desafio');
   const estado = document.getElementById('verificacion');
   const reintentar = document.getElementById('reintentarVerificacion');
@@ -46,7 +46,7 @@ export function crearVerificacion(cambiar) {
       if (actual !== intento) return;
       const id = crypto.randomUUID();
       widget = api.render(caja, {
-        sitekey: claveSitio, action: accion, cData: id, language: 'es',
+        sitekey: claveSitio, action, cData: id, language: 'es',
         size: caja.clientWidth < 300 ? 'compact' : 'flexible',
         appearance: 'interaction-only', retry: 'never', 'refresh-expired': 'manual',
         'response-field': false,
@@ -57,7 +57,7 @@ export function crearVerificacion(cambiar) {
           cambiar({id, respuesta});
         },
         'before-interactive-callback': () => {
-          if (actual === intento) estado.textContent = 'Completá la verificación para enviar el reporte.';
+          if (actual === intento) estado.textContent = 'Completá la verificación para enviar.';
         },
         'error-callback': error, 'expired-callback': vencio, 'timeout-callback': vencio,
         'unsupported-callback': error

@@ -45,8 +45,8 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 <!-- solo-demo -->
 <div id="avisoDemo"><b>DEMO</b><span>Los reportes que enviás son públicos</span><a id="ejemplo" href="?ejemplo">Ver ejemplo</a><button id="reiniciar" type="button" hidden>Borrar pruebas</button></div>
 <!-- Muestra local, sin solicitudes a redes publicitarias. -->
-<aside class="publicidad" id="anuncio" aria-label="Vista previa de Google AdSense">
-  <small>Publicidad<span> de ejemplo</span></small>
+<aside class="publicidad" id="anuncio" aria-label="Publicidad de ejemplo">
+  <small>Publicidad de ejemplo</small>
   <div class="anuncio">
     <strong>Patio Sur</strong>
     <span>Tu jardín empieza acá</span>
@@ -150,7 +150,10 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 
 <section id="avisos" aria-labelledby="tituloAvisos" hidden>
   <div class="vista-cabecera">
-    <h2 id="tituloAvisos">Rutas y barrios afectados</h2>
+    <div class="titulo-avisos">
+      <h2 id="tituloAvisos">Rutas y barrios afectados</h2>
+      <a class="contacto" href="contacto/">Contacto</a>
+    </div>
     <small id="actRep" role="status">Cargando los avisos…</small>
     <small id="actVecinal" role="status" hidden>Cargando los reportes vecinales…</small>
     <div class="segmentos" role="group" aria-label="Filtrar avisos">
@@ -161,7 +164,7 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
   </div>
   <ul id="listaAvisos"></ul>
   <p class="nota">Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.<br>
-    <span class="creditos"></span></p>
+    <span class="creditos"></span> · <a class="contacto" href="contacto/">Contacto</a></p>
   <p class="nota credito">Ríos y embalses: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.</p>
 </section>
 
@@ -212,7 +215,7 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 
 <footer>
   Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.
-  <br><span class="creditos"></span>
+  <br><span class="creditos"></span> · <a class="contacto" href="contacto/">Contacto</a>
 </footer>
 
 <script src="../vendor/leaflet-1.9.4/leaflet.min.js"></script>

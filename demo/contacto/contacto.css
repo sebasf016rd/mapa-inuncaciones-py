@@ -1,0 +1,78 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../fuentes/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600 700;font-display:swap;src:url(../fuentes/barlow-600.woff2) format("woff2")}
+@font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(../fuentes/barlow-semi-condensed-700.woff2) format("woff2")}
+:root{
+  --verde:#006864;--gris:#4b5d60;--line:#d5dedc;--fondo:#eef5f3;
+  --titulo:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --margen:clamp(16px,5vw,40px)
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:white;color:#14282b;font:16px/1.45 Barlow,"Segoe UI",system-ui,sans-serif}
+svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+h1,h2,p{margin:0}
+h1,h2{font:700 42px/1.1 var(--titulo);color:#103c3c}
+a,button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px}
+a{color:var(--verde);font-weight:600;text-underline-offset:4px}
+a:hover{color:#004541}
+:focus-visible{outline:3px solid #f28c28;outline-offset:3px}
+
+header{background:white;border-bottom:1px solid var(--line)}
+.barra,main{max-width:1080px;margin:auto}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px var(--margen)}
+.marca{display:flex;align-items:center;gap:9px;font:700 19px/1.05 var(--titulo)}
+.marca svg{width:32px;height:32px;color:var(--verde);stroke-width:2.5}
+.barra a{flex:none;font-size:15px;text-decoration:none}
+.barra a:hover{text-decoration:underline}
+.aviso{padding:7px 12px;background:#fff0ca;color:#573413;font-size:14px;text-align:center;text-wrap:balance}
+.aviso strong{margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
+
+.intro{background:var(--fondo);padding:22px var(--margen) 18px}
+.intro>p{margin-top:8px;font-size:18px;line-height:1.35;text-wrap:pretty}
+.reportes{margin-top:8px}
+.reportes svg{width:22px;height:22px}
+.reportes p,#privacidad,#limite{color:var(--gris);font-size:14px}
+.panel{background:white;padding:24px var(--margen) max(32px,env(safe-area-inset-bottom))}
+fieldset{margin:0;padding:0;border:0;min-width:0}
+label{display:block;font-size:17px;font-weight:600}
+fieldset>label:not(:first-child),.rotulo{margin-top:18px}
+.rotulo{display:flex;justify-content:space-between;align-items:baseline}
+#limite{font-variant-numeric:tabular-nums}
+#privacidad{margin-top:6px;text-wrap:pretty}
+input,select,textarea,button{font:inherit;color:inherit;border:1px solid #8ca09f;border-radius:10px;background:white}
+input,select,textarea{display:block;width:100%;padding:10px 12px;margin-top:6px;min-height:48px}
+input::placeholder,textarea::placeholder{color:#607474}
+input:focus,select:focus,textarea:focus{outline:3px solid #b2dcd7;outline-offset:0;border-color:var(--verde)}
+select,button{cursor:pointer}
+textarea{resize:vertical}
+#desafio:not(:empty){display:flex;justify-content:center;margin-top:14px}
+#verificacion:not(:empty),#reintentarVerificacion,#error:not(:empty){margin-top:12px}
+#verificacion{color:var(--gris);font-size:15px}
+#error{color:#a5292e;font-weight:600}
+button{width:100%;color:var(--verde);font-weight:600}
+#enviar{margin-top:22px;min-height:50px;background:var(--verde);border:0;color:white;font-size:17px}
+#enviar:enabled:hover{background:#00504c}
+#enviar:disabled{background:#5c7072;cursor:default}
+#resultado{padding:24px 0;text-align:center}
+#resultado svg{width:46px;height:46px;color:var(--verde)}
+#resultado h2{font-size:32px;margin:12px 0}
+#resultado p{max-width:36ch;margin:auto}
+
+@media(min-width:600px){
+  body{background:var(--fondo)}
+  .barra{padding-block:14px}
+  .marca{font-size:23px}
+  .barra a{font-size:16px}
+  main{padding:36px var(--margen);display:grid;gap:24px;justify-content:center;grid-template-columns:minmax(0,540px)}
+  .intro{padding:0}
+  .panel{padding:32px;border-radius:18px;border:1px solid var(--line);box-shadow:0 8px 28px #103c3c0a}
+}
+@media(min-width:880px){
+  main{padding-block:clamp(44px,8vh,96px);grid-template-columns:1fr 1.35fr;align-items:start;gap:8%}
+  .intro{padding-top:20px}
+  h1{font-size:60px}
+  .intro>p{margin-top:16px;font-size:21px;line-height:1.45}
+  .reportes{border-top:1px solid #c3d7d3;margin-top:30px;padding-top:18px}
+  .reportes a{font-size:18px}
+  .reportes p{font-size:16px}
+}

@@ -36,7 +36,8 @@ def archivos_publicos():
     )
     versionados = set(salida.decode().split("\0"))
     indice = json.loads((RAIZ / INDICE).read_bytes())
-    archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", *teselas(indice)}
+    archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
+                *teselas(indice)}
     for z, info in indice["mosaicos"].items():
         ruta = f"demo/teselas/inicio-{z}.webp"
         if hashlib.sha256((RAIZ / ruta).read_bytes()).hexdigest() != info["sha256"]:
@@ -44,7 +45,7 @@ def archivos_publicos():
         archivos.add(ruta)
     for ruta in versionados:
         p = Path(ruta)
-        if p.parent.as_posix() in {"demo", "demo/comunidad", "demo/fuentes",
+        if p.parent.as_posix() in {"demo", "demo/comunidad", "demo/contacto", "demo/fuentes",
                                   "vendor/leaflet-1.9.4", "vendor/leaflet-1.9.4/images"}:
             if p.suffix in {".css", ".js", ".woff2", ".svg", ".png"} or p.name in {"OFL.txt", "LICENSE"}:
                 archivos.add(ruta)
@@ -61,7 +62,8 @@ def para_produccion(origen):
     texto = re.sub(r"(?ms)^[ \t]*/\* solo-demo \*/.*?/\* /solo-demo \*/\n?", "", texto)
     if origen.name == "index.html":
         texto = texto.replace("Demo | ", "").replace(" https://demo.mapainundacionespy.org", "")
-        texto = texto.replace("../", "/")
+        if origen.parent == RAIZ / "demo":
+            texto = texto.replace("../", "/")
     elif origen.name == "config.js":
         texto += "export const canal = 'produccion';\nexport const sitio = '';\n"
     if re.search(r"\bdemo\b", texto, re.IGNORECASE):
@@ -102,7 +104,8 @@ def preparar(produccion=False):
                 raise ValueError(f"Archivo inválido o demasiado grande: {ruta}")
             destino = sitio / (ruta.removeprefix("demo/") if produccion else ruta)
             destino.parent.mkdir(parents=True, exist_ok=True)
-            if produccion and ruta in {"demo/index.html", "demo/comunidad/config.js", "demo/comunidad/datos.js"}:
+            if produccion and (origen.name == "index.html" or
+                               ruta in {"demo/comunidad/config.js", "demo/comunidad/datos.js"}):
                 tamano = destino.write_bytes(para_produccion(origen))
             else:
                 shutil.copyfile(origen, destino)
