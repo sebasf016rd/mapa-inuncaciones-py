@@ -2,7 +2,7 @@ async page => {
   const sitio = 'http://127.0.0.1:8787';
   const contexto = page.context();
   const comprobar = (ok, mensaje) => { if (!ok) throw new Error(mensaje); };
-  const errores = [], envios = [], consultas = [];
+  const errores = [], envios = [], consultas = [], mensajes = [];
   page.on('pageerror', error => errores.push(error.message));
   page.setDefaultTimeout(10000);
   await contexto.grantPermissions(['geolocation'], {origin: sitio});
@@ -12,7 +12,7 @@ async page => {
     const req = ruta.request(), url = req.url();
     if (url.startsWith('https://challenges.cloudflare.com/turnstile/v0/api.js')) {
       return ruta.fulfill({contentType: 'text/javascript', body:
-        'window.turnstile = {render(el, o) { setTimeout(() => o.callback("prueba"), 0); return "widget"; }, remove() {}};'});
+        'window.turnstile = {render(el, o) { setTimeout(() => o.callback(o.action + ":" + o.cData), 0); return "widget"; }, remove() {}};'});
     }
     if (url.includes('/rest/v1/reportes_vecinales?') && req.method() === 'GET') {
       consultas.push(url);
@@ -28,6 +28,11 @@ async page => {
       if (envios.length === 1) return ruta.fulfill({status: 503, json: {message: 'envio_fallido'}});
       const {fila, columna, incidente, via, origen} = datos;
       reportes.push({fila, columna, incidente, via, origen, creado: new Date().toISOString(), revision: 'pendiente'});
+      return ruta.fulfill({status: 201, body: ''});
+    }
+    if (url === sitio + '/api/contacto' && req.method() === 'POST') {
+      mensajes.push(req.postDataJSON());
+      if (mensajes.length === 1) return ruta.fulfill({status: 429, json: {message: 'limite_horario'}});
       return ruta.fulfill({status: 201, body: ''});
     }
     if (req.method() !== 'GET' || url.includes('.supabase.co/')) {
@@ -55,6 +60,7 @@ async page => {
   await page.locator('#resultado').waitFor();
   comprobar(envios.length === 2 && envios[0].id !== envios[1].id, 'El reintento necesita otra verificación');
   const datos = envios[1];
+  comprobar(datos.respuesta === 'reportar:' + datos.id, 'Verificación de reporte incorrecta');
   comprobar(datos.fila === -21854 && datos.columna === -41914 && datos.via === 'parcial', 'Zona o estado incorrectos');
   comprobar(!/27\.318|55\.885/.test(JSON.stringify(datos)), 'Se enviaron coordenadas exactas');
 
@@ -67,7 +73,23 @@ async page => {
   await fila.click();
   await page.locator('#map .leaflet-popup .vecinales').waitFor();
   comprobar(consultas.length > 0 && consultas.every(c => /[?&]canal=eq\.produccion(&|$)/.test(c)), 'Consulta sin filtro de producción');
+  await page.locator('.pestanas a[href="#avisos"]').click();
+  await page.locator('a[href*="contacto"]:visible').first().click();
+  await page.waitForURL(sitio + '/contacto/');
+  await page.locator('input[type=email]').fill('prueba@example.org');
+  await page.locator('select').selectOption('correccion');
+  const mensaje = page.locator('textarea'), enviar = page.locator('button[type=submit]');
+  await mensaje.fill('Corrección de prueba');
+  await enviar.click();
+  await page.getByRole('alert').filter({hasText: /tres mensajes por hora/i}).waitFor();
+  comprobar(await mensaje.inputValue() === 'Corrección de prueba', 'Se perdió el mensaje al fallar');
+  await enviar.click();
+  await page.getByRole('heading', {name: 'Recibimos tu mensaje'}).waitFor();
+  comprobar(mensajes.length === 2 && mensajes[0].id !== mensajes[1].id, 'Se reutilizó la verificación de contacto');
+  comprobar(mensajes.every(m => m.respuesta === 'contacto:' + m.id && m.correo === 'prueba@example.org' &&
+    m.motivo === 'correccion' && m.mensaje === 'Corrección de prueba'), 'Mensaje o verificación incorrectos');
+  comprobar(page.url() === sitio + '/contacto/', 'El envío modificó la dirección');
   comprobar(!errores.length, errores.join(', '));
   comprobar(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Desborde horizontal');
-  return 'Envío, reintento, privacidad, lista vecinal y mapa correctos';
+  return 'Envío, reintento, privacidad, lista vecinal, mapa y contacto correctos';
 }

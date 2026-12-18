@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { setTimeout as esperar } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
 import { validar, ventana } from '../demo/campo.js';
+import { clavePublica, supabaseURL } from '../demo/comunidad/config.js';
 
 const { values: { produccion }, positionals } = parseArgs({
   options: { produccion: { type: 'boolean' } }, allowPositionals: true
@@ -12,9 +13,16 @@ const base = produccion ? '' : '/demo';
 const publico = 'https://mapainundacionespy.org';
 const demo = 'https://demo.mapainundacionespy.org';
 const permitido = produccion ? publico : demo;
-if (new URL(origen).origin === permitido) await import('./verificar-base.mjs');
-async function preflight(dominio) {
-  return fetch(new URL('/api/reportes', origen), {
+if (new URL(origen).origin === permitido) {
+  await import('./verificar-base.mjs');
+  const bandeja = await fetch(supabaseURL + '/rest/v1/mensajes_contacto?select=id&limit=0', {
+    headers: { apikey: clavePublica }, redirect: 'error', signal: AbortSignal.timeout(15000)
+  });
+  assert.ok([401, 403].includes(bandeja.status), 'Revisá la migración y los permisos de mensajes_contacto');
+  assert.equal((await bandeja.json()).code, '42501', 'Supabase debe denegar la lectura de los mensajes');
+}
+async function preflight(dominio, ruta = '/api/reportes') {
+  return fetch(new URL(ruta, origen), {
     method: 'OPTIONS', headers: { Origin: dominio }, signal: AbortSignal.timeout(10000)
   });
 }
@@ -54,11 +62,18 @@ for (const ruta of ['/README.md', '/reportes-pendientes.json', '/wrangler.jsonc'
   await pedir(ruta, 404);
 }
 const origenPrueba = produccion ? publico : 'https://sebasf016rd.github.io';
-const respuesta = await preflight(origenPrueba);
-assert.equal(respuesta.status, 204);
-assert.equal(respuesta.headers.get('Access-Control-Allow-Origin'), origenPrueba);
-assert.equal((await preflight(produccion ? demo : publico)).status, 403);
-console.log('Portada, archivos privados y origen de envíos comprobados para', permitido);
+for (const ruta of ['/api/reportes', '/api/contacto']) {
+  const respuesta = await preflight(origenPrueba, ruta);
+  assert.equal(respuesta.status, 204, ruta);
+  assert.equal(respuesta.headers.get('Access-Control-Allow-Origin'), origenPrueba);
+  assert.equal((await preflight(produccion ? demo : publico, ruta)).status, 403, ruta);
+}
+assert.match(html, /href="(?:\.\/)?contacto\/"/);
+const contacto = await (await pedir(base + '/contacto/')).text();
+assert.match(contacto, /type="email"/);
+assert.match(contacto, /<textarea/);
+assert.doesNotMatch(contacto, /id="anuncio"|adsbygoogle|id="map"/);
+console.log('Portada, contacto, archivos privados y origen de envíos comprobados para', permitido);
 
 const indice = await (await pedir(base + '/teselas/indice.json')).json();
 const muestras = new Map();
