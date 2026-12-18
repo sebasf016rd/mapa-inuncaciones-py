@@ -473,11 +473,15 @@ const filtros = document.querySelectorAll('#avisos [data-estado]');
 for (const b of filtros) b.onclick = () => listar(b.dataset.estado);
 // Las capas solo guardan qué se quiere ver. Los marcadores los dibuja agrupar.js, juntos o separados según el zoom.
 const grupos = import('./agrupar.js').then(m => m.iniciar(map, margenArriba, margenAbajo));
+// El archivo trae la fecha de cada aviso sin la hora. Un aviso vigente pasa solo a previo 48 horas después
+// de terminar ese día (hora de Paraguay, UTC−3), así ninguno cambia antes de cumplir las 48 horas.
+const vencido = x => Date.now() >= Date.parse(x.fecha + 'T00:00:00-03:00') + (24 + 48) * 3600e3;
 const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.reportes, {cache:'no-cache'}).then(r => {
   if (!r.ok) throw new Error('Error ' + r.status);
   return r.json();
 })).then(R => {
   R.reportes.forEach(x => {
+    if (x.estado === 'vigente' && vencido(x)) x.estado = 'previo';
     const ic = L.divIcon({className:'', html:`<div class="aviso ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
     const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio o zona inundada'}[x.tipo] || '';
     const html = `<div class="pop"><span class="et ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${x.estado === 'vigente' ? 'Vigente' : 'Previo'} · ${fFecha(x.fecha)}</span>
@@ -516,7 +520,8 @@ function listar(estado) {
   $('actVecinal').hidden = estado !== 'vecinal';
   $('avisos').scrollTop = 0;
   if (estado === 'vecinal') return listarVecinales();
-  $('listaAvisos').replaceChildren(...reportes.filter(x => x.estado === estado).map(x => {
+  const lista = reportes.filter(x => x.estado === estado);
+  $('listaAvisos').replaceChildren(...lista.map(x => {
     const li = document.createElement('li');
     li.className = estado;
     li.innerHTML = `<button type="button" class="fila"><i>${ICONOS[x.tipo] || ICONOS.aviso}</i><span><b>${esc(x.titulo)}</b>
@@ -524,6 +529,13 @@ function listar(estado) {
     li.firstChild.onclick = () => verAviso(x);
     return li;
   }));
+  // Sin avisos recientes, la lista de vigentes queda vacía: se dice dónde están los anteriores.
+  if (reportes.length && !lista.length) {
+    const li = document.createElement('li');
+    li.className = 'vacio';
+    li.textContent = estado === 'vigente' ? 'No hay avisos vigentes. Los anteriores están en Previos.' : 'No hay avisos previos.';
+    $('listaAvisos').append(li);
+  }
   /* solo-demo */
   const publicidad = document.createElement('li');
   publicidad.className = 'publicidad';
