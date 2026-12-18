@@ -7,21 +7,42 @@ const origenesPorCanal = new Map([
 ]);
 const verificar = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+const email = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
+const rutas = new Map([
+  ['/api/reportes', {
+    accion, tabla: 'reportes_vecinales', preparar: prepararReporte, invalido: 'reporte_invalido',
+    limites: ['zona_repetida', 'limite_horario'], evento: 'fallo_servicio_reportes'
+  }],
+  ['/api/contacto', {
+    accion: 'contacto', tabla: 'mensajes_contacto', preparar: prepararContacto, invalido: 'contacto_invalido',
+    limites: ['limite_horario']
+  }]
+]);
 
-// Sólo una celda por verificación. No reenviar campos libres, autor ni revisión.
-function validar(d) {
-  return d && typeof d.id === 'string' && uuid.test(d.id) &&
-    Number.isInteger(d.fila) && d.fila >= -22400 && d.fila <= -15200 &&
-    Number.isInteger(d.columna) && d.columna >= -47250 && d.columna <= -40500 &&
-    ['gps', 'manual'].includes(d.origen) &&
-    typeof d.incidente === 'string' && Object.hasOwn(incidentes, d.incidente) &&
-    typeof d.via === 'string' && Object.hasOwn(vias, d.via) &&
-    (d.descripcion === null || (typeof d.descripcion === 'string' && d.descripcion.length <= 400));
+function prepararReporte({id, fila, columna, incidente, via, origen, descripcion}) {
+  if (!Number.isInteger(fila) || fila < -22400 || fila > -15200 ||
+      !Number.isInteger(columna) || columna < -47250 || columna > -40500 ||
+      !['gps', 'manual'].includes(origen) ||
+      typeof incidente !== 'string' || !Object.hasOwn(incidentes, incidente) ||
+      typeof via !== 'string' || !Object.hasOwn(vias, via) ||
+      (descripcion !== null && (typeof descripcion !== 'string' || descripcion.length > 400)))
+    return null;
+  return {id, fila, columna, incidente, via, origen, descripcion};
+}
+
+function prepararContacto({id, correo, motivo, mensaje}) {
+  if (typeof correo !== 'string' || correo.length > 254 || correo.indexOf('@') > 64 || !email.test(correo) ||
+      !['consulta', 'correccion', 'publicidad'].includes(motivo) || typeof mensaje !== 'string')
+    return null;
+  mensaje = mensaje.trim();
+  if (!mensaje || [...mensaje].length > 1200 || mensaje.includes('\0')) return null;
+  return {id, correo, motivo, mensaje};
 }
 
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== '/api/reportes') return new Response(null, {status: 404});
+    const ruta = rutas.get(new URL(request.url).pathname);
+    if (!ruta) return new Response(null, {status: 404});
     const { CANAL: canal = 'demo' } = env;
     const origenes = origenesPorCanal.get(canal);
     if (!origenes) return new Response(null, {status: 503});
@@ -46,8 +67,10 @@ export default {
     if (!request.headers.has('Content-Length') || Number(request.headers.get('Content-Length')) > 8192)
       return error(413, 'tamano_invalido');
     const datos = await request.json().catch(() => null);
-    if (!validar(datos)) return error(400, 'reporte_invalido');
-    const { id, fila, columna, incidente, via, origen: tipo, descripcion, respuesta } = datos;
+    if (typeof datos?.id !== 'string' || !uuid.test(datos.id)) return error(400, ruta.invalido);
+    const registro = ruta.preparar(datos);
+    if (!registro) return error(400, ruta.invalido);
+    const { id, respuesta } = datos;
     if (typeof respuesta !== 'string' || !respuesta || respuesta.length > 2048)
       return error(403, 'verificacion_invalida');
     try {
@@ -60,24 +83,24 @@ export default {
       if (prueba['error-codes']?.some(c => ['invalid-input-secret', 'missing-input-secret', 'internal-error'].includes(c)))
         return error(503, 'verificacion_no_disponible');
       // El mismo token sólo puede corresponder a un ID, incluso en envíos simultáneos.
-      if (prueba.success !== true || prueba.action !== accion ||
+      if (prueba.success !== true || prueba.action !== ruta.accion ||
           prueba.hostname !== new URL(origen).hostname || prueba.cdata !== id)
         return error(403, 'verificacion_invalida');
 
       // Supabase valida el JWT del usuario y mantiene las políticas y límites existentes.
-      const guardado = await fetch(supabaseURL + '/rest/v1/reportes_vecinales', {
+      const guardado = await fetch(supabaseURL + '/rest/v1/' + ruta.tabla, {
         method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(10000),
         headers: { 'Content-Type': 'application/json', Prefer: 'return=minimal',
           Authorization: sesion, apikey: clavePublica,
           'X-Canal-Mapa': canal, 'X-Verificacion-Mapa': env.REPORTES_CLAVE },
-        body: JSON.stringify({id, fila, columna, incidente, via, origen: tipo, descripcion})
+        body: JSON.stringify(registro)
       });
       if (guardado.ok) return new Response(null, {status: 201, headers});
       const {message} = await guardado.json().catch(() => ({}));
-      if (['zona_repetida', 'limite_horario'].includes(message)) return error(429, message);
+      if (ruta.limites.includes(message)) return error(429, message);
       return error(guardado.status === 401 ? 401 : 502, 'envio_fallido');
     } catch {
-      console.error({ evento: 'fallo_servicio_reportes' });
+      if (ruta.evento) console.error({ evento: ruta.evento });
       return error(503, 'envio_fallido');
     }
   }
