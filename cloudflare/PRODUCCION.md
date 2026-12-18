@@ -84,9 +84,14 @@ columna `correo`.
 ## Avisos por correo
 
 Cuando Supabase guarda un mensaje del sitio principal, el Worker envía un
-aviso desde `contacto@avisos.mapainundacionespy.org`. El aviso incluye el
-motivo y un enlace a la bandeja privada. El correo del visitante y el texto
-quedan en Supabase. Los reportes de inundaciones y las demos no generan avisos.
+aviso desde `contacto@avisos.mapainundacionespy.org`. Incluye el motivo, el
+correo del visitante, el mensaje completo y un enlace a la bandeja privada.
+Los reportes de inundaciones y las demos no generan avisos.
+
+Usá **Responder** en tu correo. El campo `Reply-To` apunta a la dirección
+que escribió el visitante. Revisala antes de compartir datos privados.
+El formulario comprueba el formato de la dirección, pero no verifica quién
+es el titular.
 
 Para cambiar quién recibe los avisos, verificá primero la dirección nueva
 en **Email Service** de Cloudflare. En el Worker `mapa-inundaciones`, editá

@@ -50,7 +50,12 @@ function falloAviso() {
   console.error({evento: 'fallo_aviso_contacto'});
 }
 
-function avisarContacto(env, motivo) {
+function escaparHTML(texto) {
+  return texto.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+function avisarContacto(env, {correo, motivo, mensaje}) {
   if (typeof env.EMAIL?.send !== 'function' || typeof env.CONTACTO_DESTINOS !== 'string') return;
   const destinos = new Set(env.CONTACTO_DESTINOS.split(',').map(c => c.trim())
     .filter(correoValido).map(c => c.toLowerCase()));
@@ -58,13 +63,17 @@ function avisarContacto(env, motivo) {
 
   const subject = 'Nuevo mensaje de contacto · Sitio principal';
   const etiqueta = motivosContacto.get(motivo);
-  const text = `${subject}\nMotivo: ${etiqueta}\n\nAbrir la bandeja en Supabase: ${bandeja}`;
-  const html = `<p>${subject}<br>Motivo: ${etiqueta}</p><p><a href="${bandeja}">Abrir la bandeja en Supabase</a></p>`;
+  const text = `${subject}\n\nCorreo: ${correo}\nMotivo: ${etiqueta}\n\nMensaje:\n${mensaje}\n\n` +
+    `Abrir la bandeja en Supabase: ${bandeja}`;
+  const html = `<p>${subject}</p><p><strong>Correo:</strong> ${escaparHTML(correo)}<br>` +
+    `<strong>Motivo:</strong> ${escaparHTML(etiqueta)}</p>` +
+    `<p><strong>Mensaje:</strong><br>${escaparHTML(mensaje).replace(/\r\n?|\n/g, '<br>')}</p>` +
+    `<p><a href="${bandeja}">Abrir la bandeja en Supabase</a></p>`;
   return Promise.all([...destinos].map(async to => {
     try {
       await env.EMAIL.send({
         from: {email: 'contacto@avisos.mapainundacionespy.org', name: 'Mapa de inundaciones'},
-        to, subject, text, html
+        to, replyTo: correo, subject, text, html
       });
     } catch {
       falloAviso();
@@ -140,7 +149,7 @@ export default {
 
     if (canal === 'produccion' && ruta.accion === 'contacto') {
       try {
-        const aviso = avisarContacto(env, registro.motivo);
+        const aviso = avisarContacto(env, registro);
         if (aviso) ctx.waitUntil(aviso);
       } catch {
         falloAviso();

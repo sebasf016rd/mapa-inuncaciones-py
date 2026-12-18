@@ -251,16 +251,31 @@ test('ninguna demo envía avisos aunque se configuren las credenciales de correo
   assert.equal(send.mock.callCount(), 0);
 });
 
+test('contacto rechaza direcciones múltiples e inyecciones de cabeceras antes de verificar o avisar', async t => {
+  const {claves, ctx, tareas, send} = avisos(t);
+  const red = t.mock.method(globalThis, 'fetch', () => assert.fail('llamada de red'));
+  for (const correo of ['ana@example.org,otra@example.org', 'ana@example.org\r\nBcc: otra@example.org']) {
+    const r = await contactar({...envio, correo}, principal, 'POST', claves, {}, ctx);
+    assert.equal(r.status, 400);
+    assert.deepEqual(await r.json(), {message: 'contacto_invalido'});
+  }
+  assert.equal(red.mock.callCount(), 0);
+  assert.equal(tareas.length, 0);
+  assert.equal(send.mock.callCount(), 0);
+});
+
 for (const [motivo, etiqueta] of [
   ['consulta', 'Consulta general'], ['correccion', 'Corrección de datos'], ['publicidad', 'Publicidad']
 ]) {
-  test(`contacto en producción avisa por separado y sólo comparte el motivo ${etiqueta}`, async t => {
+  test(`${etiqueta} en producción envía avisos individuales con respuesta al visitante`, async t => {
     const {claves, ctx, tareas, send} = avisos(t);
     claves.CONTACTO_DESTINOS = ' equipo@example.org , , inválido, EQUIPO@example.org, otro+mapa@example.org, a@b';
     t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
       ? new Response(null, {status: 201})
       : Response.json(verificadoEnProduccion));
-    const datos = {...envio, motivo, origen: 'falso', to: 'ajeno@example.org', CONTACTO_DESTINOS: contacto.correo};
+    const ajeno = 'ajeno@example.org';
+    const datos = {...envio, motivo, origen: 'falso', CONTACTO_DESTINOS: contacto.correo,
+      to: ajeno, from: ajeno, cc: ajeno, bcc: ajeno, replyTo: ajeno, subject: 'Falso', headers: {'Reply-To': ajeno}};
     const r = await contactar(datos, principal, 'POST', claves, {}, ctx);
     assert.equal(r.status, 201);
     assert.equal(await r.text(), '');
@@ -271,12 +286,38 @@ for (const [motivo, etiqueta] of [
     const correos = send.mock.calls.map(c => c.arguments[0]);
     assert.deepEqual(correos, ['equipo@example.org', 'otro+mapa@example.org'].map(to => ({
       from: {email: 'contacto@avisos.mapainundacionespy.org', name: 'Mapa de inundaciones'},
-      to, subject,
-      text: `${subject}\nMotivo: ${etiqueta}\n\nAbrir la bandeja en Supabase: ${enlace}`,
-      html: `<p>${subject}<br>Motivo: ${etiqueta}</p><p><a href="${enlace}">Abrir la bandeja en Supabase</a></p>`
+      to, replyTo: contacto.correo, subject,
+      text: `${subject}\n\nCorreo: ${contacto.correo}\nMotivo: ${etiqueta}\n\n` +
+        `Mensaje:\n${contacto.mensaje}\n\nAbrir la bandeja en Supabase: ${enlace}`,
+      html: `<p>${subject}</p><p><strong>Correo:</strong> ${contacto.correo}<br>` +
+        `<strong>Motivo:</strong> ${etiqueta}</p><p><strong>Mensaje:</strong><br>${contacto.mensaje}</p>` +
+        `<p><a href="${enlace}">Abrir la bandeja en Supabase</a></p>`
     })));
   });
 }
+
+test('el aviso conserva todo el texto guardado y escapa el correo y el mensaje en HTML', async t => {
+  const {claves, ctx, tareas, send} = avisos(t);
+  const red = t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
+    ? new Response(null, {status: 201}) : Response.json(verificadoEnProduccion));
+  const correo = "Ana&O'Neil+mapa@example.org";
+  const inicio = `<img src=x onerror="alert(1)">\r\n\r\n'Río' & lluvia\nÚltima línea\r`;
+  const final = '🌧'.repeat(1200 - [...inicio].length);
+  const mensaje = inicio + final;
+  const datos = {...envio, correo, mensaje: `  ${mensaje}\n`};
+  const r = await contactar(datos, principal, 'POST', claves, {}, ctx);
+  assert.equal(r.status, 201);
+  await Promise.all(tareas);
+  assert.deepEqual(JSON.parse(red.mock.calls[1].arguments[1].body), {...contacto, correo, mensaje});
+  const aviso = send.mock.calls[0].arguments[0];
+  assert.equal(aviso.replyTo, correo);
+  assert.ok(aviso.text.includes(`Correo: ${correo}\n`));
+  assert.ok(aviso.text.includes(`Mensaje:\n${mensaje}\n\nAbrir la bandeja`));
+  assert.ok(aviso.html.includes('Ana&amp;O&#39;Neil+mapa@example.org'));
+  assert.ok(aviso.html.includes('&lt;img src=x onerror=&quot;alert(1)&quot;&gt;<br><br>' +
+    `&#39;Río&#39; &amp; lluvia<br>Última línea<br>${final}</p>`));
+  assert.doesNotMatch(aviso.html, /<img|mailto:/i);
+});
 
 test('contacto devuelve 201 sin esperar el correo y aísla los fallos sin exponer datos ni reintentar', async t => {
   const pendiente = Promise.withResolvers();
