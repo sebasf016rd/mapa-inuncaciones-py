@@ -73,6 +73,12 @@ const contacto = await (await pedir(base + '/contacto/')).text();
 assert.match(contacto, /type="email"/);
 assert.match(contacto, /<textarea/);
 assert.doesNotMatch(contacto, /id="anuncio"|adsbygoogle|id="map"/);
+// El ícono de la pestaña se publica junto con las dos páginas que lo enlazan.
+assert.match(html, /rel="icon" href="favicon\.svg"/);
+assert.match(contacto, /rel="icon" href="\.\.\/favicon\.svg"/);
+for (const [ruta, tipo] of [['/favicon.svg', 'image/svg+xml'], ['/favicon-96.png', 'image/png'], ['/apple-touch-icon.png', 'image/png']]) {
+  assert.equal((await pedir(base + ruta)).headers.get('content-type').split(';')[0], tipo, ruta);
+}
 console.log('Portada, contacto, archivos privados y origen de envíos comprobados para', permitido);
 
 const indice = await (await pedir(base + '/teselas/indice.json')).json();
