@@ -86,9 +86,9 @@ nueva de Leaflet va en otra carpeta y una fuente nueva necesita otro nombre.
 
 ## Datos que se actualizan sin volver a publicar
 
-- `_redirects` dirige `/demo/gfs.json` a la rama `datos-gfs` del repositorio
-  original y `/reportes.json` a los avisos de `main`. El navegador necesita
-  acceso a `raw.githubusercontent.com`. Si cambia el repositorio, actualizá ambas rutas.
+- `_redirects` dirige `/demo/gfs.json` y `/demo/gfs/*` a la rama `datos-gfs` del
+  repositorio original y `/reportes.json` a los avisos de `main`. El navegador necesita
+  acceso a `raw.githubusercontent.com`. Si cambia el repositorio, actualizá las tres rutas.
 - Las dos demos usan el canal `demo` de Supabase. Antes de actualizar los
   clientes, aplicá [la migración de canales](PRODUCCION.md#preparar-supabase).
   Las sesiones anónimas se guardan por dominio.

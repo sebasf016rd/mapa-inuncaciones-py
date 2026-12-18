@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { setTimeout as esperar } from 'node:timers/promises';
 import { parseArgs } from 'node:util';
-import { validar, ventana } from '../demo/campo.js';
+import { validar, validarHora, ventana } from '../demo/campo.js';
 import { clavePublica, supabaseURL } from '../demo/comunidad/config.js';
 
 const { values: { produccion }, positionals } = parseArgs({
@@ -133,6 +133,15 @@ assert.ok(Array.isArray(noticias.reportes));
 const grilla = validar(await (await pedir(base + '/gfs.json')).json());
 assert.ok(ventana(grilla, Date.now()), 'No hay 24 horas de pronóstico vigentes');
 console.log(noticias.reportes.length, 'avisos. Ciclo GFS', new Date(grilla.ciclo * 1000).toISOString());
+// La página pide primero un archivo por hora, de la misma rama de datos. Si el flujo del pronóstico
+// todavía no los publicó, usa la grilla entera: por eso acá solo es obligatoria la regla que redirige.
+const hora = Math.floor(Date.now() / 3600000);
+const salto = await fetch(new URL(base + '/gfs/' + hora + '.json', origen), { redirect: 'manual', signal: AbortSignal.timeout(30000) });
+assert.equal(salto.status, 302, 'Falta la redirección de los archivos por hora');
+assert.match(salto.headers.get('location'), new RegExp('^https://raw\\.githubusercontent\\.com/[^/]+/[^/]+/datos-gfs/gfs/' + hora + '\\.json$'));
+const porHora = await fetch(salto.headers.get('location'), { signal: AbortSignal.timeout(30000) });
+if (porHora.ok) validarHora(await porHora.json(), hora);
+console.log(porHora.ok ? 'Pronóstico por hora disponible.' : 'Pronóstico por hora todavía sin publicar: la página usa la grilla entera.');
 
 // Comprobar también la llamada real a Siteverify, sin sesión ni desafío válidos.
 if (origen === demo) {

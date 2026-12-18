@@ -3,6 +3,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
+import shutil
 from threading import local
 
 import eccodes as grib
@@ -12,6 +13,8 @@ from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
 SALIDA = Path(__file__).resolve().parents[1] / "demo" / "gfs.json"
+# La misma grilla, con un archivo por hora: la página muestra el mapa con solo el primero.
+POR_HORA = SALIDA.with_suffix("")
 ORIGEN = "https://noaa-gfs-bdp-pds.s3.amazonaws.com"
 NORTE, SUR, OESTE, ESTE = -18, -32, -65, -50
 # Ciclos de 6 h. El margen permite seguir mostrando 24 h si falta un ciclo.
@@ -126,9 +129,26 @@ def generar(ciclo):
                 nx=(ESTE-OESTE)*4+1, ny=(NORTE-SUR)*4+1, horas=horas)
 
 
+def por_archivo(grilla):
+    # Cada archivo lleva la rejilla y el ciclo, y se llama como la hora Unix en que empieza.
+    comun = {clave: valor for clave, valor in grilla.items() if clave != "horas"}
+    primera = grilla["ciclo"] // 3600 + 1
+    return {f"{primera + i}.json": dict(comun, hora=primera + i, **datos)
+            for i, datos in enumerate(grilla["horas"])}
+
+
+def guardar(datos, destino):
+    temporal = destino.with_name(destino.name + ".tmp")
+    temporal.write_text(json.dumps(datos, separators=(",", ":")), encoding="utf-8")
+    temporal.replace(destino)
+
+
 if __name__ == "__main__":
     ciclo = ultimo_ciclo(datetime.now(timezone.utc))
     salida = generar(ciclo)
-    temporal = SALIDA.with_suffix(".json.tmp")
-    temporal.write_text(json.dumps(salida, separators=(",", ":")), encoding="utf-8")
-    temporal.replace(SALIDA)
+    # Las horas del ciclo anterior se borran: la carpeta se publica tal cual.
+    shutil.rmtree(POR_HORA, ignore_errors=True)
+    POR_HORA.mkdir()
+    for nombre, hora in por_archivo(salida).items():
+        guardar(hora, POR_HORA / nombre)
+    guardar(salida, SALIDA)

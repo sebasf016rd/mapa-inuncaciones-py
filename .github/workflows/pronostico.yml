@@ -55,6 +55,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          shopt -s inherit_errexit
           ref=refs/heads/datos-gfs
           mensaje="Grilla automática NOAA GFS"
           remoto=$(git ls-remote --refs origin "$ref")
@@ -64,20 +65,27 @@ jobs:
             # No reemplazar una rama ajena ni una edición manual.
             [[ "$(git log -1 --format=%s "$anterior")" == "$mensaje" ]]
             [[ "$(git log -1 --format=%ae "$anterior")" == '41898282+github-actions[bot]@users.noreply.github.com' ]]
-            [[ "$(git ls-tree --name-only "$anterior")" == 'gfs.json' ]]
+            # La rama tiene la grilla entera y, desde que existen, la carpeta con un archivo por hora.
+            contenido=$(git ls-tree --name-only "$anterior")
+            [[ "$contenido" == 'gfs.json' || "$contenido" == $'gfs.json\ngfs' ]]
             git show "$anterior:gfs.json" > "$RUNNER_TEMP/anterior.json"
             ciclo() { python -c 'import json,sys; print(int(json.load(open(sys.argv[1]))["ciclo"]))' "$1"; }
             previo=$(ciclo "$RUNNER_TEMP/anterior.json")
             nuevo=$(ciclo demo/gfs.json)
-            if (( nuevo <= previo )); then
+            # El mismo ciclo se vuelve a publicar una sola vez, para agregar los archivos por hora.
+            if (( nuevo < previo )) || { (( nuevo == previo )) && [[ "$contenido" != 'gfs.json' ]]; }; then
               echo "El ciclo ya está publicado."
               exit 0
             fi
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          blob=$(git hash-object -w demo/gfs.json)
-          arbol=$(printf '100644 blob %s\tgfs.json\n' "$blob" | git mktree)
+          # Se arma el árbol a mano: los datos están fuera de la copia parcial y de lo que Git sigue.
+          entrada() { printf '100644 blob %s\t%s\n' "$(git hash-object -w "$1")" "${1##*/}"; }
+          cantidad=$(find demo/gfs -maxdepth 1 -name '*.json' | wc -l)
+          (( cantidad >= 24 ))
+          horas=$(for archivo in demo/gfs/*.json; do entrada "$archivo"; done | git mktree)
+          arbol=$({ entrada demo/gfs.json; printf '040000 tree %s\tgfs\n' "$horas"; } | git mktree)
           # Cada grilla es independiente para no acumular años de datos en los clones.
           commit=$(git commit-tree "$arbol" -m "$mensaje")
           git push --force-with-lease="$ref:$anterior" origin "$commit:$ref"

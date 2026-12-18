@@ -108,7 +108,7 @@ def reglas(sitio, produccion):
             lineas = [linea.replace("/demo/fuentes/", "/fuentes/") for linea in lineas
                       if not linea.lstrip().startswith("X-Robots-Tag:")]
         else:
-            lineas = [linea.replace("/demo/gfs.json", "/gfs.json") for linea in lineas
+            lineas = [linea.replace("/demo/gfs", "/gfs", 1) for linea in lineas
                       if not re.match(r"^\s*/\s+", linea)]
         (sitio / nombre).write_text("\n".join(lineas) + "\n", encoding="utf-8")
 

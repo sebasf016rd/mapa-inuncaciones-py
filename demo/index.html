@@ -808,6 +808,8 @@ const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos])
 
 addEventListener('hashchange', cambiarVista);
 cambiarVista();
+// El código del pronóstico se pide con la página ya cargada, para que la pestaña abra sin esperarlo.
+if (!ahorrarDatos) addEventListener('load', () => setTimeout(() => import('./pronostico.js').catch(() => {}), 1500));
 }
 </script>
 </body>

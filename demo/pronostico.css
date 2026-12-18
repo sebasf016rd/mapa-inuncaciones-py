@@ -10,6 +10,9 @@
 #mapaTiempo .leaflet-bottom {bottom:14px}
 #mapaTiempo .leaflet-control-attribution {font-size:11px}
 #mapaTiempo canvas {pointer-events:none;position:absolute}
+/* Dos imágenes de colores se alternan para pasar de una hora a otra de a poco. Leaflet anima el acercamiento. */
+#mapaTiempo .campo {transition:opacity .25s linear}
+#mapaTiempo .leaflet-zoom-anim .campo {transition:opacity .25s linear,transform .25s cubic-bezier(0,0,.25,1)}
 #flujo:not([hidden]), #escala, #lectura {
   position:absolute;box-shadow:0 2px 10px #10223a38;background:white;border-radius:8px;
   font:600 13px/1.3 var(--texto);
@@ -53,6 +56,15 @@
 #graficoTiempo span::after {content:"";width:100%;height:var(--nivel);background:var(--suave);border-radius:3px 3px 0 0}
 #graficoTiempo .actual {background:color-mix(in srgb,var(--suave) 52%,white);outline:2px solid var(--acento)}
 #graficoTiempo .actual::after {background:var(--acento)}
+/* Mientras llegan las 24 horas, las barras quedan vacías y laten. */
+#graficoTiempo.cargando span {animation:latir 1.2s ease-in-out infinite alternate}
+#graficoTiempo.cargando span::after {height:0}
+@keyframes latir {to {background:#dbe6ee}}
+#reproducir:disabled {opacity:.55}
+@media(prefers-reduced-motion:reduce) {
+  #mapaTiempo .campo {transition:none}
+  #graficoTiempo.cargando span {animation:none}
+}
 #graficoTiempo.sin-lluvia::after {
   content:"Sin lluvia prevista en 24 h";position:absolute;top:10px;left:50%;transform:translateX(-50%);
   padding:3px 8px;border-radius:6px;white-space:nowrap;font-size:12px;color:#364e67;background:#fff;

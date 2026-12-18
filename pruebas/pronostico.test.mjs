@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HORA, color, escalas, muestra, validar, ventana } from '../demo/campo.js';
+import { HORA, color, escalas, mismaRejilla, muestra, validar, validarHora, ventana } from '../demo/campo.js';
 
 const h = {
   t: [200, 220, 240, 260], mm: [0, 0, 10, 30],
@@ -42,6 +42,21 @@ test('datos ausentes o incompletos no se convierten en tiempo seco', () => {
   for (const mm of [[0,0,0,null],[0],[0,0,0,NaN],undefined]) {
     assert.throws(() => validar({...g, horas:[{...h,mm},...g.horas.slice(1)]}));
   }
+});
+
+test('un archivo por hora trae su rejilla y corresponde a la hora pedida', () => {
+  const {horas, ...rejilla} = g;
+  const hora = {...rejilla, ...h, ciclo:7200, hora:3};
+  assert.equal(validarHora(hora, 3), hora);
+  assert.ok(mismaRejilla(hora, g));
+  assert.ok(!mismaRejilla(hora, {...g, nx:3}));
+  assert.equal(muestra(hora, hora, -26.125, -55.875).t, 23);
+  // Otra hora, una anterior al ciclo, sin rejilla o con un dato ausente.
+  assert.throws(() => validarHora(hora, 4));
+  assert.throws(() => validarHora({...hora, hora:2}, 2));
+  assert.throws(() => validarHora({...hora, nx:undefined}, 3));
+  assert.throws(() => validarHora({...hora, ciclo:7201}, 3));
+  for (const mm of [[0,0,0,null],[0],undefined]) assert.throws(() => validarHora({...hora, mm}, 3));
 });
 
 test('el color de cada marca coincide con la leyenda, incluso en escalas no lineales', () => {

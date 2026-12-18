@@ -1,19 +1,34 @@
 // Las horas empiezan en ciclo + 1 h. No mostrar datos vencidos como actuales.
 export const HORA = 3600000;
-export function validar(g) {
-  const {ciclo, nx, ny, norte, oeste, paso, horas} = g;
-  if (!Number.isSafeInteger(ciclo) || ciclo % 3600 !== 0 ||
-      !Number.isInteger(nx) || !Number.isInteger(ny) || nx < 2 || ny < 2 ||
-      ![norte, oeste, paso].every(Number.isFinite) || paso <= 0 ||
-      !Array.isArray(horas) || horas.length < 24) throw Error('Grilla incompleta');
-  for (const h of horas) {
-    for (const k of ['u','v','mm','sol','t']) {
-      if (!Array.isArray(h[k]) || h[k].length !== nx * ny || !h[k].every(Number.isFinite))
-        throw Error('Faltan datos del pronóstico');
-    }
+const REJILLA = ['nx','ny','norte','oeste','paso'];
+
+function rejilla({ciclo, nx, ny, norte, oeste, paso}) {
+  return Number.isSafeInteger(ciclo) && ciclo % 3600 === 0 &&
+    Number.isInteger(nx) && Number.isInteger(ny) && nx >= 2 && ny >= 2 &&
+    [norte, oeste, paso].every(Number.isFinite) && paso > 0;
+}
+
+function campos(h, n) {
+  for (const k of ['u','v','mm','sol','t']) {
+    if (!Array.isArray(h[k]) || h[k].length !== n || !h[k].every(Number.isFinite))
+      throw Error('Faltan datos del pronóstico');
   }
+}
+
+export function validar(g) {
+  if (!rejilla(g) || !Array.isArray(g.horas) || g.horas.length < 24) throw Error('Grilla incompleta');
+  for (const h of g.horas) campos(h, g.nx * g.ny);
   return g;
 }
+
+// Archivo de una sola hora, con su propia rejilla. `hora` es la hora Unix en que empieza.
+export function validarHora(h, hora) {
+  if (!rejilla(h) || h.hora !== hora || h.ciclo >= hora * 3600) throw Error('Hora incompleta');
+  campos(h, h.nx * h.ny);
+  return h;
+}
+
+export const mismaRejilla = (a, b) => REJILLA.every(k => a[k] === b[k]);
 
 export function ventana(g, ahora) {
   const inicio = Math.floor(ahora / HORA) * HORA;

@@ -32,10 +32,21 @@ python -m http.server 8000 --bind 127.0.0.1
 ```
 
 Abrí <http://127.0.0.1:8000/demo/>. Para renovar el pronóstico, repetí el
-segundo comando en otra terminal. El archivo local `demo/gfs.json` queda
-fuera de Git. El navegador descarga una sola grilla al abrir la pestaña o al
-mostrar el resumen de una dirección. Con ahorro de datos, el resumen no la descarga.
-El movimiento del mapa y la reproducción se calculan localmente.
+segundo comando en otra terminal. El archivo local `demo/gfs.json` y la carpeta
+`demo/gfs/` quedan fuera de Git.
+
+El generador escribe los mismos datos de dos formas: la grilla entera en
+`gfs.json` (unos 0,6 MB comprimida) y un archivo por hora en `gfs/`, de unos
+16 kB comprimido. Al abrir la pestaña o al mostrar el resumen de una
+dirección, el navegador pide primero la hora en curso y con eso ya muestra el
+mapa. Después pide juntas las otras 23, y recién entonces habilita el gráfico
+y la reproducción. Si falta algún archivo por hora, usa la grilla entera. Con
+ahorro de datos, el resumen no descarga nada.
+
+Los colores de cada hora se calculan una sola vez, en una imagen que cubre toda
+la grilla. Leaflet la mueve y la agranda con el mapa, así que arrastrar o
+acercar no recalcula nada. Las estelas del viento siguen su camino cuando
+cambia la hora.
 
 ## Actualización en GitHub Pages
 
@@ -46,10 +57,11 @@ el ciclo más reciente en `datos-gfs`, en un commit sin padres. No guardes
 trabajo manual en esa rama. Si cambia la firma del commit automático, el
 contenido esperado o la referencia durante la actualización, se detiene.
 
-En la URL de proyecto de GitHub Pages se lee `gfs.json` de esa rama por
-`raw.githubusercontent.com`. En otros dominios se usa `./gfs.json`, que
-debe renovarse con el generador en el servidor de publicación. Si faltan
-horas, la interfaz ofrece reintentar y oculta los valores vencidos.
+En la URL de proyecto de GitHub Pages se leen `gfs/` y `gfs.json` de esa rama
+por `raw.githubusercontent.com`. En otros dominios se usan `./gfs/` y
+`./gfs.json`, que deben renovarse con el generador en el servidor de
+publicación o redirigir a esa rama. Si faltan horas, la interfaz ofrece
+reintentar y oculta los valores vencidos.
 Si falla la actualización, revisá la última ejecución en Actions antes de
 volver a ejecutar **Pronóstico de Paraguay**.
 
@@ -69,6 +81,11 @@ valores por hora, respetando los reinicios cada seis horas. Cada elemento de
 van de norte a sur y oeste a este. Las componentes u y v se guardan en
 décimas de m/s, la temperatura en décimas de °C, la lluvia en décimas de mm
 y la radiación en W/m².
+
+Cada archivo de `gfs/` se llama como la hora Unix en que empieza (los segundos
+Unix divididos por 3600) y repite el ciclo y la rejilla junto a los cinco
+arreglos de esa hora. Así cada uno se valida solo, y pueden convivir horas de
+dos ciclos durante los minutos en que se publica uno nuevo.
 
 ```sh
 node --test pruebas/pronostico.test.mjs
