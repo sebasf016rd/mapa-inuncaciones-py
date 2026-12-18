@@ -16,6 +16,25 @@ permissions:
   contents: write
 
 jobs:
+  verificar-reportes:
+    name: Comprobar el canal de reportes en Supabase
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /cloudflare/verificar-base.mjs
+            /demo/comunidad/config.js
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.24.0'
+      - run: node cloudflare/verificar-base.mjs
+
   actualizar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
