@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T09:50:00-03:00",
+ "actualizado": "2026-12-18T09:45:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
  "reportes": [
   {
@@ -146,7 +146,7 @@
   },
   {
    "id": "ce-sanantonio-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente Arroyo Guasú clausurado",
    "lugar": "Avenida San Antonio, San Antonio (Central)",
@@ -154,7 +154,7 @@
    "lon": -57.57195,
    "aprox": false,
    "fecha": "2026-12-17",
-   "detalle": "Clausura preventiva por riesgo de derrumbe tras el temporal y la crecida. Hay desvíos. 16/12 MOPC: comenzó la restauración. 17/12 MOPC: siguen las obras (refuerzo de un estribo con placas premoldeadas; falta el repavimentado para rehabilitar el paso). Desvío: livianos entran por Av. Central y salen por calle Río Jejuí; pesados por PY01 (ex Acceso Sur). (Primer reporte: 15/12.)",
+   "detalle": "Clausura preventiva por riesgo de derrumbe tras el temporal y la crecida. Hay desvíos. 16/12 MOPC: comenzó la restauración. 17/12 MOPC: siguen las obras (refuerzo de un estribo con placas premoldeadas; falta el repavimentado para rehabilitar el paso). Desvío: livianos entran por Av. Central y salen por calle Río Jejuí; pesados por PY01 (ex Acceso Sur). (Primer reporte: 15/12.) 18/12 MOPC: puente rehabilitado; tránsito restablecido la noche del 17/12, antes del plazo previsto.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -169,6 +169,11 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/puente-de-san-antonio-vuelve-a-estar-operativo-en-tiempo-record/",
+     "fecha": "2026-12-18"
     }
    ],
    "ubicacion": "cruce Avenida San Antonio – arroyo Guasu (OSM)"
