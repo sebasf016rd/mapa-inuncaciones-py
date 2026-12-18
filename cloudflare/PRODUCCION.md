@@ -79,7 +79,25 @@ Abrí **Table Editor** en el panel de Supabase y elegí `mensajes_contacto`.
 Filtrá por `canal = produccion` para ver los mensajes del sitio principal
 o por `canal = demo` para ver los de las dos demos. Ordená por `creado`
 de más reciente a más antiguo. Para responder, usá la dirección de la
-columna `correo`. El formulario no envía notificaciones por correo.
+columna `correo`.
+
+## Avisos por correo
+
+Cuando Supabase guarda un mensaje del sitio principal, el Worker envía un
+aviso desde `contacto@avisos.mapainundacionespy.org`. El aviso incluye el
+motivo y un enlace a la bandeja privada. El correo del visitante y el texto
+quedan en Supabase. Los reportes de inundaciones y las demos no generan avisos.
+
+Para cambiar quién recibe los avisos, verificá primero la dirección nueva
+en **Email Service** de Cloudflare. En el Worker `mapa-inundaciones`, editá
+el secreto `CONTACTO_DESTINOS` y publicá el cambio. Reemplazá el valor anterior
+con la nueva dirección o una lista de direcciones separadas por comas. No
+guardes las direcciones en Git ni en la configuración de la demo.
+
+Si falla el correo, el mensaje sigue disponible en la bandeja. El Worker
+no reenvía el aviso automáticamente.
+
+## Configurar el formulario de contacto
 
 Antes de publicar el formulario por primera vez, aplicá la
 [migración de contacto](../supabase/migrations/20261218001924_mensajes_contacto.sql)
@@ -97,7 +115,10 @@ usa la misma base descartable que la prueba de separación.
 2. Configurá `TURNSTILE_SECRET` y la nueva `REPORTES_CLAVE` en el Worker
    `mapa-inundaciones`. Mantené `CANAL=produccion` en la configuración.
    No reutilices el token de despliegue de la demo ni publiques secretos en Git.
-3. Para el primer lanzamiento, asociá el dominio principal al Worker de producción.
+3. Habilitá el envío desde `avisos.mapainundacionespy.org` en **Email Service**.
+   Confirmá que los registros DNS estén listos, verificá el destinatario y
+   configurá el secreto `CONTACTO_DESTINOS` solo en producción.
+4. Para el primer lanzamiento, asociá el dominio principal al Worker de producción.
    Verificá la publicación con `node cloudflare/verificar.mjs --produccion https://mapainundacionespy.org`.
    El dominio `www` queda fuera de esta configuración.
 

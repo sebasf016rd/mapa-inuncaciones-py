@@ -17,17 +17,25 @@ const exito = { success: true, hostname: new URL(sitio).hostname, action: 'repor
 const contacto = { id: dato.id, correo: 'ana+mapa@example.org', motivo: 'consulta', mensaje: 'Texto privado' };
 const envio = { ...contacto, respuesta: 'desafio-contacto' };
 const verificado = { ...exito, action: 'contacto' };
-function pedir(datos = cuerpo, origen = sitio, metodo = 'POST', claves = env, cabeceras = {}, ruta = '/api/reportes') {
+function pedir(datos = cuerpo, origen = sitio, metodo = 'POST', claves = env, cabeceras = {}, ruta = '/api/reportes', ctx) {
   const body = metodo === 'POST' ? JSON.stringify(datos) : undefined;
   const destino = claves.CANAL === 'produccion' ? principal : sitio;
   return worker.fetch(new Request(destino + ruta, {
     method: metodo, body, headers: { Origin: origen, Authorization: 'Bearer sesion',
       'Content-Type': 'application/json', 'Content-Length': String(Buffer.byteLength(body || '')), ...cabeceras }
-  }), claves);
+  }), claves, ctx);
 }
 
-function contactar(datos = envio, origen = sitio, metodo = 'POST', claves = env, cabeceras = {}) {
-  return pedir(datos, origen, metodo, claves, cabeceras, '/api/contacto');
+function contactar(datos = envio, origen = sitio, metodo = 'POST', claves = env, cabeceras = {}, ctx) {
+  return pedir(datos, origen, metodo, claves, cabeceras, '/api/contacto', ctx);
+}
+
+function avisos(t, enviar = async () => {}) {
+  const send = t.mock.fn(enviar);
+  const tareas = [];
+  const ctx = { waitUntil(tarea) { tareas.push(tarea); } };
+  const claves = { ...produccion, EMAIL: {send}, CONTACTO_DESTINOS: 'equipo@example.org' };
+  return {claves, ctx, tareas, send};
 }
 
 test('cada despliegue rechaza los otros orígenes y los canales desconocidos antes de verificar', async t => {
@@ -225,4 +233,109 @@ test('contacto sólo expone el límite horario y no registra datos privados ante
     assert.deepEqual(await r.json(), {message: esperado});
   }
   assert.equal(registro.mock.callCount(), 0);
+});
+
+const verificadoEnProduccion = {...verificado, hostname: new URL(principal).hostname};
+
+test('ninguna demo envía avisos aunque se configuren las credenciales de correo', async t => {
+  const {claves, ctx, tareas, send} = avisos(t);
+  let host;
+  t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
+    ? new Response(null, {status: 201}) : Response.json({...verificado, hostname: host}));
+  for (const origen of [sitio, github]) {
+    host = new URL(origen).hostname;
+    const r = await contactar({...envio, canal: 'produccion'}, origen, 'POST', {...claves, CANAL: 'demo'}, {}, ctx);
+    assert.equal(r.status, 201);
+  }
+  assert.equal(tareas.length, 0);
+  assert.equal(send.mock.callCount(), 0);
+});
+
+for (const [motivo, etiqueta] of [
+  ['consulta', 'Consulta general'], ['correccion', 'Corrección de datos'], ['publicidad', 'Publicidad']
+]) {
+  test(`contacto en producción avisa por separado y sólo comparte el motivo ${etiqueta}`, async t => {
+    const {claves, ctx, tareas, send} = avisos(t);
+    claves.CONTACTO_DESTINOS = ' equipo@example.org , , inválido, EQUIPO@example.org, otro+mapa@example.org, a@b';
+    t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
+      ? new Response(null, {status: 201})
+      : Response.json(verificadoEnProduccion));
+    const datos = {...envio, motivo, origen: 'falso', to: 'ajeno@example.org', CONTACTO_DESTINOS: contacto.correo};
+    const r = await contactar(datos, principal, 'POST', claves, {}, ctx);
+    assert.equal(r.status, 201);
+    assert.equal(await r.text(), '');
+    assert.equal(tareas.length, 1);
+    await Promise.all(tareas);
+    const enlace = 'https://supabase.com/dashboard/project/ednqlbtpltyflissutgn/editor/17706';
+    const subject = 'Nuevo mensaje de contacto · Sitio principal';
+    const correos = send.mock.calls.map(c => c.arguments[0]);
+    assert.deepEqual(correos, ['equipo@example.org', 'otro+mapa@example.org'].map(to => ({
+      from: {email: 'contacto@avisos.mapainundacionespy.org', name: 'Mapa de inundaciones'},
+      to, subject,
+      text: `${subject}\nMotivo: ${etiqueta}\n\nAbrir la bandeja en Supabase: ${enlace}`,
+      html: `<p>${subject}<br>Motivo: ${etiqueta}</p><p><a href="${enlace}">Abrir la bandeja en Supabase</a></p>`
+    })));
+  });
+}
+
+test('contacto devuelve 201 sin esperar el correo y aísla los fallos sin exponer datos ni reintentar', async t => {
+  const pendiente = Promise.withResolvers();
+  const {claves, ctx, tareas, send} = avisos(t, ({to}) => {
+    if (to === 'uno@example.org') return pendiente.promise;
+    if (to === 'dos@example.org') throw new Error(to);
+    return Promise.resolve();
+  });
+  claves.CONTACTO_DESTINOS = 'uno@example.org,dos@example.org,tres@example.org';
+  const registro = t.mock.method(console, 'error', () => {});
+  t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
+    ? new Response(null, {status: 201}) : Response.json(verificadoEnProduccion));
+  const r = await contactar(envio, principal, 'POST', claves, {}, ctx);
+  assert.equal(r.status, 201);
+  assert.equal(tareas.length, 1);
+  assert.equal(send.mock.callCount(), 3);
+  pendiente.reject(new Error(contacto.correo));
+  await Promise.all(tareas);
+  assert.deepEqual(send.mock.calls.map(c => c.arguments[0].to), claves.CONTACTO_DESTINOS.split(','));
+  assert.deepEqual(registro.mock.calls.map(c => c.arguments), [
+    [{evento: 'fallo_aviso_contacto'}], [{evento: 'fallo_aviso_contacto'}]
+  ]);
+});
+
+test('un fallo al programar el aviso conserva el 201 y sólo registra el evento', async t => {
+  const {claves} = avisos(t);
+  const ctx = { waitUntil() { throw new Error(contacto.mensaje); } };
+  const registro = t.mock.method(console, 'error', () => {});
+  t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
+    ? new Response(null, {status: 201}) : Response.json(verificadoEnProduccion));
+  const r = await contactar(envio, principal, 'POST', claves, {}, ctx);
+  assert.equal(r.status, 201);
+  assert.deepEqual(registro.mock.calls.map(c => c.arguments), [[{evento: 'fallo_aviso_contacto'}]]);
+});
+
+test('sin correo o destinos válidos se guarda el contacto sin programar avisos', async t => {
+  const {claves, ctx, tareas, send} = avisos(t);
+  t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
+    ? new Response(null, {status: 201}) : Response.json(verificadoEnProduccion));
+  for (const cambio of [{EMAIL: undefined}, {CONTACTO_DESTINOS: undefined}, {CONTACTO_DESTINOS: ''},
+    {CONTACTO_DESTINOS: ' , no-es-correo, ana@example.org\r\nBcc: otro@example.org'}]) {
+    assert.equal((await contactar(envio, principal, 'POST', {...claves, ...cambio}, {}, ctx)).status, 201);
+  }
+  assert.equal(tareas.length, 0);
+  assert.equal(send.mock.callCount(), 0);
+});
+
+test('los reportes y los contactos sin verificar o sin guardar no programan avisos', async t => {
+  const {claves, ctx, tareas, send} = avisos(t);
+  let prueba = {...exito, hostname: new URL(principal).hostname};
+  t.mock.method(globalThis, 'fetch', url => {
+    if (!url.startsWith(supabaseURL)) return Response.json(prueba);
+    if (url.endsWith('/reportes_vecinales')) return new Response(null, {status: 201});
+    return Response.json({message: 'limite_horario'}, {status: 400});
+  });
+  assert.equal((await pedir({...cuerpo, motivo: 'consulta'}, principal, 'POST', claves, {}, '/api/reportes', ctx)).status, 201);
+  assert.equal((await contactar(envio, principal, 'POST', claves, {}, ctx)).status, 403);
+  prueba = verificadoEnProduccion;
+  assert.equal((await contactar(envio, principal, 'POST', claves, {}, ctx)).status, 429);
+  assert.equal(tareas.length, 0);
+  assert.equal(send.mock.callCount(), 0);
 });

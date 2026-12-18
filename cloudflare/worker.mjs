@@ -5,6 +5,10 @@ const origenesPorCanal = new Map([
   ['demo', new Set([sitio, 'https://sebasf016rd.github.io'])],
   ['produccion', new Set(['https://mapainundacionespy.org'])]
 ]);
+const motivosContacto = new Map([
+  ['consulta', 'Consulta general'], ['correccion', 'Corrección de datos'], ['publicidad', 'Publicidad']
+]);
+const bandeja = 'https://supabase.com/dashboard/project/ednqlbtpltyflissutgn/editor/17706';
 const verificar = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
 const uuid = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const email = /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/i;
@@ -30,17 +34,46 @@ function prepararReporte({id, fila, columna, incidente, via, origen, descripcion
   return {id, fila, columna, incidente, via, origen, descripcion};
 }
 
+function correoValido(correo) {
+  return typeof correo === 'string' && correo.length <= 254 && correo.indexOf('@') <= 64 && email.test(correo);
+}
+
 function prepararContacto({id, correo, motivo, mensaje}) {
-  if (typeof correo !== 'string' || correo.length > 254 || correo.indexOf('@') > 64 || !email.test(correo) ||
-      !['consulta', 'correccion', 'publicidad'].includes(motivo) || typeof mensaje !== 'string')
+  if (!correoValido(correo) || !motivosContacto.has(motivo) || typeof mensaje !== 'string')
     return null;
   mensaje = mensaje.trim();
   if (!mensaje || [...mensaje].length > 1200 || mensaje.includes('\0')) return null;
   return {id, correo, motivo, mensaje};
 }
 
+function falloAviso() {
+  console.error({evento: 'fallo_aviso_contacto'});
+}
+
+function avisarContacto(env, motivo) {
+  if (typeof env.EMAIL?.send !== 'function' || typeof env.CONTACTO_DESTINOS !== 'string') return;
+  const destinos = new Set(env.CONTACTO_DESTINOS.split(',').map(c => c.trim())
+    .filter(correoValido).map(c => c.toLowerCase()));
+  if (!destinos.size) return;
+
+  const subject = 'Nuevo mensaje de contacto · Sitio principal';
+  const etiqueta = motivosContacto.get(motivo);
+  const text = `${subject}\nMotivo: ${etiqueta}\n\nAbrir la bandeja en Supabase: ${bandeja}`;
+  const html = `<p>${subject}<br>Motivo: ${etiqueta}</p><p><a href="${bandeja}">Abrir la bandeja en Supabase</a></p>`;
+  return Promise.all([...destinos].map(async to => {
+    try {
+      await env.EMAIL.send({
+        from: {email: 'contacto@avisos.mapainundacionespy.org', name: 'Mapa de inundaciones'},
+        to, subject, text, html
+      });
+    } catch {
+      falloAviso();
+    }
+  }));
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const ruta = rutas.get(new URL(request.url).pathname);
     if (!ruta) return new Response(null, {status: 404});
     const { CANAL: canal = 'demo' } = env;
@@ -95,13 +128,24 @@ export default {
           'X-Canal-Mapa': canal, 'X-Verificacion-Mapa': env.REPORTES_CLAVE },
         body: JSON.stringify(registro)
       });
-      if (guardado.ok) return new Response(null, {status: 201, headers});
-      const {message} = await guardado.json().catch(() => ({}));
-      if (ruta.limites.includes(message)) return error(429, message);
-      return error(guardado.status === 401 ? 401 : 502, 'envio_fallido');
+      if (!guardado.ok) {
+        const {message} = await guardado.json().catch(() => ({}));
+        if (ruta.limites.includes(message)) return error(429, message);
+        return error(guardado.status === 401 ? 401 : 502, 'envio_fallido');
+      }
     } catch {
       if (ruta.evento) console.error({ evento: ruta.evento });
       return error(503, 'envio_fallido');
     }
+
+    if (canal === 'produccion' && ruta.accion === 'contacto') {
+      try {
+        const aviso = avisarContacto(env, registro.motivo);
+        if (aviso) ctx.waitUntil(aviso);
+      } catch {
+        falloAviso();
+      }
+    }
+    return new Response(null, {status: 201, headers});
   }
 };

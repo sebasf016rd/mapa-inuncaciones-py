@@ -3,7 +3,10 @@
   "main": "./cloudflare/worker.mjs",
   "compatibility_date": "2026-12-17",
   "vars": { "CANAL": "produccion" },
-  "secrets": { "required": ["TURNSTILE_SECRET", "REPORTES_CLAVE"] },
+  "secrets": { "required": ["TURNSTILE_SECRET", "REPORTES_CLAVE", "CONTACTO_DESTINOS"] },
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["contacto@avisos.mapainundacionespy.org"] }
+  ],
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
   "observability": {
     "enabled": true,
