@@ -79,6 +79,10 @@ assert.match(contacto, /rel="icon" href="\.\.\/favicon\.svg"/);
 for (const [ruta, tipo] of [['/favicon.svg', 'image/svg+xml'], ['/favicon-96.png', 'image/png'], ['/apple-touch-icon.png', 'image/png']]) {
   assert.equal((await pedir(base + ruta)).headers.get('content-type').split(';')[0], tipo, ruta);
 }
+// Cloudflare agrega su script de visitas a cada página; sin este permiso el navegador lo bloquea.
+for (const documento of [html, contacto]) {
+  assert.match(documento, /script-src [^;"]*https:\/\/static\.cloudflareinsights\.com/);
+}
 console.log('Portada, contacto, archivos privados y origen de envíos comprobados para', permitido);
 
 const indice = await (await pedir(base + '/teselas/indice.json')).json();
