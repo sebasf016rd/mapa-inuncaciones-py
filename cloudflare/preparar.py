@@ -71,6 +71,32 @@ def para_produccion(origen):
     return texto.encode("utf-8")
 
 
+def con_registro(pagina):
+    """Agregar a la página del mapa el registro de sw.js, que solo existe en lo que arma este archivo."""
+    registro = (CARPETA / "sw-registro.js").read_text(encoding="utf-8")
+    partes = pagina.decode("utf-8").split("</body>")
+    if len(partes) != 2 or "</script>" in registro:
+        raise ValueError("No se pudo agregar el registro de sw.js a la página del mapa")
+    return f"{partes[0]}<script>\n{registro}</script>\n</body>{partes[1]}".encode("utf-8")
+
+
+def guardar_aplicacion(sitio, publicados, base):
+    """Escribir sw.js con la lista de lo que el navegador guarda: todo menos las teselas sueltas."""
+    rutas = {}
+    for ruta in sorted(publicados):
+        if re.search(r"(^|/)teselas/\d+/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
+            continue
+        # Una carpeta se guarda con su dirección real: /contacto/index.html redirige a /contacto/.
+        rutas["/" + ruta.removesuffix("index.html")] = hashlib.sha256((sitio / ruta).read_bytes()).hexdigest()
+    version = hashlib.sha256(json.dumps(rutas, sort_keys=True).encode()).hexdigest()[:12]
+    texto = (CARPETA / "sw.js").read_text(encoding="utf-8")
+    if texto.count("'__VERSION__'") != 1 or texto.count("__ARCHIVOS__") != 1:
+        raise ValueError("sw.js no tiene los lugares para la versión y la lista de archivos")
+    texto = texto.replace("__VERSION__", version).replace("__ARCHIVOS__", json.dumps(sorted(rutas), indent=1))
+    (sitio / base / "sw.js").write_text(texto, encoding="utf-8", newline="\n")
+    return len(rutas)
+
+
 def reglas(sitio, produccion):
     for nombre in ("_headers", "_redirects"):
         origen = CARPETA / nombre
@@ -79,7 +105,8 @@ def reglas(sitio, produccion):
             continue
         lineas = origen.read_text(encoding="utf-8").splitlines()
         if nombre == "_headers":
-            lineas = [linea for linea in lineas if not linea.lstrip().startswith("X-Robots-Tag:")]
+            lineas = [linea.replace("/demo/fuentes/", "/fuentes/") for linea in lineas
+                      if not linea.lstrip().startswith("X-Robots-Tag:")]
         else:
             lineas = [linea.replace("/demo/gfs.json", "/gfs.json") for linea in lineas
                       if not re.match(r"^\s*/\s+", linea)]
@@ -91,9 +118,10 @@ def preparar(produccion=False):
     archivos = archivos_publicos()
     if produccion:
         archivos -= SOLO_DEMO
-    if len(archivos) > MAX_ARCHIVOS:
+    if len(archivos) + 1 > MAX_ARCHIVOS:
         raise ValueError(f"El sitio supera el límite de {MAX_ARCHIVOS} archivos del plan gratuito")
     total = 0
+    publicados = []
     # Una falla al copiar o validar no debe dejar una publicación a medias.
     with tempfile.TemporaryDirectory(dir=CARPETA, prefix=".dist-") as temporal:
         sitio = Path(temporal) / "sitio"
@@ -102,14 +130,23 @@ def preparar(produccion=False):
             tamano = origen.stat().st_size
             if not 0 < tamano <= MAX_BYTES or origen.is_symlink():
                 raise ValueError(f"Archivo inválido o demasiado grande: {ruta}")
-            destino = sitio / (ruta.removeprefix("demo/") if produccion else ruta)
+            publicados.append(ruta.removeprefix("demo/") if produccion else ruta)
+            destino = sitio / publicados[-1]
             destino.parent.mkdir(parents=True, exist_ok=True)
             if produccion and (origen.name == "index.html" or
                                ruta in {"demo/comunidad/config.js", "demo/comunidad/datos.js"}):
-                tamano = destino.write_bytes(para_produccion(origen))
+                contenido = para_produccion(origen)
+            elif ruta == "demo/index.html":
+                contenido = origen.read_bytes()
             else:
+                contenido = None
                 shutil.copyfile(origen, destino)
+            if contenido is not None:
+                if ruta == "demo/index.html":
+                    contenido = con_registro(contenido)
+                tamano = destino.write_bytes(contenido)
             total += tamano
+        guardados = guardar_aplicacion(sitio, publicados, "" if produccion else "demo")
         reglas(sitio, produccion)
         if salida.exists():
             if salida.resolve() != salida:
@@ -117,8 +154,8 @@ def preparar(produccion=False):
             shutil.rmtree(salida)
         sitio.rename(salida)
     nombre = "Producción" if produccion else "Demo"
-    print(f"{nombre}: {len(archivos)} archivos, {total / 1024**2:.1f} MiB. "
-          f"Quedan {MAX_ARCHIVOS - len(archivos)} archivos disponibles.")
+    print(f"{nombre}: {len(archivos)} archivos y sw.js, {total / 1024**2:.1f} MiB. "
+          f"El navegador guarda {guardados}. Quedan {MAX_ARCHIVOS - len(archivos) - 1} archivos disponibles.")
 
 
 if __name__ == "__main__":

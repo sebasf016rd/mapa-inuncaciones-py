@@ -7,11 +7,27 @@
 <link rel="preload" href="teselas/indice.json" as="fetch" crossorigin>
 <link rel="preload" href="../vendor/leaflet-1.9.4/leaflet.min.js" as="script">
 <link rel="preconnect" href="https://tile.openstreetmap.org">
+<!-- Los avisos llegan de GitHub y los reportes vecinales de Supabase: la conexión se abre mientras baja Leaflet. -->
+<link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin>
+<link rel="preconnect" href="https://ednqlbtpltyflissutgn.supabase.co" crossorigin>
+<!-- Módulos que el mapa usa al abrir. Sin esto se piden de a uno, recién cuando termina el anterior. -->
+<link rel="modulepreload" href="agrupar.js">
+<link rel="modulepreload" href="despejar.js">
+<link rel="modulepreload" href="comunidad/mapa.js">
+<link rel="modulepreload" href="comunidad/zonas.js">
+<link rel="modulepreload" href="comunidad/datos.js">
+<link rel="modulepreload" href="comunidad/config.js">
 <script>
 // En paralelo con Leaflet. Si la vista real difiere, se usan los PNG normales.
 const red = navigator.connection;
 const ahorrarDatos = red?.saveData || ['slow-2g','2g','3g'].includes(red?.effectiveType);
+// En una conexión lenta el mosaico le quita lugar a Leaflet y al mapa base: alcanzan las teselas de la vista.
+const conexionLenta = ahorrarDatos || red?.downlink < 5;
+// En Cloudflare la aplicación queda guardada en el navegador (sw.js) y el mosaico ya no se baja.
+const guardada = !!navigator.serviceWorker?.controller;
 const zoomInicial = 13; // El mapa abre a nivel de calles y reutiliza este mosaico en las consultas.
+const centroInicial = [-27.333, -55.862]; // Encarnación, donde abre el mapa
+const mapaBase = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 async function pedirMosaico(z, prioridad){
   if (!crypto.subtle || !window.createImageBitmap) return null;
   try {
@@ -25,7 +41,22 @@ async function pedirMosaico(z, prioridad){
     return {imagen, sha256};
   } catch { return null; } // Sin WebP, se conservan las teselas individuales.
 }
-const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 'high');
+const inicio = window.INDICE || (conexionLenta && !guardada) ? null : pedirMosaico(zoomInicial, 'high');
+// Rutas, puentes y barrios afectados según medios (lo actualiza el agente). Se piden junto con Leaflet.
+const pedidoAvisos = window.REPORTES ? null : fetch('../reportes.json', {cache:'no-cache'});
+pedidoAvisos?.catch(() => {}); // El error se muestra más abajo, donde se usan.
+// Las teselas del mapa base del medio de la pantalla también se piden ya: Leaflet las toma después de la caché.
+// Solo el medio, porque acá todavía no se sabe el tamaño del mapa y una tesela de más sería un pedido perdido.
+// En una conexión lenta no: le quitarían lugar a Leaflet y el mapa tardaría más en responder.
+if (!conexionLenta) {
+  const mundo = 2 ** zoomInicial * 256, r = centroInicial[0] * Math.PI / 180;
+  const cx = Math.floor((centroInicial[1] + 180) / 360 * mundo);
+  const cy = Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * mundo);
+  const mx = innerWidth / 4, my = innerHeight / 4;
+  for (let x = Math.floor((cx - mx) / 256); x <= Math.floor((cx + mx) / 256); x++)
+    for (let y = Math.floor((cy - my) / 256); y <= Math.floor((cy + my) / 256); y++)
+      new Image().src = mapaBase.replace('{z}', zoomInicial).replace('{x}', x).replace('{y}', y);
+}
 </script>
 <link rel="stylesheet" href="../vendor/leaflet-1.9.4/leaflet.min.css">
 <title>Demo | Mapa de inundaciones de Paraguay</title>
@@ -238,9 +269,8 @@ const CFG = {
     "agua":  {color:"#2b83ba", op:.6, txt:"Ríos y espejos de agua"}
   },
   colorDefecto: "#2b83ba",
-  centro: [-27.333, -55.862], zoom: zoomInicial,   // Encarnación, donde abre el mapa
-  pais: "py",                     // limita el buscador a Paraguay
-  reportes: "../reportes.json"       // rutas, puentes y barrios afectados según medios (lo actualiza el agente)
+  centro: centroInicial, zoom: zoomInicial,
+  pais: "py"                      // limita el buscador a Paraguay
 };
 // ========================================
 
@@ -322,7 +352,7 @@ async function cambiarVista() {
   }
 }
 // Mapas base: OpenStreetMap (por defecto) o satelital de Esri World Imagery (gratis, sin clave; requiere el crédito)
-const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19, className:'base', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const osm = L.tileLayer(mapaBase,{maxZoom:19, className:'base', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 const satelite = L.layerGroup([
   L.tileLayer(esri+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19, maxNativeZoom:18,
@@ -476,7 +506,7 @@ const grupos = import('./agrupar.js').then(m => m.iniciar(map, margenArriba, mar
 // El archivo trae la fecha de cada aviso sin la hora. Un aviso vigente pasa solo a previo 48 horas después
 // de terminar ese día (hora de Paraguay, UTC−3), así ninguno cambia antes de cumplir las 48 horas.
 const vencido = x => Date.now() >= Date.parse(x.fecha + 'T00:00:00-03:00') + (24 + 48) * 3600e3;
-const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : fetch(CFG.reportes, {cache:'no-cache'}).then(r => {
+const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAvisos.then(r => {
   if (!r.ok) throw new Error('Error ' + r.status);
   return r.json();
 })).then(R => {

@@ -85,6 +85,28 @@ for (const documento of [html, contacto]) {
 }
 console.log('Portada, contacto, archivos privados y origen de envíos comprobados para', permitido);
 
+// El navegador guarda la aplicación entera o no la guarda: si falta un archivo de la lista de sw.js,
+// nadie recibe la versión nueva. Tampoco puede quedar sw.js guardado, o no se enterarían de que hay otra.
+const servicio = await pedir(base + '/sw.js');
+assert.match(servicio.headers.get('content-type'), /javascript/);
+assert.doesNotMatch(servicio.headers.get('cache-control') || '', /immutable|max-age=[1-9]/);
+const guardado = await servicio.text();
+assert.match(guardado, /const VERSION = '[0-9a-f]{12}';/);
+const guardados = JSON.parse(guardado.match(/const ARCHIVOS = (\[[^\]]*\]);/)[1]);
+for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/teselas/inicio-13.webp']) {
+  assert.ok(guardados.includes(base + ruta), 'sw.js no guarda ' + ruta);
+}
+assert.ok(guardados.includes('/vendor/leaflet-1.9.4/leaflet.min.js'));
+assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/api\//.test(ruta)), 'sw.js no debe guardar datos ni teselas sueltas');
+await Promise.all(guardados.map(async ruta => {
+  assert.equal((await pedir(ruta)).redirected, false, ruta);
+}));
+assert.match(html, /\.register\('sw\.js'\)/);
+for (const ruta of ['/vendor/leaflet-1.9.4/leaflet.min.js', base + '/fuentes/barlow-400.woff2']) {
+  assert.match((await pedir(ruta)).headers.get('cache-control') || '', /immutable/, ruta);
+}
+console.log('El navegador puede guardar los', guardados.length, 'archivos de la aplicación.');
+
 const indice = await (await pedir(base + '/teselas/indice.json')).json();
 const muestras = new Map();
 for (const [z, columnas] of Object.entries(indice.teselas)) {

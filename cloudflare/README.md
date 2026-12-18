@@ -54,6 +54,36 @@ Para cada tesela del índice usa la versión de agua si existe en `propias`
 y, en caso contrario, la original. Verifica el mosaico y los
 [límites del plan gratuito](https://developers.cloudflare.com/workers/platform/limits/#static-assets).
 
+## La aplicación queda guardada en el navegador
+
+`preparar.py` escribe `sw.js` a partir de [`sw.js`](sw.js) y agrega su registro
+([`sw-registro.js`](sw-registro.js)) a la página del mapa. Después de la primera
+visita el navegador guarda la página, los estilos, los programas, Leaflet, las
+fuentes, el índice y el mosaico. Desde la segunda visita abre con esa copia, sin
+esperar a la red, y también sin conexión. GitHub Pages no lo usa.
+
+- Los avisos, los reportes vecinales, el pronóstico y las teselas sueltas no se
+  guardan. Se piden siempre a la red.
+- La lista y la versión salen de lo que se publica. Al publicar otra versión, la
+  página abre con la copia anterior, baja la nueva completa y se recarga sola si
+  nadie la tocó todavía. Si ya la están usando, cambia la próxima vez que la abren.
+- Si falta un archivo de la lista, el navegador se queda con la versión anterior.
+  `verificar.mjs` pide todos los archivos de la lista después de publicar.
+- Para apagarlo, reemplazá el contenido de `cloudflare/sw.js` por el siguiente,
+  quitá el registro en `preparar.py` y publicá. Cada navegador borra su copia la
+  próxima vez que abre el sitio.
+
+```js
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', e => e.waitUntil(
+  caches.keys().then(claves => Promise.all(claves.map(c => caches.delete(c))))
+    .then(() => self.registration.unregister())
+));
+```
+
+`_headers` además deja Leaflet y las fuentes guardados por un año. Una versión
+nueva de Leaflet va en otra carpeta y una fuente nueva necesita otro nombre.
+
 ## Datos que se actualizan sin volver a publicar
 
 - `_redirects` dirige `/demo/gfs.json` a la rama `datos-gfs` del repositorio
