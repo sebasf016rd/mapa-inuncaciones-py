@@ -59,6 +59,7 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
   <a href="#pronostico"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg></span>Pronóstico</a>
   <a href="#avisos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><b id="numAvisos" hidden></b></span>Avisos</a>
   <a href="#reportar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Reportar</a>
+  <a href="contacto/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Contacto</a>
 </nav>
 <main aria-label="Mapa de zonas inundables">
   <div id="map"></div>
@@ -150,10 +151,7 @@ const inicio = window.INDICE || ahorrarDatos ? null : pedirMosaico(zoomInicial, 
 
 <section id="avisos" aria-labelledby="tituloAvisos" hidden>
   <div class="vista-cabecera">
-    <div class="titulo-avisos">
-      <h2 id="tituloAvisos">Rutas y barrios afectados</h2>
-      <a class="contacto" href="contacto/">Contacto</a>
-    </div>
+    <h2 id="tituloAvisos">Rutas y barrios afectados</h2>
     <small id="actRep" role="status">Cargando los avisos…</small>
     <small id="actVecinal" role="status" hidden>Cargando los reportes vecinales…</small>
     <div class="segmentos" role="group" aria-label="Filtrar avisos">
