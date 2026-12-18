@@ -207,13 +207,13 @@
   },
   {
    "id": "cn-yasycany",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Unos 50 puentes dañados en Canindeyú",
    "lugar": "Yasy Cañy (11 puentes) y Marina Cue (6), Canindeyú",
    "aprox": true,
    "fecha": "2026-12-15",
-   "detalle": "Colonias aisladas y deslizamientos entre distritos. Más de 120 damnificados en Curuguaty.",
+   "detalle": "Colonias aisladas y deslizamientos entre distritos. Más de 120 damnificados en Curuguaty. 18/12: sin reportes nuevos en 48 h, pasa a previo.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -241,13 +241,13 @@
   },
   {
    "id": "ap-cde",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Evacuación por crecida del Paraná",
    "lugar": "Barrios San Agustín y San Rafael, Ciudad del Este",
    "aprox": true,
    "fecha": "2026-12-15",
-   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues.",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -258,7 +258,7 @@
   },
   {
    "id": "ph-nanawa",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Casco urbano de Nanawa bajo el agua",
    "lugar": "Nanawa (Presidente Hayes)",
@@ -267,7 +267,7 @@
    "aprox": true,
    "ubicacion": "",
    "fecha": "2026-12-15",
-   "detalle": "Cerca del 80 % del casco urbano bajo el agua; los habitantes debieron abandonar sus viviendas. Puerto Pinasco aislado por tierra.",
+   "detalle": "Cerca del 80 % del casco urbano bajo el agua; los habitantes debieron abandonar sus viviendas. Puerto Pinasco aislado por tierra. 18/12: sin reportes nuevos en 48 h, pasa a previo.",
    "fuentes": [
     {
      "medio": "Perfil (NEA)",

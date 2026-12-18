@@ -1,10 +1,10 @@
 {
- "actualizado": "2026-12-17T09:45:00-03:00",
+ "actualizado": "2026-12-18T09:50:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
  "reportes": [
   {
    "id": "co-juandemena",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Esteral desbordado cubre la ruta a Juan de Mena",
    "lugar": "Acceso a Juan de Mena desde la PY03 (Cordillera)",
@@ -13,7 +13,7 @@
    "aprox": false,
    "ubicacion": "cruce indicado por Sebastián (24°52'18.8\"S 56°53'44.4\"W)",
    "fecha": "2026-12-15",
-   "detalle": "El agua cruza el asfalto del desvío de 18 km que une Juan de Mena con la PY03 (Gral. Elizardo Aquino); la PY03 también está parcialmente anegada entre los km 100 y 103. La Policía advierte en el cruce: pasar queda a criterio del conductor.",
+   "detalle": "El agua cruza el asfalto del desvío de 18 km que une Juan de Mena con la PY03 (Gral. Elizardo Aquino); la PY03 también está parcialmente anegada entre los km 100 y 103. La Policía advierte en el cruce: pasar queda a criterio del conductor. 18/12: sin reportes nuevos en 48 h, pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -36,8 +36,8 @@
    "lat": -24.18955,
    "lon": -56.50483,
    "aprox": false,
-   "fecha": "2026-12-16",
-   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.)",
+   "fecha": "2026-12-17",
+   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -57,6 +57,11 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-activa-comite-de-crisis-vial-para-proteger-vidas-y-restablecer-la-conectividad-ante-emergencias-climaticas/",
      "fecha": "2026-12-16"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
+     "fecha": "2026-12-17"
     }
    ],
    "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)"
@@ -70,8 +75,8 @@
    "lat": -24.10108,
    "lon": -56.44629,
    "aprox": false,
-   "fecha": "2026-12-16",
-   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní. 15/12 MOPC: la estructura no colapsó; erosión y socavación de los terraplenes en ambas cabeceras del aliviadero norte; TOCSA recompone los accesos según baje el río. 16/12 MOPC: 2.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.)",
+   "fecha": "2026-12-17",
+   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní. 15/12 MOPC: la estructura no colapsó; erosión y socavación de los terraplenes en ambas cabeceras del aliviadero norte; TOCSA recompone los accesos según baje el río. 16/12 MOPC: 2.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: recuperación del terraplén de acceso prácticamente concluida; lancha gratuita para cruzar.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -91,6 +96,11 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-activa-comite-de-crisis-vial-para-proteger-vidas-y-restablecer-la-conectividad-ante-emergencias-climaticas/",
      "fecha": "2026-12-16"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
+     "fecha": "2026-12-17"
     }
    ],
    "ubicacion": "cruce PY08 – río Jejuí Guazú (OSM)"
@@ -104,8 +114,8 @@
    "lat": -24.07998,
    "lon": -56.0842,
    "aprox": true,
-   "fecha": "2026-12-16",
-   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.)",
+   "fecha": "2026-12-17",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -125,6 +135,11 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-activa-comite-de-crisis-vial-para-proteger-vidas-y-restablecer-la-conectividad-ante-emergencias-climaticas/",
      "fecha": "2026-12-16"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
+     "fecha": "2026-12-17"
     }
    ],
    "ubicacion": "cruce del camino Pancholo–Maracaná con el río Jejuí (OSM; verificar)"
@@ -149,13 +164,18 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/ministro-de-obras-verifica-rehabilitacion-del-puente-sobre-el-arroyo-guasu-en-san-antonio/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
+     "fecha": "2026-12-17"
     }
    ],
    "ubicacion": "cruce Avenida San Antonio – arroyo Guasu (OSM)"
   },
   {
    "id": "ce-sanantonio-costanera",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Paseo Costero de San Antonio cerrado",
    "lugar": "Costanera de San Antonio (Central)",
@@ -163,7 +183,7 @@
    "lon": -57.58086,
    "aprox": false,
    "fecha": "2026-12-15",
-   "detalle": "Daños por lluvia y crecida del río Paraguay; cerrado hasta nuevo aviso.",
+   "detalle": "Daños por lluvia y crecida del río Paraguay; cerrado hasta nuevo aviso. 18/12: sin reportes nuevos en 48 h, pasa a previo.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -365,7 +385,7 @@
   },
   {
    "id": "ap-cde-sanagustin",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San Agustín: evacuación por crecida del Paraná",
    "lugar": "Barrio San Agustín, Ciudad del Este",
@@ -373,7 +393,7 @@
    "lon": -54.61654,
    "aprox": false,
    "fecha": "2026-12-15",
-   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues.",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -450,8 +470,8 @@
    "lon": -56.86331,
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
-   "fecha": "2026-12-16",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado.",
+   "fecha": "2026-12-17",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -472,6 +492,11 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-activa-comite-de-crisis-vial-para-proteger-vidas-y-restablecer-la-conectividad-ante-emergencias-climaticas/",
      "fecha": "2026-12-16"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
+     "fecha": "2026-12-17"
     }
    ]
   },
@@ -582,6 +607,46 @@
     {
      "medio": "Reporte de Sebastián Fernández Romero",
      "url": "https://sebasf016rd.github.io/mapa-inuncaciones-py/"
+    }
+   ]
+  },
+  {
+   "id": "co-tagatiya-py22",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente sobre el arroyo Tagatiyá Guasu (PY22 km 80) clausurado",
+   "lugar": "Ruta PY22 km 80, tramo Concepción–Vallemí, San Alfredo (Concepción)",
+   "lat": -22.75775,
+   "lon": -57.43617,
+   "aprox": false,
+   "ubicacion": "cruce PY22 – arroyo Tagatiyá (Overture 2026-12-16)",
+   "fecha": "2026-12-17",
+   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia.",
+   "fuentes": [
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "co-puente-nanawa",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente Nanawa (río Paraguay) con media calzada cerrada",
+   "lugar": "Ruta PY05, tramo Pozo Colorado–Concepción, Concepción",
+   "lat": -23.45598,
+   "lon": -57.44365,
+   "aprox": false,
+   "ubicacion": "cruce PY05 – río Paraguay (Overture 2026-12-16)",
+   "fecha": "2026-12-17",
+   "detalle": "17/12 MOPC: cierre parcial preventivo de media calzada; se circula por el carril no afectado.",
+   "fuentes": [
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
+     "fecha": "2026-12-17"
     }
    ]
   }
