@@ -54,6 +54,9 @@ no activa ninguna simulación. Para practicar, usá [la demo con ejemplos](https
    La consulta comprueba el filtro con la clave pública sin descargar reportes.
    El flujo de Cloudflare detiene la publicación si falla. GitHub Pages
    se publica por separado y no tiene esa protección.
+   El [flujo del pronóstico](../.github/workflows/pronostico.yml) repite
+   la consulta cada seis horas. Si falla, revisá **Comprobar el canal de
+   reportes en Supabase** en Actions. El pronóstico se actualiza por separado.
 4. Actualizá los dos clientes de la demo antes de habilitar envíos de producción.
    Ambos deben consultar `canal=eq.demo`. El sitio principal usa
    `canal=eq.produccion`. Los dos conjuntos de datos se pueden consultar
@@ -69,6 +72,22 @@ no activa ninguna simulación. Para practicar, usá [la demo con ejemplos](https
 Para probar la separación, usá una base descartable con las tablas de reportes.
 La [prueba SQL](../pruebas/separar_canales.sql) necesita una transacción y
 una tabla de prueba en lugar de Vault. Nunca la ejecutes en el proyecto en uso.
+
+## Leer los mensajes de Contacto
+
+Abrí **Table Editor** en el panel de Supabase y elegí `mensajes_contacto`.
+Filtrá por `canal = produccion` para ver los mensajes del sitio principal
+o por `canal = demo` para ver los de las dos demos. Ordená por `creado`
+de más reciente a más antiguo. Para responder, usá la dirección de la
+columna `correo`. El formulario no envía notificaciones por correo.
+
+Antes de publicar el formulario por primera vez, aplicá la
+[migración de contacto](../supabase/migrations/20261218001924_mensajes_contacto.sql)
+después de `separar_canales`. El formulario usa las
+claves existentes del Worker y una acción distinta de Turnstile (`contacto`).
+Cada cuenta puede enviar hasta tres mensajes por hora en cada canal.
+Los visitantes no pueden leer la bandeja. La [prueba de permisos](../pruebas/contacto.sql)
+usa la misma base descartable que la prueba de separación.
 
 ## Configurar Cloudflare para el lanzamiento
 
