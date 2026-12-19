@@ -656,6 +656,150 @@
      "fecha": "2026-12-18"
     }
    ]
+  },
+  {
+   "id": "ph-galileo-py12",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Galileo: ruta PY12 cerrada por lluvia",
+   "lugar": "Ruta PY12 Chaco'i – General Bruguez (Presidente Hayes)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "Galileo no figura en OSM",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ph-triangulo-py12",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Triángulo: ruta PY12 cerrada por lluvia",
+   "lugar": "Ruta PY12 Chaco'i – General Bruguez (Presidente Hayes)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "Triángulo no figura en OSM",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ph-rutan-km160",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ruta Ñ km 160 cerrada por lluvia",
+   "lugar": "Ruta Ñ, km 160 (Presidente Hayes)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "no se identifica qué ruta es la 'ruta Ñ' ni su km 160",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ph-pozocolorado-concepcion",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "precaución",
+   "titulo": "Tramo Pozo Colorado – Concepción con máquinas en la pista",
+   "lugar": "Ruta PY05, Pozo Colorado – Concepción",
+   "fecha": "2026-12-18",
+   "detalle": "Habilitado con precaución por máquinas en la pista; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "la nota no dice en qué km están las máquinas",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ap-ramales",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ramales no pavimentados de Alto Paraguay cerrados",
+   "lugar": "Alto Paraguay",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia en los ramales no pavimentados del departamento. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "no nombra cada ramal",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "sp-ramales-ruta11-aguaray",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ramales de la ruta 11 en Aguaray cerrados",
+   "lugar": "Aguaray (San Pedro)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "no nombra cada ramal",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "sp-ejenorte-puntos",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Choré, San Pablo, General Aquino y Colonia Liberación clausurados (empalme del Eje Norte)",
+   "lugar": "San Pedro",
+   "fecha": "2026-12-18",
+   "detalle": "Puntos clausurados en la planilla de rutas; son consecuencia de los puentes del Mbói y del Jejuí, ya cargados como avisos. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "puntos ya cubiertos por los avisos de los puentes del Mbói y del Jejuí",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ne-pilar-desmochado-ruta4",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ruta 4: Pilar y Desmochado clausurados",
+   "lugar": "Ruta 4 (Ñeembucú)",
+   "fecha": "2026-12-18",
+   "detalle": "Pilar y Desmochado figuran clausurados. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "solo nombra las ciudades, no el tramo cortado (un punto caería en el centro urbano)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
   }
  ]
 }
