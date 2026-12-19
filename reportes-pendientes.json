@@ -417,6 +417,245 @@
      "fecha": "2026-12-15"
     }
    ]
+  },
+  {
+   "id": "cz-tebicuary-tavai-toroblanco",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el río Tebicuary (Tava I – Toro Blanco) cerrado",
+   "lugar": "Tramo Tava I – Toro Blanco (Caazapá)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos; camino alternativo por la ruta 8. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "ni OSM ni Nominatim ubican Toro Blanco ni el cruce",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "cz-cavakua-kuarahyrese",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el arroyo Cava Kuá derrumbado",
+   "lugar": "Compañía Kuarahy Rese (Caazapá)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por derrumbe: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "Kuarahy Rese y el arroyo Cava Kuá no figuran en OSM",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "sp-guavira-py08",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "parcial",
+   "titulo": "Puente sobre el arroyo Guavirá (PY08) a media calzada",
+   "lugar": "Ruta PY08, a la altura de Yataity del Norte (San Pedro)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte parcial: habilitado solo a media calzada por desmoronamiento. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "OSM no tiene el arroyo Guavirá ni un puente de la PY08 cerca de la localidad Guavirá (-24.80,-56.40); el parte de rutaparaguaya dice 'Yby Yaú Norte'",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "sp-capiibary-liberacion",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "parcial",
+   "titulo": "Puente sobre el río Capiibary: prohibido para pesados",
+   "lugar": "Entre Liberación y Colonia Felicidad (San Pedro)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte parcial: habilitado para livianos; prohibido para pesados. Camino alternativo San Isidro – San Ramón – Capiibary. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "Colonia Felicidad no figura en OSM y el río Capiibary no está mapeado cerca de Liberación",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "sp-aguaray-celular",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Colapsó la cabecera de un puente tipo celular (asentamiento AJ)",
+   "lugar": "Tramo Aguaray – Ciudad de Lima a Quiindy – Gral. Resquín (San Pedro)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total del tramo para todo tipo de vehículos por el colapso de la cabecera. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "el asentamiento AJ y Ciudad de Lima no figuran en OSM",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "cg-kurupikay-py13",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el arroyo Kurupika'y (PY13) derrumbado",
+   "lugar": "Ruta PY13, tramo Zapatini Cué (Caaguazú)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por derrumbe; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "Zapatini Cué y el arroyo Kurupika'y no figuran en OSM sobre la PY13",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "cg-monday-torin",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el río Monday derrumbado",
+   "lugar": "Entre Torín y Golondrina (Caaguazú)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por derrumbe: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "OSM no ubica Golondrina; el Torín de OSM está en Caazapá, no en Caaguazú",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "cg-tobatiry",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el arroyo Tobatiry cerrado por mal estado",
+   "lugar": "Entre Coronel Oviedo y Carayaó (Caaguazú)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos por mal estado. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "el arroyo Tobatiry no figura en OSM; no es la PY08 (habilitada según el mismo parte)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "cg-yukyry-d040",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el arroyo Yukyry (D040 km 14) desmoronado",
+   "lugar": "Ruta D040, Raúl A. Oviedo – J. Eulogio Estigarribia (Caaguazú)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total en ambos sentidos desde el 11/12 por desmoronamiento de la cabecera; desvío por Nueva Toledo y Vaquería hasta la PY02 (ABC). 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "OSM no tiene la D040 rotulada ni el arroyo Yukyry en esa zona",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/11/desmoronamiento-de-puente-en-raul-a-oviedo-obliga-a-clausurar-totalmente-la-ruta-d040/",
+     "fecha": "2026-12-11"
+    }
+   ]
+  },
+  {
+   "id": "cn-mbatay",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Cayó el puente sobre el arroyo Mbatay",
+   "lugar": "Entre Laguna Pakova y Cerrito (Curuguaty – Yasy Kañy, Canindeyú)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total; hay camino auxiliar habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "Laguna Pakova y el arroyo Mbatay no figuran en OSM",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "cr-piribebuy-aparapy",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el arroyo Piribebuy clausurado por asentamiento",
+   "lugar": "Entre la compañía Aparapy y Tobatí (Cordillera)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por asentamiento del puente de hormigón. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "Aparapy no figura en OSM; hay 4 cruces posibles del Piribebuy cerca de Tobatí",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ne-zanjita",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Se derrumbó el puente sobre el arroyo Zanjita",
+   "lugar": "Entre Apipé Potrero Esteche y Laureles (Ñeembucú)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por derrumbe. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "el arroyo Zanjita no figura en OSM cerca de Potrero Esteche",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "am-pikysyry",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el arroyo Pikysyry en construcción",
+   "lugar": "Entre Romero Cue y la ruta V (Amambay)",
+   "fecha": "2026-12-18",
+   "detalle": "Paso cortado por obra; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "falta": "Romero Cue y el arroyo Pikysyry no figuran en OSM en Amambay",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
   }
  ]
 }
