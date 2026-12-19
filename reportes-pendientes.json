@@ -276,6 +276,147 @@
     }
    ],
    "falta": "la nota no nombra barrios de Nanawa"
+  },
+  {
+   "id": "mi-sjb-py01-km196",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Ruta PY01 cerrada en el km 196: el agua sobrepasó el puente",
+   "lugar": "Ruta PY01 km 196, San Juan Bautista (Misiones)",
+   "fecha": "2026-12-18",
+   "detalle": "Viernes 18/12 por la tarde/noche: cierre de la circulación en la PY01 km 196; 'una importante cantidad de agua sobrepasó el puente'. Sin aviso de reapertura.",
+   "falta": "la nota no nombra el arroyo; Overture no muestra cauces cruzando la PY01 en la zona (cruce exacto sin verificar)",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/18/san-juan-bautista-registra-inundaciones-en-barrios-y-cierre-de-la-ruta-py01-por-intensas-lluvias/",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "mi-sjb-tresfronteras",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Tres Fronteras inundado",
+   "lugar": "Barrio Tres Fronteras, San Juan Bautista (Misiones)",
+   "fecha": "2026-12-18",
+   "detalle": "Desborde del desagüe pluvial por las lluvias del 18/12; entre los barrios más afectados.",
+   "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/18/san-juan-bautista-registra-inundaciones-en-barrios-y-cierre-de-la-ruta-py01-por-intensas-lluvias/",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "mi-sjb-virgendelourdes",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Virgen de Lourdes inundado",
+   "lugar": "Barrio Virgen de Lourdes, San Juan Bautista (Misiones)",
+   "fecha": "2026-12-18",
+   "detalle": "Desborde del desagüe pluvial por las lluvias del 18/12; entre los barrios más afectados.",
+   "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/18/san-juan-bautista-registra-inundaciones-en-barrios-y-cierre-de-la-ruta-py01-por-intensas-lluvias/",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "mi-vflorida-mangaita",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Manga Ita inundado por el Tebicuary",
+   "lugar": "Barrio Manga Ita, Villa Florida (Misiones)",
+   "fecha": "2026-12-17",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado.",
+   "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/17/villa-florida-crecida-del-rio-tebicuary-obliga-a-106-familias-a-evacuar-sus-viviendas/",
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "mi-vflorida-mangayvyra",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Manga Yvyra inundado por el Tebicuary",
+   "lugar": "Barrio Manga Yvyra, Villa Florida (Misiones)",
+   "fecha": "2026-12-17",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado.",
+   "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/17/villa-florida-crecida-del-rio-tebicuary-obliga-a-106-familias-a-evacuar-sus-viviendas/",
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "mi-vflorida-sanfrancisco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio San Francisco inundado por el Tebicuary",
+   "lugar": "Barrio San Francisco, Villa Florida (Misiones)",
+   "fecha": "2026-12-17",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado.",
+   "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/17/villa-florida-crecida-del-rio-tebicuary-obliga-a-106-familias-a-evacuar-sus-viviendas/",
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "mi-vflorida-sanisidro",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio San Isidro inundado por el Tebicuary",
+   "lugar": "Barrio San Isidro, Villa Florida (Misiones)",
+   "fecha": "2026-12-17",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado.",
+   "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/17/villa-florida-crecida-del-rio-tebicuary-obliga-a-106-familias-a-evacuar-sus-viviendas/",
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "sp-kokuere",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente San Pablo de Kokueré – San Pedro de Ycuamandyyú arrastrado",
+   "lugar": "Entre San Pablo de Kokueré y San Pedro de Ycuamandyyú (San Pedro)",
+   "fecha": "2026-12-18",
+   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable.",
+   "falta": "la nota no nombra el cauce ni el camino; cruce exacto sin verificar",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/18/san-pedro-en-emergencia-puentes-colapsados-y-ciudades-aisladas",
+     "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Extra",
+     "url": "https://www.extra.com.py/actualidad/agua-arrasa-puentes-y-complica-las-reuniones-familiares-de-navidad",
+     "fecha": "2026-12-15"
+    }
+   ]
   }
  ]
 }
