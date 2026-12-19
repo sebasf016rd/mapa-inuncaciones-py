@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18T21:50:00-03:00",
+ "actualizado": "2026-12-18T23:30:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
  "reportes": [
   {
@@ -36,8 +36,8 @@
    "lat": -24.18955,
    "lon": -56.50483,
    "aprox": false,
-   "fecha": "2026-12-17",
-   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción.",
+   "fecha": "2026-12-18",
+   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -62,9 +62,15 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
     }
    ],
-   "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)"
+   "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)",
+   "corte": "total"
   },
   {
    "id": "sp-jejui-py08",
@@ -480,8 +486,8 @@
    "lon": -56.86331,
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
-   "fecha": "2026-12-17",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva.",
+   "fecha": "2026-12-18",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -507,8 +513,14 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
     }
-   ]
+   ],
+   "corte": "total"
   },
   {
    "id": "it-cambyreta-1demayo",
@@ -630,15 +642,21 @@
    "lon": -57.43617,
    "aprox": false,
    "ubicacion": "cruce PY22 – arroyo Tagatiyá (Overture 2026-12-16)",
-   "fecha": "2026-12-17",
-   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia.",
+   "fecha": "2026-12-18",
+   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos.",
    "fuentes": [
     {
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
     }
-   ]
+   ],
+   "corte": "total"
   },
   {
    "id": "co-puente-nanawa",
@@ -657,6 +675,132 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
      "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "cz-tebicuary-py08-oviedo",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "precaución",
+   "titulo": "Puente sobre el río Tebicuary (PY08): pasar con precaución",
+   "lugar": "Ruta PY08, tramo Yuty (Caazapá) – José Leandro Oviedo (Itapúa)",
+   "lat": -26.71489,
+   "lon": -56.28155,
+   "aprox": false,
+   "ubicacion": "puente de la PY08 (230 m) sobre el límite Caazapá–Itapúa, único entre Yuty y J. L. Oviedo (OSM)",
+   "fecha": "2026-12-18",
+   "detalle": "Habilitado para todo tipo de vehículos, con precaución: problemas en la junta de dilatación. 18/12 MOPC (Radiocomunicaciones, 10:00): figura como km 195 de la PY08.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "cz-tebicuary-tiricanada",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "parcial",
+   "titulo": "Puente sobre el río Tebicuary en Tiri Cañada: prohibido para pesados",
+   "lugar": "Compañía Tiri Cañada, camino Yuty (Caazapá) – San Pedro del Paraná (Itapúa)",
+   "lat": -26.59855,
+   "lon": -56.12126,
+   "aprox": false,
+   "ubicacion": "puente sobre el límite Caazapá–Itapúa junto al puesto policial de Tiri Cañada (OSM)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "cz-pirapo-py08",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el arroyo Pirapó (PY08) cerrado",
+   "lugar": "Ruta PY08, entre Yuty y Fulgencio Yegros (Caazapá)",
+   "lat": -26.51185,
+   "lon": -56.32919,
+   "aprox": false,
+   "ubicacion": "único puente de la PY08 entre Yuty y Yegros (OSM lo rotula como río Tebicuary)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "cz-pirapo-tavai",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "parcial",
+   "titulo": "Puente sobre el río Pirapó en Tava'i: prohibido para pesados",
+   "lugar": "Compañía Tava'i, Fulgencio Yegros (Caazapá), camino de la ex ruta 8",
+   "lat": -26.48282,
+   "lon": -56.34388,
+   "aprox": true,
+   "ubicacion": "puente de madera de la ex ruta 8 junto a Tava'i, sobre el mismo cauce que cruza la PY08 (OSM); verificar",
+   "fecha": "2026-12-18",
+   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "co-aquidaban-pasobarreto",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Puente sobre el río Aquidabán cerrado por desborde",
+   "lugar": "Ruta D028, tramo Loreto – Paso Barreto (Concepción)",
+   "lat": -23.05862,
+   "lon": -57.12252,
+   "aprox": false,
+   "ubicacion": "cruce D028 – río Aquidabán en Paso Barreto (OSM/Overture)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos por el desborde del río. En la planilla de rutas, Loreto y Paso Barreto figuran clausurados. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ph-parara-rionegro",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "precaución",
+   "titulo": "Puente Parará (río Negro) en reparación: pasar con precaución",
+   "lugar": "Ruta Nueva Asunción – Nanawa (Presidente Hayes)",
+   "lat": -25.27778,
+   "lon": -57.70057,
+   "aprox": false,
+   "ubicacion": "cruce de la ruta a Nanawa con el río Negro (OSM/Overture)",
+   "fecha": "2026-12-18",
+   "detalle": "Habilitado con precaución: el puente está en reparación. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
     }
    ]
   }
