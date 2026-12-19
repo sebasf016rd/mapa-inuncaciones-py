@@ -81,6 +81,46 @@ def con_registro(pagina):
     return f"{partes[0]}<script>\n{registro}</script>\n</body>{partes[1]}".encode("utf-8")
 
 
+# Lo que la página de revisión ejecuta o usa como estilo y que el mapa también usa.
+# Referencia en el código fuente: (archivo ya preparado en el sitio, nombre de la copia en /revision/).
+PROPIOS_REVISION = {
+    "../../vendor/leaflet-1.9.4/leaflet.min.css": ("vendor/leaflet-1.9.4/leaflet.min.css", "leaflet.min.css"),
+    "../../vendor/leaflet-1.9.4/leaflet.min.js": ("vendor/leaflet-1.9.4/leaflet.min.js", "leaflet.min.js"),
+    "../contacto/contacto.css": ("contacto/contacto.css", "contacto.css"),
+    "../comunidad/config.js": ("comunidad/config.js", "config.js"),
+    "../comunidad/zonas.js": ("comunidad/zonas.js", "zonas.js"),
+}
+
+
+def aislar_revision(sitio):
+    """Darle a la revisión su propia copia de lo que comparte con el mapa.
+
+    El navegador reutiliza en la misma pestaña un archivo que el mapa ya cargó desde la copia guardada por
+    sw.js, sin volver a pedirlo. Si esa copia estuviera alterada, llegaría a la página que tiene la sesión
+    del revisor. sw.js nunca guarda ni sirve lo que está en /revision/: esas direcciones vienen siempre
+    del servidor.
+    """
+    carpeta = sitio / "revision"
+    textos = {nombre: (carpeta / nombre).read_text(encoding="utf-8") for nombre in ("index.html", "revision.js")}
+    copias = []
+    for referencia, (origen, nombre) in PROPIOS_REVISION.items():
+        if (carpeta / nombre).exists():
+            raise ValueError(f"Ya existe revision/{nombre}")
+        shutil.copyfile(sitio / origen, carpeta / nombre)
+        copias.append(f"revision/{nombre}")
+        usos = 0
+        for pagina, texto in textos.items():
+            usos += texto.count(referencia)
+            textos[pagina] = texto.replace(referencia, nombre if pagina.endswith(".html") else f"./{nombre}")
+        if usos != 1:
+            raise ValueError(f"La revisión debe usar una sola vez {referencia}: {usos}")
+    for pagina, texto in textos.items():
+        if re.search(r"\.\./[^\"'\s]*\.(?:js|css)\b", texto):
+            raise ValueError(f"revision/{pagina} todavía usa un archivo compartido con el mapa")
+        (carpeta / pagina).write_text(texto, encoding="utf-8", newline="\n")
+    return copias
+
+
 def guardar_aplicacion(sitio, publicados, base):
     """Escribir sw.js con la lista de lo que el navegador guarda: todo menos las teselas sueltas y la revisión."""
     rutas = {}
@@ -167,6 +207,12 @@ def preparar(produccion=False):
                     contenido = con_registro(contenido)
                 tamano = destino.write_bytes(contenido)
             total += tamano
+        if produccion:
+            copias = aislar_revision(sitio)
+            publicados += copias
+            total += sum((sitio / ruta).stat().st_size for ruta in copias)
+            if len(publicados) + 2 > MAX_ARCHIVOS:
+                raise ValueError(f"El sitio supera el límite de {MAX_ARCHIVOS} archivos del plan gratuito")
         guardados = guardar_aplicacion(sitio, publicados, "" if produccion else "demo")
         reglas(sitio, produccion)
         respaldo = salida.with_name(salida.name + ".anterior")
@@ -185,8 +231,8 @@ def preparar(produccion=False):
         if respaldo.exists():
             shutil.rmtree(respaldo)
     nombre = "Producción" if produccion else "Demo"
-    print(f"{nombre}: {len(archivos)} archivos, sw.js y robots.txt, {total / 1024**2:.1f} MiB. "
-          f"El navegador guarda {guardados}. Quedan {MAX_ARCHIVOS - len(archivos) - 2} archivos disponibles.")
+    print(f"{nombre}: {len(publicados)} archivos, sw.js y robots.txt, {total / 1024**2:.1f} MiB. "
+          f"El navegador guarda {guardados}. Quedan {MAX_ARCHIVOS - len(publicados) - 2} archivos disponibles.")
 
 
 if __name__ == "__main__":

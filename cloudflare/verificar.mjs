@@ -89,7 +89,15 @@ if (produccion) {
   assert.match(revision.headers.get('x-frame-options') || '', /DENY/);
   assert.match(revision.headers.get('content-security-policy') || '', /frame-ancestors 'none'/);
   assert.match(revision.headers.get('cross-origin-opener-policy') || '', /same-origin/);
-  assert.match(await revision.text(), /name="robots" content="noindex/);
+  const paginaRevision = await revision.text();
+  assert.match(paginaRevision, /name="robots" content="noindex/);
+  // La revisión no comparte con el mapa nada que se ejecute o dé estilo: usa sus copias, que sw.js no guarda.
+  const codigoRevision = await (await pedir('/revision/revision.js')).text();
+  assert.doesNotMatch(paginaRevision + codigoRevision, /\.\.\/[^"'\s]*\.(?:js|css)\b/, 'La revisión usa un archivo compartido con el mapa');
+  for (const nombre of ['leaflet.min.js', 'leaflet.min.css', 'contacto.css', 'config.js', 'zonas.js']) {
+    assert.ok(paginaRevision.includes(`"${nombre}"`) || codigoRevision.includes(`'./${nombre}'`), nombre);
+    assert.doesNotMatch((await pedir('/revision/' + nombre)).headers.get('cache-control') || '', /immutable|max-age=[1-9]/, nombre);
+  }
 } else {
   await pedir('/demo/revision/', 404);
 }

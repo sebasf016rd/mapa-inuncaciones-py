@@ -104,6 +104,12 @@ La sesión se guarda solo en la pestaña. Las columnas `revisado` y `revisado_po
 La [prueba de permisos](../pruebas/revisar_reportes.sql) usa la misma base
 descartable que la prueba de separación.
 
+La página comparte el dominio con el mapa, así que un script que lograra ejecutarse en el mapa
+es su mayor riesgo. Por eso `preparar.py` le arma copias propias de Leaflet, de los estilos y de
+`config.js` y `zonas.js` dentro de `/revision/`, que `sw.js` no guarda ni sirve. Abrila en una
+pestaña aparte del mapa. Antes de sumar publicidad o código de terceros al mapa, mudala a un
+dominio propio.
+
 ## Leer los mensajes de Contacto
 
 Abrí **Table Editor** en el panel de Supabase y elegí `mensajes_contacto`.
