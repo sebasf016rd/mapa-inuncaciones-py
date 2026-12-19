@@ -24,7 +24,7 @@ export const enArea = (lat, lng) => lat >= -28 && lat <= -19 && lng >= -63 && ln
 
 export const celda = (lat, lng) => ({ fila: Math.round(lat * 800), columna: Math.round(lng * 750) });
 export const centro = ({ fila, columna }) => [fila / 800, columna / 750];
-export const horaPY = fecha => new Date(fecha).toLocaleString('es-PY', {
-  timeZone: 'America/Asuncion', day: 'numeric', month: 'short', year: 'numeric',
-  hour: '2-digit', minute: '2-digit', hour12: false
-});
+
+// Lectura pública de los reportes. Solo puede nombrar columnas que el público tiene permiso de leer:
+// con otra (id, por ejemplo) Supabase rechaza todo el pedido. verificar-base.mjs prueba esta misma lectura.
+export const lecturaReportes = 'select=fila,columna,incidente,via,origen,creado,revision&order=creado.desc';

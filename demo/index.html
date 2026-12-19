@@ -28,23 +28,30 @@ const guardada = !!navigator.serviceWorker?.controller;
 const zoomInicial = 13; // El mapa abre a nivel de calles y reutiliza este mosaico en las consultas.
 const centroInicial = [-27.333, -55.862]; // Encarnación, donde abre el mapa
 const mapaBase = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const sitioPropio = location.hostname === 'mapainundacionespy.org' || location.hostname.endsWith('.mapainundacionespy.org');
 async function pedirMosaico(z, prioridad){
-  if (!crypto.subtle || !window.createImageBitmap) return null;
+  if (!window.createImageBitmap || (!guardada && !crypto.subtle)) return null;
   try {
     const r = await fetch('teselas/inicio-' + z + '.webp', {priority:prioridad});
     if (!r.ok) return null;
     const blob = await r.blob();
+    // Con la aplicación guardada en sw.js, el índice y el mosaico pertenecen a la misma versión atómica.
+    if (guardada) return {imagen: await createImageBitmap(blob), sha256: null};
     const [hash, imagen] = await Promise.all([
-      crypto.subtle.digest('SHA-256', await blob.arrayBuffer()), createImageBitmap(blob)
+      blob.arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)), createImageBitmap(blob)
     ]);
     const sha256 = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
     return {imagen, sha256};
   } catch { return null; } // Sin WebP, se conservan las teselas individuales.
 }
-const inicio = window.INDICE || (conexionLenta && !guardada) ? null : pedirMosaico(zoomInicial, 'high');
-// Rutas, puentes y barrios afectados según medios (lo actualiza el agente). Se piden junto con Leaflet.
-const pedidoAvisos = window.REPORTES ? null : fetch('../reportes.json', {cache:'no-cache'});
+// En celular sin caché previa, las 6 a 9 teselas PNG visibles pesan ~20 kB frente a 87 kB del mosaico completo.
+const inicio = window.INDICE || (!guardada && (conexionLenta || innerWidth < 600)) ? null : pedirMosaico(zoomInicial, 'high');
+// Rutas, puentes y barrios afectados según medios. En Cloudflare se pide directo a GitHub para evitar un salto 302.
+const urlAvisos = sitioPropio ? 'https://raw.githubusercontent.com/sebasf016rd/mapa-inuncaciones-py/main/reportes.json' : '../reportes.json';
+const pedidoAvisos = window.REPORTES ? null : fetch(urlAvisos, sitioPropio ? undefined : {cache:'no-cache'});
 pedidoAvisos?.catch(() => {}); // El error se muestra más abajo, donde se usan.
+// Arrancar la lectura de reportes vecinales mientras baja Leaflet.
+import('./comunidad/datos.js').then(m => m.precargar?.()).catch(() => {});
 // Las teselas del mapa base del medio de la pantalla también se piden ya: Leaflet las toma después de la caché.
 // Solo el medio, porque acá todavía no se sabe el tamaño del mapa y una tesela de más sería un pedido perdido.
 // En una conexión lenta no: le quitarían lugar a Leaflet y el mapa tardaría más en responder.
@@ -66,8 +73,8 @@ if (!conexionLenta) {
 <link rel="preload" href="fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="comunidad/mapa.css">
-<link rel="stylesheet" href="comunidad/formulario.css">
-<link rel="stylesheet" href="pronostico.css">
+<link rel="stylesheet" href="comunidad/formulario.css" media="print" data-diferido>
+<link rel="stylesheet" href="pronostico.css" media="print" data-diferido>
 <!-- solo-demo -->
 <link rel="stylesheet" href="publicidad.css">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -268,7 +275,6 @@ const CFG = {
     "bajo":  {color:"#ffffbf", op:.51, txt:"Riesgo bajo"},
     "agua":  {color:"#2b83ba", op:.6, txt:"Ríos y espejos de agua"}
   },
-  colorDefecto: "#2b83ba",
   centro: centroInicial, zoom: zoomInicial,
   pais: "py"                      // limita el buscador a Paraguay
 };
@@ -287,30 +293,47 @@ L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zon
   .addAttribution(creditoWeb)
   .addAttribution('Agua: <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a>').addTo(map);
 
+// Activar las hojas de las pestañas secundarias sin bloquear el primer pintado del mapa.
+const activarEstilosDiferidos = () => {
+  for (const hoja of document.querySelectorAll('link[data-diferido]')) hoja.media = 'all';
+};
+if (['#pronostico', '#reportar'].includes(location.hash)) activarEstilosDiferidos();
+else requestAnimationFrame(activarEstilosDiferidos);
+
 // Cada vista tiene su enlace (#avisos), así el botón Atrás del celular vuelve al mapa.
 const VISTAS = {mapa:'inundaciones', pronostico:'pronostico', avisos:'avisos', reportar:'reportar'};
-let vista = 'mapa', tiempo, formulario;
+let vista = 'mapa', tiempo, formulario, limpiarDespejar;
 // Punto de la ficha. Uno tocado en el mapa pasa solo a Reportar la próxima vez que se abre; el botón de la ficha lo pasa siempre.
 let consultado = null, pasarPunto = false, lugarReporte = null;
 // Lugar que ocupan los controles. Los globos leen estos márgenes cada vez que se abren.
 const margenArriba = [12, 130], margenAbajo = [12, 90];
 const margenes = {autoPanPaddingTopLeft: margenArriba, autoPanPaddingBottomRight: margenAbajo};
+let ultimoTapado = -1, ultimoTamanoMapa = '';
 function acomodar() {
   principal.inert = vista === 'pronostico' || (vista !== 'mapa' && !dosColumnas.matches);
   // Alto tapado por la ficha o la leyenda. Ubica el crédito y el botón de ubicación.
   const tapado = dosColumnas.matches ? 0
     : $('estado').offsetHeight || document.querySelector('.leyenda').offsetHeight + 12;
-  document.body.style.setProperty('--tapado', tapado + 'px');
+  if (tapado !== ultimoTapado) {
+    ultimoTapado = tapado;
+    document.body.style.setProperty('--tapado', tapado + 'px');
+  }
   const baja = innerHeight <= 620;  // pantalla chica: el globo reemplaza a la leyenda y los botones
   margenArriba[1] = dosColumnas.matches ? 12 : baja ? 76 : 130;
   margenAbajo[1] = baja ? 12 : 90;
-  map.invalidateSize();
+  const tam = principal.clientWidth + 'x' + principal.clientHeight;
+  if (tam !== ultimoTamanoMapa) {
+    ultimoTamanoMapa = tam;
+    map.invalidateSize();
+  }
 }
 async function cambiarVista() {
   const punto = location.hash.match(/^#punto=(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
   const clave = location.hash.slice(1);
   const anterior = vista;
   vista = Object.hasOwn(VISTAS, clave) ? clave : 'mapa';
+  if (vista === 'pronostico' || vista === 'reportar') activarEstilosDiferidos();
+  limpiarDespejar?.();
   for (const [v, id] of Object.entries(VISTAS)) $(id).hidden = v !== vista;
   for (const a of document.querySelectorAll('.pestanas a')) {
     if (a.hash === '#' + vista) a.setAttribute('aria-current', 'page');
@@ -320,7 +343,10 @@ async function cambiarVista() {
   acomodar();
   mostrarMarcas();
   if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
-  if (punto) ubicar(+punto[1], +punto[2], 'Punto compartido');
+  if (punto) {
+    const lat = +punto[1], lng = +punto[2];
+    if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) ubicar(lat, lng, 'Punto compartido');
+  }
   if (vista === 'pronostico') {
     try {
       const modulo = await import('./pronostico.js');
@@ -332,10 +358,8 @@ async function cambiarVista() {
     }
   }
   if (vista === 'reportar') {
-    formulario ??= import('./comunidad/formulario.js').then(m => m.iniciar(async zona => {
-      cerrarEstado();
-      if (!dosColumnas.matches) location.hash = 'mapa';
-      (await comunidad)?.ver(zona);
+    formulario ??= import('./comunidad/formulario.js').then(m => m.iniciar(zona => {
+      abrirEnMapa(() => { comunidad.then(c => c?.ver(zona)); });
     // Para marcar a mano, empieza en el punto consultado o en lo que se estaba mirando.
     }, () => ({punto: consultado || map.getCenter(), nivel: map.getZoom()}),
     punto => { lugarReporte = punto; mostrarMarcas(); },
@@ -345,8 +369,10 @@ async function cambiarVista() {
     pasarPunto = false;
     try {
       const reporte = await formulario;
+      if (vista !== 'reportar') return;
       if (elegido) reporte.usar(elegido);
     } catch {
+      formulario = null;
       $('privacidad').textContent = 'No se pudo abrir el formulario. Recargá la página.';
     }
   }
@@ -366,9 +392,15 @@ const botonCapas = controlCapas.getContainer().querySelector('.leaflet-control-l
 botonCapas.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg>Capas';
 botonCapas.removeAttribute('title');
 L.control.zoom({position:'topright', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(map);
-import('./despejar.js').then(m => m.despejar(map));
+import('./despejar.js').then(m => { limpiarDespejar = m.despejar(map); });
 
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function urlSegura(url) {
+  try {
+    const u = new URL(url);
+    return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : null;
+  } catch { return null; }
+}
 
 // Zonas de riesgo: teselas PNG pre-generadas por nivel de zoom (de lejos se ven simplificadas, de cerca a 30 m).
 // Solo se bajan las teselas de la parte del mapa que se está mirando.
@@ -381,7 +413,7 @@ function guardarMosaico(z, datos){
   const info = IDX.mosaicos?.[z];
   if (!datos) return;
   // Si la caché aún tiene la versión anterior, volver a los PNG.
-  if (datos.sha256 !== info?.sha256) return datos.imagen.close();
+  if (!info || (datos.sha256 !== null && datos.sha256 !== info.sha256)) return datos.imagen.close();
   mosaicos.set(z, {...info, imagen:datos.imagen});
 }
 function recorte(z, x, y){
@@ -408,11 +440,14 @@ const Riesgo = L.TileLayer.extend({
 });
 const riesgo = new Riesgo('', {minZoom:3, maxZoom:19, minNativeZoom:6, maxNativeZoom:13, className:'riesgo', zIndex:5});
 const zona = $('zona');
-zona.onchange = () => { cerrarEstado(); map.closePopup(); map.fitBounds(zonasCiudad[zona.value]); };
+zona.onchange = () => { if (zona.value === '') return; cerrarEstado(); map.closePopup(); map.fitBounds(zonasCiudad[zona.value]); };
 map.on('moveend', () => {
   if (zona.value !== '' && !zonasCiudad[zona.value].contains(map.getCenter())) zona.value = '';
 });
-const indice = window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselasAgua + 'indice.json').then(r => r.json());
+const indice = window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselasAgua + 'indice.json').then(r => {
+  if (!r.ok) throw new Error('Error ' + r.status);
+  return r.json();
+});
 indice.then(async idx => {
   IDX = idx; riesgo.options.minNativeZoom = idx.zmin; riesgo.options.maxNativeZoom = idx.zmax;
   idx.zonas.forEach((z, i) => {
@@ -422,12 +457,17 @@ indice.then(async idx => {
   });
   if (zonasCiudad[0]?.contains(map.getCenter())) zona.value = '0';
   zona.disabled = false;
-  if (inicio && idx.mosaicos?.[zoomInicial]) {
-    const guardado = inicio.then(m => guardarMosaico(zoomInicial, m));
-    await Promise.race([guardado, new Promise(ok => setTimeout(ok, 250))]);
+  if (inicio) {
+    if (idx.mosaicos?.[zoomInicial]) {
+      const guardado = inicio.then(m => guardarMosaico(zoomInicial, m));
+      await Promise.race([guardado, new Promise(ok => setTimeout(ok, 250))]);
+    } else {
+      inicio.then(m => m?.imagen?.close());
+    }
   }
   riesgo.addTo(map);
 }).catch(() => {
+  inicio?.then(m => m?.imagen?.close());
   mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.');
 });
 
@@ -436,22 +476,29 @@ const PALETA = {agua:[43,131,186], bajo:[255,255,191], medio:[253,174,97], alto:
 const muestra = document.createElement('canvas');
 muestra.width = muestra.height = 1;
 const pincel = muestra.getContext('2d', {willReadFrequently:true});
-const imagenes = new Map();
+const imagenes = new Map(), fallidas = new Set();
 function cargarImg(clave){
   const anterior = imagenes.get(clave);
-  if (anterior) return anterior;
+  if (anterior) {
+    // Promover a más reciente (LRU).
+    imagenes.delete(clave);
+    imagenes.set(clave, anterior);
+    return anterior;
+  }
+  const reintento = fallidas.delete(clave);
   const im = new Image();
   im.fetchPriority = 'high';
   const carga = new Promise((ok, mal) => {
     im.onload = () => ok(im);
     im.onerror = () => {
-      // No repetir un error HTTP guardado en la caché al reintentar el punto.
-      if (imagenes.get(clave) === carga) imagenes.set(clave, null);
+      // No ocupar lugar en la caché LRU con errores; marcar para reintentar sin caché HTTP.
+      if (imagenes.get(clave) === carga) imagenes.delete(clave);
+      fallidas.add(clave);
       mal(new Error('No se pudo leer la tesela'));
     };
-    im.src = clave + (anterior === null ? '?reintento=' + Date.now() : '');
+    im.src = clave + (reintento ? '?reintento=' + Date.now() : '');
   });
-  if (imagenes.size >= 8) imagenes.delete(imagenes.keys().next().value);
+  if (imagenes.size >= 32) imagenes.delete(imagenes.keys().next().value);
   imagenes.set(clave, carga);
   return carga;
 }
@@ -462,7 +509,10 @@ async function consultar(lat, lng){
   const x = Math.floor(fx), y = Math.floor(fy);
   if (!existe(z, x, y)) return null;
   const c = recorte(z, x, y);
-  const im = c ? c.imagen : await cargarImg(tesela(z, x, y));
+  // Si Leaflet ya dibujó esa tesela de máxima resolución en pantalla, reutilizarla sin otra descarga.
+  const enMapa = !c && riesgo._tiles?.[`${x}:${y}:${z}`]?.el;
+  const lista = enMapa && enMapa.tagName === 'IMG' && enMapa.complete && enMapa.naturalWidth > 0;
+  const im = c ? c.imagen : lista ? enMapa : await cargarImg(tesela(z, x, y));
   const px = (c?.sx || 0) + Math.floor((fx - x) * 256);
   const py = (c?.sy || 0) + Math.floor((fy - y) * 256);
   pincel.clearRect(0, 0, 1, 1);
@@ -496,7 +546,11 @@ const ICONOS = {
   vecinal: dibujo('M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0'),
   aviso: dibujo('M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1')
 };
-const fFecha = f => f.split('-').reverse().map(Number).join('/');
+const fFecha = f => {
+  const m = typeof f === 'string' && f.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${+m[3]}/${+m[2]}/${+m[1]}` : '';
+};
+const estadoAviso = x => x.estado === 'vigente' ? 'vigente' : 'previo';
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
 let reportes = [], vecinales = [], filtro = 'vigente';
 const filtros = document.querySelectorAll('#avisos [data-estado]');
@@ -508,25 +562,31 @@ const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAviso
   return r.json();
 })).then(R => {
   R.reportes.forEach(x => {
-    const ic = L.divIcon({className:'', html:`<div class="aviso ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
+    const est = estadoAviso(x);
+    const ic = L.divIcon({className:'', html:`<div class="aviso ${est}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
     const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio o zona inundada'}[x.tipo] || '';
-    const html = `<div class="pop"><span class="et ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${x.estado === 'vigente' ? 'Vigente' : 'Previo'} · ${fFecha(x.fecha)}</span>
+    const fuentes = (x.fuentes || []).map(f => {
+      const etiqueta = esc(f.medio) + (f.fecha && fFecha(f.fecha) ? ' (' + fFecha(f.fecha) + ')' : '');
+      const href = urlSegura(f.url);
+      return href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${etiqueta}</a>` : etiqueta;
+    }).join(' · ');
+    const html = `<div class="pop"><span class="et ${est}">${est === 'vigente' ? 'Vigente' : 'Previo'}${fFecha(x.fecha) ? ' · ' + fFecha(x.fecha) : ''}</span>
       <h3>${esc(x.titulo)}</h3><p><b>${esc(x.lugar)}</b><br><small>${esc(tipo)}${x.aprox ? ' · ubicación aproximada' : ''}${x.ubicacion ? '<br>' + esc(x.ubicacion) : ''}</small></p>
       ${x.detalle ? `<p>${esc(x.detalle)}</p>` : ''}
-      <p><small>Fuentes: ${x.fuentes.map(f => `<a href="${/^https?:\/\//i.test(f.url) ? esc(f.url) : '#'}" target="_blank" rel="noopener">${esc(f.medio)}${f.fecha ? ' (' + fFecha(f.fecha) + ')' : ''}</a>`).join(' · ')}</small></p></div>`;
-    x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: x.estado === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
+      ${fuentes ? `<p><small>Fuentes: ${fuentes}</small></p>` : ''}</div>`;
+    x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: est === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
       .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes});
   });
   reportes = R.reportes;
   grupos.then(g => {
     for (const [estado, capa] of [['vigente', capaVig], ['previo', capaPrev]]) {
-      g.poner(capa, reportes.filter(x => (x.estado === 'vigente' ? 'vigente' : 'previo') === estado)
+      g.poner(capa, reportes.filter(x => estadoAviso(x) === estado)
         .map(x => ({clave: 'aviso ' + x.id, posicion: x.marca.getLatLng(), tipo: estado, cantidad: 1, dibujo: x.marca})));
     }
   });
   for (const b of filtros) {
     if (b.dataset.estado === 'vecinal') continue;
-    const n = reportes.filter(x => x.estado === b.dataset.estado).length;
+    const n = reportes.filter(x => estadoAviso(x) === b.dataset.estado).length;
     b.textContent += ' · ' + n;
     if (b.dataset.estado === 'vigente' && n) {
       $('numAvisos').textContent = n;
@@ -546,7 +606,7 @@ function listar(estado) {
   $('actVecinal').hidden = estado !== 'vecinal';
   $('avisos').scrollTop = 0;
   if (estado === 'vecinal') return listarVecinales();
-  const lista = reportes.filter(x => x.estado === estado);
+  const lista = reportes.filter(x => estadoAviso(x) === estado);
   $('listaAvisos').replaceChildren(...lista.map(x => {
     const li = document.createElement('li');
     li.className = estado;
@@ -637,15 +697,16 @@ function mostrarMarcas() {
 }
 // Tipo: 'toque' en el mapa, 'gps' o 'lugar' (búsqueda o enlace).
 // Al tocar el mapa, la vista queda quieta. Los otros sí llevan el mapa hasta el punto.
-async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
+async function ubicar(lat, lng, etiqueta, tipo = 'lugar', exacto = null){
   const turno = ++consultaActual, quieto = tipo === 'toque';
+  const [cLat, cLng] = exacto || [lat, lng];
   map.closePopup();
   if (!IDX) {
     try { await indice; } catch { return mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.'); }
     if (turno !== consultaActual) return;
   }
-  const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
-  const respuesta = fuera ? null : consultar(lat, lng);
+  const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([cLat, cLng]));
+  const respuesta = fuera ? null : consultar(cLat, cLng);
   if (!quieto) map.setView([lat,lng], 16, {animate:false});
   consultado = {lat, lng, tipo, nivel: map.getZoom()};
   pasarPunto = quieto;
@@ -687,8 +748,8 @@ function completar(lat, lng, turno, quieto) {
     $('avisoCerca').onclick = () => verAviso(x);
     $('avisoCerca').hidden = false;
   }).catch(() => {});
-  // La grilla pesa unos 0,6 MB comprimida y se reutiliza en la pestaña Pronóstico.
-  if (!ahorrarDatos) import('./pronostico.js').then(m => m.resumen(lat, lng)).then(p => {
+  // La grilla completa pesa ~388 kB comprimida y se reutiliza en Pronóstico: evitarla en conexiones lentas.
+  if (!conexionLenta) import('./pronostico.js').then(m => m.resumen(lat, lng)).then(p => {
     if (!p || !vigente()) return;
     tituloTiempo.textContent = p.mm < .05 ? 'Sin lluvia prevista en 24 h' : `${numero.format(p.mm)} mm de lluvia en 24 h`;
     detalleTiempo.textContent = `Entre ${Math.round(p.min)} y ${Math.round(p.max)} °C`;
@@ -710,7 +771,7 @@ function completar(lat, lng, turno, quieto) {
   // Con la ficha completa, deslizar lo mínimo y una sola vez si la ficha o el buscador tapan el punto.
   const lista = Promise.allSettled([avisos, comunidad]);
   Promise.race([lista, new Promise(ok => setTimeout(ok, 500))]).then(() => {
-    if (!vigente()) return;
+    if (!vigente() || vista !== 'mapa') return;
     const y = map.latLngToContainerPoint([lat, lng]).y;
     const abajo = map.getSize().y - $('estado').offsetHeight - 12, arriba = $('busca').offsetTop + $('busca').offsetHeight + 56;
     const falta = y > abajo ? y - abajo : Math.min(0, y - arriba);
@@ -734,20 +795,32 @@ $('cerrar').onclick = cerrarEstado;
 
 // Buscador (Nominatim / OpenStreetMap)
 const res = $('res');
+let busquedaActual = null;
 function mensajeBusqueda(texto) {
-  res.innerHTML = `<li><p role="status">${texto}</p></li>`;
+  const li = document.createElement('li'), p = document.createElement('p');
+  p.setAttribute('role', 'status');
+  p.textContent = texto;
+  li.append(p);
+  res.replaceChildren(li);
   res.hidden = false;
 }
 $('busca').addEventListener('submit', async e => {
   e.preventDefault();
   const q = $('q').value.trim(); if(!q) return;
+  busquedaActual?.abort();
+  const control = busquedaActual = new AbortController();
+  const limite = setTimeout(() => control.abort(), 12000);
   mensajeBusqueda('Buscando…');
   try{
     const b = todo.isValid() ? todo.pad(0.3) : null;
     let url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=${CFG.pais}&accept-language=es&q=${encodeURIComponent(q)}`;
     if (b) url += `&viewbox=${b.getWest()},${b.getNorth()},${b.getEast()},${b.getSouth()}`;
-    const r = await (await fetch(url)).json();
-    if(!r.length) return mensajeBusqueda('Sin resultados. Probá con calle y ciudad, o tocá el mapa.');
+    const resp = await fetch(url, {signal: control.signal});
+    if (!resp.ok) throw new Error('Error ' + resp.status);
+    const r = await resp.json();
+    if (control !== busquedaActual) return;
+    if (!Array.isArray(r)) throw new Error('Respuesta inválida');
+    if (!r.length) return mensajeBusqueda('Sin resultados. Probá con calle y ciudad, o tocá el mapa.');
     res.replaceChildren(...r.map(x => {
       const li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button';
@@ -756,7 +829,11 @@ $('busca').addEventListener('submit', async e => {
       li.append(b);
       return li;
     }));
-  }catch{ mensajeBusqueda('El buscador no respondió. Intentá de nuevo o tocá el mapa.'); }
+  }catch{
+    if (control === busquedaActual) mensajeBusqueda('El buscador no respondió. Intentá de nuevo o tocá el mapa.');
+  }finally{
+    clearTimeout(limite);
+  }
 });
 document.addEventListener('click', e => { if(!e.target.closest('#busca')) res.hidden = true; });
 $('busca').addEventListener('keydown', e => { if (e.key === 'Escape') res.hidden = true; });
@@ -770,7 +847,7 @@ $('yo').onclick = () => {
     p => {
       if (turno === consultaActual) {
         const lat = Math.round(p.coords.latitude*800)/800, lon = Math.round(p.coords.longitude*750)/750;
-        ubicar(lat, lon, 'Tu zona aproximada', 'gps');
+        ubicar(lat, lon, 'Tu zona aproximada', 'gps', [p.coords.latitude, p.coords.longitude]);
       }
     },
     () => { if (turno === consultaActual) mostrar('No pudimos obtener tu ubicación. Revisá el permiso de ubicación del navegador.'); },

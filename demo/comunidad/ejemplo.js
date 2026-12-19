@@ -15,8 +15,14 @@ const FILAS = [
 ];
 
 const PRUEBAS = 'mapa-inuncaciones-py/demo/v1';
-const recientes = () => JSON.parse(sessionStorage.getItem(PRUEBAS) || '[]')
-  .filter(r => Date.now() - Date.parse(r.creado) < 48 * 3600000);
+const recientes = () => {
+  try {
+    const lista = JSON.parse(sessionStorage.getItem(PRUEBAS) || '[]');
+    return Array.isArray(lista) ? lista.filter(r => Date.now() - Date.parse(r.creado) < 48 * 3600000) : [];
+  } catch {
+    return [];
+  }
+};
 
 export const titulo = 'Reportes inventados';
 export const privacidad = 'Solo vos ves tu prueba en esta pestaña. La foto y el texto no se envían ni se guardan.';
@@ -25,7 +31,7 @@ export const exito = 'Prueba completada. Solo vos ves este reporte en esta pesta
 export const error = 'No pudimos guardar la prueba en esta pestaña. Permití el almacenamiento del sitio y probá de nuevo.';
 
 export function borrar() {
-  sessionStorage.removeItem(PRUEBAS);
+  try { sessionStorage.removeItem(PRUEBAS); } catch {}
 }
 
 export function guardar(reporte) {

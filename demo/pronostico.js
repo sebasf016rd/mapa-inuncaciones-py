@@ -12,7 +12,10 @@ const zona = {timeZone:'America/Asuncion'};
 const reloj = new Intl.DateTimeFormat('es-PY', {...zona, hour:'2-digit', hourCycle:'h23'});
 const fecha = new Intl.DateTimeFormat('es-PY', {...zona, day:'numeric', month:'short'});
 const decimal = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
-let mapa, capas, tamano, punto, pedido, descarga, carpeta, actualizar, animacion, grilla, periodo, serie;
+const CACHE_TIEMPO = 'pronostico-v1';
+const TTL_CACHE = 30 * 60 * 1000;
+let mapa, capas, tamano, limpiarDespejar, punto, pedido, descarga, carpeta, actualizar, animacion, grilla, periodo, serie;
+let serieClave = '', barraActual = -1, marcasInicio = null;
 let variable = 'viento';
 let flujo = true;
 let ajustando = false, conZoom = false, movido = false;
@@ -30,16 +33,40 @@ function pausa() {
 play.onclick = () => {
   if (animacion) return pausa();
   if (selector.valueAsNumber === 23) selector.value = 0;
-  dibujarHora();
+  dibujarHora(false);
   play.textContent = 'Ⅱ';
   play.setAttribute('aria-label', 'Pausar pronóstico');
   animacion = setInterval(() => {
     selector.stepUp();
-    dibujarHora();
+    dibujarHora(false);
     if (selector.valueAsNumber === 23) pausa();
   }, 1100);
 };
-selector.oninput = () => { pausa(); dibujarHora(); };
+selector.oninput = () => { pausa(); dibujarHora(true); };
+
+// En iOS Safari, tocar una barra sobre <input type="range" opacity:0> no mueve el control.
+// Convertir el toque o arrastre horizontal en el índice de hora (0..23).
+const eje = selector.parentElement;
+let arrastrando = false;
+const elegirDesdeX = clientX => {
+  if (selector.disabled || !periodo) return;
+  const rect = eje.getBoundingClientRect();
+  if (!rect.width) return;
+  const indice = Math.max(0, Math.min(23, Math.floor((clientX - rect.left) / rect.width * 24)));
+  if (selector.valueAsNumber === indice) return;
+  selector.value = indice;
+  pausa();
+  dibujarHora(true);
+};
+eje.addEventListener('pointerdown', e => {
+  if (selector.disabled || e.button > 0) return;
+  arrastrando = true;
+  eje.setPointerCapture?.(e.pointerId);
+  elegirDesdeX(e.clientX);
+});
+eje.addEventListener('pointermove', e => { if (arrastrando) elegirDesdeX(e.clientX); });
+for (const fin of ['pointerup', 'pointercancel']) eje.addEventListener(fin, () => { arrastrando = false; });
+
 for (const boton of botones) boton.onclick = () => {
   variable = boton.dataset.capa;
   for (const otro of botones) otro.setAttribute('aria-pressed', String(otro === boton));
@@ -59,12 +86,14 @@ function valor(n, clave) {
   return Math.round(n) + ' ' + escalas[clave].unidad;
 }
 
-function pintar() {
-  if (document.hidden) return;
-  capas.pintar(periodo, periodo.horas[selector.valueAsNumber], variable, flujo, movimiento.matches);
+function pintar(instantaneo = false) {
+  if (document.hidden || !periodo) return;
+  const hora = periodo.horas[selector.valueAsNumber];
+  if (!hora) return;
+  capas.pintar(periodo, hora, variable, flujo, movimiento.matches, instantaneo);
 }
 
-function dibujarHora() {
+function dibujarHora(instantaneo = false) {
   const i = selector.valueAsNumber;
   const hora = periodo.inicio + i * HORA;
   const dia = fecha.format(hora);
@@ -78,17 +107,25 @@ function dibujarHora() {
     const rumbo = Math.round(Math.atan2(dato.u, dato.v) * 4 / Math.PI);
     texto += ' ' + ['↑','↗','→','↘','↓','↙','←','↖'][(rumbo + 8) % 8];
   }
-  el('lectura').textContent = texto;
+  const lectura = el('lectura');
+  const cambioTexto = lectura.textContent !== texto;
+  if (cambioTexto) lectura.textContent = texto;
   ubicarLectura();
   selector.setAttribute('aria-valuetext', tramo + ', ' + texto);
-  Array.from(el('graficoTiempo').children).forEach((b,j) => b.classList.toggle('actual', j === i));
-  pintar();
+  const barras = el('graficoTiempo').children;
+  if (barraActual !== i) {
+    if (barraActual >= 0) barras[barraActual]?.classList.remove('actual');
+    barras[i]?.classList.add('actual');
+    barraActual = i;
+  }
+  pintar(instantaneo);
 }
 
 // El globo señala el punto consultado sin salirse del mapa.
 function ubicarLectura() {
   const {x, y} = mapa.latLngToContainerPoint(punto), lectura = el('lectura');
-  const borde = lectura.offsetWidth / 2 + 4, corrido = Math.max(borde, Math.min(mapa.getSize().x - borde, x)) - x;
+  const anchoMapa = mapa.getSize().x;
+  const borde = lectura.offsetWidth / 2 + 4, corrido = Math.max(borde, Math.min(anchoMapa - borde, x)) - x;
   lectura.style.left = x + 'px';
   lectura.style.top = y + 'px';
   lectura.style.setProperty('--corrido', corrido + 'px');
@@ -113,8 +150,12 @@ function limitar() {
 
 function dibujar() {
   const {lat, lng} = punto;
-  // Mientras llegan las demás horas solo hay datos de la primera.
-  serie = Array.from(periodo.horas, h => h && muestra(periodo, h, lat, lng));
+  // Reutilizar la serie del punto cuando solo cambia la variable (viento/lluvia/sol/temp).
+  const clave = `${periodo.inicio}:${periodo.ciclo}:${periodo.completa}:${lat}:${lng}`;
+  if (serieClave !== clave) {
+    serie = Array.from(periodo.horas, h => h && muestra(periodo, h, lat, lng));
+    serieClave = clave;
+  }
   const escala = escalas[variable];
   el('unidad').textContent = escala.unidad;
   el('niveles').replaceChildren(...escala.valores.map(v => {
@@ -132,27 +173,33 @@ function dibujar() {
   const marcas = el('marcasTiempo');
   grafico.classList.toggle('cargando', !periodo.completa);
   grafico.classList.toggle('sin-lluvia', variable === 'mm' && total !== null && total < .05);
-  grafico.replaceChildren();
-  marcas.replaceChildren();
-  valores.forEach((n,i) => {
-    const barra = document.createElement('span');
-    barra.style.setProperty('--nivel', (n - base) / alto * 100 + '%');
-    grafico.append(barra);
-    if (i % 4 === 0) {
+  // Crear las 24 barras una sola vez y actualizar solo --nivel en cada cambio de capa o punto.
+  if (grafico.children.length !== 24) {
+    grafico.replaceChildren(...Array.from({length:24}, () => document.createElement('span')));
+    barraActual = -1;
+  }
+  for (let i = 0; i < 24; i++) {
+    grafico.children[i].style.setProperty('--nivel', (valores[i] - base) / alto * 100 + '%');
+  }
+  if (marcasInicio !== periodo.inicio) {
+    marcasInicio = periodo.inicio;
+    marcas.replaceChildren(...Array.from({length:6}, (_, k) => {
       const etiqueta = document.createElement('span');
-      etiqueta.textContent = reloj.format(periodo.inicio + i*HORA) + 'h';
-      marcas.append(etiqueta);
-    }
-  });
-  dibujarHora();
+      etiqueta.textContent = reloj.format(periodo.inicio + k * 4 * HORA) + 'h';
+      return etiqueta;
+    }));
+  }
+  dibujarHora(false);
 }
 
-// Carpeta de los datos. En GitHub Pages están en otra rama, y la carpeta superior contiene el nombre del repositorio.
+// Carpeta de los datos. En Cloudflare y GitHub Pages se piden directo a GitHub para evitar un salto 302.
 function fuente() {
   const dominio = location.hostname.match(/^([a-z0-9-]+)\.github\.io$/);
   const repo = new URL('../', location.href).pathname.split('/')[1];
   if (dominio && repo)
     return 'https://raw.githubusercontent.com/' + dominio[1] + '/' + repo + '/datos-gfs/';
+  if (location.hostname === 'mapainundacionespy.org' || location.hostname.endsWith('.mapainundacionespy.org'))
+    return 'https://raw.githubusercontent.com/sebasf016rd/mapa-inuncaciones-py/datos-gfs/';
   return './';
 }
 
@@ -165,7 +212,7 @@ function estado(mensaje, reintentar = false) {
 
 function programarActualizacion() {
   clearTimeout(actualizar);
-  actualizar = setTimeout(consultar, periodo.inicio + HORA - Date.now() + 500);
+  actualizar = setTimeout(() => consultar(), Math.max(1000, periodo.inicio + HORA - Date.now() + 500));
 }
 
 const horaActual = () => Math.floor(Date.now() / HORA) * HORA;
@@ -178,10 +225,49 @@ function plazo() {
   return {signal:control.signal, fin() { clearTimeout(limite); control.abort(); }};
 }
 
+async function abrirCache() {
+  if (!('caches' in window)) return null;
+  try { return await caches.open(CACHE_TIEMPO); } catch { return null; }
+}
+
+function limpiarCache(horaMinima) {
+  abrirCache().then(async cache => {
+    if (!cache) return;
+    for (const req of await cache.keys()) {
+      const m = req.url.match(/\/(\d+)\.json$/);
+      if (m && Number(m[1]) < horaMinima) await cache.delete(req);
+    }
+  }).catch(() => {});
+}
+
 async function leer(ruta, signal) {
   const r = await fetch(ruta, {signal, cache:'no-cache', credentials:'omit', referrerPolicy:'no-referrer'});
   if (!r.ok) throw Error('No se pudo descargar el pronóstico');
   return [await r.json(), r.url];
+}
+
+// Guarda cada hora en Cache API durante 30 min para que reabrir la pestaña o recargar sea instantáneo.
+async function leerHoraCacheada(ruta, numHora, signal, forzarRed) {
+  const clave = new URL(ruta, location.href).href;
+  const cache = !forzarRed ? await abrirCache() : null;
+  if (cache) {
+    try {
+      const guardado = await cache.match(clave);
+      const fechaGuardado = Number(guardado?.headers.get('X-Guardado') || 0);
+      if (guardado && Date.now() - fechaGuardado < TTL_CACHE) {
+        return [await guardado.json(), guardado.headers.get('X-Origen') || clave];
+      }
+    } catch {}
+  }
+  const r = await fetch(ruta, {signal, cache: forzarRed ? 'no-cache' : 'default', credentials:'omit', referrerPolicy:'no-referrer'});
+  if (!r.ok) throw Error('No se pudo descargar el pronóstico');
+  const texto = await r.text();
+  const datos = JSON.parse(texto);
+  validarHora(datos, numHora);
+  abrirCache().then(c => c?.put(clave, new Response(texto, {
+    headers: { 'Content-Type': 'application/json', 'X-Guardado': String(Date.now()), 'X-Origen': r.url }
+  }))).catch(() => {});
+  return [datos, r.url];
 }
 
 // La grilla entera pesa unos 0,6 MB comprimida. Solo se usa si faltan los archivos por hora.
@@ -198,39 +284,50 @@ async function entera() {
   }
 }
 
-// Cada hora es un archivo de unos 16 kB comprimido. Con la primera ya se muestra el mapa, y después
-// llegan juntas las otras 23. La ficha del mapa y esta vista comparten la misma descarga.
-function renovar() {
-  if (vigente()) return {primera:Promise.resolve(), todas:Promise.resolve()};
-  return descarga ??= (() => {
-    const inicio = horaActual(), n = inicio / HORA;
-    const nueva = {inicio, horas:Array(24), completa:false};
-    const {signal, fin} = plazo();
-    const hora = async i => {
-      const [h, url] = await leer((carpeta ?? fuente() + 'gfs/') + (n + i) + '.json', signal);
-      validarHora(h, n + i);
-      // El servidor puede redirigir a donde están los datos. Las demás horas se piden ahí, sin ese paso.
-      carpeta ??= url.slice(0, url.lastIndexOf('/') + 1);
-      if (!i) {
-        const {ciclo, nx, ny, norte, oeste, paso} = h;
-        Object.assign(nueva, {ciclo, nx, ny, norte, oeste, paso});
-      } else if (!mismaRejilla(h, nueva)) throw Error('Las horas no comparten la rejilla');
-      // Justo después de publicarse un ciclo pueden convivir horas de dos. Se informa el más viejo.
-      nueva.ciclo = Math.min(nueva.ciclo, h.ciclo);
-      nueva.horas[i] = h;
-    };
-    const primera = hora(0).then(() => { grilla = nueva; });
-    const todas = primera
+// Cada hora es un archivo de unos 13–18 kB comprimido. Con la primera ya se muestra el mapa, y después
+// llegan juntas las otras 23 con su propio plazo independiente.
+function renovar(forzarRed = false) {
+  const inicio = horaActual();
+  if (!forzarRed && vigente()) return {inicio, primera:Promise.resolve(), todas:Promise.resolve()};
+  if (descarga && !forzarRed && descarga.inicio === inicio) return descarga;
+  const n = inicio / HORA;
+  const nueva = {inicio, horas:Array(24), completa:false};
+  const hora = async (i, signal) => {
+    const [h, url] = await leerHoraCacheada((carpeta ?? fuente() + 'gfs/') + (n + i) + '.json', n + i, signal, forzarRed);
+    validarHora(h, n + i);
+    // El servidor puede redirigir a donde están los datos. Las demás horas se piden ahí, sin ese paso.
+    carpeta ??= url.slice(0, url.lastIndexOf('/') + 1);
+    if (!i) {
+      const {ciclo, nx, ny, norte, oeste, paso} = h;
+      Object.assign(nueva, {ciclo, nx, ny, norte, oeste, paso});
+    } else if (!mismaRejilla(h, nueva)) throw Error('Las horas no comparten la rejilla');
+    // Justo después de publicarse un ciclo pueden convivir horas de dos. Se informa el más viejo.
+    nueva.ciclo = Math.min(nueva.ciclo, h.ciclo);
+    nueva.horas[i] = h;
+  };
+  const p0 = plazo();
+  const primera = hora(0, p0.signal).then(() => { grilla = nueva; }).finally(p0.fin);
+  const actual = {
+    inicio,
+    primera,
+    todas: primera
       .then(() => turno)
-      .then(() => Promise.all(Array.from({length:23}, (_,i) => hora(i + 1))))
-      .then(() => { nueva.completa = true; })
-      .finally(fin)
+      .then(async () => {
+        const pResto = plazo();
+        try {
+          await Promise.all(Array.from({length:23}, (_,i) => hora(i + 1, pResto.signal)));
+          nueva.completa = true;
+          limpiarCache(n);
+        } finally {
+          pResto.fin();
+        }
+      })
       .catch(entera)
-      .finally(() => { descarga = null; });
-    primera.catch(() => {});
-    todas.catch(() => {});
-    return {primera, todas};
-  })();
+      .finally(() => { if (descarga === actual) descarga = null; })
+  };
+  primera.catch(() => {});
+  actual.todas.catch(() => {});
+  return descarga = actual;
 }
 
 // Lluvia total y temperaturas extremas de las próximas 24 h, o null sin datos vigentes.
@@ -244,7 +341,7 @@ export async function resumen(lat, lng) {
 }
 
 function mostrar() {
-  if (periodo !== grilla) selector.value = 0;
+  if (periodo !== grilla || !grilla.completa) selector.value = 0;
   periodo = grilla;
   estado('');
   selector.disabled = play.disabled = !periodo.completa;
@@ -255,12 +352,12 @@ function mostrar() {
   dibujar();
 }
 
-async function consultar() {
+async function consultar(forzarRed = false, reintentoHora = false) {
   pausa();
   clearTimeout(actualizar);
   const control = pedido = {};
   if (!periodo) estado('Consultando el pronóstico…');
-  const {primera, todas} = renovar();
+  const {primera, todas} = renovar(forzarRed);
   // Con la primera hora ya se ve el mapa. El gráfico y la reproducción esperan a las 24.
   if (!periodo) {
     try { await primera; }
@@ -273,7 +370,13 @@ async function consultar() {
   if (control !== pedido) return;
   pedido = null;
   if (!vigente()) {
+    // Si cambió la hora mientras se descargaba la ventana anterior, pedir la nueva una vez.
+    if (!reintentoHora && grilla?.completa && grilla.inicio < horaActual()) {
+      return consultar(forzarRed, true);
+    }
     periodo = null;
+    serie = null;
+    serieClave = '';
     capas.limpiar();
     el('ciclo').textContent = '';
     estado('No hay un pronóstico actualizado para las próximas 24 h.', true);
@@ -283,20 +386,20 @@ async function consultar() {
   mostrar();
   programarActualizacion();
 }
-el('reintentarTiempo').onclick = consultar;
+el('reintentarTiempo').onclick = () => consultar(true);
 
 function suspender() {
   pausa();
   clearTimeout(actualizar);
   pedido = null;
-  capas.detener();
+  capas?.detener();
 }
 document.addEventListener('visibilitychange', () => {
   if (!mapa) return;
   if (document.hidden) suspender();
-  else if (!periodo || Date.now() >= periodo.inicio + HORA) consultar();
+  else if (!periodo || !periodo.completa || selector.disabled || Date.now() >= periodo.inicio + HORA) consultar();
   else {
-    dibujarHora();
+    dibujarHora(false);
     programarActualizacion();
   }
 });
@@ -312,17 +415,16 @@ export function abrir(centro) {
     noWrap:true,
     attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
   });
-  // En una conexión lenta todo compite por el mismo lugar. Va primero la hora en curso, que pesa poco,
-  // después el mapa base y al final las otras 23 horas. En una rápida no se espera nada.
+  // En una conexión lenta se prioriza la hora en curso y luego un breve respiro para las teselas base.
   const este = mapa, pedida = performance.now();
-  turno = Promise.race([renovar().primera.catch(() => {}), espera(700)]).then(() => {
+  turno = Promise.race([renovar().primera.catch(() => {}), espera(500)]).then(() => {
     if (mapa !== este) return;
     base.addTo(mapa);
-    if (performance.now() - pedida > 300) return Promise.race([new Promise(listo => base.once('load', listo)), espera(1500)]);
+    if (performance.now() - pedida > 250) return Promise.race([new Promise(listo => base.once('load', listo)), espera(400)]);
   });
   L.control.zoom({position:'topleft', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(mapa);
   capas = crearCapas(mapa);
-  despejar(mapa);
+  limpiarDespejar = despejar(mapa);
   // El panel cambia de alto al cargar los datos y el mapa ocupa lo que queda.
   tamano = new ResizeObserver(() => mapa.invalidateSize({animate:false}));
   tamano.observe(el('mapaTiempo'));
@@ -335,14 +437,17 @@ export function abrir(centro) {
   });
   mapa.on('resize', () => { if (periodo) limitar(); });
   mapa.on('zoomstart', () => { conZoom = true; });
+  mapa.on('zoomend', () => { conZoom = false; });
   mapa.on('movestart', () => {
     movido = !ajustando && !conZoom;
+    if (ajustando) return;
     pausa();
     capas.detener();
     el('lectura').hidden = true;
   });
   // Los colores cubren toda la grilla y se mueven con el mapa. Las estelas vuelven al soltar.
   mapa.on('moveend', () => {
+    if (ajustando) return;
     if (movido || !mapa.getBounds().contains(punto)) punto = mapa.getCenter();
     movido = conZoom = false;
     if (!periodo) return;
@@ -355,8 +460,17 @@ export function abrir(centro) {
 export function cerrar() {
   if (!mapa) return;
   suspender();
+  limpiarDespejar?.();
+  limpiarDespejar = null;
   tamano.disconnect();
+  capas?.destruir();
+  capas = null;
   periodo = null;
+  serie = null;
+  serieClave = '';
+  el('graficoTiempo').children[barraActual]?.classList.remove('actual');
+  barraActual = -1;
+  ajustando = conZoom = movido = false;
   mapa.remove();
   mapa = null;
 }

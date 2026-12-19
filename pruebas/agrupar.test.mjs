@@ -11,3 +11,22 @@ test('junta de lejos y separa al acercar, sin perder puntos', () => {
 test('desde el zoom de detalle no agrupa ni puntos encimados', () => {
   assert.equal(agrupar([{ x: 0 }, { x: 0 }], 16, proyectar).length, 2);
 });
+test('la grilla espacial coincide exactamente con el agrupamiento cuadrático', () => {
+  const muchos = Array.from({ length: 400 }, (_, i) => ({
+    id: i, x: ((i * 73) % 500) - 250, y: ((i * 137) % 500) - 250
+  }));
+  const proy2D = p => ({ x: p.x, y: p.y });
+  const esperado = [];
+  for (const p of muchos) {
+    let cerca, minimo = 60;
+    for (const g of esperado) {
+      const d = Math.hypot(p.x - g.x, p.y - g.y);
+      if (d < minimo) { minimo = d; cerca = g; }
+    }
+    if (cerca) cerca.puntos.push(p); else esperado.push({ x: p.x, y: p.y, puntos: [p] });
+  }
+  assert.deepEqual(
+    agrupar(muchos, 10, proy2D).map(g => g.map(p => p.id)),
+    esperado.map(g => g.puntos.map(p => p.id))
+  );
+});

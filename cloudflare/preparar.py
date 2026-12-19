@@ -64,7 +64,7 @@ def para_produccion(origen):
     if origen.name == "index.html":
         texto = texto.replace("Demo | ", "").replace(" https://demo.mapainundacionespy.org", "")
         if origen.parent == RAIZ / "demo":
-            texto = texto.replace("../", "/")
+            texto = re.sub(r"""(["'(])\.\./""", r"\1/", texto)
     elif origen.name == "config.js":
         texto += "export const canal = 'produccion';\nexport const sitio = '';\n"
     if re.search(r"\bdemo\b", texto, re.IGNORECASE):
@@ -91,14 +91,19 @@ def guardar_aplicacion(sitio, publicados, base):
         rutas["/" + ruta.removesuffix("index.html")] = hashlib.sha256((sitio / ruta).read_bytes()).hexdigest()
     version = hashlib.sha256(json.dumps(rutas, sort_keys=True).encode()).hexdigest()[:12]
     texto = (CARPETA / "sw.js").read_text(encoding="utf-8")
-    if texto.count("'__VERSION__'") != 1 or texto.count("__ARCHIVOS__") != 1:
-        raise ValueError("sw.js no tiene los lugares para la versión y la lista de archivos")
-    texto = texto.replace("__VERSION__", version).replace("__ARCHIVOS__", json.dumps(sorted(rutas), indent=1))
+    if (texto.count("'__VERSION__'") != 1 or texto.count("__ARCHIVOS__") != 1
+            or texto.count("__HASHES__") != 1):
+        raise ValueError("sw.js no tiene los lugares para la versión, la lista de archivos y los hashes")
+    texto = (texto.replace("__VERSION__", version)
+             .replace("__ARCHIVOS__", json.dumps(sorted(rutas), indent=1))
+             .replace("__HASHES__", json.dumps(rutas, sort_keys=True, separators=(",", ":"))))
     (sitio / base / "sw.js").write_text(texto, encoding="utf-8", newline="\n")
     return len(rutas)
 
 
 def reglas(sitio, produccion):
+    robots = "User-agent: *\nAllow: /\n" if produccion else "User-agent: *\nDisallow: /\n"
+    (sitio / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
     for nombre in ("_headers", "_redirects"):
         origen = CARPETA / nombre
         if not produccion:
@@ -106,8 +111,20 @@ def reglas(sitio, produccion):
             continue
         lineas = origen.read_text(encoding="utf-8").splitlines()
         if nombre == "_headers":
-            lineas = [linea.replace("/demo/fuentes/", "/fuentes/") for linea in lineas
-                      if not linea.lstrip().startswith("X-Robots-Tag:")]
+            filtradas = []
+            saltar = False
+            for linea in lineas:
+                if linea.startswith("/demo/teselas/"):
+                    saltar = True
+                    continue
+                if saltar:
+                    if linea.startswith((" ", "\t")):
+                        continue
+                    saltar = False
+                if linea.lstrip().startswith("X-Robots-Tag:"):
+                    continue
+                filtradas.append(linea.replace("/demo/fuentes/", "/fuentes/").replace("/demo/sw.js", "/sw.js"))
+            lineas = filtradas
         else:
             lineas = [linea.replace("/demo/gfs", "/gfs", 1) for linea in lineas
                       if not re.match(r"^\s*/\s+", linea)]
@@ -122,7 +139,7 @@ def preparar(produccion=False):
     else:
         # La demo se publica sola con cada cambio en main: no debe pedir la contraseña de un revisor.
         archivos = {ruta for ruta in archivos if not ruta.startswith("demo/revision/")}
-    if len(archivos) + 1 > MAX_ARCHIVOS:
+    if len(archivos) + 2 > MAX_ARCHIVOS:
         raise ValueError(f"El sitio supera el límite de {MAX_ARCHIVOS} archivos del plan gratuito")
     total = 0
     publicados = []
@@ -152,14 +169,24 @@ def preparar(produccion=False):
             total += tamano
         guardados = guardar_aplicacion(sitio, publicados, "" if produccion else "demo")
         reglas(sitio, produccion)
+        respaldo = salida.with_name(salida.name + ".anterior")
+        if respaldo.exists():
+            shutil.rmtree(respaldo)
         if salida.exists():
             if salida.resolve() != salida:
                 raise ValueError(f"Destino redirigido: {salida}")
-            shutil.rmtree(salida)
-        sitio.rename(salida)
+            salida.rename(respaldo)
+        try:
+            sitio.rename(salida)
+        except Exception:
+            if respaldo.exists() and not salida.exists():
+                respaldo.rename(salida)
+            raise
+        if respaldo.exists():
+            shutil.rmtree(respaldo)
     nombre = "Producción" if produccion else "Demo"
-    print(f"{nombre}: {len(archivos)} archivos y sw.js, {total / 1024**2:.1f} MiB. "
-          f"El navegador guarda {guardados}. Quedan {MAX_ARCHIVOS - len(archivos) - 1} archivos disponibles.")
+    print(f"{nombre}: {len(archivos)} archivos, sw.js y robots.txt, {total / 1024**2:.1f} MiB. "
+          f"El navegador guarda {guardados}. Quedan {MAX_ARCHIVOS - len(archivos) - 2} archivos disponibles.")
 
 
 if __name__ == "__main__":

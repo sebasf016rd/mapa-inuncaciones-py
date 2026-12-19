@@ -16,7 +16,7 @@ function dibujar({ fila, columna, reportes }, margenes, anterior) {
   const punto = centro({ fila, columna }), cantidad = reportes.length, [ultimo] = reportes;
   const verificados = reportes.filter(r => r.revision === 'aprobado').length;
   const recientes = reportes.slice(0, VISIBLES).map(r => ({
-    titulo: incidentes[r.incidente] + ' · ' + vias[r.via],
+    titulo: (incidentes[r.incidente] || 'Inundación') + ' · ' + (vias[r.via] || 'Sin detalle'),
     detalle: hora.format(Date.parse(r.creado)) + (r.revision === 'aprobado' ? ' · Verificado' : ' · Sin verificar'),
     manual: r.origen === 'manual'
   }));
@@ -36,7 +36,7 @@ function dibujar({ fila, columna, reportes }, margenes, anterior) {
     dashArray: verificados ? null : '6 6' });
   // De cerca, el último estado se lee sin abrir el globo.
   const icono = crear('div'), etiqueta = crear('em');
-  etiqueta.append(incidentes[ultimo.incidente], crear('b', vias[ultimo.via]));
+  etiqueta.append(incidentes[ultimo.incidente] || 'Inundación', crear('b', vias[ultimo.via] || 'Sin detalle'));
   etiqueta.hidden = true;
   icono.append(crear('span', String(cantidad)), etiqueta);
   const marca = L.marker(punto, { title: titulo, alt: titulo,
@@ -56,7 +56,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
   const info = document.createElement('div');
   info.className = 'info-vecinal';
   document.querySelector('.leyenda').append(info);
-  let puntos, pedido = 0;
+  let puntos, pedido = 0, ultimaCarga = 0;
   let actualizarConsulta = () => {};
   async function actualizar() {
     const turno = ++pedido;
@@ -69,6 +69,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
       actualizarAvisos(null);
       return actualizarConsulta();
     }
+    ultimaCarga = Date.now();
     const nuevos = new Map();
     let total = 0;
     for (const zona of zonas) {
@@ -78,23 +79,25 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
     }
     puntos = nuevos;
     grupos.poner(capa, [...puntos.values()]);
-    actualizarAvisos(Array.from(puntos.values(), p => ({
+    actualizarAvisos(Array.from(puntos.entries(), ([claveZona, p]) => ({
       titulo: p.aviso.titulo, detalle: p.aviso.detalle, cantidad: p.cantidad, posicion: p.posicion,
       abrir() {
+        const actual = puntos?.get(claveZona) || p;
         map.closePopup();
         if (!map.hasLayer(capa)) capa.addTo(map);
-        map.setView(p.posicion, 16, { animate: false });
-        p.marca.openPopup();
+        map.setView(actual.posicion, 16, { animate: false });
+        actual.marca.openPopup();
       }
     })));
     info.textContent = `${local?.titulo ?? 'Reportes vecinales'} · ${total} en 48 h`;
     info.hidden = !total;
     actualizarConsulta();
   }
+  const refrescar = () => { if (!document.hidden && Date.now() - ultimaCarga >= 30000) actualizar(); };
   map.whenReady(actualizar);
   setInterval(() => { if (!document.hidden) actualizar(); }, 300000);
-  window.addEventListener('pageshow', e => { if (e.persisted) actualizar(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) actualizar(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) refrescar(); });
+  document.addEventListener('visibilitychange', refrescar);
   // La consulta lee la misma cuadrícula en memoria sin enviar el punto consultado.
   function contar(lat, lng, salida) {
     const { fila, columna } = celda(lat, lng);
@@ -109,8 +112,8 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
     actualizarConsulta();
   }
   // Muestra en el mapa la zona de un reporte recién guardado.
-  function ver(zona) {
-    actualizar();
+  async function ver(zona) {
+    await actualizar();
     map.closePopup();
     if (!map.hasLayer(capa)) capa.addTo(map);
     // Si la zona ya se ve bien y por separado, el mapa no se mueve.

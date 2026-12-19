@@ -1,4 +1,5 @@
 import { supabaseURL, clavePublica, sitio, canal, claveSitio, accion } from './config.js';
+import { lecturaReportes } from './zonas.js';
 
 export let local = null;
 /* solo-demo */
@@ -11,55 +12,101 @@ const baseConfigurada = Boolean(canal && supabaseURL && clavePublica?.startsWith
 export const envioConfigurado = Boolean(baseConfigurada && claveSitio && accion &&
   (canal === 'produccion' ? sitio === '' : sitio));
 
+let sesionMemoria = null, renovando = null, leyendo = null, precarga = null;
+
+function leerSesionGuardada() {
+  try {
+    const bruto = localStorage.getItem(SESION);
+    if (!bruto) return sesionMemoria;
+    const datos = JSON.parse(bruto);
+    if (datos && typeof datos.token === 'string' && typeof datos.vence === 'number') {
+      sesionMemoria = datos;
+      return datos;
+    }
+  } catch {}
+  return sesionMemoria;
+}
+
+function guardarSesion(datos) {
+  sesionMemoria = datos;
+  try { localStorage.setItem(SESION, JSON.stringify(datos)); } catch {}
+}
+
 async function pedir(ruta, { token, espera = 15000, ...opciones } = {}) {
   const destino = ruta.startsWith('/api/') ? sitio : supabaseURL;
   const headers = { ...opciones.headers };
   if (destino === supabaseURL) headers.apikey = clavePublica;
   if (token) headers.Authorization = 'Bearer ' + token;
   if (typeof opciones.body === 'string') headers['Content-Type'] = 'application/json';
-  const res = await fetch(destino + ruta, { cache: 'no-store', ...opciones, headers, signal: AbortSignal.timeout(espera) });
+  const control = new AbortController();
+  const limite = setTimeout(() => control.abort(), espera);
+  let res;
+  try {
+    res = await fetch(destino + ruta, { cache: 'no-store', ...opciones, headers, signal: control.signal });
+  } finally {
+    clearTimeout(limite);
+  }
   if (res.ok) return res;
   const { message } = await res.json().catch(() => ({}));
   throw Object.assign(new Error(message || 'Error ' + res.status), { estado: res.status });
 }
 
 async function sesion() {
-  let actual = JSON.parse(localStorage.getItem(SESION) || 'null');
+  const actual = leerSesionGuardada();
   if (actual?.vence > Date.now() + 60000) return actual.token;
-  const entrar = (ruta, datos) => pedir('/auth/v1/' + ruta, { method: 'POST', body: JSON.stringify(datos) });
-  let res;
-  if (actual) {
-    res = await entrar('token?grant_type=refresh_token', { refresh_token: actual.renovar })
-      .catch(e => { if (!(e.estado >= 400 && e.estado < 429)) throw e; });
-  }
-  res ??= await entrar('signup', { data: {} });
-  const datos = await res.json();
-  actual = { token: datos.access_token, renovar: datos.refresh_token, vence: Date.now() + datos.expires_in * 1000 };
-  localStorage.setItem(SESION, JSON.stringify(actual));
-  return actual.token;
+  return renovando ??= (async () => {
+    const entrar = (ruta, datos) => pedir('/auth/v1/' + ruta, { method: 'POST', body: JSON.stringify(datos) });
+    let res;
+    if (actual?.renovar) {
+      res = await entrar('token?grant_type=refresh_token', { refresh_token: actual.renovar })
+        .catch(e => { if (!(e.estado >= 400 && e.estado < 429)) throw e; });
+    }
+    res ??= await entrar('signup', { data: {} });
+    const datos = await res.json();
+    const nueva = { token: datos.access_token, renovar: datos.refresh_token, vence: Date.now() + datos.expires_in * 1000 };
+    guardarSesion(nueva);
+    return nueva.token;
+  })().finally(() => { renovando = null; });
 }
 
 async function leerReportes() {
-  if (local) return local.reportes();
+  if (local) return local.reportes().sort((a, b) => Date.parse(b.creado) - Date.parse(a.creado));
   if (!baseConfigurada) throw new Error('base_no_configurada');
   const reportes = [];
-  for (let offset = 0; ; offset += 500) {
-    const pagina = await (await pedir('/rest/v1/reportes_vecinales?select=fila,columna,incidente,via,origen,creado,revision'
-      + '&canal=eq.' + canal + '&order=creado&limit=500&offset=' + offset)).json();
+  for (let offset = 0; offset < 10000; offset += 500) {
+    const pagina = await (await pedir('/rest/v1/reportes_vecinales?' + lecturaReportes
+      + '&canal=eq.' + canal + '&limit=500&offset=' + offset)).json();
     reportes.push(...pagina);
     if (pagina.length < 500) return reportes;
   }
+  return reportes;
 }
 
-// Agrupa los reportes de 48 h por zona, del más nuevo al más viejo.
-export async function leerZonas() {
+function agruparPorZona(reportes) {
   const zonas = new Map();
-  for (const r of (await leerReportes()).sort((a, b) => Date.parse(b.creado) - Date.parse(a.creado))) {
+  for (const r of reportes) {
     const clave = r.fila + '/' + r.columna;
     if (!zonas.has(clave)) zonas.set(clave, { fila: r.fila, columna: r.columna, reportes: [] });
     zonas.get(clave).reportes.push(r);
   }
   return [...zonas.values()];
+}
+
+// Inicia la descarga en paralelo con Leaflet para evitar una espera en cascada al abrir el mapa.
+export function precargar() {
+  if (precarga || leyendo) return;
+  precarga = leerReportes().then(agruparPorZona);
+  precarga.catch(() => {});
+}
+
+// Agrupa los reportes de 48 h por zona, del más nuevo al más viejo.
+export async function leerZonas() {
+  if (precarga) {
+    const inicial = precarga;
+    precarga = null;
+    return inicial;
+  }
+  return leyendo ??= leerReportes().then(agruparPorZona).finally(() => { leyendo = null; });
 }
 
 async function enviar(ruta, datos, desafio) {

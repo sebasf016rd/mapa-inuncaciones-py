@@ -1,9 +1,9 @@
 // preparar.py agrega este texto al final de la página del mapa. GitHub Pages no lo lleva porque no publica sw.js.
 // Cuando hay una versión nueva, la página se recarga sola si todavía nadie la tocó; si ya se la está usando,
-// el cambio queda para la próxima vez que se abra. Con ahorro de datos no se guarda nada: serían descargas de más.
-if ('serviceWorker' in navigator && !ahorrarDatos) {
-  const sw = navigator.serviceWorker, guardada = !!sw.controller;
-  let tocada = false, pedido = false;
+// el cambio queda para la próxima vez que se abra. Con ahorro de datos no se instala uno nuevo si todavía no existe.
+if ('serviceWorker' in navigator && (!ahorrarDatos || guardada)) {
+  const sw = navigator.serviceWorker;
+  let tocada = false, pedido = false, recargando = false;
   for (const evento of ['pointerdown', 'keydown']) {
     addEventListener(evento, () => { tocada = true; }, {capture: true, once: true});
   }
@@ -12,16 +12,23 @@ if ('serviceWorker' in navigator && !ahorrarDatos) {
     pedido = true;
     nueva.postMessage('activar');
   };
-  sw.addEventListener('controllerchange', () => {
-    if (guardada && (pedido || !tocada)) location.reload();
-  });
-  addEventListener('load', () => sw.register('sw.js').then(registro => {
-    if (registro.waiting) activar(registro.waiting);
-    registro.addEventListener('updatefound', () => {
-      const nueva = registro.installing;
-      nueva.addEventListener('statechange', () => {
-        if (nueva.state === 'installed') activar(nueva);
-      });
+  const seguir = nueva => {
+    if (!nueva) return;
+    if (nueva.state === 'installed') return activar(nueva);
+    nueva.addEventListener('statechange', () => {
+      if (nueva.state === 'installed') activar(nueva);
     });
+  };
+  sw.addEventListener('controllerchange', () => {
+    if (guardada && !recargando && (pedido || !tocada)) {
+      recargando = true;
+      location.reload();
+    }
+  });
+  addEventListener('load', () => (ahorrarDatos ? sw.getRegistration() : sw.register('sw.js')).then(registro => {
+    if (!registro) return;
+    if (registro.waiting) activar(registro.waiting);
+    if (registro.installing) seguir(registro.installing);
+    registro.addEventListener('updatefound', () => seguir(registro.installing));
   }).catch(() => {}));
 }

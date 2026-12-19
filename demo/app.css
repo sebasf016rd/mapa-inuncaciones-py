@@ -6,7 +6,7 @@
 @font-face{font-family:"Barlow Semi Condensed";font-weight:700;font-display:swap;src:url(fuentes/barlow-semi-condensed-700.woff2) format("woff2")}
 :root{
   --ink:#14282b;--gris:#4b5d60;--verde:#006864;--verde-claro:#d6eae7;--borde-verde:#8fb5b1;
-  --line:#d5dedc;--suave-fondo:#eef3f1;--orange:#f28c28;--rojo:#c4161c;--amarillo:#ffd43b;
+  --line:#d5dedc;--suave-fondo:#eef3f1;--orange:#b85a00;--rojo:#c4161c;--amarillo:#ffd43b;
   --texto:Barlow,"Segoe UI",system-ui,sans-serif;--titulo:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
   --sombra:0 2px 10px #14282b2e;--tapado:0px;
 }

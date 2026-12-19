@@ -8,18 +8,35 @@ const TIPOS = {
   vecinal: ['var(--verde)', 'reporte vecinal', 'reportes vecinales']
 };
 
-// Cada punto se suma al grupo más cercano o empieza uno nuevo. `proyectar` da su posición en píxeles.
+// Cada punto se suma al grupo más cercano dentro de RADIO o empieza uno nuevo.
+// La grilla de celdas de tamaño RADIO evita comparar todos contra todos cuando hay muchos reportes.
 export function agrupar(puntos, nivel, proyectar) {
   if (nivel >= DETALLE) return puntos.map(p => [p]);
-  const grupos = [];
+  const grupos = [], rejilla = new Map();
+  const radio2 = RADIO * RADIO;
   for (const p of puntos) {
     const { x, y } = proyectar(p, nivel);
-    let cerca, minimo = RADIO;
-    for (const g of grupos) {
-      const d = Math.hypot(x - g.x, y - g.y);
-      if (d < minimo) { minimo = d; cerca = g; }
+    const cx = Math.floor(x / RADIO), cy = Math.floor(y / RADIO);
+    let cerca, minimo = radio2;
+    for (let dx = -1; dx <= 1; dx++) {
+      for (let dy = -1; dy <= 1; dy++) {
+        const vecinos = rejilla.get((cx + dx) + ',' + (cy + dy));
+        if (!vecinos) continue;
+        for (const g of vecinos) {
+          const d2 = (x - g.x) ** 2 + (y - g.y) ** 2;
+          if (d2 < minimo) { minimo = d2; cerca = g; }
+        }
+      }
     }
-    if (cerca) cerca.puntos.push(p); else grupos.push({ x, y, puntos: [p] });
+    if (cerca) cerca.puntos.push(p);
+    else {
+      const nuevo = { x, y, puntos: [p] };
+      grupos.push(nuevo);
+      const clave = cx + ',' + cy;
+      let celda = rejilla.get(clave);
+      if (!celda) rejilla.set(clave, celda = []);
+      celda.push(nuevo);
+    }
   }
   return grupos.map(g => g.puntos);
 }
@@ -33,30 +50,43 @@ export function iniciar(map, arriba, abajo) {
   function actualizar() {
     const orden = Object.keys(TIPOS);
     visibles = [...conjuntos].flatMap(([capa, puntos]) => map.hasLayer(capa) ? puntos : [])
-      .sort((a, b) => orden.indexOf(a.tipo) - orden.indexOf(b.tipo) || (a.clave < b.clave ? -1 : 1));
-    const nuevos = new Map(), nivel = map.getZoom(), grupos = agrupar(visibles, nivel, proyectar);
+      .sort((a, b) => orden.indexOf(a.tipo) - orden.indexOf(b.tipo) || (a.clave < b.clave ? -1 : a.clave > b.clave ? 1 : 0));
+    const nuevos = new Map(), nivel = map.getZoom();
+    const coords = new Map();
+    const proyectarCache = p => {
+      let c = coords.get(p);
+      if (!c) coords.set(p, c = map.project(p.posicion, nivel));
+      return c;
+    };
+    const grupos = agrupar(visibles, nivel, proyectarCache);
     for (const puntos of grupos) {
       // Lo que no cambió sigue en el mapa, con su globo abierto.
-      const clave = puntos.map(p => p.clave).join();
+      const clave = puntos.map(p => p.clave).join('\0');
       nuevos.set(clave, dibujados.get(clave) || (puntos.length > 1 ? { dibujo: circulo(puntos) } : puntos[0]));
     }
     for (const [clave, p] of dibujados) if (!nuevos.has(clave)) dibujo.removeLayer(p.dibujo);
     for (const [clave, p] of nuevos) if (!dibujados.has(clave)) dibujo.addLayer(p.dibujo);
     dibujados = nuevos;
-    const lugares = grupos.map(puntos => proyectar(puntos[0], nivel));
-    for (const { etiqueta, posicion } of nuevos.values()) {
-      if (!etiqueta) continue;
-      const { x, y } = map.project(posicion, nivel);
-      etiqueta.hidden = nivel < ETIQUETA.zoom || lugares.some(l => (l.x !== x || l.y !== y)
+    const lugares = grupos.map(puntos => ({ punto: puntos[0], ...proyectarCache(puntos[0]) }));
+    for (const p of nuevos.values()) {
+      if (!p.etiqueta) continue;
+      const { x, y } = proyectarCache(p);
+      p.etiqueta.hidden = nivel < ETIQUETA.zoom || lugares.some(l => l.punto !== p
         && Math.abs(l.x - x) < ETIQUETA.ancho && Math.abs(l.y - y) < ETIQUETA.alto);
     }
   }
 
   function circulo(puntos) {
-    const total = puntos.reduce((n, p) => n + p.cantidad, 0), partes = [], detalle = [];
+    const conteo = {};
+    let total = 0;
+    for (const p of puntos) {
+      total += p.cantidad;
+      conteo[p.tipo] = (conteo[p.tipo] || 0) + p.cantidad;
+    }
+    const partes = [], detalle = [];
     let desde = 0;
     for (const [tipo, [color, uno, varios]] of Object.entries(TIPOS)) {
-      const n = puntos.reduce((n, p) => n + (p.tipo === tipo ? p.cantidad : 0), 0);
+      const n = conteo[tipo] || 0;
       if (!n) continue;
       partes.push(`${color} ${desde}% ${desde += n / total * 100}%`);
       detalle.push(n + ' ' + (n === 1 ? uno : varios));
