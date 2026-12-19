@@ -4,9 +4,10 @@ Web estática (Leaflet) donde la gente busca su dirección o usa su ubicación y
 Autor: Ing. Sebastián Fernández Romero.
 
 ## Estructura
-- `index.html` contiene el mapa y el bloque `CFG` con los colores y el contador. El orden de las zonas se define en `herramientas/zonas_config.json`.
+- El sitio principal es https://mapainundacionespy.org/ (Cloudflare, armado desde `demo/`; ver `cloudflare/PRODUCCION.md`).
+- `index.html` y `404.html` de la raíz solo redirigen el link viejo de GitHub Pages (https://sebasf016rd.github.io/mapa-inuncaciones-py/) al dominio nuevo, conservando la consulta y el ancla. El mapa anterior queda en el historial de Git. El orden de las zonas se define en `herramientas/zonas_config.json`.
 - `vendor/leaflet-1.9.4/` incluye Leaflet, sus imágenes y su licencia para servir el mapa desde el mismo sitio.
-- `*.geojson`: una capa por zona, en la misma carpeta que `index.html` (EPSG:4326, campo `riesgo` = alto / medio / bajo).
+- `*.geojson`: una capa por zona, en la raíz del repositorio (EPSG:4326, campo `riesgo` = alto / medio / bajo).
   Encarnación, Coronel Bogado, General Delgado / San Cosme, Santiago / Ayolas / Corateí, Costa este.
 - `herramientas/`: scripts para convertir un ráster de QGIS (.tif, valores 0 = alto, 1 = medio, 2 = bajo) a GeoJSON.
   - `tif2geojson_gdal.py entrada.tif salida.geojson [simplificación_m=5]` (solo GDAL, funciona en la consola de QGIS / OSGeo4W).
@@ -28,7 +29,7 @@ Los reportes se siguen consultando por separado.
 1. Dejá la fuente en el repo: un `.geojson` (campo `riesgo` = alto / medio / bajo / agua) o una carpeta de teselas compactas (`indice.json` + `t_*.json` / `a_*.json`).
 2. Agregala en `herramientas/zonas_config.json` (el orden es el de los botones).
 3. Corré `pip install numpy pillow rasterio` (una vez) y `python herramientas/generar_teselas.py`. Regenera toda la carpeta `teselas/`, incluidos el índice y los mosaicos si Pillow admite WebP.
-4. Commit y push: GitHub Pages publica solo.
+4. Commit y push, y publicá el sitio principal como indica `cloudflare/PRODUCCION.md`.
 
 ## Probar en tu PC
 Si ya tenés las teselas, podés actualizar solo los mosaicos y sus referencias en el índice con `python herramientas/mosaicos.py`.
