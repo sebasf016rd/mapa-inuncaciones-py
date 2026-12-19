@@ -82,6 +82,10 @@ for (const [ruta, tipo] of [['/favicon.svg', 'image/svg+xml'], ['/favicon-96.png
 // Cloudflare agrega su script de visitas a cada página; sin este permiso el navegador lo bloquea.
 for (const documento of [html, contacto]) {
   assert.match(documento, /script-src [^;"]*https:\/\/static\.cloudflareinsights\.com/);
+  // Umami cuenta las visitas del dominio: necesita su script y su envío permitidos.
+  assert.match(documento, /src="https:\/\/cloud\.umami\.is\/script\.js" data-website-id="e079c457-73e0-4f6e-856b-472bd5234da7"/);
+  assert.match(documento, /script-src [^;"]*https:\/\/cloud\.umami\.is/);
+  assert.match(documento, /connect-src [^;"]*https:\/\/cloud\.umami\.is/);
 }
 console.log('Portada, contacto, archivos privados y origen de envíos comprobados para', permitido);
 
