@@ -1,6 +1,6 @@
 {
- "actualizado": "2026-12-19T10:45:00-03:00",
- "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
+ "actualizado": "2026-12-19T11:15:00-03:00",
+ "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (gris, con su fecha) y queda para siempre. Excepción pedida por Sebastián (19/12): un cierre de TRAMO de ruta que el MOPC informa por punto de control lleva \"alcance\": \"tramo\" y se muestra en amarillo, en un punto de referencia sobre la ruta (aprox: true). Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
  "reportes": [
   {
    "id": "co-juandemena",
@@ -834,6 +834,204 @@
      "fecha": "2026-12-19"
     }
    ]
+  },
+  {
+   "id": "ph-pozocolorado-py09",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Pozo Colorado: ruta cerrada por lluvia",
+   "lugar": "Ruta PY09 (Transchaco) en Pozo Colorado (Presidente Hayes)",
+   "lat": -23.49126,
+   "lon": -58.79574,
+   "aprox": true,
+   "ubicacion": "punto de control del MOPC; sobre la PY09 frente a Pozo Colorado (OSM)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (Transchaco y tramo de la ruta Ñ Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ],
+   "alcance": "tramo"
+  },
+  {
+   "id": "ph-generaldiaz-py05",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "General Díaz: ruta cerrada por lluvia",
+   "lugar": "Ruta PY05 en General Díaz (Presidente Hayes)",
+   "lat": -23.57366,
+   "lon": -60.57548,
+   "aprox": true,
+   "ubicacion": "punto de control del MOPC; sobre la PY05 en General Díaz (OSM)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ],
+   "alcance": "tramo"
+  },
+  {
+   "id": "ph-fortincaballero-d088",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Fortín Caballero: ruta cerrada por lluvia",
+   "lugar": "Ruta D088 en Fortín Caballero (Presidente Hayes)",
+   "lat": -24.13313,
+   "lon": -59.4759,
+   "aprox": true,
+   "ubicacion": "punto de control del MOPC; sobre la D088 en Fortín Caballero (OSM)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ],
+   "alcance": "tramo"
+  },
+  {
+   "id": "ph-esteban-martinez-py12",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Teniente Esteban Martínez: ruta cerrada por lluvia",
+   "lugar": "Ruta PY12 a la altura de Fortín Tte. Esteban Martínez (Presidente Hayes)",
+   "lat": -24.06702,
+   "lon": -59.80365,
+   "aprox": true,
+   "ubicacion": "punto de control del MOPC; punto de la PY12 más cercano a Tte. Esteban Martínez (OSM, a ~2 km)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Chaco'i – Tte. Esteban Martínez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ],
+   "alcance": "tramo"
+  },
+  {
+   "id": "ph-ninfa-py12",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ninfa: ruta PY12 cerrada por lluvia",
+   "lugar": "Ruta PY12 (Chaco'i – General Bruguez) a la altura de Ninfa (Presidente Hayes)",
+   "lat": -24.75729,
+   "lon": -58.42105,
+   "aprox": true,
+   "ubicacion": "punto de control del MOPC; punto de la PY12 más cercano a Ninfa (OSM, a ~2 km)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ],
+   "alcance": "tramo"
+  },
+  {
+   "id": "ph-gralbruguez",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "General Bruguez: ruta cerrada por lluvia",
+   "lugar": "Camino de acceso a General José María Bruguez, ruta PY12 (Presidente Hayes)",
+   "lat": -24.74837,
+   "lon": -58.83319,
+   "aprox": true,
+   "ubicacion": "punto de control del MOPC; sobre el camino 23 en General Bruguez (OSM)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia (tramo PY12 Chaco'i – General Bruguez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ],
+   "alcance": "tramo"
+  },
+  {
+   "id": "ap-toropampa-d095",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Toro Pampa: tramo a Fuerte Olimpo y Bahía Negra cerrado",
+   "lugar": "Ruta D095 en Toro Pampa (Alto Paraguay)",
+   "lat": -21.02318,
+   "lon": -58.48267,
+   "aprox": true,
+   "ubicacion": "punto de control del MOPC; sobre la D095 en Toro Pampa (OSM)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ],
+   "alcance": "tramo"
+  },
+  {
+   "id": "ap-fuerteolimpo-d096",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Fuerte Olimpo: tramo cerrado por lluvia",
+   "lugar": "Ruta D096 en Fuerte Olimpo (Alto Paraguay)",
+   "lat": -21.04098,
+   "lon": -57.87598,
+   "aprox": true,
+   "ubicacion": "punto de control del MOPC; sobre la D096 en el acceso a Fuerte Olimpo (OSM)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ],
+   "alcance": "tramo"
+  },
+  {
+   "id": "ap-bahianegra-py14",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Bahía Negra: tramo cerrado por lluvia",
+   "lugar": "Ruta PY14 en Bahía Negra (Alto Paraguay)",
+   "lat": -20.23839,
+   "lon": -58.17217,
+   "aprox": true,
+   "ubicacion": "punto de control del MOPC; sobre la PY14 en el acceso a Bahía Negra (OSM)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ],
+   "alcance": "tramo"
   }
  ]
 }

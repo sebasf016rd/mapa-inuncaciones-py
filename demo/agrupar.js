@@ -4,7 +4,8 @@ const DETALLE = 16;  // Desde este zoom cada punto se ve por separado.
 const ETIQUETA = { zoom: 15, ancho: 104, alto: 74 };  // Desde qué zoom y con cuánto lugar libre se lee el detalle.
 const TIPOS = {
   vigente: ['var(--rojo)', 'aviso vigente', 'avisos vigentes'],
-  previo: ['var(--amarillo)', 'aviso previo', 'avisos previos'],
+  tramo: ['var(--amarillo)', 'tramo cerrado', 'tramos cerrados'],
+  previo: ['var(--gris-previo)', 'aviso previo', 'avisos previos'],
   vecinal: ['var(--verde)', 'reporte vecinal', 'reportes vecinales']
 };
 
