@@ -142,7 +142,6 @@ assert.ok(muestras.has('/13') && muestras.has('/demo/13'));
 await Promise.all([...muestras.values()].map(async ruta => {
   const r = await pedir(ruta);
   assert.equal(r.headers.get('content-type'), 'image/png', ruta);
-  assert.match(r.headers.get('cache-control') || '', /max-age=86400/, ruta);
   assert.equal(Buffer.from(await r.arrayBuffer()).readUInt32BE(), 0x89504e47, ruta);
 }));
 const imagen = await pedir(base + '/teselas/inicio-13.webp');

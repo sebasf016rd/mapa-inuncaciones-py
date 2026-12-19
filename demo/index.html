@@ -697,16 +697,15 @@ function mostrarMarcas() {
 }
 // Tipo: 'toque' en el mapa, 'gps' o 'lugar' (búsqueda o enlace).
 // Al tocar el mapa, la vista queda quieta. Los otros sí llevan el mapa hasta el punto.
-async function ubicar(lat, lng, etiqueta, tipo = 'lugar', exacto = null){
+async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
   const turno = ++consultaActual, quieto = tipo === 'toque';
-  const [cLat, cLng] = exacto || [lat, lng];
   map.closePopup();
   if (!IDX) {
     try { await indice; } catch { return mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.'); }
     if (turno !== consultaActual) return;
   }
-  const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([cLat, cLng]));
-  const respuesta = fuera ? null : consultar(cLat, cLng);
+  const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
+  const respuesta = fuera ? null : consultar(lat, lng);
   if (!quieto) map.setView([lat,lng], 16, {animate:false});
   consultado = {lat, lng, tipo, nivel: map.getZoom()};
   pasarPunto = quieto;
@@ -748,8 +747,8 @@ function completar(lat, lng, turno, quieto) {
     $('avisoCerca').onclick = () => verAviso(x);
     $('avisoCerca').hidden = false;
   }).catch(() => {});
-  // La grilla completa pesa ~388 kB comprimida y se reutiliza en Pronóstico: evitarla en conexiones lentas.
-  if (!conexionLenta) import('./pronostico.js').then(m => m.resumen(lat, lng)).then(p => {
+  // La grilla completa pesa ~388 kB comprimida y se reutiliza en Pronóstico: no se baja con ahorro de datos.
+  if (!ahorrarDatos) import('./pronostico.js').then(m => m.resumen(lat, lng)).then(p => {
     if (!p || !vigente()) return;
     tituloTiempo.textContent = p.mm < .05 ? 'Sin lluvia prevista en 24 h' : `${numero.format(p.mm)} mm de lluvia en 24 h`;
     detalleTiempo.textContent = `Entre ${Math.round(p.min)} y ${Math.round(p.max)} °C`;
@@ -847,7 +846,7 @@ $('yo').onclick = () => {
     p => {
       if (turno === consultaActual) {
         const lat = Math.round(p.coords.latitude*800)/800, lon = Math.round(p.coords.longitude*750)/750;
-        ubicar(lat, lon, 'Tu zona aproximada', 'gps', [p.coords.latitude, p.coords.longitude]);
+        ubicar(lat, lon, 'Tu zona aproximada', 'gps');
       }
     },
     () => { if (turno === consultaActual) mostrar('No pudimos obtener tu ubicación. Revisá el permiso de ubicación del navegador.'); },
