@@ -1,6 +1,9 @@
+from datetime import datetime, timezone
 import unittest
+from unittest.mock import patch
 import numpy as np
 
+from herramientas import pronostico
 from herramientas.pronostico import por_archivo, por_hora
 
 
@@ -30,3 +33,48 @@ class PronosticoTest(unittest.TestCase):
         # El ciclo de las 02:00 trae las horas que empiezan a las 03:00 y a las 04:00.
         self.assertEqual(list(archivos), ["3.json", "4.json"])
         self.assertEqual(archivos["4.json"], dict(rejilla, hora=4, **horas[1]))
+
+    def test_descargar_incluye_el_ultimo_registro_del_idx(self):
+        idx = "\n".join([
+            "1:0:d=2026121900:TMP:2 m above ground:1 hour fcst:",
+            "2:100:d=2026121900:UGRD:10 m above ground:1 hour fcst:",
+            "3:200:d=2026121900:VGRD:10 m above ground:1 hour fcst:",
+            "4:300:d=2026121900:APCP:surface:0-1 hour acc fcst:",
+            "5:400:d=2026121900:DSWRF:surface:0-1 hour ave fcst:",
+        ])
+        rangos = []
+
+        class Respuesta:
+            def __init__(self, status_code=200, text="", content=b"", headers=None):
+                self.status_code = status_code
+                self.text = text
+                self.content = content
+                self.headers = headers or {}
+
+            def raise_for_status(self):
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+        def falso_pedir(url, headers=None, stream=False):
+            if url.endswith(".idx"):
+                return Respuesta(200, text=idx)
+            rango = headers["Range"]
+            rangos.append(rango)
+            prefijo = rango.replace("bytes=", "bytes ")
+            cr = f"{prefijo}500/501" if prefijo.endswith("-") else f"{prefijo}/501"
+            return Respuesta(206, content=b"grib", headers={"Content-Range": cr})
+
+        with patch.object(pronostico, "pedir", side_effect=falso_pedir), \
+             patch.object(pronostico, "recortar", return_value=np.array([1.0])):
+            datos = pronostico.descargar(datetime(2026, 12, 19, 0, tzinfo=timezone.utc), 1)
+        self.assertEqual(set(datos), {"t", "u", "v", "mm", "sol"})
+        self.assertIn("bytes=400-", rangos)
+
+    def test_generar_exige_zona_horaria(self):
+        with self.assertRaises(ValueError):
+            pronostico.generar(datetime(2026, 12, 19, 0))

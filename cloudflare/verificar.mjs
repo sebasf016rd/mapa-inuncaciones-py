@@ -45,6 +45,8 @@ async function pedir(ruta, estado = 200) {
 
 const pagina = await pedir('/?ejemplo');
 assert.equal(pagina.url, new URL(base + '/?ejemplo', origen).href);
+assert.equal(pagina.headers.get('x-frame-options'), 'DENY');
+assert.match(pagina.headers.get('content-security-policy') || '', /frame-ancestors 'none'/);
 const html = await pagina.text();
 const robots = pagina.headers.get('x-robots-tag') || '';
 if (produccion) {
@@ -121,6 +123,7 @@ assert.ok(muestras.has('/13') && muestras.has('/demo/13'));
 await Promise.all([...muestras.values()].map(async ruta => {
   const r = await pedir(ruta);
   assert.equal(r.headers.get('content-type'), 'image/png', ruta);
+  assert.match(r.headers.get('cache-control') || '', /max-age=86400/, ruta);
   assert.equal(Buffer.from(await r.arrayBuffer()).readUInt32BE(), 0x89504e47, ruta);
 }));
 const imagen = await pedir(base + '/teselas/inicio-13.webp');
@@ -143,15 +146,21 @@ const porHora = await fetch(salto.headers.get('location'), { signal: AbortSignal
 if (porHora.ok) validarHora(await porHora.json(), hora);
 console.log(porHora.ok ? 'Pronóstico por hora disponible.' : 'Pronóstico por hora todavía sin publicar: la página usa la grilla entera.');
 
-// Comprobar también la llamada real a Siteverify, sin sesión ni desafío válidos.
-if (origen === demo) {
-  const r = await fetch(origen + '/api/reportes', {
-    method: 'POST', signal: AbortSignal.timeout(15000),
-    headers: { Origin: origen, 'Content-Type': 'application/json', Authorization: 'Bearer prueba' },
-    body: JSON.stringify({ id: crypto.randomUUID(), fila: -21864, columna: -41873, incidente: 'camino',
-      via: 'parcial', origen: 'manual', descripcion: null, respuesta: 'invalida' })
-  });
-  assert.equal(r.status, 403);
-  assert.equal((await r.json()).message, 'verificacion_invalida');
-  console.log('Turnstile rechaza el desafío inválido.');
+// Comprobar también la llamada real a Siteverify en demo y producción, sin sesión ni desafío válidos.
+if (new URL(origen).origin === permitido) {
+  for (const [ruta, cuerpo] of [
+    ['/api/reportes', { id: crypto.randomUUID(), fila: -21864, columna: -41873, incidente: 'camino',
+      via: 'parcial', origen: 'manual', descripcion: null, respuesta: 'invalida' }],
+    ['/api/contacto', { id: crypto.randomUUID(), correo: 'prueba@example.org', motivo: 'consulta',
+      mensaje: 'Prueba de rechazo', respuesta: 'invalida' }]
+  ]) {
+    const r = await fetch(new URL(ruta, origen), {
+      method: 'POST', signal: AbortSignal.timeout(15000),
+      headers: { Origin: permitido, 'Content-Type': 'application/json', Authorization: 'Bearer prueba' },
+      body: JSON.stringify(cuerpo)
+    });
+    assert.equal(r.status, 403, ruta);
+    assert.equal((await r.json()).message, 'verificacion_invalida', ruta);
+  }
+  console.log('Turnstile rechaza el desafío inválido en reportes y contacto.');
 }

@@ -13,7 +13,9 @@ const verificacion = crearVerificacion(valor => {
 }, 'contacto');
 
 correo.oninput = () => correo.setCustomValidity('');
-correo.oninvalid = () => correo.setCustomValidity('Escribí un correo válido, como nombre@ejemplo.com.');
+correo.oninvalid = () => correo.setCustomValidity(
+  correo.validity.valueMissing ? 'Escribí tu correo electrónico.' : 'Escribí un correo válido, como nombre@ejemplo.com.'
+);
 mensaje.oninput = () => {
   mensaje.setCustomValidity('');
   $('cantidad').textContent = mensaje.value.length;
@@ -39,7 +41,9 @@ form.onsubmit = async evento => {
     enviar.querySelector('span').textContent = 'Enviar mensaje';
     $('error').textContent = error.estado === 429 && error.message === 'limite_horario'
       ? 'Alcanzaste el límite de tres mensajes por hora. Probá más tarde.'
-      : [429, 503].includes(error.estado) ? noDisponible
+      : error.message === 'verificacion_invalida'
+      ? 'La verificación no fue válida. Esperá a que se renueve y probá de nuevo.'
+      : error.message === 'verificacion_no_disponible' || [429, 503].includes(error.estado) ? noDisponible
       : 'No pudimos confirmar el envío. Revisá tu conexión y probá de nuevo.';
     verificacion.iniciar();
     return;
@@ -47,6 +51,7 @@ form.onsubmit = async evento => {
 
   verificacion.quitar();
   form.reset();
+  $('cantidad').textContent = '0';
   form.hidden = true;
   $('resultado').hidden = false;
   $('resultado').focus();

@@ -380,3 +380,47 @@ test('los reportes y los contactos sin verificar o sin guardar no programan avis
   assert.equal(tareas.length, 0);
   assert.equal(send.mock.callCount(), 0);
 });
+
+test('reenvía CF-Connecting-IP a Siteverify, respeta LIMITE_IP y exige cuerpo válido sin NUL', async t => {
+  const red = t.mock.method(globalThis, 'fetch', url => url.startsWith(supabaseURL)
+    ? new Response(null, {status: 201}) : Response.json(exito));
+  const opts = await pedir(null, sitio, 'OPTIONS', env);
+  assert.equal(opts.headers.get('Access-Control-Max-Age'), '600');
+  assert.equal(opts.headers.get('X-Content-Type-Options'), 'nosniff');
+
+  // Descripción con NUL y Content-Length inválido se rechazan antes de la red.
+  assert.equal((await pedir({ ...cuerpo, descripcion: 'agua\0' })).status, 400);
+  assert.equal((await pedir(cuerpo, sitio, 'POST', env, { 'Content-Length': 'abc' })).status, 413);
+  const grande = new Request(sitio + '/api/reportes', {
+    method: 'POST',
+    body: JSON.stringify({ ...cuerpo, descripcion: 'x'.repeat(9000) }),
+    headers: { Origin: sitio, Authorization: 'Bearer sesion', 'Content-Type': 'Application/JSON; charset=utf-8' }
+  });
+  assert.equal((await worker.fetch(grande, env)).status, 413);
+  assert.equal(red.mock.callCount(), 0);
+
+  // Cuerpo válido sin Content-Length, Content-Type en mayúsculas, 400 emojis y CF-Connecting-IP.
+  const valido = new Request(sitio + '/api/reportes', {
+    method: 'POST',
+    body: JSON.stringify({ ...cuerpo, descripcion: '🌧'.repeat(400) }),
+    headers: {
+      Origin: sitio, Authorization: 'Bearer sesion',
+      'Content-Type': 'Application/JSON; charset=utf-8', 'CF-Connecting-IP': '198.51.100.7'
+    }
+  });
+  const ok = await worker.fetch(valido, env);
+  assert.equal(ok.status, 201);
+  assert.equal(ok.headers.get('X-Content-Type-Options'), 'nosniff');
+  assert.deepEqual(Object.fromEntries(red.mock.calls[0].arguments[1].body), {
+    secret: env.TURNSTILE_SECRET, response: 'desafio', remoteip: '198.51.100.7'
+  });
+
+  // El límite por IP bloquea con 429 antes de llamar a Turnstile o Supabase.
+  const llamadasPrevias = red.mock.callCount();
+  const bloqueado = await pedir(cuerpo, sitio, 'POST',
+    { ...env, LIMITE_IP: { limit: async () => ({ success: false }) } },
+    { 'CF-Connecting-IP': '198.51.100.7' });
+  assert.equal(bloqueado.status, 429);
+  assert.deepEqual(await bloqueado.json(), { message: 'limite_horario' });
+  assert.equal(red.mock.callCount(), llamadasPrevias);
+});

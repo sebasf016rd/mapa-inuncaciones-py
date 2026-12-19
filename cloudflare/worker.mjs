@@ -29,7 +29,7 @@ function prepararReporte({id, fila, columna, incidente, via, origen, descripcion
       !['gps', 'manual'].includes(origen) ||
       typeof incidente !== 'string' || !Object.hasOwn(incidentes, incidente) ||
       typeof via !== 'string' || !Object.hasOwn(vias, via) ||
-      (descripcion !== null && (typeof descripcion !== 'string' || descripcion.length > 400)))
+      (descripcion !== null && (typeof descripcion !== 'string' || descripcion.includes('\0') || [...descripcion].length > 400)))
     return null;
   return {id, fila, columna, incidente, via, origen, descripcion};
 }
@@ -81,44 +81,91 @@ function avisarContacto(env, {correo, motivo, mensaje}) {
   }));
 }
 
+const MAX_CUERPO = 8192;
+
+async function leerCuerpo(request) {
+  const largo = request.headers.get('Content-Length');
+  if (largo !== null && (!/^\d+$/.test(largo.trim()) || Number(largo) > MAX_CUERPO)) return { grande: true };
+  if (!request.body) return { datos: null };
+  const lector = request.body.getReader();
+  const partes = [];
+  let total = 0;
+  try {
+    for (;;) {
+      const { done, value } = await lector.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > MAX_CUERPO) {
+        await lector.cancel().catch(() => {});
+        return { grande: true };
+      }
+      partes.push(value);
+    }
+  } finally {
+    lector.releaseLock();
+  }
+  const bytes = new Uint8Array(total);
+  let pos = 0;
+  for (const parte of partes) { bytes.set(parte, pos); pos += parte.byteLength; }
+  try {
+    return { datos: JSON.parse(new TextDecoder().decode(bytes)) };
+  } catch {
+    return { datos: null };
+  }
+}
+
 export default {
   async fetch(request, env, ctx) {
     const ruta = rutas.get(new URL(request.url).pathname);
-    if (!ruta) return new Response(null, {status: 404});
+    if (!ruta) return new Response(null, {status: 404, headers: {'X-Content-Type-Options': 'nosniff'}});
     const { CANAL: canal = 'demo' } = env;
     const origenes = origenesPorCanal.get(canal);
-    if (!origenes) return new Response(null, {status: 503});
+    if (!origenes) return new Response(null, {status: 503, headers: {'X-Content-Type-Options': 'nosniff'}});
     const origen = request.headers.get('Origin');
-    if (!origenes.has(origen)) return new Response(null, {status: 403});
+    if (!origenes.has(origen)) return new Response(null, {status: 403, headers: {'X-Content-Type-Options': 'nosniff'}});
     const headers = {
       'Access-Control-Allow-Origin': origen,
       'Access-Control-Allow-Methods': 'POST',
       'Access-Control-Allow-Headers': 'authorization, content-type',
+      'X-Content-Type-Options': 'nosniff',
       'X-Version-Mapa': env.CF_VERSION_METADATA?.tag || 'local',
       'Vary': 'Origin',
       'Cache-Control': 'no-store'
     };
     const error = (status, message) => Response.json({message}, {status, headers});
-    if (request.method === 'OPTIONS') return new Response(null, {status: 204, headers});
+    if (request.method === 'OPTIONS') {
+      return new Response(null, {status: 204, headers: {...headers, 'Access-Control-Max-Age': '600'}});
+    }
     if (request.method !== 'POST') return error(405, 'metodo_invalido');
     const sesion = request.headers.get('Authorization');
     if (!/^Bearer [\w.-]+$/.test(sesion || '')) return error(401, 'sin_sesion');
     if (!env.TURNSTILE_SECRET || !env.REPORTES_CLAVE) return error(503, 'verificacion_no_disponible');
-    if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json')
+    if (request.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
       return error(415, 'formato_invalido');
-    if (!request.headers.has('Content-Length') || Number(request.headers.get('Content-Length')) > 8192)
-      return error(413, 'tamano_invalido');
-    const datos = await request.json().catch(() => null);
+    const leido = await leerCuerpo(request);
+    if (leido.grande) return error(413, 'tamano_invalido');
+    const datos = leido.datos;
     if (typeof datos?.id !== 'string' || !uuid.test(datos.id)) return error(400, ruta.invalido);
     const registro = ruta.preparar(datos);
     if (!registro) return error(400, ruta.invalido);
     const { id, respuesta } = datos;
     if (typeof respuesta !== 'string' || !respuesta || respuesta.length > 2048)
       return error(403, 'verificacion_invalida');
+    const ip = request.headers.get('CF-Connecting-IP')?.trim();
+    if (ip && typeof env.LIMITE_IP?.limit === 'function') {
+      try {
+        const { success } = await env.LIMITE_IP.limit({ key: `${canal}:${ruta.accion}:${ip}` });
+        if (!success) return error(429, 'limite_horario');
+      } catch {
+        // Si el límite perimetral falla, siguen vigentes Turnstile y el límite en Supabase.
+      }
+    }
     try {
+      const consulta = new URLSearchParams({secret: env.TURNSTILE_SECRET, response: respuesta});
+      if (ip) consulta.set('remoteip', ip);
       const r = await fetch(verificar, {
         method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(8000),
-        body: new URLSearchParams({secret: env.TURNSTILE_SECRET, response: respuesta})
+        body: consulta
       });
       if (!r.ok) return error(503, 'verificacion_no_disponible');
       const prueba = await r.json();

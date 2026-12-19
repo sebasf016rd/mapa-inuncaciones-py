@@ -1,8 +1,48 @@
 /*
   X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), microphone=(), camera=(self)
+
+# El Service Worker siempre debe revalidarse para recibir actualizaciones.
+/demo/sw.js
+  Cache-Control: no-cache
+
+# Teselas PNG pregeneradas (excluye indice.json y mosaicos de inicio).
+/teselas/6/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/teselas/7/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/teselas/8/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/teselas/9/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/teselas/10/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/teselas/11/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/teselas/12/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/teselas/13/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/teselas/6/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/teselas/7/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/teselas/8/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/teselas/9/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/teselas/10/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/teselas/11/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/teselas/12/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/demo/teselas/13/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
 # Archivos que no cambian con ese nombre: el navegador no vuelve a preguntar por ellos.
 # Una versión nueva de Leaflet va en otra carpeta. Una fuente nueva necesita otro nombre de archivo.

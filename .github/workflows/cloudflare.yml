@@ -11,6 +11,8 @@ on:
       - 'teselas/**'
       - 'vendor/leaflet-1.9.4/**'
       - 'pruebas/worker.test.mjs'
+      - 'pruebas/agrupar.test.mjs'
+      - 'pruebas/pronostico.test.mjs'
 
 permissions:
   contents: read
@@ -30,11 +32,14 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22.24.0'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
       - run: npm ci --prefix cloudflare --ignore-scripts --no-audit --no-fund
       - run: node --test pruebas/worker.test.mjs pruebas/agrupar.test.mjs pruebas/pronostico.test.mjs
       - name: Comprobar el filtro de reportes antes de publicar
         run: node cloudflare/verificar-base.mjs
-      - name: Publicar la versión sin modificar dominios ni rutas
+      - name: Publicar y verificar la demo (con vuelta atrás si falla)
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -43,7 +48,22 @@ jobs:
           set -euo pipefail
           tag="gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           wrangler=cloudflare/node_modules/.bin/wrangler
+          anterior=$("$wrangler" deployments list --json | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.at(-1)?.versions?.[0]?.version_id || '');")
           "$wrangler" versions upload --tag "$tag" --message "$GITHUB_SHA"
           "$wrangler" versions deploy --version-tag "$tag" --yes --message "$GITHUB_SHA"
-      - name: Verificar la demo publicada
-        run: node cloudflare/verificar.mjs https://demo.mapainundacionespy.org "gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          # Una regla nueva de _headers o _redirects tarda unos segundos en llegar a todo Cloudflare:
+          # se prueba hasta tres veces antes de dar la versión por mala.
+          verificada=no
+          for intento in 1 2 3; do
+            if node cloudflare/verificar.mjs https://demo.mapainundacionespy.org "$tag"; then
+              verificada=si
+              break
+            fi
+            if [[ $intento -lt 3 ]]; then sleep 30; fi
+          done
+          if [[ $verificada != si ]]; then
+            if [[ -n "$anterior" ]]; then
+              "$wrangler" versions deploy "${anterior}@100%" --yes --message "Revertir $tag tras fallo en verificar.mjs"
+            fi
+            exit 1
+          fi

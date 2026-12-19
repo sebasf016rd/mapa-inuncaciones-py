@@ -177,17 +177,22 @@ function localizar() {
 
 // Al dibujar los píxeles en un lienzo nuevo se descartan el EXIF y el nombre original.
 async function prepararFoto(archivo) {
-  if (!archivo.type.startsWith('image/') || archivo.size > 16 * 1024 * 1024) throw new Error();
+  if ((archivo.type && !archivo.type.startsWith('image/')) || archivo.size > 16 * 1024 * 1024) throw new Error();
   const imagen = await createImageBitmap(archivo);
-  const lienzo = document.createElement('canvas');
-  const escala = Math.min(1, 1280 / Math.max(imagen.width, imagen.height));
-  lienzo.width = Math.round(imagen.width * escala);
-  lienzo.height = Math.round(imagen.height * escala);
-  lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-  imagen.close();
-  const jpeg = await new Promise(ok => lienzo.toBlob(ok, 'image/jpeg', 0.78));
-  if (!jpeg || jpeg.size > 1048576) throw new Error();
-  return jpeg;
+  try {
+    const lienzo = document.createElement('canvas');
+    for (const [maxLado, calidad] of [[1280, 0.78], [1280, 0.62], [960, 0.65]]) {
+      const escala = Math.min(1, maxLado / Math.max(imagen.width, imagen.height));
+      lienzo.width = Math.round(imagen.width * escala);
+      lienzo.height = Math.round(imagen.height * escala);
+      lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+      const jpeg = await new Promise(ok => lienzo.toBlob(ok, 'image/jpeg', calidad));
+      if (jpeg && jpeg.size <= 1048576) return jpeg;
+    }
+    throw new Error();
+  } finally {
+    imagen.close();
+  }
 }
 
 function quitarFoto() {
@@ -213,12 +218,13 @@ async function enviar(e) {
   actualizar();
   $('error').textContent = '';
   try {
+    form.inert = true;
     // Una lectura del GPS vence a los dos minutos. Un lugar marcado no depende de dónde está el dispositivo.
     if (origen === 'gps' && Date.now() - fijada > 120000 && !await localizar()) {
+      form.inert = false;
       $('localizar').focus();
       return;
     }
-    form.inert = true;
     const conFoto = await guardar({ ...zona, origen, incidente: form.elements.incidente.value, via: form.elements.via.value,
       descripcion: $('descripcion').value.trim() }, foto, desafio);
     verificacion?.quitar();
@@ -269,6 +275,7 @@ export function iniciar(alVer, desde, mover, guardado) {
   $('confirmar').onclick = () => {
     mapa.stop();
     const { lat, lng } = mapa.getCenter();
+    if (!enArea(lat, lng) || mapa.getZoom() < ZOOM_MINIMO) return revisarLugar();
     fijar(celda(lat, lng), 'manual');
     $('cambiar').focus({ preventScroll: true });
   };
