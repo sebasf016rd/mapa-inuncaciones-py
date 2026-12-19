@@ -496,7 +496,7 @@ const ICONOS = {
   vecinal: dibujo('M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0'),
   aviso: dibujo('M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1')
 };
-const fFecha = f => { const [a,m,d] = f.split('-'); return `${+d}/${+m}/${a}`; };
+const fFecha = f => f.split('-').reverse().map(Number).join('/');
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
 let reportes = [], vecinales = [], filtro = 'vigente';
 const filtros = document.querySelectorAll('#avisos [data-estado]');
@@ -513,7 +513,7 @@ const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAviso
     const html = `<div class="pop"><span class="et ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${x.estado === 'vigente' ? 'Vigente' : 'Previo'} · ${fFecha(x.fecha)}</span>
       <h3>${esc(x.titulo)}</h3><p><b>${esc(x.lugar)}</b><br><small>${esc(tipo)}${x.aprox ? ' · ubicación aproximada' : ''}${x.ubicacion ? '<br>' + esc(x.ubicacion) : ''}</small></p>
       ${x.detalle ? `<p>${esc(x.detalle)}</p>` : ''}
-      <p><small>Fuentes: ${x.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.medio)}${f.fecha ? ' (' + fFecha(f.fecha) + ')' : ''}</a>`).join(' · ')}</small></p></div>`;
+      <p><small>Fuentes: ${x.fuentes.map(f => `<a href="${/^https?:\/\//i.test(f.url) ? esc(f.url) : '#'}" target="_blank" rel="noopener">${esc(f.medio)}${f.fecha ? ' (' + fFecha(f.fecha) + ')' : ''}</a>`).join(' · ')}</small></p></div>`;
     x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: x.estado === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
       .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes});
   });

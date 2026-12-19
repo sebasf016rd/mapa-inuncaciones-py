@@ -20,6 +20,15 @@ if (new URL(origen).origin === permitido) {
   });
   assert.ok([401, 403].includes(bandeja.status), 'Revisá la migración y los permisos de mensajes_contacto');
   assert.equal((await bandeja.json()).code, '42501', 'Supabase debe denegar la lectura de los mensajes');
+  // Sin una sesión de revisor no se leen los textos ni se cambia el estado de un reporte.
+  for (const [funcion, datos] of [['reportes_para_revisar', { canal: 'demo' }],
+    ['revisar_reporte', { id: crypto.randomUUID(), revision: 'aprobado' }]]) {
+    const r = await fetch(supabaseURL + '/rest/v1/rpc/' + funcion, {
+      method: 'POST', headers: { apikey: clavePublica, 'Content-Type': 'application/json' },
+      body: JSON.stringify(datos), redirect: 'error', signal: AbortSignal.timeout(15000)
+    });
+    assert.equal((await r.json()).code, '42501', 'Revisá la migración revisar_reportes: ' + funcion);
+  }
 }
 async function preflight(dominio, ruta = '/api/reportes') {
   return fetch(new URL(ruta, origen), {
@@ -73,6 +82,16 @@ const contacto = await (await pedir(base + '/contacto/')).text();
 assert.match(contacto, /type="email"/);
 assert.match(contacto, /<textarea/);
 assert.doesNotMatch(contacto, /id="anuncio"|adsbygoogle|id="map"/);
+if (produccion) {
+  const revision = await pedir('/revision/');
+  assert.match(revision.headers.get('x-frame-options') || '', /DENY/);
+  assert.match(revision.headers.get('content-security-policy') || '', /frame-ancestors 'none'/);
+  assert.match(revision.headers.get('cross-origin-opener-policy') || '', /same-origin/);
+  assert.match(await revision.text(), /name="robots" content="noindex/);
+} else {
+  await pedir('/demo/revision/', 404);
+}
+assert.doesNotMatch(html + contacto, /revision\//, 'La página de revisión no se enlaza desde el sitio público');
 // El ícono de la pestaña se publica junto con las dos páginas que lo enlazan.
 assert.match(html, /rel="icon" href="favicon\.svg"/);
 assert.match(contacto, /rel="icon" href="\.\.\/favicon\.svg"/);
@@ -97,7 +116,7 @@ for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/tes
   assert.ok(guardados.includes(base + ruta), 'sw.js no guarda ' + ruta);
 }
 assert.ok(guardados.includes('/vendor/leaflet-1.9.4/leaflet.min.js'));
-assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/api\//.test(ruta)), 'sw.js no debe guardar datos ni teselas sueltas');
+assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/api\/|\/revision\//.test(ruta)), 'sw.js no debe guardar datos, teselas sueltas ni la revisión');
 await Promise.all(guardados.map(async ruta => {
   assert.equal((await pedir(ruta)).redirected, false, ruta);
 }));

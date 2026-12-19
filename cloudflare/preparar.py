@@ -37,6 +37,7 @@ def archivos_publicos():
     versionados = set(salida.decode().split("\0"))
     indice = json.loads((RAIZ / INDICE).read_bytes())
     archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
+                "demo/revision/index.html",
                 *teselas(indice)}
     for z, info in indice["mosaicos"].items():
         ruta = f"demo/teselas/inicio-{z}.webp"
@@ -45,7 +46,7 @@ def archivos_publicos():
         archivos.add(ruta)
     for ruta in versionados:
         p = Path(ruta)
-        if p.parent.as_posix() in {"demo", "demo/comunidad", "demo/contacto", "demo/fuentes",
+        if p.parent.as_posix() in {"demo", "demo/comunidad", "demo/contacto", "demo/revision", "demo/fuentes",
                                   "vendor/leaflet-1.9.4", "vendor/leaflet-1.9.4/images"}:
             if p.suffix in {".css", ".js", ".woff2", ".svg", ".png"} or p.name in {"OFL.txt", "LICENSE"}:
                 archivos.add(ruta)
@@ -81,10 +82,10 @@ def con_registro(pagina):
 
 
 def guardar_aplicacion(sitio, publicados, base):
-    """Escribir sw.js con la lista de lo que el navegador guarda: todo menos las teselas sueltas."""
+    """Escribir sw.js con la lista de lo que el navegador guarda: todo menos las teselas sueltas y la revisión."""
     rutas = {}
     for ruta in sorted(publicados):
-        if re.search(r"(^|/)teselas/\d+/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
+        if re.search(r"(^|/)(teselas/\d+|revision)/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
             continue
         # Una carpeta se guarda con su dirección real: /contacto/index.html redirige a /contacto/.
         rutas["/" + ruta.removesuffix("index.html")] = hashlib.sha256((sitio / ruta).read_bytes()).hexdigest()
@@ -118,6 +119,9 @@ def preparar(produccion=False):
     archivos = archivos_publicos()
     if produccion:
         archivos -= SOLO_DEMO
+    else:
+        # La demo se publica sola con cada cambio en main: no debe pedir la contraseña de un revisor.
+        archivos = {ruta for ruta in archivos if not ruta.startswith("demo/revision/")}
     if len(archivos) + 1 > MAX_ARCHIVOS:
         raise ValueError(f"El sitio supera el límite de {MAX_ARCHIVOS} archivos del plan gratuito")
     total = 0

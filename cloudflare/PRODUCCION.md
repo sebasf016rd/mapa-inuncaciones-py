@@ -73,6 +73,37 @@ Para probar la separación, usá una base descartable con las tablas de reportes
 La [prueba SQL](../pruebas/separar_canales.sql) necesita una transacción y
 una tabla de prueba en lugar de Vault. Nunca la ejecutes en el proyecto en uso.
 
+## Revisar los reportes vecinales
+
+La página privada <https://mapainundacionespy.org/revision/> muestra los reportes
+de las últimas 48 horas con su texto y su foto. Cada reporte se puede verificar,
+rechazar o volver a pendiente. Un reporte rechazado sale del mapa público.
+Ninguna página pública la enlaza y la demo no la incluye. Escribí la contraseña únicamente
+en `mapainundacionespy.org`.
+
+Para usarla hacen falta una cuenta y el permiso de revisor. Ese permiso no incluye
+los mensajes de Contacto ni el panel de Supabase.
+
+1. Aplicá [revisar_reportes](../supabase/migrations/20261219171006_revisar_reportes.sql)
+   antes de publicar el código. `verificar.mjs` falla si falta la migración.
+2. En **Authentication**, **Users**, elegí **Add user** y **Create new user**. Escribí el
+   correo, una contraseña larga que no se use en otro sitio y dejá marcado **Auto Confirm User**.
+   Si el panel avisa que el correo ya existe, no sigas: cualquiera puede registrar un correo ajeno.
+   Borrá esa cuenta y creala de nuevo.
+3. Copiá el **UID** de la cuenta que creaste.
+4. En el editor SQL, dale el permiso a ese UID.
+
+   ```sql
+   insert into privado_reportes.revisores values ('UID_DE_LA_CUENTA');
+   ```
+
+Para quitar el permiso, borrá la fila de `privado_reportes.revisores` o la cuenta.
+El cambio vale desde el siguiente pedido, aunque la persona tenga la página abierta.
+La sesión se guarda solo en la pestaña. Las columnas `revisado` y `revisado_por` de
+`reportes_vecinales` indican cuándo se cambió un reporte por última vez y qué cuenta lo hizo.
+La [prueba de permisos](../pruebas/revisar_reportes.sql) usa la misma base
+descartable que la prueba de separación.
+
 ## Leer los mensajes de Contacto
 
 Abrí **Table Editor** en el panel de Supabase y elegí `mensajes_contacto`.

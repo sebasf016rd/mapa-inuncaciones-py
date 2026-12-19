@@ -32,6 +32,9 @@ self.addEventListener('message', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin || !guardados.has(url.pathname)) return;
+  // La revisión tiene una sesión con permisos y un script del mapa podría cambiar esta copia: sus archivos
+  // vienen siempre del servidor.
+  if (e.request.referrer && new URL(e.request.referrer).pathname.includes('/revision/')) return;
   // Si el navegador borró la copia, se sigue por la red.
   e.respondWith(caches.open(CACHE).then(cache => cache.match(url.pathname, {ignoreVary: true})).then(r => r || fetch(e.request)));
 });
