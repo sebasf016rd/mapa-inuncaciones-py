@@ -487,7 +487,7 @@ const medidas = new ResizeObserver(acomodar);
 for (const e of [principal, $('estado'), document.querySelector('.leyenda')]) medidas.observe(e);
 dosColumnas.addEventListener('change', acomodar);
 
-// Avisos de medios: rutas o puentes cortados y barrios inundados. Rojo = vigente en un lugar exacto, amarillo = tramo cerrado (punto de referencia), gris = previo.
+// Avisos de medios: rutas o puentes cortados y barrios inundados. Rojo = vigente, amarillo = previo.
 const dibujo = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`;
 const ICONOS = {
   ruta: dibujo('M7 3 4 21M17 3l3 18M12 4v3m0 4v3m0 4v3'),
@@ -496,8 +496,6 @@ const ICONOS = {
   vecinal: dibujo('M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0'),
   aviso: dibujo('M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1')
 };
-// Un cierre por tramo (alcance "tramo") se marca en amarillo en un punto de referencia; los previos van en gris.
-const claseAviso = x => x.estado !== 'vigente' ? 'previo' : x.alcance === 'tramo' ? 'tramo' : 'vigente';
 const fFecha = f => { const [a,m,d] = f.split('-'); return `${+d}/${+m}/${a}`; };
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
 let reportes = [], vecinales = [], filtro = 'vigente';
@@ -510,10 +508,9 @@ const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAviso
   return r.json();
 })).then(R => {
   R.reportes.forEach(x => {
-    x.clase = claseAviso(x);
-    const ic = L.divIcon({className:'', html:`<div class="aviso ${x.clase}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
+    const ic = L.divIcon({className:'', html:`<div class="aviso ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
     const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio o zona inundada'}[x.tipo] || '';
-    const html = `<div class="pop"><span class="et ${x.clase}">${{vigente:'Vigente', tramo:'Vigente · tramo cerrado', previo:'Previo'}[x.clase]} · ${fFecha(x.fecha)}</span>
+    const html = `<div class="pop"><span class="et ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${x.estado === 'vigente' ? 'Vigente' : 'Previo'} · ${fFecha(x.fecha)}</span>
       <h3>${esc(x.titulo)}</h3><p><b>${esc(x.lugar)}</b><br><small>${esc(tipo)}${x.aprox ? ' · ubicación aproximada' : ''}${x.ubicacion ? '<br>' + esc(x.ubicacion) : ''}</small></p>
       ${x.detalle ? `<p>${esc(x.detalle)}</p>` : ''}
       <p><small>Fuentes: ${x.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.medio)}${f.fecha ? ' (' + fFecha(f.fecha) + ')' : ''}</a>`).join(' · ')}</small></p></div>`;
@@ -524,7 +521,7 @@ const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAviso
   grupos.then(g => {
     for (const [estado, capa] of [['vigente', capaVig], ['previo', capaPrev]]) {
       g.poner(capa, reportes.filter(x => (x.estado === 'vigente' ? 'vigente' : 'previo') === estado)
-        .map(x => ({clave: 'aviso ' + x.id, posicion: x.marca.getLatLng(), tipo: x.clase, cantidad: 1, dibujo: x.marca})));
+        .map(x => ({clave: 'aviso ' + x.id, posicion: x.marca.getLatLng(), tipo: estado, cantidad: 1, dibujo: x.marca})));
     }
   });
   for (const b of filtros) {
@@ -552,7 +549,7 @@ function listar(estado) {
   const lista = reportes.filter(x => x.estado === estado);
   $('listaAvisos').replaceChildren(...lista.map(x => {
     const li = document.createElement('li');
-    li.className = claseAviso(x);
+    li.className = estado;
     li.innerHTML = `<button type="button" class="fila"><i>${ICONOS[x.tipo] || ICONOS.aviso}</i><span><b>${esc(x.titulo)}</b>
       <small>${esc(x.lugar)}</small><small>${fFecha(x.fecha)}${x.fuentes[0] ? ' · ' + esc(x.fuentes[0].medio) : ''}</small></span></button>`;
     li.firstChild.onclick = () => verAviso(x);

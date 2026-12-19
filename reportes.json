@@ -1,6 +1,6 @@
 {
  "actualizado": "2026-12-19T11:15:00-03:00",
- "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (gris, con su fecha) y queda para siempre. Excepción pedida por Sebastián (19/12): un cierre de TRAMO de ruta que el MOPC informa por punto de control lleva \"alcance\": \"tramo\" y se muestra en amarillo, en un punto de referencia sobre la ruta (aprox: true). Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre).",
+ "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
    "id": "co-juandemena",
@@ -854,8 +854,7 @@
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
     }
-   ],
-   "alcance": "tramo"
+   ]
   },
   {
    "id": "ph-generaldiaz-py05",
@@ -876,8 +875,7 @@
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
     }
-   ],
-   "alcance": "tramo"
+   ]
   },
   {
    "id": "ph-fortincaballero-d088",
@@ -898,8 +896,7 @@
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
     }
-   ],
-   "alcance": "tramo"
+   ]
   },
   {
    "id": "ph-esteban-martinez-py12",
@@ -920,8 +917,7 @@
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
     }
-   ],
-   "alcance": "tramo"
+   ]
   },
   {
    "id": "ph-ninfa-py12",
@@ -942,8 +938,7 @@
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
     }
-   ],
-   "alcance": "tramo"
+   ]
   },
   {
    "id": "ph-gralbruguez",
@@ -964,8 +959,7 @@
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
     }
-   ],
-   "alcance": "tramo"
+   ]
   },
   {
    "id": "ap-toropampa-d095",
@@ -986,8 +980,7 @@
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
     }
-   ],
-   "alcance": "tramo"
+   ]
   },
   {
    "id": "ap-fuerteolimpo-d096",
@@ -1008,8 +1001,7 @@
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
     }
-   ],
-   "alcance": "tramo"
+   ]
   },
   {
    "id": "ap-bahianegra-py14",
@@ -1030,8 +1022,7 @@
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
     }
-   ],
-   "alcance": "tramo"
+   ]
   }
  ]
 }
