@@ -112,12 +112,19 @@ const muestras = new Map();
 for (const [z, columnas] of Object.entries(indice.teselas)) {
   for (const [x, filas] of Object.entries(columnas)) {
     for (const y of filas) {
+      if (indice.lote && +z === indice.zmax) {
+        // El nivel máximo se publica en lotes, junto al índice (cloudflare/preparar.py).
+        const n = indice.lote;
+        muestras.set('lote/' + z, base + '/teselas/' + z + '/lote-' + Math.floor(x / n) + '-' + Math.floor(y / n) + '.png');
+        continue;
+      }
       const prefijo = indice.propias[z]?.[x]?.includes(y) ? '/demo' : '';
       muestras.set(prefijo + '/' + z, (produccion ? '' : prefijo) + '/teselas/' + z + '/' + x + '/' + y + '.png');
     }
   }
 }
-assert.ok(muestras.has('/13') && muestras.has('/demo/13'));
+assert.ok(indice.lote ? muestras.has('lote/' + indice.zmax) && muestras.has('/demo/12')
+                      : muestras.has('/13') && muestras.has('/demo/13'));
 await Promise.all([...muestras.values()].map(async ruta => {
   const r = await pedir(ruta);
   assert.equal(r.headers.get('content-type'), 'image/png', ruta);

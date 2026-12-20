@@ -399,6 +399,12 @@ const VACIO = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAI
 let IDX = null, todo = L.latLngBounds([]); const zonasCiudad = [];
 const existe = (z, x, y) => !!IDX && (IDX.teselas[z]?.[x] || []).includes(y);
 const tesela = (z, x, y) => `${IDX.propias[z]?.[x]?.includes(y) ? CFG.teselasAgua : CFG.teselas}${z}/${x}/${y}.png`;
+// En Cloudflare las teselas del nivel máximo vienen en lotes de IDX.lote x IDX.lote (cloudflare/preparar.py).
+function lote(z, x, y){
+  const n = IDX.lote;
+  if (!n || z !== IDX.zmax) return null;
+  return {url:`${CFG.teselasAgua}${z}/lote-${Math.floor(x / n)}-${Math.floor(y / n)}.png`, sx:(x % n) * 256, sy:(y % n) * 256};
+}
 const mosaicos = new Map();
 function guardarMosaico(z, datos){
   const info = IDX.mosaicos?.[z];
@@ -421,11 +427,17 @@ const Riesgo = L.TileLayer.extend({
   },
   createTile(coords, done){
     const c = recorte(coords.z, coords.x, coords.y);
-    if (!c) return L.TileLayer.prototype.createTile.call(this, coords, done);
+    const l = !c && existe(coords.z, coords.x, coords.y) && lote(coords.z, coords.x, coords.y);
+    if (!c && !l) return L.TileLayer.prototype.createTile.call(this, coords, done);
     const tile = document.createElement('canvas');
     tile.width = tile.height = 256;
-    tile.getContext('2d').drawImage(c.imagen, c.sx, c.sy, 256, 256, 0, 0, 256, 256);
-    queueMicrotask(() => done(null, tile));
+    const pintar = (imagen, sx, sy) => tile.getContext('2d').drawImage(imagen, sx, sy, 256, 256, 0, 0, 256, 256);
+    if (c) {
+      pintar(c.imagen, c.sx, c.sy);
+      queueMicrotask(() => done(null, tile));
+    } else {
+      cargarImg(l.url).then(im => { pintar(im, l.sx, l.sy); done(null, tile); }, e => done(e, tile));
+    }
     return tile;
   }
 });
@@ -474,7 +486,8 @@ function cargarImg(clave){
     };
     im.src = clave + (anterior === null ? '?reintento=' + Date.now() : '');
   });
-  if (imagenes.size >= 8) imagenes.delete(imagenes.keys().next().value);
+  // Una vista de z13 en pantalla grande usa hasta 9 lotes.
+  if (imagenes.size >= 16) imagenes.delete(imagenes.keys().next().value);
   imagenes.set(clave, carga);
   return carga;
 }
@@ -484,7 +497,8 @@ async function consultar(lat, lng){
   const fx = (lng + 180) / 360 * n, fy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
   const x = Math.floor(fx), y = Math.floor(fy);
   if (!existe(z, x, y)) return null;
-  const c = recorte(z, x, y);
+  const l = lote(z, x, y);
+  const c = recorte(z, x, y) || (l && {imagen: await cargarImg(l.url), sx:l.sx, sy:l.sy});
   const im = c ? c.imagen : await cargarImg(tesela(z, x, y));
   const px = (c?.sx || 0) + Math.floor((fx - x) * 256);
   const py = (c?.sy || 0) + Math.floor((fy - y) * 256);

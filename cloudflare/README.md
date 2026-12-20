@@ -23,7 +23,7 @@ GitHub Actions usa la variable `CLOUDFLARE_ACCOUNT_ID` y el secreto
 `CLOUDFLARE_API_TOKEN` con el rol Individual Workers Editor limitado a este Worker.
 Los secretos del Worker se administran en Cloudflare, fuera del repositorio.
 
-Desde la raíz del repositorio, con Git, Python 3.13 y Node.js 22.19 o superior,
+Desde la raíz del repositorio, con Git, Python 3.13 con Pillow (`python -m pip install pillow`) y Node.js 22.19 o superior,
 ejecutá la vista local y dejala abierta.
 
 ```sh
@@ -50,6 +50,8 @@ Wrangler ejecuta `python cloudflare/preparar.py` antes de servir o publicar.
 La carpeta `cloudflare/dist/` se reemplaza por completo. El programa toma
 los archivos públicos de la demo y Leaflet incluidos en Git, con su contenido
 local. Al agregar recursos nuevos, revisá la selección en `preparar.py`.
+Las teselas de z13 se publican en lotes de 4×4 (`teselas/13/lote-X-Y.png`), porque Workers gratis
+admite hasta 20.000 archivos. El índice publicado lo indica con `"lote": 4` y el mapa recorta cada tesela del lote.
 Para cada tesela del índice usa la versión de agua si existe en `propias`
 y, en caso contrario, la original. Verifica el mosaico y los
 [límites del plan gratuito](https://developers.cloudflare.com/workers/platform/limits/#static-assets).
