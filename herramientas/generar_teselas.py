@@ -59,14 +59,17 @@ def compacto_a_geo(j):
         {'type': 'Feature', 'properties': {'riesgo': k}, 'geometry': {'type': 'MultiPolygon', 'coordinates': [[anillo(r) for r in p] for p in ps]}}
         for k, ps in j['f']]}
 
-def archivos(fuente):
+def archivos(fuente, riesgo=None):
+    """Archivos de una zona. Con 'riesgo' (un .tif), la carpeta aporta solo el agua y el ráster, el riesgo."""
     ruta = os.path.join(RAIZ, fuente)
     if os.path.isdir(ruta):
         for e in json.load(open(os.path.join(ruta, 'indice.json'))):
-            for k in ('a', 't'):              # agua primero; las zonas se imponen por máximo
+            for k in ('a',) if riesgo else ('a', 't'):  # agua primero; las zonas se imponen por máximo
                 if e.get(k): yield os.path.join(ruta, e[k])
     else:
         yield ruta
+    if riesgo:
+        yield os.path.join(RAIZ, riesgo)
 
 def recuadro(gj):
     xs, ys = [], []
@@ -120,7 +123,7 @@ def main():
     capas, zonas = [], []
     for z in conf['zonas']:
         cajas = []
-        for a in archivos(z['fuente']):
+        for a in archivos(z['fuente'], z.get('riesgo')):
             if a.endswith('.tif'):
                 b = recuadro_raster(a)
                 if b: capas.append(('raster:' + a, b)); cajas.append(b)
