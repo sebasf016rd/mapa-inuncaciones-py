@@ -1,5 +1,5 @@
 {
-  "nota": "Zonas que se convierten a teselas de imagen. 'fuente' es un .geojson (campo riesgo) o una carpeta de teselas compactas (indice.json + t_/a_ .json). Orden = orden de los botones. 'reemplaza' (opcional) = ráster cuya área distinta de 0 borra lo de las zonas anteriores antes de dibujar esta.",
+  "nota": "Zonas que se convierten a teselas de imagen. 'fuente' es un .geojson (campo riesgo), un .tif con los códigos de generar_teselas.py (0 vacío, 1 agua, 2 bajo, 3 medio, 4 alto) o una carpeta de teselas compactas (indice.json + t_/a_ .json). Orden = orden de los botones. 'reemplaza' (opcional) = ráster cuya área distinta de 0 borra lo de las zonas anteriores antes de dibujar esta. 'riesgo' (opcional) = .tif con esos códigos que reemplaza el riesgo de una carpeta; de la carpeta queda solo el agua.",
   "zonas": [
     {
       "nombre": "Encarnación",
@@ -27,12 +27,18 @@
     },
     {
       "nombre": "Zona norte",
-      "fuente": "zona-norte/"
+      "fuente": "zona-norte/",
+      "riesgo": "zona-norte/riesgo-franja-s2.tif"
     },
     {
       "nombre": "Juan de Mena (variante B)",
       "fuente": "zona-juan-de-mena/",
-      "reemplaza": "herramientas/huellas/zona-juan-de-mena.tif"
+      "reemplaza": "herramientas/huellas/zona-juan-de-mena.tif",
+      "riesgo": "zona-juan-de-mena/riesgo-franja-s2.tif"
+    },
+    {
+      "nombre": "Chaco",
+      "fuente": "zona-chaco/clases.tif"
     }
   ]
 }
