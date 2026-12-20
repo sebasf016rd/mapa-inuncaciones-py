@@ -25,8 +25,27 @@ const ahorrarDatos = red?.saveData || ['slow-2g','2g','3g'].includes(red?.effect
 const conexionLenta = ahorrarDatos || red?.downlink < 5;
 // En Cloudflare la aplicación queda guardada en el navegador (sw.js) y el mosaico ya no se baja.
 const guardada = !!navigator.serviceWorker?.controller;
-const zoomInicial = 13; // El mapa abre a nivel de calles y reutiliza este mosaico en las consultas.
-const centroInicial = [-27.333, -55.862]; // Encarnación, donde abre el mapa
+// El mapa abre con todo Paraguay a la vista, en la franja que dejan libre los controles.
+// Si al nivel siguiente falta poco, se usa ese y se recorta el norte del Chaco: el sur (Encarnación, Ñeembucú) queda siempre a la vista.
+const PARAGUAY = [[-27.61, -62.65], [-19.29, -54.26]];
+const dosColumnasInicio = matchMedia('(min-width:900px),(min-width:600px) and (max-height:520px)');
+function vistaPais(ancho, alto){
+  // Alto libre arriba y abajo: buscador y leyenda en el celular; en pantallas anchas, la leyenda abajo a la derecha, junto a Encarnación.
+  const [arriba, abajo] = dosColumnasInicio.matches ? [16, 75] : [125, 150];
+  const libre = Math.max(alto - arriba - abajo, alto / 2);
+  const y = lat => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) * 128; // píxeles en z0
+  const [[s, o], [n, e]] = PARAGUAY;
+  const dx = (e - o) / 360 * 256, dy = y(s) - y(n);
+  const zoom = Math.max(4, Math.min(8, Math.floor(Math.log2(Math.min(ancho / dx, libre / dy)) + .25)));
+  const k = 2 ** zoom;
+  const cy = dy * k <= libre ? (y(s) + y(n)) / 2 * k + (abajo - arriba) / 2 : y(s) * k + abajo - alto / 2;
+  const lat = Math.atan(Math.sinh(Math.PI * (1 - cy / k / 128))) * 180 / Math.PI;
+  return {zoom, centro: [lat, (o + e) / 2]};
+}
+// Antes de Leaflet se estima el tamaño del mapa: el panel lateral ocupa 400 px (app.css) y en el celular
+// la barra de pestañas y el aviso de arriba, unos 110 px.
+const inicial = dosColumnasInicio.matches ? vistaPais(innerWidth - 400, innerHeight - 38) : vistaPais(innerWidth, innerHeight - 110);
+const zoomInicial = inicial.zoom, centroInicial = inicial.centro;
 const mapaBase = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 async function pedirMosaico(z, prioridad){
   if (!crypto.subtle || !window.createImageBitmap) return null;
@@ -41,7 +60,8 @@ async function pedirMosaico(z, prioridad){
     return {imagen, sha256};
   } catch { return null; } // Sin WebP, se conservan las teselas individuales.
 }
-const inicio = window.INDICE || (conexionLenta && !guardada) ? null : pedirMosaico(zoomInicial, 'high');
+// Los mosaicos existen solo para vistas de ciudad (z10 a z13, herramientas/mosaicos.py).
+const inicio = window.INDICE || (conexionLenta && !guardada) || zoomInicial < 10 ? null : pedirMosaico(zoomInicial, 'high');
 // Rutas, puentes y barrios afectados según medios (lo actualiza el agente). Se piden junto con Leaflet.
 const pedidoAvisos = window.REPORTES ? null : fetch('../reportes.json', {cache:'no-cache'});
 pedidoAvisos?.catch(() => {}); // El error se muestra más abajo, donde se usan.
@@ -269,7 +289,6 @@ const CFG = {
     "agua":  {color:"#2b83ba", op:.6, txt:"Ríos y espejos de agua"}
   },
   colorDefecto: "#2b83ba",
-  centro: centroInicial, zoom: zoomInicial,
   pais: "py"                      // limita el buscador a Paraguay
 };
 // ========================================
@@ -282,7 +301,10 @@ const creditoWeb = 'Web: ' + CFG.web;
 for (const creditos of document.querySelectorAll('.creditos')) {
   creditos.append(`Autores: ${CFG.autorZonas} y ${CFG.web}`, document.createElement('br'), creditoWeb);
 }
-const map = L.map('map',{zoomControl:false,attributionControl:false,fadeAnimation:false}).setView(CFG.centro, CFG.zoom);
+const map = L.map('map',{zoomControl:false,attributionControl:false,fadeAnimation:false});
+// Ya con el tamaño real del mapa: normalmente coincide con la estimación de arriba.
+const vista0 = vistaPais(map.getSize().x, map.getSize().y);
+map.setView(vista0.centro, vista0.zoom);
 L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autorZonas)
   .addAttribution(creditoWeb)
   .addAttribution('Agua: <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a>').addTo(map);
