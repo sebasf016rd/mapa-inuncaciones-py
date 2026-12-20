@@ -11,7 +11,7 @@ const ICONOS = {
   vivienda: 'm4 11 8-7 8 7v9H4zM10 20v-6h4v6'
 };
 const ZOOM_MINIMO = 15; // Para marcar un lugar hay que distinguir las calles.
-let verificacion, desafio;
+let verificacion, desafio, confirmarGPS;
 let zona, origen, fijada, foto, mapa, circulo, zoom, ultima, inicioMapa, alMover, alGuardar, intento = 0, preparando = false, enviando = false;
 
 function opciones(contenedor, nombre, valores) {
@@ -104,7 +104,10 @@ function usar({ lat, lng, tipo, nivel }) {
   $('resultado').hidden = true;
   form.hidden = false;
   if (nuevo) verificacion?.iniciar();
-  if (tipo === 'gps') return void localizar();
+  if (tipo === 'gps') {
+    elegirUbicacion();
+    return void localizar();
+  }
   ++intento;
   zona = null;
   $('localizar').disabled = false;
@@ -145,8 +148,17 @@ function revisarLugar() {
   $('confirmar').disabled = !dentro || !cerca;
 }
 
-function localizar() {
+async function localizar(renovar = false) {
   const turno = ++intento;
+  const motivo = renovar ? 'Pasaron más de dos minutos. Volvé a confirmar tu ubicación antes de enviar. ' : '';
+  const uso = local ? 'Usamos el GPS para ubicar tu prueba en este dispositivo.'
+    : 'Calculamos una zona de unos 100 m de radio. Solo si enviás el reporte se publica esa zona durante 48 horas.';
+  const acepta = await confirmarGPS(motivo + uso + ' También podés marcar el lugar a mano.');
+  if (turno !== intento) return false;
+  if (!acepta) {
+    if (renovar) elegirUbicacion();
+    return false;
+  }
   zona = null;
   actualizar();
   $('gps').textContent = 'Buscando tu ubicación…';
@@ -220,7 +232,7 @@ async function enviar(e) {
   try {
     form.inert = true;
     // Una lectura del GPS vence a los dos minutos. Un lugar marcado no depende de dónde está el dispositivo.
-    if (origen === 'gps' && Date.now() - fijada > 120000 && !await localizar()) {
+    if (origen === 'gps' && Date.now() - fijada > 120000 && !await localizar(true)) {
       form.inert = false;
       $('localizar').focus();
       return;
@@ -253,7 +265,8 @@ async function enviar(e) {
 
 // `desde` indica el punto y el zoom donde empieza el mapa para marcar. `mover` recibe el lugar marcado, o null.
 // `guardado` avisa que hay un reporte nuevo para dibujar en el mapa.
-export function iniciar(alVer, desde, mover, guardado) {
+export function iniciar(alVer, desde, mover, guardado, pedirPermiso) {
+  confirmarGPS = pedirPermiso;
   inicioMapa = desde;
   alMover = mover;
   alGuardar = guardado;

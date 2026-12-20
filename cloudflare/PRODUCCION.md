@@ -5,6 +5,54 @@ conserva su portada. Cloudflare administra el dominio personalizado del Worker
 `mapa-inundaciones` por separado. El flujo automático de GitHub solo publica
 la demo. Los comandos de prueba no publican el mapa.
 
+## Verificar AdSense sin mostrar anuncios
+
+Para esta entrega, usá el cambio preparado sobre la versión que corre en
+producción. Comprobá que se conserva la revisión privada de reportes.
+El checkout de `main` que no incluye esa página no sirve para reemplazarla.
+
+El armado de producción lee el identificador público de `preparar.py`.
+Inserta una sola etiqueta de verificación en la cabecera de la portada
+y genera `/ads.txt` para la cuenta directa del titular. La etiqueta lleva
+el prefijo `ca-pub-` y el archivo lleva `pub-`. El navegador no guarda
+`ads.txt` en la caché de la aplicación. Ninguna de las dos demos lleva
+el identificador ni el archivo.
+
+1. Conservá `ADS_ENABLED = False`. Es un bloqueo de compilación. Cambiarlo
+   por sí solo detiene el armado. La verificación no requiere scripts,
+   permisos de red de Google, cookies de publicidad ni espacios vacíos.
+2. Después de una publicación autorizada, ejecutá la comprobación de
+   producción de abajo. Verificá que `/ads.txt` responda 200 como texto
+   plano, que la etiqueta aparezca en el HTML servido y que se pueda
+   entrar a `/acerca/` y `/privacidad/` desde la portada.
+3. En [AdSense](https://support.google.com/adsense/answer/7584263?hl=es),
+   abrí **Sitios**, elegí **mapainundacionespy.org** y **Etiqueta meta**,
+   luego **Verificar** y **Solicitar revisión**. Mantené los anuncios
+   automáticos desactivados. La aprobación del sitio no activa anuncios
+   en esta versión.
+
+### Antes de una futura activación
+
+- Confirmá que el sitio está aprobado, quién gestiona los datos, los
+  plazos de conservación y la política de privacidad. Prepará los
+  [mensajes de consentimiento](https://support.google.com/adsense/answer/11546682?hl=es)
+  y una plataforma certificada cuando corresponda. El permiso de GPS solo
+  autoriza esa lectura. No habilita anuncios ni personalización.
+- La capa Satélite consulta World Imagery y World Boundaries and Places.
+  No hay constancia en el repositorio de que la licencia cubra un sitio
+  con publicidad. Verificá los [términos de Esri](https://www.esri.com/en-us/legal/terms/web-site-service)
+  para ambas capas o retiralas antes de monetizar.
+- Creá los bloques manuales con sus propios identificadores. Evaluá
+  primero Acerca del mapa. En Mapa y Pronóstico, revisá el contenido,
+  el espacio y la separación de controles antes de decidir. Dejá Avisos,
+  Reportar, Contacto, Privacidad y la revisión privada sin anuncios.
+  No recargues bloques al mover el mapa ni al avanzar el pronóstico.
+- En una entrega separada, implementá la [CSP estricta de Google](https://support.google.com/adsense/answer/16283098?hl=es)
+  solo en las páginas autorizadas. Usá un nonce nuevo por respuesta y evitá
+  su reutilización desde la caché. Probá con anuncios simulados y comprobá
+  que rechazar el consentimiento conserve el mapa sin espacios ni pedidos
+  publicitarios. La publicación de anuncios requiere autorización aparte.
+
 ## Probar la versión local
 
 Usá los [requisitos de la demo](README.md#probar-y-publicar). Desde la raíz del

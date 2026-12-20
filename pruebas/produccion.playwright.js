@@ -7,9 +7,21 @@ async page => {
   page.setDefaultTimeout(10000);
   await contexto.grantPermissions(['geolocation'], {origin: sitio});
   await contexto.setGeolocation({latitude: -27.318, longitude: -55.885, accuracy: 20});
+  await page.addInitScript(() => {
+    const leer = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
+    window.lecturasGPS = 0;
+    navigator.geolocation.getCurrentPosition = (...args) => {
+      window.lecturasGPS++;
+      return leer(...args);
+    };
+  });
   const reportes = [];
   await page.route('**/*', async ruta => {
     const req = ruta.request(), url = req.url();
+    if (/googlesyndication|doubleclick|googleadservices|fundingchoicesmessages/i.test(url)) {
+      errores.push('Se pidió publicidad con anuncios desactivados');
+      return ruta.abort();
+    }
     if (url.startsWith('https://challenges.cloudflare.com/turnstile/v0/api.js')) {
       return ruta.fulfill({contentType: 'text/javascript', body:
         'window.turnstile = {render(el, o) { setTimeout(() => o.callback(o.action + ":" + o.cData), 0); return "widget"; }, remove() {}};'});
@@ -47,12 +59,39 @@ async page => {
     return ruta.continue();
   });
 
-  await page.goto(sitio + '/?ejemplo#reportar', {waitUntil: 'domcontentloaded'});
-  comprobar(await page.locator('#avisoDemo, #anuncio').count() === 0, 'Quedó contenido de prueba');
+  await page.goto(sitio + '/?ejemplo', {waitUntil: 'domcontentloaded'});
+  comprobar(await page.locator('head meta[name="google-adsense-account"]').getAttribute('content') ===
+    'ca-pub-7832295076323576', 'Falta la verificación de AdSense');
+  comprobar(await page.locator('#avisoDemo, #anuncio, .adsbygoogle, .publicidad').count() === 0, 'Quedó publicidad');
+  await page.locator('#yo').click();
+  await page.locator('#omitirGPS').click();
+  comprobar(await page.evaluate(() => window.lecturasGPS === 0), 'Se leyó el GPS sin permiso en el mapa');
+  await page.locator('.pestanas a[href="#reportar"]').click();
   await page.locator('#localizar').click();
+  await page.locator('#permisoGPS[open]').waitFor();
+  await page.keyboard.press('Escape');
+  await page.locator('#permisoGPS').waitFor({state: 'hidden'});
+  comprobar(await page.evaluate(() => window.lecturasGPS === 0), 'Se leyó el GPS al cancelar un reporte');
+  await page.locator('#localizar').click();
+  await page.locator('#aceptarGPS').click();
+  await page.locator('#cambiar').waitFor();
+  comprobar(await page.evaluate(() => window.lecturasGPS === 1), 'Lectura de GPS inesperada');
   await page.locator('#incidentes label').first().click();
   await page.locator('#vias label').nth(1).click();
   await page.locator('#descripcion').fill('Detalle privado');
+  // Si la lectura venció, cancelar la renovación no debe leer el GPS ni enviar el reporte.
+  await page.evaluate(() => {
+    window.relojReal = Date.now;
+    Date.now = () => window.relojReal() + 121000;
+  });
+  await page.locator('#enviar').click();
+  await page.locator('#omitirGPS').click();
+  await page.locator('#localizar:enabled').waitFor();
+  await page.evaluate(() => { Date.now = window.relojReal; });
+  comprobar(!envios.length && await page.evaluate(() => window.lecturasGPS === 1), 'Se renovó el GPS sin permiso');
+  comprobar(await page.locator('#descripcion').inputValue() === 'Detalle privado', 'Se borró el borrador');
+  await page.locator('#localizar').click();
+  await page.locator('#aceptarGPS').click();
   await page.locator('#enviar').click();
   await page.locator('#error:not(:empty)').waitFor();
   comprobar(await page.locator('#descripcion').inputValue() === 'Detalle privado', 'Se perdió el texto al fallar');

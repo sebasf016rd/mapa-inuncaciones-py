@@ -58,7 +58,16 @@ assert.equal(pagina.headers.get('x-frame-options'), 'DENY');
 assert.match(pagina.headers.get('content-security-policy') || '', /frame-ancestors 'none'/);
 const html = await pagina.text();
 const robots = pagina.headers.get('x-robots-tag') || '';
+const sinAnuncios = /adsbygoogle|googlesyndication|doubleclick\.net|googleadservices|fundingchoicesmessages|data-ad-(slot|client)/i;
+assert.doesNotMatch(html, sinAnuncios);
 if (produccion) {
+  const etiquetas = html.match(/<meta name="google-adsense-account"[^>]*>/g) || [];
+  assert.deepEqual(etiquetas, ['<meta name="google-adsense-account" content="ca-pub-7832295076323576">']);
+  assert.ok(html.split('</head>')[0].includes(etiquetas[0]));
+  const vendedores = await pedir('/ads.txt');
+  assert.equal(vendedores.redirected, false);
+  assert.match(vendedores.headers.get('content-type') || '', /^text\/plain\b/);
+  assert.equal((await vendedores.text()).trim(), 'google.com, pub-7832295076323576, DIRECT, f08c47fec0942fa0');
   assert.doesNotMatch(robots, /noindex/i);
   assert.match(html, /id="reportar"/);
   assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org/i);
@@ -66,8 +75,12 @@ if (produccion) {
     await pedir(ruta, 404);
   }
 } else {
+  assert.doesNotMatch(html, /google-adsense-account|ca-pub-/);
+  await pedir('/ads.txt', 404);
+  await pedir('/demo/ads.txt', 404);
   assert.match(robots, /noindex/);
   assert.match(html, /id="avisoDemo"/);
+  assert.match(html, /Publicidad de ejemplo/);
 }
 for (const ruta of ['/README.md', '/reportes-pendientes.json', '/wrangler.jsonc', '/wrangler.produccion.jsonc', '/.git/config']) {
   await pedir(ruta, 404);
@@ -81,6 +94,16 @@ for (const ruta of ['/api/reportes', '/api/contacto']) {
 }
 assert.match(html, /href="(?:\.\/)?contacto\/"/);
 const contacto = await (await pedir(base + '/contacto/')).text();
+assert.doesNotMatch(contacto, sinAnuncios);
+for (const seccion of ['acerca', 'privacidad']) {
+  assert.ok(html.includes(`href="${seccion}/"`));
+  assert.ok(contacto.includes(`href="../${seccion}/"`));
+  const info = await (await pedir(base + '/' + seccion + '/')).text();
+  assert.match(info, seccion === 'acerca' ? /<h1>Acerca del mapa<\/h1>/ : /<h1>Privacidad<\/h1>/);
+  assert.equal(info.includes('noindex'), !produccion);
+  assert.doesNotMatch(info, sinAnuncios);
+  assert.doesNotMatch(info, /google-adsense-account|ca-pub-/);
+}
 assert.match(contacto, /type="email"/);
 assert.match(contacto, /<textarea/);
 assert.doesNotMatch(contacto, /id="anuncio"|adsbygoogle|id="map"/);
@@ -122,6 +145,8 @@ assert.doesNotMatch(servicio.headers.get('cache-control') || '', /immutable|max-
 const guardado = await servicio.text();
 assert.match(guardado, /const VERSION = '[0-9a-f]{12}';/);
 const guardados = JSON.parse(guardado.match(/const ARCHIVOS = (\[[^\]]*\]);/)[1]);
+assert.ok(!guardados.includes('/ads.txt'));
+for (const ruta of ['/acerca/', '/privacidad/', '/informacion.css']) assert.ok(guardados.includes(base + ruta));
 for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/teselas/inicio-13.webp']) {
   assert.ok(guardados.includes(base + ruta), 'sw.js no guarda ' + ruta);
 }

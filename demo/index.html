@@ -106,7 +106,7 @@ if (!conexionLenta) {
   <div id="map"></div>
   <div class="leyenda">
     <div id="niveles-mapa"><b>Riesgo</b></div>
-    <p>Información orientativa. Emergencias: <b>911</b></p>
+    <p><a href="acerca/">Información orientativa</a>. Emergencias: <b>911</b></p>
   </div>
 </main>
 
@@ -203,13 +203,14 @@ if (!conexionLenta) {
   </div>
   <ul id="listaAvisos"></ul>
   <p class="nota">Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.<br>
-    <span class="creditos"></span> · <a class="contacto" href="contacto/">Contacto</a></p>
+    <span class="creditos"></span> · <a href="acerca/">Acerca del mapa</a> · <a href="privacidad/">Privacidad</a> · <a class="contacto" href="contacto/">Contacto</a></p>
   <p class="nota credito">Ríos y embalses: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.</p>
 </section>
 
 <section id="reportar" aria-labelledby="tituloReportar" hidden>
   <h2 id="tituloReportar">Reportar inundación</h2>
   <p id="privacidad" role="status">Cargando el formulario…</p>
+  <p class="info-reporte"><a href="privacidad/#reportes" target="_blank" rel="noopener">Privacidad de los reportes</a></p>
   <form id="reporte" hidden>
     <div class="ubicacion">
       <p><b id="gps" role="status">¿Dónde es la inundación?</b>
@@ -254,8 +255,19 @@ if (!conexionLenta) {
 
 <footer>
   Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.
-  <br><span class="creditos"></span> · <a class="contacto" href="contacto/">Contacto</a>
+  <br><span class="creditos"></span> · <a href="acerca/">Acerca del mapa</a> · <a href="privacidad/">Privacidad</a> · <a class="contacto" href="contacto/">Contacto</a>
 </footer>
+
+<dialog id="permisoGPS" aria-labelledby="tituloGPS" aria-describedby="usoGPS datosGPS">
+  <h2 id="tituloGPS">¿Usar tu ubicación?</h2>
+  <p id="usoGPS"></p>
+  <p id="datosGPS">El dispositivo obtiene tu posición precisa. Los proveedores del mapa pueden deducir la zona por las imágenes que pedimos. No usamos tu GPS para publicidad.</p>
+  <a href="privacidad/#ubicacion" target="_blank" rel="noopener">Cómo cuidamos tu ubicación</a>
+  <div>
+    <button class="boton" type="button" id="omitirGPS" autofocus>Cancelar</button>
+    <button class="boton prim" type="button" id="aceptarGPS">Usar ubicación</button>
+  </div>
+</dialog>
 
 <script src="../vendor/leaflet-1.9.4/leaflet.min.js"></script>
 <script>
@@ -328,6 +340,7 @@ function acomodar() {
   }
 }
 async function cambiarVista() {
+  if ($('permisoGPS').open) $('permisoGPS').close('cancelar');
   const punto = location.hash.match(/^#punto=(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
   const clave = location.hash.slice(1);
   const anterior = vista;
@@ -364,7 +377,7 @@ async function cambiarVista() {
     }, () => ({punto: consultado || map.getCenter(), nivel: map.getZoom()}),
     punto => { lugarReporte = punto; mostrarMarcas(); },
     // La ficha del punto ya cumplió su función y podría tapar el reporte nuevo.
-    () => { cerrarEstado(); comunidad.then(c => c?.actualizar()); }));
+    () => { cerrarEstado(); comunidad.then(c => c?.actualizar()); }, confirmarGPS));
     const elegido = pasarPunto && consultado;
     pasarPunto = false;
     try {
@@ -377,7 +390,7 @@ async function cambiarVista() {
     }
   }
 }
-// Mapas base: OpenStreetMap (por defecto) o satelital de Esri World Imagery (gratis, sin clave; requiere el crédito)
+// Mapas base: OpenStreetMap o Esri World Imagery. Revisar la licencia de Esri antes de monetizar.
 const osm = L.tileLayer(mapaBase,{maxZoom:19, className:'base', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 const satelite = L.layerGroup([
@@ -837,9 +850,23 @@ $('busca').addEventListener('submit', async e => {
 document.addEventListener('click', e => { if(!e.target.closest('#busca')) res.hidden = true; });
 $('busca').addEventListener('keydown', e => { if (e.key === 'Escape') res.hidden = true; });
 
-// Mi ubicación
-$('yo').onclick = () => {
+// El permiso previo del navegador no sustituye el aviso sobre el uso de esta lectura.
+function confirmarGPS(uso) {
+  const dialogo = $('permisoGPS');
+  if (dialogo.open || !dialogo.showModal) return Promise.resolve(false);
+  $('usoGPS').textContent = uso;
+  dialogo.returnValue = 'cancelar';
+  $('omitirGPS').onclick = () => dialogo.close('cancelar');
+  $('aceptarGPS').onclick = () => dialogo.close('aceptar');
+  dialogo.showModal();
+  return new Promise(resolve => {
+    dialogo.addEventListener('close', () => resolve(dialogo.returnValue === 'aceptar'), {once:true});
+  });
+}
+
+$('yo').onclick = async () => {
   if(!navigator.geolocation) return mostrar('Tu navegador no permite obtener la ubicación.');
+  if (!await confirmarGPS('Usamos tu ubicación para consultar el riesgo y mostrarte tu zona aproximada. También podés tocar un punto del mapa.')) return;
   const turno = ++consultaActual;
   mostrar('Buscando tu ubicación…');
   navigator.geolocation.getCurrentPosition(

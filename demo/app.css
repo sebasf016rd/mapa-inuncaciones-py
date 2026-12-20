@@ -33,6 +33,15 @@ small{font-size:14px;color:var(--gris)}
 .boton:hover{background:var(--suave-fondo)}
 .boton.prim:hover{background:#00504c}
 
+#permisoGPS{width:min(420px,calc(100% - 28px));max-height:90dvh;overflow:auto;padding:20px;color:var(--ink);border:0;border-radius:16px;box-shadow:var(--sombra)}
+#permisoGPS::backdrop{background:#092f32a6}
+#permisoGPS h2{font-size:26px}
+#permisoGPS p{margin:12px 0}
+#datosGPS{color:var(--gris)}
+#permisoGPS a{font-weight:600;text-underline-offset:3px}
+#permisoGPS div{display:flex;gap:10px;margin-top:20px}
+#permisoGPS button{padding:4px 8px;font-weight:600}
+
 .marca h1{font-size:23px}
 main,body>section{grid-area:cuerpo}
 body>section:not(#inundaciones):not(#pronostico){background:#fff;z-index:3;overflow:auto;overscroll-behavior:contain}

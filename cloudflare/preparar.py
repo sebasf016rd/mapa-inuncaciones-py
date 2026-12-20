@@ -18,6 +18,21 @@ INDICE = "demo/teselas/indice.json"
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
              "demo/comunidad/index.html"}
 
+# Identificador público del titular. La verificación no necesita el script de Google.
+PUBLICADOR = "pub-7832295076323576"
+ADS_ENABLED = False
+
+
+def verificar_adsense(texto):
+    """Solo para la portada de producción. No aceptar otra etiqueta o código de anuncios."""
+    if ADS_ENABLED is not False:
+        raise ValueError("Antes de activar anuncios hay que configurar consentimiento, CSP y bloques aprobados")
+    if not re.fullmatch(r"pub-[0-9]{16}", PUBLICADOR):
+        raise ValueError("Identificador de AdSense inválido")
+    if texto.count("</head>") != 1 or re.search(r"google-adsense-account|adsbygoogle|googlesyndication", texto, re.I):
+        raise ValueError("Revisar la cabecera de la portada antes de verificar AdSense")
+    return texto.replace("</head>", f'<meta name="google-adsense-account" content="ca-{PUBLICADOR}">\n</head>')
+
 
 def teselas(indice):
     """Usar la misma selección entre la capa original y la de agua que en demo/index.html."""
@@ -38,6 +53,7 @@ def archivos_publicos():
     indice = json.loads((RAIZ / INDICE).read_bytes())
     archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
                 "demo/revision/index.html",
+                "demo/acerca/index.html", "demo/privacidad/index.html", "demo/informacion.css",
                 *teselas(indice)}
     for z, info in indice["mosaicos"].items():
         ruta = f"demo/teselas/inicio-{z}.webp"
@@ -64,6 +80,7 @@ def para_produccion(origen):
     if origen.name == "index.html":
         texto = texto.replace("Demo | ", "").replace(" https://demo.mapainundacionespy.org", "")
         if origen.parent == RAIZ / "demo":
+            texto = verificar_adsense(texto)
             texto = re.sub(r"""(["'(])\.\./""", r"\1/", texto)
     elif origen.name == "config.js":
         texto += "export const canal = 'produccion';\nexport const sitio = '';\n"
@@ -144,6 +161,10 @@ def guardar_aplicacion(sitio, publicados, base):
 def reglas(sitio, produccion):
     robots = "User-agent: *\nAllow: /\n" if produccion else "User-agent: *\nDisallow: /\n"
     (sitio / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
+    if produccion:
+        # Los rastreadores deben leer la versión vigente, sin la caché de la aplicación.
+        (sitio / "ads.txt").write_text(f"google.com, {PUBLICADOR}, DIRECT, f08c47fec0942fa0\n",
+                                       encoding="ascii", newline="\n")
     for nombre in ("_headers", "_redirects"):
         origen = CARPETA / nombre
         if not produccion:
@@ -179,7 +200,8 @@ def preparar(produccion=False):
     else:
         # La demo se publica sola con cada cambio en main: no debe pedir la contraseña de un revisor.
         archivos = {ruta for ruta in archivos if not ruta.startswith("demo/revision/")}
-    if len(archivos) + 2 > MAX_ARCHIVOS:
+    generados = 3 if produccion else 2  # sw.js, robots.txt y, en producción, ads.txt
+    if len(archivos) + generados > MAX_ARCHIVOS:
         raise ValueError(f"El sitio supera el límite de {MAX_ARCHIVOS} archivos del plan gratuito")
     total = 0
     publicados = []
@@ -211,7 +233,7 @@ def preparar(produccion=False):
             copias = aislar_revision(sitio)
             publicados += copias
             total += sum((sitio / ruta).stat().st_size for ruta in copias)
-            if len(publicados) + 2 > MAX_ARCHIVOS:
+            if len(publicados) + generados > MAX_ARCHIVOS:
                 raise ValueError(f"El sitio supera el límite de {MAX_ARCHIVOS} archivos del plan gratuito")
         guardados = guardar_aplicacion(sitio, publicados, "" if produccion else "demo")
         reglas(sitio, produccion)
@@ -231,8 +253,9 @@ def preparar(produccion=False):
         if respaldo.exists():
             shutil.rmtree(respaldo)
     nombre = "Producción" if produccion else "Demo"
-    print(f"{nombre}: {len(publicados)} archivos, sw.js y robots.txt, {total / 1024**2:.1f} MiB. "
-          f"El navegador guarda {guardados}. Quedan {MAX_ARCHIVOS - len(publicados) - 2} archivos disponibles.")
+    cantidad = len(publicados) + generados
+    print(f"{nombre}: {cantidad} archivos, {total / 1024**2:.1f} MiB. "
+          f"El navegador guarda {guardados}. Quedan {MAX_ARCHIVOS - cantidad} archivos disponibles.")
 
 
 if __name__ == "__main__":
