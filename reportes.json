@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-19T11:15:00-03:00",
+ "actualizado": "2026-12-19T21:55:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -36,8 +36,8 @@
    "lat": -24.18955,
    "lon": -56.50483,
    "aprox": false,
-   "fecha": "2026-12-18",
-   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos.",
+   "fecha": "2026-12-19",
+   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: sigue cerrado al tránsito.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -67,6 +67,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ],
    "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)",
@@ -81,8 +86,8 @@
    "lat": -24.10108,
    "lon": -56.44629,
    "aprox": false,
-   "fecha": "2026-12-17",
-   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní. 15/12 MOPC: la estructura no colapsó; erosión y socavación de los terraplenes en ambas cabeceras del aliviadero norte; TOCSA recompone los accesos según baje el río. 16/12 MOPC: 2.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: recuperación del terraplén de acceso prácticamente concluida; lancha gratuita para cruzar.",
+   "fecha": "2026-12-19",
+   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní. 15/12 MOPC: la estructura no colapsó; erosión y socavación de los terraplenes en ambas cabeceras del aliviadero norte; TOCSA recompone los accesos según baje el río. 16/12 MOPC: 2.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: recuperación del terraplén de acceso prácticamente concluida; lancha gratuita para cruzar. 19/12 MOPC: siguen las obras en los terraplenes de ambas cabeceras (falta piedra grande); buscan rehabilitar antes de Navidad.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -107,13 +112,18 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://lanacion.com.py/negocios/2026/12/19/mopc-busca-rehabilitar-antes-de-navidad-el-puente-sobre-la-ruta-py08-en-san-pedro",
+     "fecha": "2026-12-19"
     }
    ],
    "ubicacion": "cruce PY08 – río Jejuí Guazú (OSM)"
   },
   {
    "id": "sp-jejui-d005",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Cruce del río Jejuí cortado (Pancholo–Maracaná)",
    "lugar": "Ruta D005, San Vicente Pancholo (San Pedro) – Maracaná (Canindeyú)",
@@ -121,7 +131,7 @@
    "lon": -56.0842,
    "aprox": true,
    "fecha": "2026-12-17",
-   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro.",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -152,15 +162,15 @@
   },
   {
    "id": "ce-sanantonio-puente",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "puente",
    "titulo": "Puente Arroyo Guasú clausurado",
    "lugar": "Avenida San Antonio, San Antonio (Central)",
    "lat": -25.40511,
    "lon": -57.57195,
    "aprox": false,
-   "fecha": "2026-12-17",
-   "detalle": "Clausura preventiva por riesgo de derrumbe tras el temporal y la crecida. Hay desvíos. 16/12 MOPC: comenzó la restauración. 17/12 MOPC: siguen las obras (refuerzo de un estribo con placas premoldeadas; falta el repavimentado para rehabilitar el paso). Desvío: livianos entran por Av. Central y salen por calle Río Jejuí; pesados por PY01 (ex Acceso Sur). (Primer reporte: 15/12.) 18/12 MOPC: puente rehabilitado; tránsito restablecido la noche del 17/12, antes del plazo previsto.",
+   "fecha": "2026-12-19",
+   "detalle": "Clausura preventiva por riesgo de derrumbe tras el temporal y la crecida. Hay desvíos. 16/12 MOPC: comenzó la restauración. 17/12 MOPC: siguen las obras (refuerzo de un estribo con placas premoldeadas; falta el repavimentado para rehabilitar el paso). Desvío: livianos entran por Av. Central y salen por calle Río Jejuí; pesados por PY01 (ex Acceso Sur). (Primer reporte: 15/12.) 18/12 MOPC: puente rehabilitado; tránsito restablecido la noche del 17/12, antes del plazo previsto. 19/12 Municipalidad: CLAUSURADO DE NUEVO tras las lluvias, a un día de su rehabilitación. Desvío: Las Garzas, Río Jejuí, Av. De Los Eucaliptos y Av. Central; pesados prohibidos en el puente de Las Garzas.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -180,9 +190,20 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/puente-de-san-antonio-vuelve-a-estar-operativo-en-tiempo-record/",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/19/estos-son-los-dos-puentes-clausurados-en-san-antonio-este-sabado/",
+     "fecha": "2026-12-19"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/19/lluvias-intensas-provocan-inundaciones-desbordes-de-arroyos-y-cortes-de-energia-en-central/",
+     "fecha": "2026-12-19"
     }
    ],
-   "ubicacion": "cruce Avenida San Antonio – arroyo Guasu (OSM)"
+   "ubicacion": "cruce Avenida San Antonio – arroyo Guasu (OSM)",
+   "corte": "total"
   },
   {
    "id": "ce-sanantonio-costanera",
@@ -491,8 +512,8 @@
    "lon": -56.86331,
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
-   "fecha": "2026-12-18",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos.",
+   "fecha": "2026-12-19",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -528,6 +549,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://lanacion.com.py/negocios/2026/12/19/mopc-busca-rehabilitar-antes-de-navidad-el-puente-sobre-la-ruta-py08-en-san-pedro",
+     "fecha": "2026-12-19"
     }
    ],
    "corte": "total"
@@ -652,8 +678,8 @@
    "lon": -57.43617,
    "aprox": false,
    "ubicacion": "cruce PY22 – arroyo Tagatiyá (Overture 2026-12-16)",
-   "fecha": "2026-12-18",
-   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos.",
+   "fecha": "2026-12-19",
+   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado.",
    "fuentes": [
     {
      "medio": "MOPC",
@@ -664,6 +690,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ],
    "corte": "total"
@@ -678,13 +709,18 @@
    "lon": -57.44365,
    "aprox": false,
    "ubicacion": "cruce PY05 – río Paraguay (Overture 2026-12-16)",
-   "fecha": "2026-12-17",
-   "detalle": "17/12 MOPC: cierre parcial preventivo de media calzada; se circula por el carril no afectado.",
+   "fecha": "2026-12-19",
+   "detalle": "17/12 MOPC: cierre parcial preventivo de media calzada; se circula por el carril no afectado. 19/12 MOPC: sigue cerrado el carril izquierdo (una barcaza golpeó un pilar).",
    "fuentes": [
     {
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -699,13 +735,18 @@
    "lon": -56.28155,
    "aprox": false,
    "ubicacion": "puente de la PY08 (230 m) sobre el límite Caazapá–Itapúa, único entre Yuty y J. L. Oviedo (OSM)",
-   "fecha": "2026-12-18",
-   "detalle": "Habilitado para todo tipo de vehículos, con precaución: problemas en la junta de dilatación. 18/12 MOPC (Radiocomunicaciones, 10:00): figura como km 195 de la PY08.",
+   "fecha": "2026-12-19",
+   "detalle": "Habilitado para todo tipo de vehículos, con precaución: problemas en la junta de dilatación. 18/12 MOPC (Radiocomunicaciones, 10:00): figura como km 195 de la PY08. 19/12 MOPC: sigue con precaución (junta de dilatación).",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -720,13 +761,18 @@
    "lon": -56.12126,
    "aprox": false,
    "ubicacion": "puente sobre el límite Caazapá–Itapúa junto al puesto policial de Tiri Cañada (OSM)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue prohibido para pesados.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -741,13 +787,18 @@
    "lon": -56.32919,
    "aprox": false,
    "ubicacion": "único puente de la PY08 entre Yuty y Yegros (OSM lo rotula como río Tebicuary)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -762,13 +813,18 @@
    "lon": -56.34388,
    "aprox": true,
    "ubicacion": "puente de madera de la ex ruta 8 junto a Tava'i, sobre el mismo cauce que cruza la PY08 (OSM); verificar",
-   "fecha": "2026-12-18",
-   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue prohibido para pesados.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -783,13 +839,18 @@
    "lon": -57.12252,
    "aprox": false,
    "ubicacion": "cruce D028 – río Aquidabán en Paso Barreto (OSM/Overture)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total: cerrado para todo tipo de vehículos por el desborde del río. En la planilla de rutas, Loreto y Paso Barreto figuran clausurados. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos por el desborde del río. En la planilla de rutas, Loreto y Paso Barreto figuran clausurados. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -804,13 +865,18 @@
    "lon": -57.70057,
    "aprox": false,
    "ubicacion": "cruce de la ruta a Nanawa con el río Negro (OSM/Overture)",
-   "fecha": "2026-12-18",
-   "detalle": "Habilitado con precaución: el puente está en reparación. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Habilitado con precaución: el puente está en reparación. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue en reparación.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -826,11 +892,21 @@
    "aprox": false,
    "ubicacion": "cruce indicado por Sebastián (22°44'02.6\"S 56°17'35.5\"W), sobre el puente de la PY05 (OSM)",
    "fecha": "2026-12-19",
-   "detalle": "Corte total: el puente sobre el arroyo Ñe'a corta el tránsito entre Yby Yaú y Pedro Juan Caballero. 19/12: reporte en video (Instagram), cargado por Sebastián.",
+   "detalle": "Corte total: el puente sobre el arroyo Ñe'a corta el tránsito entre Yby Yaú y Pedro Juan Caballero. 19/12: reporte en video (Instagram), cargado por Sebastián. 19/12 MOPC: clausura total por hundimiento de la losa (cruce Bella Vista); Amambay queda aislado por la PY05.",
    "fuentes": [
     {
      "medio": "Instagram (video)",
      "url": "https://www.instagram.com/reels/DhIZcAhgaDd/",
+     "fecha": "2026-12-19"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/19/atencion-mopc-anuncia-clausura-puente-sobre-el-arroyo-nea-por-hundimiento-de-su-losa/",
+     "fecha": "2026-12-19"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
      "fecha": "2026-12-19"
     }
    ]
@@ -1021,6 +1097,66 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ce-nemby-caaguazu",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Caaguazú inundado: familias evacuadas",
+   "lugar": "Barrio Caaguazú, Ñemby (Central)",
+   "lat": -25.40849,
+   "lon": -57.5284,
+   "aprox": true,
+   "ubicacion": "dentro del límite del barrio Caaguazú (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
+   "fecha": "2026-12-19",
+   "detalle": "19/12: varias familias evacuadas en la madrugada del sábado por viviendas inundadas tras el temporal.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/19/nemby-clausura-dos-puentes-y-evacua-a-familias-por-las-inundaciones-tras-la-tormenta/",
+     "fecha": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "ce-mra-caacupemi",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Caacupemí inundado por el río Paraguay",
+   "lugar": "Barrio Caacupemí, Mariano Roque Alonso (Central)",
+   "lat": -25.22404,
+   "lon": -57.56594,
+   "aprox": true,
+   "ubicacion": "dentro del límite del barrio Caacupemí (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
+   "fecha": "2026-12-19",
+   "detalle": "19/12: calles inundadas por la crecida del río Paraguay; la municipalidad rescató en canoas a cuatro niños y animales.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/19/nemby-clausura-dos-puentes-y-evacua-a-familias-por-las-inundaciones-tras-la-tormenta/",
+     "fecha": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "ce-luque-makai",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Maka'i inundado",
+   "lugar": "Barrio Maka'i, Luque (Central)",
+   "lat": -25.28648,
+   "lon": -57.4863,
+   "aprox": true,
+   "ubicacion": "dentro del límite del barrio Maka'i (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
+   "fecha": "2026-12-19",
+   "detalle": "19/12: familias asistidas por bomberos tras las lluvias intensas.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/19/lluvias-intensas-provocan-inundaciones-desbordes-de-arroyos-y-cortes-de-energia-en-central/",
+     "fecha": "2026-12-19"
     }
    ]
   }
