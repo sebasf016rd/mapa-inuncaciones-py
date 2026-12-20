@@ -15,6 +15,7 @@ RAIZ = CARPETA.parent
 MAX_ARCHIVOS = 20_000
 MAX_BYTES = 25 * 1024 * 1024
 INDICE = "demo/teselas/indice.json"
+CRECIDAS = "demo/crecidas/teselas/indice.json"
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
              "demo/comunidad/index.html"}
 
@@ -36,8 +37,14 @@ def archivos_publicos():
     )
     versionados = set(salida.decode().split("\0"))
     indice = json.loads((RAIZ / INDICE).read_bytes())
-    archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
+    archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html", "demo/crecidas/index.html",
                 *teselas(indice)}
+    # Visor de crecidas: sus teselas y datos, si ya se generaron (herramientas/CRECIDAS.md).
+    if (RAIZ / CRECIDAS).exists():
+        crecidas = json.loads((RAIZ / CRECIDAS).read_bytes())
+        archivos |= {CRECIDAS, "demo/crecidas/niveles.json"}
+        archivos |= {f"demo/crecidas/teselas/{z}/{x}/{y}.png"
+                     for z, columnas in crecidas["teselas"].items() for x, filas in columnas.items() for y in filas}
     for z, info in indice["mosaicos"].items():
         ruta = f"demo/teselas/inicio-{z}.webp"
         if hashlib.sha256((RAIZ / ruta).read_bytes()).hexdigest() != info["sha256"]:
@@ -45,7 +52,7 @@ def archivos_publicos():
         archivos.add(ruta)
     for ruta in versionados:
         p = Path(ruta)
-        if p.parent.as_posix() in {"demo", "demo/comunidad", "demo/contacto", "demo/fuentes",
+        if p.parent.as_posix() in {"demo", "demo/comunidad", "demo/contacto", "demo/crecidas", "demo/fuentes",
                                   "vendor/leaflet-1.9.4", "vendor/leaflet-1.9.4/images"}:
             if p.suffix in {".css", ".js", ".woff2", ".svg", ".png"} or p.name in {"OFL.txt", "LICENSE"}:
                 archivos.add(ruta)

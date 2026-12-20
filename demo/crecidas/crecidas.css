@@ -1,0 +1,37 @@
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(../fuentes/barlow-400.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600 700;font-display:swap;src:url(../fuentes/barlow-600.woff2) format("woff2")}
+:root{--ink:#14282b;--gris:#4b5d60;--verde:#006864;--line:#d5dedc;--suave:#eef3f1;--orange:#f28c28}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:16px/1.35 Barlow,"Segoe UI",system-ui,sans-serif;color:var(--ink);display:grid;grid-template:"barra" auto "mapa" minmax(0,1fr) "panel" auto/minmax(0,1fr);height:100dvh}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.barra{grid-area:barra;display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:#fff;z-index:2}
+.barra h1{font-size:20px;margin:0;line-height:1.1}
+.barra small{color:var(--gris);font-size:13px}
+.volver{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;color:var(--verde)}
+.volver:hover{background:var(--suave)}
+#mapa{grid-area:mapa;background:#dfe7e4}
+.panel{grid-area:panel;background:#fff;border-top:1px solid var(--line);padding:10px 14px 12px;display:grid;gap:6px;z-index:2}
+.estado{display:flex;gap:12px;align-items:center}
+.play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--verde);color:#fff;display:grid;place-items:center;cursor:pointer}
+.play svg{fill:#fff;stroke:none;width:26px;height:26px}
+.play:focus-visible,input:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.titulos{display:grid}
+.titulos small{color:var(--gris);font-size:13px}
+.titulos strong{font-size:20px}
+#area{font-weight:600;color:#0b4f8c}
+input[type=range]{width:100%;accent-color:var(--verde);margin:4px 0 0}
+.eje{display:flex;justify-content:space-between;font-size:12px;color:var(--gris)}
+.reglas summary{cursor:pointer;color:var(--verde);font-weight:600;font-size:14px}
+.reglas table{width:100%;border-collapse:collapse;font-size:13px;margin-top:4px}
+.reglas td{padding:2px 4px;border-bottom:1px solid var(--line)}
+.reglas td:nth-child(n+2){text-align:right;white-space:nowrap}
+.leyenda{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--gris)}
+.rampa{display:inline-block;width:120px;height:10px;border-radius:3px;background:linear-gradient(90deg,#9fd3f2,#3d8fd1,#0a3d8f)}
+.nota{margin:0;font-size:12px;color:var(--gris)}
+.crecida canvas{image-rendering:pixelated}
+.leaflet-popup-content{font:14px/1.35 Barlow,system-ui,sans-serif}
+@media (min-width:900px){
+  body{grid-template:"barra barra" auto "mapa panel" minmax(0,1fr)/minmax(0,1fr) 360px}
+  .panel{border-top:0;border-left:1px solid var(--line);align-content:start;overflow:auto}
+}

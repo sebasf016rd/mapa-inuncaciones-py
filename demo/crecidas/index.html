@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crecidas de los ríos · Mapa de inundaciones</title>
+<link rel="preload" href="niveles.json" as="fetch" crossorigin>
+<link rel="preload" href="teselas/indice.json" as="fetch" crossorigin>
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<link rel="stylesheet" href="../../vendor/leaflet-1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="crecidas.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<header class="barra">
+  <a class="volver" href="../" aria-label="Volver al mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+  <div><h1>Crecidas de los ríos</h1><small>Simulación con niveles DMH · ríos Paraguay y Paraná</small></div>
+</header>
+<main id="mapa" aria-label="Mapa de la simulación"></main>
+<section class="panel" aria-label="Reproductor de la simulación">
+  <div class="estado">
+    <button id="play" class="play" type="button" aria-label="Reproducir"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="icono" d="M8 5v14l11-7z"/></svg></button>
+    <div class="titulos">
+      <small id="tipo">Cargando…</small>
+      <strong id="etiqueta">&nbsp;</strong>
+      <span id="area"></span>
+    </div>
+  </div>
+  <input id="tiempo" type="range" min="0" max="0" step="0.01" value="0" aria-label="Día o escenario">
+  <div class="eje"><span id="ejeIni"></span><span id="ejeMed"></span><span id="ejeFin"></span></div>
+  <details class="reglas"><summary>Niveles de las reglas</summary><table><tbody id="tablaReglas"></tbody></table></details>
+  <div class="leyenda"><span>Profundidad</span><span>0</span><i class="rampa"></i><span>3+ m</span></div>
+  <p class="nota">Simulación estática (DEM Copernicus 30 m, ceros de escala calibrados con SWOT e ICESat-2). Herramienta de apoyo: no reemplaza los avisos de la DMH. Emergencias: <b>911</b>.</p>
+</section>
+<script src="../../vendor/leaflet-1.9.4/leaflet.min.js"></script>
+<script src="crecidas.js"></script>
+</body>
+</html>
