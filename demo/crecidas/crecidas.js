@@ -196,7 +196,8 @@ Promise.all([fetch('teselas/indice.json').then(r => r.json()), fetch('niveles.js
   $('ejeMed').textContent = s > 0 ? n.escenarios[s].etiqueta : '';
   $('ejeFin').textContent = n.escenarios.at(-1).etiqueta;
   pos = Math.max(0, s > 0 ? s - 1 : 0);   // abre en el último día con lecturas
-  if (i.limites) map.fitBounds(i.limites);
+  // Abre sobre Asunción y alrededores: de lejos (todo el país) el agua se ve como un hilo.
+  map.setView([-25.45, -57.75], map.getSize().x < 600 ? 9 : 10);
   capa.addTo(map);
   mostrar();
 }).catch(() => { $('tipo').textContent = 'No se pudieron cargar los datos de la simulación.'; });
