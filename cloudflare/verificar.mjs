@@ -112,8 +112,8 @@ for (const seccion of ['acerca', 'privacidad']) {
 assert.match(contacto, /type="email"/);
 assert.match(contacto, /<textarea/);
 assert.doesNotMatch(contacto, /id="anuncio"|adsbygoogle|id="map"/);
-// Los teléfonos de emergencia se prueban primero en la demo.
-assert.equal(contacto.includes('href="tel:911"'), !produccion);
+// Los teléfonos de emergencia, bajo «Ayuda».
+assert.match(contacto, /<details class="ayuda">[^]*href="tel:911"/);
 if (produccion) {
   const revision = await pedir('/revision/');
   assert.match(revision.headers.get('x-frame-options') || '', /DENY/);
