@@ -32,6 +32,15 @@ header{background:white;border-bottom:1px solid var(--line)}
 .reportes{margin-top:8px}
 .reportes svg{width:22px;height:22px}
 .reportes p,#privacidad,#limite{color:var(--gris);font-size:14px}
+.ayuda{margin-top:16px}
+.ayuda h2{font-size:24px}
+.ayuda>p{margin-top:2px;color:var(--gris);font-size:14px}
+.ayuda ul{display:grid;gap:6px;margin:10px 0 4px;padding:0;list-style:none}
+.ayuda a{display:flex;justify-content:space-between;gap:12px;min-height:48px;padding:5px 5px 5px 12px;border:1px solid #c3d7d3;border-radius:10px;background:white;color:#14282b;line-height:1.2;text-decoration:none}
+.ayuda a:hover{border-color:var(--verde);color:#14282b}
+.ayuda small{display:block;color:var(--gris);font-size:13px;font-weight:400}
+.ayuda b{display:flex;align-items:center;gap:6px;flex:none;min-height:36px;padding:0 10px;border-radius:7px;background:var(--verde);color:white;font:700 21px/1 var(--titulo);font-variant-numeric:tabular-nums}
+.ayuda b svg{width:16px;height:16px}
 .panel{background:white;padding:24px var(--margen) max(32px,env(safe-area-inset-bottom))}
 fieldset{margin:0;padding:0;border:0;min-width:0}
 label{display:block;font-size:17px;font-weight:600}
@@ -75,4 +84,5 @@ button{width:100%;color:var(--verde);font-weight:600}
   .reportes{border-top:1px solid #c3d7d3;margin-top:30px;padding-top:18px}
   .reportes a{font-size:18px}
   .reportes p{font-size:16px}
+  .ayuda{margin-top:24px}
 }
