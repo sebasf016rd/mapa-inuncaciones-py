@@ -33,9 +33,14 @@ header{background:white;border-bottom:1px solid var(--line)}
 .reportes svg{width:22px;height:22px}
 .reportes p,#privacidad,#limite{color:var(--gris);font-size:14px}
 .ayuda{margin-top:16px}
-.ayuda h2{font-size:24px}
-.ayuda>p{margin-top:2px;color:var(--gris);font-size:14px}
-.ayuda ul{display:grid;gap:6px;margin:10px 0 4px;padding:0;list-style:none}
+.ayuda summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border:1px solid #c3d7d3;border-radius:10px;background:white;font-weight:600;line-height:1.2;cursor:pointer;list-style:none}
+.ayuda summary::-webkit-details-marker{display:none}
+.ayuda summary:hover{border-color:var(--verde)}
+.ayuda summary svg{color:var(--verde)}
+.ayuda summary span{flex:1}
+.ayuda[open] .flecha{transform:rotate(180deg)}
+.ayuda>p{margin-top:10px;color:var(--gris);font-size:14px}
+.ayuda ul{display:grid;gap:6px;margin:6px 0 4px;padding:0;list-style:none}
 .ayuda a{display:flex;justify-content:space-between;gap:12px;min-height:48px;padding:5px 5px 5px 12px;border:1px solid #c3d7d3;border-radius:10px;background:white;color:#14282b;line-height:1.2;text-decoration:none}
 .ayuda a:hover{border-color:var(--verde);color:#14282b}
 .ayuda small{display:block;color:var(--gris);font-size:13px;font-weight:400}
