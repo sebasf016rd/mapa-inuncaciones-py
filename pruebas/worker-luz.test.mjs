@@ -1,4 +1,4 @@
-// Electricidad en la demo, sin llamadas a servicios externos.
+// Electricidad, sin llamadas a servicios externos.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../cloudflare/worker.mjs';
@@ -166,18 +166,31 @@ test('el histórico conserva porcentajes y solo electricidad', async t => {
   assert.equal((await pedir('/api/luz/historico')).status, 503);
 });
 
-test('solo lectura en la demo: rechaza otros períodos, métodos y rutas, y producción no la ofrece', async t => {
+test('solo lectura en los dos sitios: rechaza otros períodos, métodos y rutas', async t => {
   const {pedir, pedidos, guardado} = preparar(t, () => assert.fail('llamada de red'));
-  for (const horas of ['', '-1', '3', '2.0', '2&horas=24']) {
-    assert.equal((await pedir('/api/luz/externa?horas=' + horas)).status, 400);
-  }
-  for (const ruta of ['externa', 'barrios', 'historico']) {
-    assert.equal((await pedir('/api/luz/' + ruta, {method: 'POST', body: '{}'})).status, 405);
-    assert.equal((await pedir('/api/luz/' + ruta, undefined, {CANAL: 'produccion'}, 'https://mapainundacionespy.org')).status, 404);
-  }
-  for (const ruta of ['/api/luz', '/api/luz/', '/api/luz/otra', '/api/luz/cache/1/filas', '/api/luz/externa/']) {
-    assert.equal((await pedir(ruta)).status, 404);
+  for (const sitioPrueba of [[], [{CANAL: 'produccion'}, 'https://mapainundacionespy.org']]) {
+    for (const horas of ['', '-1', '3', '2.0', '2&horas=24']) {
+      assert.equal((await pedir('/api/luz/externa?horas=' + horas, undefined, ...sitioPrueba)).status, 400);
+    }
+    for (const ruta of ['externa', 'barrios', 'historico']) {
+      assert.equal((await pedir('/api/luz/' + ruta, {method: 'POST', body: '{}'}, ...sitioPrueba)).status, 405);
+    }
+    for (const ruta of ['/api/luz', '/api/luz/', '/api/luz/otra', '/api/luz/cache/1/filas', '/api/luz/externa/']) {
+      assert.equal((await pedir(ruta, undefined, ...sitioPrueba)).status, 404);
+    }
   }
   assert.equal(pedidos.mock.callCount(), 0);
   assert.equal(guardado.size, 0);
+});
+
+test('el sitio principal responde lo mismo que la demo y guarda su propia lectura', async t => {
+  const {pedir, pedidos, guardado} = preparar(t, () => new Response(BARRIOS));
+  const demo = await pedir('/api/luz/barrios');
+  const principal = await pedir('/api/luz/barrios', undefined, {CANAL: 'produccion'}, 'https://mapainundacionespy.org');
+  assert.equal(principal.status, 200);
+  assert.equal(principal.headers.get('Cache-Control'), 'no-store');
+  assert.deepEqual(await principal.json(), await demo.json());
+  assert.deepEqual([...guardado.keys()].sort(), ['https://demo.mapainundacionespy.org/api/luz/cache/1/barrios',
+    'https://mapainundacionespy.org/api/luz/cache/1/barrios']);
+  assert.equal(pedidos.mock.callCount(), 2);
 });

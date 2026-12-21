@@ -1,4 +1,4 @@
-// Electricidad en la demo, solo lectura: reportes públicos de Mapa de Emergencia (CC BY 4.0).
+// Electricidad, solo lectura: reportes públicos de Mapa de Emergencia (CC BY 4.0).
 // La caché de Cloudflare guarda una lectura de cada recurso por centro de datos,
 // compartida entre todos los visitantes y períodos.
 const MAPA = 'https://mapaemergencia.org/';

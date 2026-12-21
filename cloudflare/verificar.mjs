@@ -82,6 +82,11 @@ if (produccion) {
   assert.match(html, /id="avisoDemo"/);
   assert.match(html, /Publicidad de ejemplo/);
 }
+// Electricidad: la pestaña y las rutas del Worker. Un período inválido se rechaza sin consultar a Mapa de Emergencia,
+// así una caída de esa fuente no detiene una publicación.
+assert.match(html, /id="pestanaLuz"/);
+assert.equal((await (await pedir('/api/luz/externa?horas=1', 400)).json()).error, 'periodo_invalido');
+await pedir(base + '/comunidad/luz.js');
 for (const ruta of ['/README.md', '/reportes-pendientes.json', '/wrangler.jsonc', '/wrangler.produccion.jsonc', '/.git/config']) {
   await pedir(ruta, 404);
 }

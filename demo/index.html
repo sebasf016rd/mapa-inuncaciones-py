@@ -116,9 +116,7 @@ if (!conexionLenta) {
 <header class="marca"><h1>Mapa de inundaciones</h1></header>
 <nav class="pestanas" aria-label="Secciones">
   <a href="#mapa" aria-current="page"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg></span>Mapa</a>
-  <!-- solo-demo -->
   <a href="#luz" id="pestanaLuz" aria-label="Luz · Electricidad" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg></span>Luz</a>
-  <!-- /solo-demo -->
   <a href="#pronostico"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg></span>Pronóstico</a>
   <a href="#avisos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><b id="numAvisos" hidden></b></span>Avisos</a>
   <a href="#reportar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Reportar</a>
@@ -157,7 +155,6 @@ if (!conexionLenta) {
   </div>
 </section>
 
-<!-- solo-demo -->
 <section id="panelLuz" aria-labelledby="tituloLuz" hidden>
   <div class="vista-luz">
     <div id="mapaLuz" aria-label="Mapa de reportes de electricidad"></div>
@@ -217,7 +214,6 @@ if (!conexionLenta) {
     </div>
   </div>
 </section>
-<!-- /solo-demo -->
 
 <section id="pronostico" aria-label="Pronóstico" hidden>
   <div class="tiempo-vista">
@@ -401,9 +397,12 @@ else requestAnimationFrame(activarEstilosDiferidos);
 
 // Cada vista tiene su enlace (#avisos), así el botón Atrás del celular vuelve al mapa.
 const VISTAS = {mapa:'inundaciones', pronostico:'pronostico', avisos:'avisos', reportar:'reportar'};
+// Electricidad, solo lectura. Usa las rutas /api/luz del Worker: GitHub Pages y una copia local no las tienen.
+let conLuz = location.hostname.endsWith('mapainundacionespy.org');
 /* solo-demo */
-// Electricidad, solo lectura. Necesita las rutas /api/luz del Worker, que existen en la demo publicada.
-const conLuz = location.hostname === 'demo.mapainundacionespy.org' && !new URLSearchParams(location.search).has('ejemplo');
+// Con ?ejemplo los reportes son inventados. Los de electricidad son reales y no se mezclan con ellos.
+if (new URLSearchParams(location.search).has('ejemplo')) conLuz = false;
+/* /solo-demo */
 let electricidad;
 async function mapaElectricidad() {
   const modulo = await import('./comunidad/luz.js');
@@ -418,7 +417,6 @@ if (conLuz) {
   estilos.href = 'comunidad/luz.css';
   document.head.append(estilos);
 }
-/* /solo-demo */
 let vista = 'mapa', tiempo, formulario, limpiarDespejar;
 // Punto de la ficha. Uno tocado en el mapa pasa solo a Reportar la próxima vez que se abre; el botón de la ficha lo pasa siempre.
 let consultado = null, pasarPunto = false, lugarReporte = null;
@@ -461,9 +459,7 @@ async function cambiarVista() {
   acomodar();
   mostrarMarcas();
   if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
-  /* solo-demo */
   if (anterior === 'luz' && vista !== anterior) electricidad?.cerrar();
-  /* /solo-demo */
   if (punto) {
     const lat = +punto[1], lng = +punto[2];
     if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) ubicar(lat, lng, 'Punto compartido');
@@ -478,7 +474,6 @@ async function cambiarVista() {
       $('mensajeTiempo').textContent = 'No se pudo abrir el pronóstico. Recargá la página.';
     }
   }
-  /* solo-demo */
   if (vista === 'luz') {
     try {
       const luz = await mapaElectricidad();
@@ -488,7 +483,6 @@ async function cambiarVista() {
       $('vacioLuz').textContent = 'No se pudo abrir el mapa de electricidad. Recargá la página.';
     }
   }
-  /* /solo-demo */
   if (vista === 'reportar') {
     formulario ??= import('./comunidad/formulario.js').then(m => m.iniciar(zona => {
       abrirEnMapa(() => { comunidad.then(c => c?.ver(zona)); });

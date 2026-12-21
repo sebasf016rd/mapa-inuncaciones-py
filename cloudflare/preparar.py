@@ -20,7 +20,6 @@ CRECIDAS = "demo/crecidas/teselas/indice.json"
 # y z13 (30 m) solo ya pasa de 18.000. demo/index.html las recorta del lote; el índice publicado dice "lote".
 LOTE = 4
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
-             "demo/comunidad/luz.js", "demo/comunidad/luz.css",
              "demo/comunidad/index.html"}
 
 # Identificador público del titular. La verificación no necesita el script de Google.
@@ -261,7 +260,7 @@ def preparar(produccion=False):
             destino = sitio / publicados[-1]
             destino.parent.mkdir(parents=True, exist_ok=True)
             if produccion and (origen.name == "index.html" or
-                               ruta in {"demo/comunidad/config.js", "demo/comunidad/datos.js", "demo/agrupar.js"}):
+                               ruta in {"demo/comunidad/config.js", "demo/comunidad/datos.js"}):
                 contenido = para_produccion(origen)
             elif ruta == "demo/index.html":
                 contenido = origen.read_bytes()

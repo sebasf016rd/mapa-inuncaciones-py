@@ -119,8 +119,7 @@ export default {
   async fetch(request, env, ctx) {
     const { pathname } = new URL(request.url);
     const { CANAL: canal = 'demo' } = env;
-    // La electricidad existe solo en la demo.
-    if (canal === 'demo' && pathname.startsWith('/api/luz/')) return luz(request, ctx);
+    if (pathname.startsWith('/api/luz/')) return luz(request, ctx);
     const ruta = rutas.get(pathname);
     if (!ruta) return new Response(null, {status: 404, headers: {'X-Content-Type-Options': 'nosniff'}});
     const origenes = origenesPorCanal.get(canal);

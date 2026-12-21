@@ -98,15 +98,15 @@ nueva de Leaflet va en otra carpeta y una fuente nueva necesita otro nombre.
   [la demo con ejemplos](https://demo.mapainundacionespy.org/?ejemplo).
 - Las actualizaciones de avisos y grillas no ejecutan el despliegue.
 
-## Electricidad, solo en la demo
+## Electricidad
 
 La pestaña **Luz** muestra los reportes de electricidad de
 [Mapa de Emergencia](https://mapaemergencia.org/) (Guido Boselli y colaboradores,
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)), que cubre el Gran Asunción.
 Es de solo lectura: no tiene formulario y no usa Supabase.
 
-- La pestaña aparece solo en `demo.mapainundacionespy.org` y fuera del modo de ejemplo.
-  GitHub Pages no la muestra, porque necesita las rutas del Worker.
+- La pestaña aparece en `mapainundacionespy.org` y en `demo.mapainundacionespy.org`. En la demo
+  se oculta en el modo de ejemplo. GitHub Pages no la muestra, porque necesita las rutas del Worker.
 - El Worker responde `/api/luz/externa?horas=` (2, 6, 12 o 24), `/api/luz/barrios` y
   `/api/luz/historico` desde [`luz.mjs`](luz.mjs). Guarda una lectura de cada recurso en la
   caché de Cloudflare, por centro de datos: los reportes se renuevan cada 10 minutos, los
@@ -114,19 +114,23 @@ Es de solo lectura: no tiene formulario y no usa Supabase.
   última lectura buena hasta 15 minutos, 7 días y 2 horas, y después responde 503.
 - La licencia pide dar el crédito. Está en el borde del mapa de **Luz**, en
   **Fuentes y criterios** y en cada globo. Mantenelo visible al cambiar la página.
-- Producción no la incluye: `preparar.py --produccion` deja afuera `luz.js` y `luz.css` y
-  quita los bloques marcados `solo-demo`, y el Worker responde esas rutas solo en el canal `demo`.
+- Los dos Workers responden esas rutas y cada sitio guarda sus propias lecturas. El navegador
+  consulta solo a nuestro dominio: no hace pedidos a Mapa de Emergencia.
+- Con **Luz** abierta, la página consulta al Worker una vez por minuto. El plan gratuito da
+  100.000 llamadas por día entre los dos Workers, y `/api/reportes` y `/api/contacto` usan el
+  mismo cupo. Revisá el uso en Cloudflare si las visitas crecen mucho.
 - Límite conocido: el plan gratuito da unos 10 ms de proceso por pedido. Alcanza para los
   cientos de reportes por día de una semana tranquila. Con varios miles en 24 horas, la
   lectura puede pasar ese límite y la página avisa que no pudo cargar los reportes.
-- `luz.js` también trae el formulario para reportes propios. La demo publicada no lo usa:
+- `luz.js` también trae el formulario para reportes propios. Ningún sitio publicado lo usa:
   `index.html` llama a `iniciar` sin el argumento que lo activa.
 
 Las pruebas están en `pruebas/luz.test.mjs` y `pruebas/worker-luz.test.mjs`. La vista local
 tampoco muestra la pestaña con `127.0.0.1`. Para verla, abrí Chromium con
 `--host-resolver-rules="MAP demo.mapainundacionespy.org 127.0.0.1"` y
 `--unsafely-treat-insecure-origin-as-secure=http://demo.mapainundacionespy.org:8787`
-y entrá a `http://demo.mapainundacionespy.org:8787/demo/#luz`.
+y entrá a `http://demo.mapainundacionespy.org:8787/demo/#luz`. Para la versión de producción,
+usá `mapainundacionespy.org` en los dos argumentos y entrá a `http://mapainundacionespy.org:8787/#luz`.
 
 ## Verificación de envíos
 
