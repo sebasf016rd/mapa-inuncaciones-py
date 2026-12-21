@@ -15,6 +15,10 @@ RAIZ = CARPETA.parent
 MAX_ARCHIVOS = 20_000
 MAX_BYTES = 25 * 1024 * 1024
 INDICE = "demo/teselas/indice.json"
+CRECIDAS = "demo/crecidas/teselas/indice.json"
+# Las teselas del nivel máximo se publican en lotes de LOTE x LOTE: Workers gratis admite 20.000 archivos
+# y z13 (30 m) solo ya pasa de 18.000. demo/index.html las recorta del lote; el índice publicado dice "lote".
+LOTE = 4
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
              "demo/comunidad/index.html"}
 
@@ -34,9 +38,11 @@ def verificar_adsense(texto):
     return texto.replace("</head>", f'<meta name="google-adsense-account" content="ca-{PUBLICADOR}">\n</head>')
 
 
-def teselas(indice):
+def teselas(indice, sin_zmax=False):
     """Usar la misma selección entre la capa original y la de agua que en demo/index.html."""
     for z, columnas in indice["teselas"].items():
+        if sin_zmax and int(z) == indice["zmax"]:
+            continue
         for x, filas in columnas.items():
             propias = set(indice["propias"].get(z, {}).get(x, []))
             for y in filas:
@@ -52,9 +58,15 @@ def archivos_publicos():
     versionados = set(salida.decode().split("\0"))
     indice = json.loads((RAIZ / INDICE).read_bytes())
     archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
-                "demo/revision/index.html",
+                "demo/revision/index.html", "demo/crecidas/index.html",
                 "demo/acerca/index.html", "demo/privacidad/index.html", "demo/informacion.css",
-                *teselas(indice)}
+                *teselas(indice, sin_zmax=True)}
+    # Visor de crecidas: sus teselas y datos, si ya se generaron (herramientas/CRECIDAS.md).
+    if (RAIZ / CRECIDAS).exists():
+        crecidas = json.loads((RAIZ / CRECIDAS).read_bytes())
+        archivos |= {CRECIDAS, "demo/crecidas/niveles.json"}
+        archivos |= {f"demo/crecidas/teselas/{z}/{x}/{y}.png"
+                     for z, columnas in crecidas["teselas"].items() for x, filas in columnas.items() for y in filas}
     for z, info in indice["mosaicos"].items():
         ruta = f"demo/teselas/inicio-{z}.webp"
         if hashlib.sha256((RAIZ / ruta).read_bytes()).hexdigest() != info["sha256"]:
@@ -62,7 +74,7 @@ def archivos_publicos():
         archivos.add(ruta)
     for ruta in versionados:
         p = Path(ruta)
-        if p.parent.as_posix() in {"demo", "demo/comunidad", "demo/contacto", "demo/revision", "demo/fuentes",
+        if p.parent.as_posix() in {"demo", "demo/comunidad", "demo/contacto", "demo/revision", "demo/crecidas", "demo/fuentes",
                                   "vendor/leaflet-1.9.4", "vendor/leaflet-1.9.4/images"}:
             if p.suffix in {".css", ".js", ".woff2", ".svg", ".png"} or p.name in {"OFL.txt", "LICENSE"}:
                 archivos.add(ruta)
@@ -70,6 +82,35 @@ def archivos_publicos():
     if faltantes:
         raise ValueError(f"Faltan {len(faltantes)} archivos en Git, por ejemplo {min(faltantes)}")
     return archivos
+
+
+def lotes(indice):
+    """Grupos de teselas del nivel máximo: (X, Y) del lote -> rutas de sus teselas con su posición."""
+    z = indice["zmax"]
+    grupos = {}
+    for ruta in teselas({**indice, "teselas": {str(z): indice["teselas"][str(z)]}}):
+        x, y = (int(v) for v in ruta.removesuffix(".png").split("/")[-2:])
+        grupos.setdefault((x // LOTE, y // LOTE), []).append((ruta, x % LOTE, y % LOTE))
+    return grupos
+
+
+def escribir_lotes(indice, carpeta):
+    """Arma cada lote como PNG de paleta, con los mismos colores y transparencias que las teselas."""
+    from PIL import Image
+    z = indice["zmax"]
+    for (lx, ly), partes in lotes(indice).items():
+        lienzo = None
+        for ruta, dx, dy in partes:
+            with Image.open(RAIZ / ruta) as tesela:
+                if lienzo is None:
+                    lienzo = Image.new("P", (256 * LOTE, 256 * LOTE), 0)
+                    lienzo.putpalette(tesela.getpalette())
+                    transparencia = tesela.info.get("transparency")
+                lienzo.paste(tesela, (dx * 256, dy * 256))
+        destino = carpeta / f"{z}/lote-{lx}-{ly}.png"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        lienzo.save(destino, transparency=transparencia, bits=4)
+        yield destino
 
 
 def para_produccion(origen):
@@ -201,7 +242,9 @@ def preparar(produccion=False):
         # La demo se publica sola con cada cambio en main: no debe pedir la contraseña de un revisor.
         archivos = {ruta for ruta in archivos if not ruta.startswith("demo/revision/")}
     generados = 3 if produccion else 2  # sw.js, robots.txt y, en producción, ads.txt
-    if len(archivos) + generados > MAX_ARCHIVOS:
+    indice = json.loads((RAIZ / INDICE).read_bytes())
+    cantidad_lotes = len(lotes(indice))
+    if len(archivos) + cantidad_lotes + generados > MAX_ARCHIVOS:
         raise ValueError(f"El sitio supera el límite de {MAX_ARCHIVOS} archivos del plan gratuito")
     total = 0
     publicados = []
@@ -221,6 +264,8 @@ def preparar(produccion=False):
                 contenido = para_produccion(origen)
             elif ruta == "demo/index.html":
                 contenido = origen.read_bytes()
+            elif ruta == INDICE:
+                contenido = json.dumps({**indice, "lote": LOTE}, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
             else:
                 contenido = None
                 shutil.copyfile(origen, destino)
@@ -229,6 +274,10 @@ def preparar(produccion=False):
                     contenido = con_registro(contenido)
                 tamano = destino.write_bytes(contenido)
             total += tamano
+        base_teselas = sitio / Path(INDICE).parent.relative_to("demo" if produccion else ".")
+        for destino in escribir_lotes(indice, base_teselas):
+            publicados.append(destino.relative_to(sitio).as_posix())
+            total += destino.stat().st_size
         if produccion:
             copias = aislar_revision(sitio)
             publicados += copias
@@ -254,7 +303,7 @@ def preparar(produccion=False):
             shutil.rmtree(respaldo)
     nombre = "Producción" if produccion else "Demo"
     cantidad = len(publicados) + generados
-    print(f"{nombre}: {cantidad} archivos, {total / 1024**2:.1f} MiB. "
+    print(f"{nombre}: {cantidad} archivos ({cantidad_lotes} lotes de z{indice['zmax']}), {total / 1024**2:.1f} MiB. "
           f"El navegador guarda {guardados}. Quedan {MAX_ARCHIVOS - cantidad} archivos disponibles.")
 
 

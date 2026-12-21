@@ -162,16 +162,36 @@ for (const ruta of ['/vendor/leaflet-1.9.4/leaflet.min.js', base + '/fuentes/bar
 console.log('El navegador puede guardar los', guardados.length, 'archivos de la aplicación.');
 
 const indice = await (await pedir(base + '/teselas/indice.json')).json();
+assert.ok(indice.zonas.some(zona => zona.nombre === 'Chaco'), 'Falta la zona del Chaco');
+assert.match(html, /href="crecidas\/"/);
+const visor = await (await pedir(base + '/crecidas/')).text();
+assert.match(visor, /id="play"/);
+assert.doesNotMatch(visor, sinAnuncios);
+const niveles = await (await pedir(base + '/crecidas/niveles.json')).json();
+assert.ok(niveles.escenarios.some(e => e.tipo === 'serie') && niveles.escenarios.some(e => e.tipo === 'escenario'));
+const crecidas = await (await pedir(base + '/crecidas/teselas/indice.json')).json();
+const [columna, filas] = Object.entries(crecidas.teselas[crecidas.zmax])[0];
+const cauce = await pedir(`${base}/crecidas/teselas/${crecidas.zmax}/${columna}/${filas[0]}.png`);
+assert.equal(cauce.headers.get('content-type'), 'image/png');
+assert.equal(Buffer.from(await cauce.arrayBuffer()).readUInt32BE(), 0x89504e47);
+console.log('Chaco y visor de crecidas disponibles con', niveles.escenarios.length, 'pasos.');
 const muestras = new Map();
 for (const [z, columnas] of Object.entries(indice.teselas)) {
   for (const [x, filas] of Object.entries(columnas)) {
     for (const y of filas) {
+      if (indice.lote && +z === indice.zmax) {
+        // El nivel máximo se publica en lotes, junto al índice (cloudflare/preparar.py).
+        const n = indice.lote;
+        muestras.set('lote/' + z, base + '/teselas/' + z + '/lote-' + Math.floor(x / n) + '-' + Math.floor(y / n) + '.png');
+        continue;
+      }
       const prefijo = indice.propias[z]?.[x]?.includes(y) ? '/demo' : '';
       muestras.set(prefijo + '/' + z, (produccion ? '' : prefijo) + '/teselas/' + z + '/' + x + '/' + y + '.png');
     }
   }
 }
-assert.ok(muestras.has('/13') && muestras.has('/demo/13'));
+assert.ok(indice.lote ? muestras.has('lote/' + indice.zmax) && muestras.has('/demo/12')
+                      : muestras.has('/13') && muestras.has('/demo/13'));
 await Promise.all([...muestras.values()].map(async ruta => {
   const r = await pedir(ruta);
   assert.equal(r.headers.get('content-type'), 'image/png', ruta);

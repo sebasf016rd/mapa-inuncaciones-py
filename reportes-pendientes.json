@@ -402,8 +402,8 @@
    "tipo": "puente",
    "titulo": "Puente San Pablo de Kokueré – San Pedro de Ycuamandyyú arrastrado",
    "lugar": "Entre San Pablo de Kokueré y San Pedro de Ycuamandyyú (San Pedro)",
-   "fecha": "2026-12-18",
-   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable.",
+   "fecha": "2026-12-19",
+   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado.",
    "falta": "la nota no nombra el cauce ni el camino; cruce exacto sin verificar",
    "fuentes": [
     {
@@ -415,6 +415,11 @@
      "medio": "Extra",
      "url": "https://www.extra.com.py/actualidad/agua-arrasa-puentes-y-complica-las-reuniones-familiares-de-navidad",
      "fecha": "2026-12-15"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -425,14 +430,19 @@
    "corte": "total",
    "titulo": "Puente sobre el río Tebicuary (Tava I – Toro Blanco) cerrado",
    "lugar": "Tramo Tava I – Toro Blanco (Caazapá)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total: cerrado para todo tipo de vehículos; camino alternativo por la ruta 8. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos; camino alternativo por la ruta 8. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado (alternativa por PY08).",
    "falta": "ni OSM ni Nominatim ubican Toro Blanco ni el cruce",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -443,14 +453,19 @@
    "corte": "total",
    "titulo": "Puente sobre el arroyo Cava Kuá derrumbado",
    "lugar": "Compañía Kuarahy Rese (Caazapá)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total por derrumbe: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total por derrumbe: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado.",
    "falta": "Kuarahy Rese y el arroyo Cava Kuá no figuran en OSM",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -461,14 +476,19 @@
    "corte": "parcial",
    "titulo": "Puente sobre el arroyo Guavirá (PY08) a media calzada",
    "lugar": "Ruta PY08, a la altura de Yataity del Norte (San Pedro)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte parcial: habilitado solo a media calzada por desmoronamiento. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte parcial: habilitado solo a media calzada por desmoronamiento. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue a media calzada.",
    "falta": "OSM no tiene el arroyo Guavirá ni un puente de la PY08 cerca de la localidad Guavirá (-24.80,-56.40); el parte de rutaparaguaya dice 'Yby Yaú Norte'",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -479,14 +499,19 @@
    "corte": "parcial",
    "titulo": "Puente sobre el río Capiibary: prohibido para pesados",
    "lugar": "Entre Liberación y Colonia Felicidad (San Pedro)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte parcial: habilitado para livianos; prohibido para pesados. Camino alternativo San Isidro – San Ramón – Capiibary. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte parcial: habilitado para livianos; prohibido para pesados. Camino alternativo San Isidro – San Ramón – Capiibary. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue prohibido para pesados (hay camino alternativo).",
    "falta": "Colonia Felicidad no figura en OSM y el río Capiibary no está mapeado cerca de Liberación",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -515,14 +540,19 @@
    "corte": "total",
    "titulo": "Puente sobre el arroyo Kurupika'y (PY13) derrumbado",
    "lugar": "Ruta PY13, tramo Zapatini Cué (Caaguazú)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total por derrumbe; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total por derrumbe; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado (camino alternativo).",
    "falta": "Zapatini Cué y el arroyo Kurupika'y no figuran en OSM sobre la PY13",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -533,14 +563,19 @@
    "corte": "total",
    "titulo": "Puente sobre el río Monday derrumbado",
    "lugar": "Entre Torín y Golondrina (Caaguazú)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total por derrumbe: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total por derrumbe: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado.",
    "falta": "OSM no ubica Golondrina; el Torín de OSM está en Caazapá, no en Caaguazú",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -551,14 +586,19 @@
    "corte": "total",
    "titulo": "Puente sobre el arroyo Tobatiry cerrado por mal estado",
    "lugar": "Entre Coronel Oviedo y Carayaó (Caaguazú)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total: cerrado para todo tipo de vehículos por mal estado. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos por mal estado. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado.",
    "falta": "el arroyo Tobatiry no figura en OSM; no es la PY08 (habilitada según el mismo parte)",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -592,14 +632,19 @@
    "corte": "total",
    "titulo": "Cayó el puente sobre el arroyo Mbatay",
    "lugar": "Entre Laguna Pakova y Cerrito (Curuguaty – Yasy Kañy, Canindeyú)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total; hay camino auxiliar habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total; hay camino auxiliar habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado (camino alternativo).",
    "falta": "Laguna Pakova y el arroyo Mbatay no figuran en OSM",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -610,14 +655,19 @@
    "corte": "total",
    "titulo": "Puente sobre el arroyo Piribebuy clausurado por asentamiento",
    "lugar": "Entre la compañía Aparapy y Tobatí (Cordillera)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total por asentamiento del puente de hormigón. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total por asentamiento del puente de hormigón. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado.",
    "falta": "Aparapy no figura en OSM; hay 4 cruces posibles del Piribebuy cerca de Tobatí",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -628,14 +678,19 @@
    "corte": "total",
    "titulo": "Se derrumbó el puente sobre el arroyo Zanjita",
    "lugar": "Entre Apipé Potrero Esteche y Laureles (Ñeembucú)",
-   "fecha": "2026-12-18",
-   "detalle": "Corte total por derrumbe. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Corte total por derrumbe. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado.",
    "falta": "el arroyo Zanjita no figura en OSM cerca de Potrero Esteche",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
     }
    ]
   },
@@ -646,14 +701,372 @@
    "corte": "total",
    "titulo": "Puente sobre el arroyo Pikysyry en construcción",
    "lugar": "Entre Romero Cue y la ruta V (Amambay)",
-   "fecha": "2026-12-18",
-   "detalle": "Paso cortado por obra; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "fecha": "2026-12-19",
+   "detalle": "Paso cortado por obra; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue en construcción, con camino alternativo.",
    "falta": "Romero Cue y el arroyo Pikysyry no figuran en OSM en Amambay",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
+     "fecha": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "ph-galileo-py12",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Galileo: ruta PY12 cerrada por lluvia",
+   "lugar": "Ruta PY12 Chaco'i – General Bruguez (Presidente Hayes)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "Galileo no figura en OSM",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ph-triangulo-py12",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Triángulo: ruta PY12 cerrada por lluvia",
+   "lugar": "Ruta PY12 Chaco'i – General Bruguez (Presidente Hayes)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "Triángulo no figura en OSM",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ph-rutan-km160",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ruta Ñ km 160 cerrada por lluvia",
+   "lugar": "Ruta Ñ, km 160 (Presidente Hayes)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "no se identifica qué ruta es la 'ruta Ñ' ni su km 160",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ph-pozocolorado-concepcion",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "precaución",
+   "titulo": "Tramo Pozo Colorado – Concepción con máquinas en la pista",
+   "lugar": "Ruta PY05, Pozo Colorado – Concepción",
+   "fecha": "2026-12-18",
+   "detalle": "Habilitado con precaución por máquinas en la pista; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "la nota no dice en qué km están las máquinas",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ap-ramales",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ramales no pavimentados de Alto Paraguay cerrados",
+   "lugar": "Alto Paraguay",
+   "fecha": "2026-12-18",
+   "detalle": "Corte total por lluvia en los ramales no pavimentados del departamento. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "no nombra cada ramal",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "sp-ramales-ruta11-aguaray",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ramales de la ruta 11 en Aguaray cerrados",
+   "lugar": "Aguaray (San Pedro)",
+   "fecha": "2026-12-18",
+   "detalle": "Corte por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "no nombra cada ramal",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "sp-ejenorte-puntos",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Choré, San Pablo, General Aquino y Colonia Liberación clausurados (empalme del Eje Norte)",
+   "lugar": "San Pedro",
+   "fecha": "2026-12-18",
+   "detalle": "Puntos clausurados en la planilla de rutas; son consecuencia de los puentes del Mbói y del Jejuí, ya cargados como avisos. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "puntos ya cubiertos por los avisos de los puentes del Mbói y del Jejuí",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ne-pilar-desmochado-ruta4",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ruta 4: Pilar y Desmochado clausurados",
+   "lugar": "Ruta 4 (Ñeembucú)",
+   "fecha": "2026-12-18",
+   "detalle": "Pilar y Desmochado figuran clausurados. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "falta": "solo nombra las ciudades, no el tramo cortado (un punto caería en el centro urbano)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ce-sanantonio-tresfronteras",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente Tres Fronteras clausurado",
+   "lugar": "Límite Ñemby – San Antonio, barrio Mbokayaty (Ñemby)",
+   "fecha": "2026-12-19",
+   "detalle": "19/12: clausurado por las municipalidades tras el temporal.",
+   "falta": "no se sabe qué cauce cruza ni la calle; Overture no tiene el barrio Mbokayaty",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/19/lluvias-intensas-provocan-inundaciones-desbordes-de-arroyos-y-cortes-de-energia-en-central/",
+     "fecha": "2026-12-19"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/19/estos-son-los-dos-puentes-clausurados-en-san-antonio-este-sabado/",
+     "fecha": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "ce-nemby-canadita-puente",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente del barrio Cañadita clausurado",
+   "lugar": "Barrio Cañadita, zona La Paraguaya, Ñemby",
+   "fecha": "2026-12-19",
+   "detalle": "19/12: clausurado tras el temporal.",
+   "falta": "la nota no nombra el arroyo ni la calle del puente",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/19/nemby-clausura-dos-puentes-y-evacua-a-familias-por-las-inundaciones-tras-la-tormenta/",
+     "fecha": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "ce-sanlorenzo-nupora",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Zona Ñuporã: 42 familias afectadas por el arroyo San Lorenzo",
+   "lugar": "Zona Ñuporã, San Lorenzo (Central)",
+   "fecha": "2026-12-19",
+   "detalle": "19/12: el arroyo San Lorenzo se desbordó y arrastró el muro de contención; 42 familias afectadas, 12 evacuadas.",
+   "falta": "Ñuporã no figura como barrio en Overture; falta su límite",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://abc.com.py/nacionales/2026/12/19/evacuan-a-12-familias-en-san-lorenzo-por-el-desborde-del-arroyo-tras-temporal",
+     "fecha": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "ce-sanlorenzo-santamaria",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Santa María con viviendas en riesgo",
+   "lugar": "Barrio Santa María, San Lorenzo (Central)",
+   "fecha": "2026-12-19",
+   "detalle": "19/12: viviendas en riesgo por el desborde del arroyo San Lorenzo.",
+   "falta": "Overture solo tiene un barrio Santa María en Asunción (homónimo); falta el de San Lorenzo",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/19/lluvias-intensas-provocan-inundaciones-desbordes-de-arroyos-y-cortes-de-energia-en-central/",
+     "fecha": "2026-12-19"
+    }
+   ]
+  },
+  {
+   "id": "ap-carmeloperalta-casco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Casco urbano de Carmelo Peralta inundado (65 %)",
+   "lugar": "Carmelo Peralta (Alto Paraguay)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: el agua cubre ~65 % del casco urbano, donde viven más de 2.500 personas.",
+   "falta": "la nota no nombra barrios (no se puede poner en el centro de la ciudad)",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/20/crecida-del-rio-golpea-a-carmelo-peralta-mas-de-300-familias-desplazadas/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "ap-puertosastre",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Parte baja de Puerto Sastre inundada",
+   "lugar": "Puerto Sastre, Carmelo Peralta (Alto Paraguay)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue.",
+   "falta": "la nota no nombra el barrio ni el sector exacto",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/20/crecida-del-rio-golpea-a-carmelo-peralta-mas-de-300-familias-desplazadas/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "ce-luque-tarumandymi",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Comunidad Tarumandymi en emergencia por la crecida del lago Ypacaraí",
+   "lugar": "Comunidad indígena Tarumandymi, Luque (Central)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ÚH: 80 de 97 familias afectadas; el agua se acumula en una depresión; familias refugiadas en la escuela; el Opy quedó bajo agua.",
+   "falta": "Overture solo tiene el barrio Tarumandy y Tarumandy del Río Salado, no el límite de la comunidad Tarumandymi",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/unas-97-familias-tarumandymi-en-emergencia-por-crecida-de-lago-ypacarai",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "mi-yabebyry-panchitolopez",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Caminos a Panchito López bajo agua",
+   "lugar": "Panchito López, Yabebyry (Misiones)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: caminos prácticamente intransitables y cubiertos de agua; la ayuda entra solo en tractor. El arroyo de la zona y el Paraná superaron marcas históricas.",
+   "falta": "la nota no nombra el camino ni el arroyo; Overture solo tiene un punto de Panchito López",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/20/caminos-bajo-agua-obligan-a-usar-tractores-para-asistir-a-damnificados-en-yabebyry/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "mi-yabebyry-baules",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Zona de Baúles afectada por la crecida",
+   "lugar": "Baúles, Yabebyry (Misiones)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: zona afectada por el desborde del arroyo y la crecida del Paraná.",
+   "falta": "Baúles no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/20/caminos-bajo-agua-obligan-a-usar-tractores-para-asistir-a-damnificados-en-yabebyry/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "sp-antequera-montealto",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Comunidad Monte Alto bajo agua",
+   "lugar": "Monte Alto, Puerto Antequera (San Pedro)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Monte Alto quedó bajo agua.",
+   "falta": "Monte Alto no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/rio-paraguay-alcanza-los-842-en-puerto-antequera-evacuacion-resistencia-y-solidaridad-en-medio-de-la-peor-crisis-de-su-historia/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "sp-antequera-poroto",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Comunidad Poroto bajo agua",
+   "lugar": "Poroto, Puerto Antequera (San Pedro)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Poroto quedó bajo agua.",
+   "falta": "Poroto no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/rio-paraguay-alcanza-los-842-en-puerto-antequera-evacuacion-resistencia-y-solidaridad-en-medio-de-la-peor-crisis-de-su-historia/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "sp-antequera-barranquerita",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Comunidad Barranquerita bajo agua",
+   "lugar": "Barranquerita, Puerto Antequera (San Pedro)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua.",
+   "falta": "Barranquerita no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/rio-paraguay-alcanza-los-842-en-puerto-antequera-evacuacion-resistencia-y-solidaridad-en-medio-de-la-peor-crisis-de-su-historia/",
+     "fecha": "2026-12-20"
     }
    ]
   }

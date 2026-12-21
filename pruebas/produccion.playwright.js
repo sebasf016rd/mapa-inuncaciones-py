@@ -115,7 +115,10 @@ async page => {
   await page.locator('.pestanas a[href="#avisos"]').click();
   await page.locator('a[href*="contacto"]:visible').first().click();
   await page.waitForURL(sitio + '/contacto/');
-  await page.locator('input[type=email]').fill('prueba@example.org');
+  const correo = page.locator('input[type=email]');
+  await correo.fill('prueba@ejemplo');
+  comprobar(await correo.evaluate(el => el.validity.patternMismatch), 'El navegador no aplica el patrón de correo');
+  await correo.fill('prueba@example.org');
   await page.locator('select').selectOption('correccion');
   const mensaje = page.locator('textarea'), enviar = page.locator('button[type=submit]');
   await mensaje.fill('Corrección de prueba');
