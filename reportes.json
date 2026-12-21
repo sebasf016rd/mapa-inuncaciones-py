@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T09:45:00-03:00",
+ "actualizado": "2026-12-20T21:55:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -36,8 +36,8 @@
    "lat": -24.18955,
    "lon": -56.50483,
    "aprox": false,
-   "fecha": "2026-12-19",
-   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: sigue cerrado al tránsito.",
+   "fecha": "2026-12-20",
+   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: sigue cerrado al tránsito. 20/12 ABC: sigue colapsado el puente del ramal Choré – Liberación.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -72,6 +72,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
      "fecha": "2026-12-19"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/rio-paraguay-alcanza-los-842-en-puerto-antequera-evacuacion-resistencia-y-solidaridad-en-medio-de-la-peor-crisis-de-su-historia/",
+     "fecha": "2026-12-20"
     }
    ],
    "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)",
@@ -86,8 +91,8 @@
    "lat": -24.10108,
    "lon": -56.44629,
    "aprox": false,
-   "fecha": "2026-12-19",
-   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní. 15/12 MOPC: la estructura no colapsó; erosión y socavación de los terraplenes en ambas cabeceras del aliviadero norte; TOCSA recompone los accesos según baje el río. 16/12 MOPC: 2.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: recuperación del terraplén de acceso prácticamente concluida; lancha gratuita para cruzar. 19/12 MOPC: siguen las obras en los terraplenes de ambas cabeceras (falta piedra grande); buscan rehabilitar antes de Navidad.",
+   "fecha": "2026-12-20",
+   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní. 15/12 MOPC: la estructura no colapsó; erosión y socavación de los terraplenes en ambas cabeceras del aliviadero norte; TOCSA recompone los accesos según baje el río. 16/12 MOPC: 2.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: recuperación del terraplén de acceso prácticamente concluida; lancha gratuita para cruzar. 19/12 MOPC: siguen las obras en los terraplenes de ambas cabeceras (falta piedra grande); buscan rehabilitar antes de Navidad. 20/12 ÚH y ABC: ocho días sin paso; ya rellenaron las cabeceras y los dos aliviaderos; en la cabecera de Gral. Resquín faltan 40–50 cargas de material, después las máquinas pasan a Liberación (TOCSA y MOPC). Habilitación provisoria posible en 2–3 días (obreros hablan del 21/12 de noche), sin confirmar. Se cruza en lanchas.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -117,21 +122,31 @@
      "medio": "La Nación",
      "url": "https://lanacion.com.py/negocios/2026/12/19/mopc-busca-rehabilitar-antes-de-navidad-el-puente-sobre-la-ruta-py08-en-san-pedro",
      "fecha": "2026-12-19"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ocho-dias-sin-paso-por-el-jejui-esfuerzo-conjunto-impulsa-obras-y-esperan-habilitar-el-tramo-en-la-brevedad",
+     "fecha": "2026-12-20"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/20/puente-que-une-gral-resquin-y-liberacion-podria-ser-rehabilitado-antes-de-navidad/",
+     "fecha": "2026-12-20"
     }
    ],
    "ubicacion": "cruce PY08 – río Jejuí Guazú (OSM)"
   },
   {
    "id": "sp-jejui-d005",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "puente",
    "titulo": "Cruce del río Jejuí cortado (Pancholo–Maracaná)",
    "lugar": "Ruta D005, San Vicente Pancholo (San Pedro) – Maracaná (Canindeyú)",
    "lat": -24.07998,
    "lon": -56.0842,
    "aprox": true,
-   "fecha": "2026-12-17",
-   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo.",
+   "fecha": "2026-12-20",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -156,6 +171,21 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-ejecuta-trabajos-de-emergencia-en-siete-puentes-tras-las-primeras-evaluaciones-tecnicas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/suspenden-reapertura-del-puente-sobre-el-rio-jejui-y-el-paso-sigue-clausurado",
+     "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ocho-dias-sin-paso-por-el-jejui-esfuerzo-conjunto-impulsa-obras-y-esperan-habilitar-el-tramo-en-la-brevedad",
+     "fecha": "2026-12-20"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/rio-paraguay-alcanza-los-842-en-puerto-antequera-evacuacion-resistencia-y-solidaridad-en-medio-de-la-peor-crisis-de-su-historia/",
+     "fecha": "2026-12-20"
     }
    ],
    "ubicacion": "cruce del camino Pancholo–Maracaná con el río Jejuí (OSM; verificar)"
@@ -233,7 +263,7 @@
    "lat": -25.29962,
    "lon": -57.65287,
    "aprox": false,
-   "fecha": "2026-12-18",
+   "fecha": "2026-12-19",
    "detalle": "Río a 7,10 m en Asunción (16-dic) y subiendo; más de 7.000 familias evacuadas en la capital. Proyección 7,72 m al 28-dic. 18/12: el río llegó a 7,70 m en Asunción y sigue subiendo; más de 10.000 familias evacuadas en la capital (Bañado Sur entre las zonas afectadas). Primer reporte: 16/12. 19/12 La Nación: calles y viviendas del Bañado Sur siguen bajo agua.",
    "fuentes": [
     {
@@ -512,8 +542,8 @@
    "lon": -56.86331,
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
-   "fecha": "2026-12-19",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha.",
+   "fecha": "2026-12-20",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -554,6 +584,16 @@
      "medio": "La Nación",
      "url": "https://lanacion.com.py/negocios/2026/12/19/mopc-busca-rehabilitar-antes-de-navidad-el-puente-sobre-la-ruta-py08-en-san-pedro",
      "fecha": "2026-12-19"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ocho-dias-sin-paso-por-el-jejui-esfuerzo-conjunto-impulsa-obras-y-esperan-habilitar-el-tramo-en-la-brevedad",
+     "fecha": "2026-12-20"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/rio-paraguay-alcanza-los-842-en-puerto-antequera-evacuacion-resistencia-y-solidaridad-en-medio-de-la-peor-crisis-de-su-historia/",
+     "fecha": "2026-12-20"
     }
    ],
    "corte": "total"
@@ -918,7 +958,7 @@
   },
   {
    "id": "ph-pozocolorado-py09",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Pozo Colorado: ruta cerrada por lluvia",
@@ -928,7 +968,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la PY09 frente a Pozo Colorado (OSM)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia (Transchaco y tramo de la ruta Ñ Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (Transchaco y tramo de la ruta Ñ Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -939,7 +979,7 @@
   },
   {
    "id": "ph-generaldiaz-py05",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "General Díaz: ruta cerrada por lluvia",
@@ -949,7 +989,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la PY05 en General Díaz (OSM)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -960,7 +1000,7 @@
   },
   {
    "id": "ph-fortincaballero-d088",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Fortín Caballero: ruta cerrada por lluvia",
@@ -970,7 +1010,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la D088 en Fortín Caballero (OSM)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -981,7 +1021,7 @@
   },
   {
    "id": "ph-esteban-martinez-py12",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Teniente Esteban Martínez: ruta cerrada por lluvia",
@@ -991,7 +1031,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; punto de la PY12 más cercano a Tte. Esteban Martínez (OSM, a ~2 km)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Chaco'i – Tte. Esteban Martínez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Chaco'i – Tte. Esteban Martínez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1002,7 +1042,7 @@
   },
   {
    "id": "ph-ninfa-py12",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Ninfa: ruta PY12 cerrada por lluvia",
@@ -1012,7 +1052,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; punto de la PY12 más cercano a Ninfa (OSM, a ~2 km)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1023,7 +1063,7 @@
   },
   {
    "id": "ph-gralbruguez",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "General Bruguez: ruta cerrada por lluvia",
@@ -1033,7 +1073,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre el camino 23 en General Bruguez (OSM)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total por lluvia (tramo PY12 Chaco'i – General Bruguez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total por lluvia (tramo PY12 Chaco'i – General Bruguez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1044,7 +1084,7 @@
   },
   {
    "id": "ap-toropampa-d095",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Toro Pampa: tramo a Fuerte Olimpo y Bahía Negra cerrado",
@@ -1054,7 +1094,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la D095 en Toro Pampa (OSM)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1065,7 +1105,7 @@
   },
   {
    "id": "ap-fuerteolimpo-d096",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Fuerte Olimpo: tramo cerrado por lluvia",
@@ -1075,7 +1115,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la D096 en el acceso a Fuerte Olimpo (OSM)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1086,7 +1126,7 @@
   },
   {
    "id": "ap-bahianegra-py14",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Bahía Negra: tramo cerrado por lluvia",
@@ -1096,7 +1136,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la PY14 en el acceso a Bahía Negra (OSM)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1167,7 +1207,7 @@
   },
   {
    "id": "ce-limpio-piquetecue",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Piquete Cué inundado por el río Paraguay",
    "lugar": "Barrio Piquete Cué, Limpio (Central)",
@@ -1176,7 +1216,7 @@
    "aprox": true,
    "ubicacion": "dentro del límite del barrio Piquete Cué (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
    "fecha": "2026-12-18",
-   "detalle": "17/12 ABC: más de 250 familias desplazadas en Limpio por la crecida del río Paraguay. 18/12 HOY: Piquete Cué bajo agua; unas 250 familias afectadas, refugiadas en escuelas (Escuela 311 Obreros Unidos, Colegio Faniel) y en el polideportivo de la plaza San Blas; el puesto de IPS de la zona también evacuó.",
+   "detalle": "17/12 ABC: más de 250 familias desplazadas en Limpio por la crecida del río Paraguay. 18/12 HOY: Piquete Cué bajo agua; unas 250 familias afectadas, refugiadas en escuelas (Escuela 311 Obreros Unidos, Colegio Faniel) y en el polideportivo de la plaza San Blas; el puesto de IPS de la zona también evacuó. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1187,6 +1227,52 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/18/piquete-cue-bajo-agua-familias-se-refugian-en-las-escuelas",
      "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "am-aquidaban-py05-km52",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Desborde del río Aquidabán cortó la Ruta PY05 (km 52)",
+   "lugar": "Ruta PY05 km 52, tramo Pedro Juan Caballero – Yby Yaú (Amambay)",
+   "lat": -22.66793,
+   "lon": -56.16291,
+   "aprox": true,
+   "ubicacion": "punto de la PY05 más cercano al río Aquidabán (174 m, Overture 2026-12-16), a ~50 km en línea recta de Pedro Juan Caballero, coherente con el km 52; la nota no da el cruce exacto",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 La Nación: tránsito interrumpido hasta nuevo aviso en el km 52 de la PY05 por agua sobre la calzada tras el desborde del Aquidabán; la Patrulla Caminera indica desvíos. Se suma al corte del puente del arroyo Ñe'a en la misma ruta.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://lanacion.com.py/pais/2026/12/20/desborde-del-rio-aquidaban-clausura-el-tramo-entre-pedro-juan-caballero-y-fortin-pilcomayo",
+     "fecha": "2026-12-20"
+    },
+    {
+     "medio": "Radio Ñandutí",
+     "url": "https://nanduti.com.py/desborde-del-rio-aquidaban-obliga-a-interrumpir-el-transito-sobre-la-ruta-py05",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "ap-carmeloperalta-islamargarita",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Isla Margarita casi totalmente inundada",
+   "lugar": "Isla Margarita, Carmelo Peralta (Alto Paraguay)",
+   "lat": -21.6888,
+   "lon": -57.88839,
+   "aprox": true,
+   "ubicacion": "dentro del polígono de la Isla Margarita (Overture 2026-12-16, verificado con shapely); punto interior",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/20/crecida-del-rio-golpea-a-carmelo-peralta-mas-de-300-familias-desplazadas/",
+     "fecha": "2026-12-20"
     }
    ]
   }

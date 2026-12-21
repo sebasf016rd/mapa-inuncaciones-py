@@ -933,6 +933,142 @@
      "fecha": "2026-12-19"
     }
    ]
+  },
+  {
+   "id": "ap-carmeloperalta-casco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Casco urbano de Carmelo Peralta inundado (65 %)",
+   "lugar": "Carmelo Peralta (Alto Paraguay)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: el agua cubre ~65 % del casco urbano, donde viven más de 2.500 personas.",
+   "falta": "la nota no nombra barrios (no se puede poner en el centro de la ciudad)",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/20/crecida-del-rio-golpea-a-carmelo-peralta-mas-de-300-familias-desplazadas/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "ap-puertosastre",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Parte baja de Puerto Sastre inundada",
+   "lugar": "Puerto Sastre, Carmelo Peralta (Alto Paraguay)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue.",
+   "falta": "la nota no nombra el barrio ni el sector exacto",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/20/crecida-del-rio-golpea-a-carmelo-peralta-mas-de-300-familias-desplazadas/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "ce-luque-tarumandymi",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Comunidad Tarumandymi en emergencia por la crecida del lago Ypacaraí",
+   "lugar": "Comunidad indígena Tarumandymi, Luque (Central)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ÚH: 80 de 97 familias afectadas; el agua se acumula en una depresión; familias refugiadas en la escuela; el Opy quedó bajo agua.",
+   "falta": "Overture solo tiene el barrio Tarumandy y Tarumandy del Río Salado, no el límite de la comunidad Tarumandymi",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/unas-97-familias-tarumandymi-en-emergencia-por-crecida-de-lago-ypacarai",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "mi-yabebyry-panchitolopez",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Caminos a Panchito López bajo agua",
+   "lugar": "Panchito López, Yabebyry (Misiones)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: caminos prácticamente intransitables y cubiertos de agua; la ayuda entra solo en tractor. El arroyo de la zona y el Paraná superaron marcas históricas.",
+   "falta": "la nota no nombra el camino ni el arroyo; Overture solo tiene un punto de Panchito López",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/20/caminos-bajo-agua-obligan-a-usar-tractores-para-asistir-a-damnificados-en-yabebyry/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "mi-yabebyry-baules",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Zona de Baúles afectada por la crecida",
+   "lugar": "Baúles, Yabebyry (Misiones)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: zona afectada por el desborde del arroyo y la crecida del Paraná.",
+   "falta": "Baúles no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/20/caminos-bajo-agua-obligan-a-usar-tractores-para-asistir-a-damnificados-en-yabebyry/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "sp-antequera-montealto",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Comunidad Monte Alto bajo agua",
+   "lugar": "Monte Alto, Puerto Antequera (San Pedro)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Monte Alto quedó bajo agua.",
+   "falta": "Monte Alto no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/rio-paraguay-alcanza-los-842-en-puerto-antequera-evacuacion-resistencia-y-solidaridad-en-medio-de-la-peor-crisis-de-su-historia/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "sp-antequera-poroto",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Comunidad Poroto bajo agua",
+   "lugar": "Poroto, Puerto Antequera (San Pedro)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Poroto quedó bajo agua.",
+   "falta": "Poroto no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/rio-paraguay-alcanza-los-842-en-puerto-antequera-evacuacion-resistencia-y-solidaridad-en-medio-de-la-peor-crisis-de-su-historia/",
+     "fecha": "2026-12-20"
+    }
+   ]
+  },
+  {
+   "id": "sp-antequera-barranquerita",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Comunidad Barranquerita bajo agua",
+   "lugar": "Barranquerita, Puerto Antequera (San Pedro)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua.",
+   "falta": "Barranquerita no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/rio-paraguay-alcanza-los-842-en-puerto-antequera-evacuacion-resistencia-y-solidaridad-en-medio-de-la-peor-crisis-de-su-historia/",
+     "fecha": "2026-12-20"
+    }
+   ]
   }
  ]
 }
