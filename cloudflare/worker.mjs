@@ -1,5 +1,6 @@
 import { accion, clavePublica, sitio, supabaseURL } from '../demo/comunidad/config.js';
 import { incidentes, vias } from '../demo/comunidad/zonas.js';
+import { luz } from './luz.mjs';
 
 const origenesPorCanal = new Map([
   ['demo', new Set([sitio, 'https://sebasf016rd.github.io'])],
@@ -116,9 +117,12 @@ async function leerCuerpo(request) {
 
 export default {
   async fetch(request, env, ctx) {
-    const ruta = rutas.get(new URL(request.url).pathname);
-    if (!ruta) return new Response(null, {status: 404, headers: {'X-Content-Type-Options': 'nosniff'}});
+    const { pathname } = new URL(request.url);
     const { CANAL: canal = 'demo' } = env;
+    // La electricidad existe solo en la demo.
+    if (canal === 'demo' && pathname.startsWith('/api/luz/')) return luz(request, ctx);
+    const ruta = rutas.get(pathname);
+    if (!ruta) return new Response(null, {status: 404, headers: {'X-Content-Type-Options': 'nosniff'}});
     const origenes = origenesPorCanal.get(canal);
     if (!origenes) return new Response(null, {status: 503, headers: {'X-Content-Type-Options': 'nosniff'}});
     const origen = request.headers.get('Origin');

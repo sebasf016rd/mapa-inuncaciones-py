@@ -5,6 +5,9 @@ const ETIQUETA = { zoom: 15, ancho: 104, alto: 74 };  // Desde qué zoom y con c
 const TIPOS = {
   vigente: ['var(--rojo)', 'aviso vigente', 'avisos vigentes'],
   previo: ['var(--amarillo)', 'aviso previo', 'avisos previos'],
+  /* solo-demo */
+  luz: ['#cf720b', 'reporte de luz', 'reportes de luz'],
+  /* /solo-demo */
   vecinal: ['var(--verde)', 'reporte vecinal', 'reportes vecinales']
 };
 
@@ -96,6 +99,18 @@ export function iniciar(map, arriba, abajo) {
     anillo.style.background = `conic-gradient(${partes.join()})`;
     numero.textContent = total;
     anillo.append(numero);
+    /* solo-demo */
+    // El mapa de electricidad agrupa sus puntos por separado.
+    if (puntos.every(p => p.tipo === 'luz')) {
+      const sin = puntos.reduce((n, p) => n + p.sin, 0);
+      const corte = 100 * sin / total;
+      anillo.style.background = `conic-gradient(#f6a42f ${corte}%, #00736c ${corte}%)`;
+      detalle[0] = `Electricidad · ${sin} sin luz · ${total - sin} con luz`;
+      numero.className = 'cantidad-luz';
+      numero.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg>';
+      numero.append(String(total));
+    }
+    /* /solo-demo */
     return L.marker(puntos[0].posicion, {
       title: detalle.join(', ') + '. Tocá para acercar', zIndexOffset: 1500,
       icon: L.divIcon({ className: '', html: anillo, iconSize: [46, 46] })

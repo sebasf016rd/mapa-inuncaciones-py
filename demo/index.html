@@ -116,6 +116,9 @@ if (!conexionLenta) {
 <header class="marca"><h1>Mapa de inundaciones</h1></header>
 <nav class="pestanas" aria-label="Secciones">
   <a href="#mapa" aria-current="page"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg></span>Mapa</a>
+  <!-- solo-demo -->
+  <a href="#luz" id="pestanaLuz" aria-label="Luz · Electricidad" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg></span>Luz</a>
+  <!-- /solo-demo -->
   <a href="#pronostico"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg></span>Pronóstico</a>
   <a href="#avisos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><b id="numAvisos" hidden></b></span>Avisos</a>
   <a href="#reportar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Reportar</a>
@@ -153,6 +156,68 @@ if (!conexionLenta) {
     </div>
   </div>
 </section>
+
+<!-- solo-demo -->
+<section id="panelLuz" aria-labelledby="tituloLuz" hidden>
+  <div class="vista-luz">
+    <div id="mapaLuz" aria-label="Mapa de reportes de electricidad"></div>
+    <div class="acciones-mapa-luz">
+      <button type="button" id="centrarLuz" aria-label="Centrar los reportes" title="Centrar los reportes" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg>
+      </button>
+      <button type="button" id="ampliarLuz" aria-label="Ampliar el mapa" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+    </div>
+    <div id="leyendaLuz" hidden>
+      <div id="escalaBarrios" class="colores-luz"><b>Sin luz</b><span>0–24%</span><span>25–49%</span><span>50–74%</span><span>75–100%</span></div>
+      <div class="notas-luz"><span id="sinDatosLuz"><i></i>Menos de 3 reportes</span><span id="clavesLuz" hidden><i></i>sin luz <i></i>con luz</span></div>
+      <div id="edadLuz"><i></i><i></i><i></i>Más claro: reporte más antiguo</div>
+    </div>
+    <p id="vacioLuz">Cargando barrios…</p>
+  </div>
+  <div class="contenido-luz">
+    <header class="titulo-luz">
+      <div><h2 id="tituloLuz">Electricidad</h2><small>Reportes sin verificar</small></div>
+    </header>
+    <div id="periodosLuz" role="group" aria-label="Período de electricidad">
+      <button type="button" data-horas="2" aria-pressed="false">2 h</button>
+      <button type="button" data-horas="6" aria-pressed="false">6 h</button>
+      <button type="button" data-horas="12" aria-pressed="false">12 h</button>
+      <button type="button" data-horas="24" aria-pressed="true">24 h</button>
+      <button type="button" data-horas="0" aria-pressed="false">Histórico</button>
+    </div>
+    <div id="diasLuz" hidden>
+      <div class="dia-luz">
+        <button type="button" data-dia="-1" aria-label="Día anterior">‹</button>
+        <label for="diaLuz" id="fechaLuz"></label>
+        <button type="button" data-dia="1" aria-label="Día siguiente">›</button>
+      </div>
+      <input type="range" min="0" max="0" value="0" id="diaLuz">
+      <div><small id="inicioLuz"></small><small id="finLuz"></small></div>
+    </div>
+    <p id="estadoLuz" role="status">Consultando los reportes…</p>
+    <h3 id="tituloResumenLuz" hidden></h3>
+    <div class="resumen-luz" id="resumenLuz" hidden>
+      <div><span>Sin luz</span><strong id="sinLuz">—</strong></div>
+      <div><span>Con luz</span><strong id="conLuz">—</strong></div>
+    </div>
+    <div id="proporcionLuz" aria-hidden="true" hidden></div>
+    <details id="detalleLuz">
+      <summary>Fuentes y criterios</summary>
+      <p id="criterioLuz"></p>
+      <p class="origen-luz">Gran Asunción · <a href="https://mapaemergencia.org/" target="_blank" rel="noopener">mapaemergencia.org</a><br><span id="creditoLuz">Mapa de Emergencia · Guido Boselli y colaboradores · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span> Electricidad agrupada por zona y período. Barrios del INE, Censo 2022.</p>
+    </details>
+    <h3 id="tituloListaLuz" hidden></h3>
+    <ul id="listaBarrios" aria-labelledby="tituloListaLuz"></ul>
+    <div id="otrosLuz" hidden>
+      <h3 id="tituloZonasLuz">Otros reportes</h3>
+      <p>Reportes que no se cuentan en un barrio coloreado. Zonas de ≈500 m.</p>
+      <ul id="zonasLuz" aria-labelledby="tituloZonasLuz"></ul>
+    </div>
+  </div>
+</section>
+<!-- /solo-demo -->
 
 <section id="pronostico" aria-label="Pronóstico" hidden>
   <div class="tiempo-vista">
@@ -336,6 +401,24 @@ else requestAnimationFrame(activarEstilosDiferidos);
 
 // Cada vista tiene su enlace (#avisos), así el botón Atrás del celular vuelve al mapa.
 const VISTAS = {mapa:'inundaciones', pronostico:'pronostico', avisos:'avisos', reportar:'reportar'};
+/* solo-demo */
+// Electricidad, solo lectura. Necesita las rutas /api/luz del Worker, que existen en la demo publicada.
+const conLuz = location.hostname === 'demo.mapainundacionespy.org' && !new URLSearchParams(location.search).has('ejemplo');
+let electricidad;
+async function mapaElectricidad() {
+  const modulo = await import('./comunidad/luz.js');
+  electricidad ??= modulo.iniciar(mapaBase, PARAGUAY);
+  return electricidad;
+}
+if (conLuz) {
+  VISTAS.luz = 'panelLuz';
+  $('pestanaLuz').hidden = false;
+  const estilos = document.createElement('link');
+  estilos.rel = 'stylesheet';
+  estilos.href = 'comunidad/luz.css';
+  document.head.append(estilos);
+}
+/* /solo-demo */
 let vista = 'mapa', tiempo, formulario, limpiarDespejar;
 // Punto de la ficha. Uno tocado en el mapa pasa solo a Reportar la próxima vez que se abre; el botón de la ficha lo pasa siempre.
 let consultado = null, pasarPunto = false, lugarReporte = null;
@@ -378,6 +461,9 @@ async function cambiarVista() {
   acomodar();
   mostrarMarcas();
   if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
+  /* solo-demo */
+  if (anterior === 'luz' && vista !== anterior) electricidad?.cerrar();
+  /* /solo-demo */
   if (punto) {
     const lat = +punto[1], lng = +punto[2];
     if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) ubicar(lat, lng, 'Punto compartido');
@@ -392,6 +478,17 @@ async function cambiarVista() {
       $('mensajeTiempo').textContent = 'No se pudo abrir el pronóstico. Recargá la página.';
     }
   }
+  /* solo-demo */
+  if (vista === 'luz') {
+    try {
+      const luz = await mapaElectricidad();
+      if (vista !== 'luz') return;
+      luz.abrir();
+    } catch {
+      $('vacioLuz').textContent = 'No se pudo abrir el mapa de electricidad. Recargá la página.';
+    }
+  }
+  /* /solo-demo */
   if (vista === 'reportar') {
     formulario ??= import('./comunidad/formulario.js').then(m => m.iniciar(zona => {
       abrirEnMapa(() => { comunidad.then(c => c?.ver(zona)); });
