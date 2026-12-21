@@ -21,6 +21,9 @@ const satelite = L.layerGroup([
 ]);
 L.control.layers({'Mapa': osm, 'Satélite': satelite}, null, {position: 'topright'}).addTo(map);
 map.setView([-24.5, -57.5], 6);
+// El panel cambia de alto al cargar los datos y al abrir las reglas. El mapa sigue el tamaño de su lugar:
+// sin esto, el centro que usa Leaflet queda corrido y un punto consultado puede quedar tapado.
+new ResizeObserver(() => map.invalidateSize({animate: false})).observe(map.getContainer());
 
 // Rampa de profundidad (0 a 3 m) precalculada en 64 pasos: [r, g, b, a].
 const RAMPA = (() => {
@@ -162,9 +165,9 @@ $('tiempo').addEventListener('change', e => { pos = Math.round(+e.target.value);
 
 // Consulta de un punto: decodifica el píxel de la tesela de máxima resolución.
 const ZN = 12;
-map.on('click', async ev => {
+async function consultar(punto, lugar = '', globo) {
   if (!IDX) return;
-  const p = map.project(ev.latlng, ZN), x = Math.floor(p.x / 256), y = Math.floor(p.y / 256);
+  const p = map.project(punto, ZN), x = Math.floor(p.x / 256), y = Math.floor(p.y / 256);
   let txt = 'Fuera del área simulada.';
   if (IDX.teselas[ZN]?.[x]?.includes(y)) {
     const img = new Image(); img.src = `teselas/${ZN}/${x}/${y}.png`;
@@ -184,7 +187,68 @@ map.on('click', async ev => {
       }
     } catch { txt = 'No se pudo leer el punto.'; }
   }
-  L.popup().setLatLng(ev.latlng).setContent(txt + '<br><small>' + NIV.escenarios[Math.round(pos)].etiqueta + '</small>').openOn(map);
+  L.popup(globo).setLatLng(punto).setContent(txt + '<br><small>' + lugar + NIV.escenarios[Math.round(pos)].etiqueta + '</small>').openOn(map);
+}
+map.on('click', ev => { avisar(''); consultar(ev.latlng); });
+
+// Mi ubicación, como en el mapa principal: se avisa antes de pedir el permiso y el punto se redondea
+// a una zona de unos 140 m. Ahí quedan la marca y la consulta.
+const estadoGPS = L.DomUtil.create('p', 'estado-gps');
+estadoGPS.setAttribute('role', 'status');
+// Un aviso queda a la vista hasta el próximo intento o hasta que se toca el mapa.
+function avisar(texto) { estadoGPS.textContent = texto; estadoGPS.hidden = !texto; }
+avisar('');
+let turnoGPS = 0, marca;
+
+// El permiso previo del navegador no sustituye el aviso sobre el uso de esta lectura.
+function confirmarGPS() {
+  const dialogo = $('permisoGPS');
+  if (dialogo.open || !dialogo.showModal) return Promise.resolve(false);
+  dialogo.returnValue = 'cancelar';
+  $('omitirGPS').onclick = () => dialogo.close('cancelar');
+  $('aceptarGPS').onclick = () => dialogo.close('aceptar');
+  dialogo.showModal();
+  return new Promise(resolve => {
+    dialogo.addEventListener('close', () => resolve(dialogo.returnValue === 'aceptar'), {once: true});
+  });
+}
+
+async function miUbicacion() {
+  avisar('');
+  if (!navigator.geolocation) return avisar('Tu navegador no permite obtener la ubicación.');
+  if (!await confirmarGPS()) return;
+  const turno = ++turnoGPS;
+  avisar('Buscando tu ubicación…');
+  navigator.geolocation.getCurrentPosition(p => {
+    if (turno !== turnoGPS) return;
+    avisar('');
+    const punto = L.latLng(Math.round(p.coords.latitude * 800) / 800, Math.round(p.coords.longitude * 750) / 750);
+    // La marca es un elemento de la página y no un círculo de Leaflet: crecidas.css les da tamaño de ícono a todos los SVG.
+    marca ??= L.marker(punto, {interactive: false, keyboard: false, icon: L.divIcon({className: 'marca-gps', iconSize: [22, 22]})});
+    marca.setLatLng(punto).addTo(map);
+    map.setView(punto, 14, {animate: false});
+    // El globo se apoya sobre la marca, sin taparla.
+    consultar(punto, 'Tu zona aproximada · ', {offset: [0, -4]});
+  }, () => {
+    if (turno === turnoGPS) avisar('No pudimos obtener tu ubicación. Revisá el permiso de ubicación del navegador.');
+  }, {enableHighAccuracy: true, timeout: 15000});
+}
+
+const Ubicacion = L.Control.extend({
+  options: {position: 'bottomright'},
+  onAdd(mapa) {
+    const caja = L.DomUtil.create('div', 'ubicacion');
+    caja.append(estadoGPS);
+    const boton = L.DomUtil.create('button', '', caja);
+    boton.type = 'button';
+    boton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg>Mi ubicación';
+    boton.onclick = miUbicacion;
+    L.DomEvent.disableClickPropagation(caja);
+    // En el celular el crédito ocupa todo el ancho y varias líneas: el botón queda encima de él.
+    const credito = mapa.getContainer().querySelector('.leaflet-control-attribution');
+    new ResizeObserver(() => { caja.style.marginBottom = credito.offsetHeight + 10 + 'px'; }).observe(credito);
+    return caja;
+  }
 });
 
 Promise.all([fetch('teselas/indice.json').then(r => r.json()), fetch('niveles.json').then(r => r.json())]).then(([i, n]) => {
@@ -199,5 +263,7 @@ Promise.all([fetch('teselas/indice.json').then(r => r.json()), fetch('niveles.js
   // Abre sobre Asunción y alrededores: de lejos (todo el país) el agua se ve como un hilo.
   map.setView([-25.45, -57.75], map.getSize().x < 600 ? 9 : 10);
   capa.addTo(map);
+  // El botón aparece con los datos: sin ellos no hay profundidad que estimar.
+  new Ubicacion().addTo(map);
   mostrar();
 }).catch(() => { $('tipo').textContent = 'No se pudieron cargar los datos de la simulación.'; });

@@ -33,6 +33,16 @@
   <div class="leyenda"><span>Profundidad</span><span>0</span><i class="rampa"></i><span>3+ m</span></div>
   <p class="nota">Simulación estática (DEM Copernicus 30 m, ceros de escala calibrados con SWOT e ICESat-2). Herramienta de apoyo: no reemplaza los avisos de la DMH. Emergencias: <b>911</b>.</p>
 </section>
+<dialog id="permisoGPS" aria-labelledby="tituloGPS" aria-describedby="usoGPS datosGPS">
+  <h2 id="tituloGPS">¿Usar tu ubicación?</h2>
+  <p id="usoGPS">Usamos tu ubicación para estimar la profundidad del agua en tu zona aproximada. También podés tocar un punto del mapa.</p>
+  <p id="datosGPS">El dispositivo obtiene tu posición precisa. Los proveedores del mapa pueden deducir la zona por las imágenes que pedimos. No usamos tu GPS para publicidad.</p>
+  <a href="../privacidad/#ubicacion" target="_blank" rel="noopener">Cómo cuidamos tu ubicación</a>
+  <div>
+    <button type="button" id="omitirGPS" autofocus>Cancelar</button>
+    <button type="button" id="aceptarGPS">Usar ubicación</button>
+  </div>
+</dialog>
 <script src="../../vendor/leaflet-1.9.4/leaflet.min.js"></script>
 <script src="crecidas.js"></script>
 </body>
