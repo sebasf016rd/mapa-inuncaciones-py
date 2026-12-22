@@ -1,0 +1,32 @@
+#tendencia[hidden]{display:none}
+#tendencia>summary{cursor:pointer;color:var(--verde);font-weight:600;min-height:32px;align-content:center}
+#tendencia p{margin:4px 0}
+#fechaTendencia{font-size:14px;color:var(--gris)}
+#fechaTendencia.vieja{padding:6px 10px;border-left:4px solid #ffd43b;background:#fff8db;color:var(--ink)}
+#reglaTendencia{width:100%;min-height:44px;margin-top:6px;padding:0 10px;border:1px solid #8fb5b1;border-radius:10px;background:#fff;color:var(--ink);font:600 16px Barlow,"Segoe UI",system-ui,sans-serif}
+.valor-tendencia{display:flex;align-items:baseline;gap:10px;margin-top:8px}
+.valor-tendencia strong{font-size:26px;line-height:1.1}
+.valor-tendencia span{font-weight:600}
+#cambioTendencia{font-size:14px}
+#tendencia .sube{color:#a32100}
+#tendencia .baja{color:#0b4f8c}
+#tendencia .estable,#tendencia .repetida{color:var(--gris)}
+#graficoTendencia{display:block;width:100%;height:auto;margin-top:6px;touch-action:pan-y;stroke:none;fill:none}
+#graficoTendencia text{fill:var(--gris);font:11px Barlow,system-ui,sans-serif}
+#graficoTendencia .guias line{stroke:var(--line);stroke-width:1}
+#graficoTendencia polyline{stroke:var(--verde);stroke-width:2;fill:none}
+#graficoTendencia .cursor{stroke:var(--gris);stroke-width:1}
+#graficoTendencia circle{fill:var(--verde);stroke:#fff;stroke-width:2}
+#lecturaTendencia{font-size:13px;color:var(--gris);text-align:right}
+#tendencia table{width:100%;border-collapse:collapse;font-size:14px}
+#tendencia th{padding:4px;text-align:right;color:var(--gris);font-size:13px;font-weight:600}
+#tendencia th:first-child{text-align:left}
+#tendencia td{padding:0 4px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tendencia td:first-child{text-align:left}
+#tendencia td button{min-height:36px;padding:0;border:0;background:none;color:var(--verde);font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#reglaTendencia:focus-visible,#tendencia button:focus-visible,#tendencia summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+@media(max-width:899px){
+  #tendencia[open]{max-height:46dvh;overflow:auto}
+  /* Abierta, se lee la tendencia: el resto del panel deja lugar al mapa. */
+  .panel:has(#tendencia[open]) :is(.eje,.reglas,.leyenda,.nota){display:none}
+}

@@ -2,7 +2,7 @@
 <html lang="es-PY">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://demo.mapainundacionespy.org https://ednqlbtpltyflissutgn.supabase.co https://nominatim.openstreetmap.org https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://demo.mapainundacionespy.org https://ednqlbtpltyflissutgn.supabase.co https://nominatim.openstreetmap.org https://routing.openstreetmap.de https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="teselas/indice.json" as="fetch" crossorigin>
 <link rel="preload" href="../vendor/leaflet-1.9.4/leaflet.min.js" as="script">
@@ -96,6 +96,7 @@ if (!conexionLenta) {
 <link rel="stylesheet" href="pronostico.css" media="print" data-diferido>
 <!-- solo-demo -->
 <link rel="stylesheet" href="publicidad.css">
+<link rel="stylesheet" href="llegar.css">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <!-- /solo-demo -->
 <meta property="og:title" content="Demo | Mapa de inundaciones de Paraguay">
@@ -140,12 +141,18 @@ if (!conexionLenta) {
   <button id="yo" class="boton prim" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg>Mi ubicación</button>
   <p id="ayuda">Buscá una dirección, usá tu ubicación o tocá un punto del mapa para ver su riesgo.</p>
   <a class="boton" id="crecidas" href="crecidas/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2.5-2 4.5-2 2.5 2 4.5 2M3 20c2 0 2-2 4.5-2s2.5 2 4.5 2 2.5-2 4.5-2 2.5 2 4.5 2M12 3v7m-3-3 3 3 3-3"/></svg>Crecidas de los ríos</a>
+<!-- solo-demo -->
+  <a class="boton" id="abrirLlegar" href="#llegar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>¿Puedo llegar?</a>
+<!-- /solo-demo -->
   <div id="estado" hidden>
     <button type="button" aria-label="Cerrar" id="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <div id="estadoTxt" role="status"></div>
     <div id="estadoMas" hidden>
       <button type="button" class="fila" id="avisoCerca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <a class="fila" id="tiempoCerca" href="#pronostico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg><span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<!-- solo-demo -->
+      <a class="fila" id="irPunto" href="#llegar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg><span><b>¿Puedo llegar?</b><small>Avisos en el camino</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+<!-- /solo-demo -->
       <div class="acciones">
         <a class="boton prim" id="reportarPunto" href="#reportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Reportar</a>
         <button class="boton" type="button" id="compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 6.9 7.4 4.5"/></svg><span>Compartir</span></button>
@@ -334,6 +341,34 @@ if (!conexionLenta) {
   </div>
 </section>
 
+<!-- solo-demo -->
+<section id="llegar" aria-labelledby="tituloLlegar" hidden>
+  <a class="volver-mapa" href="#mapa">← Volver al mapa</a>
+  <h2 id="tituloLlegar">¿Puedo llegar?</h2>
+  <p>Buscamos caminos en auto y los comparamos con los avisos y reportes del mapa.</p>
+  <form id="formLlegar" autocomplete="off">
+    <div class="campo-llegar">
+      <label for="desde">Desde</label>
+      <div><input id="desde" type="search" placeholder="Calle, barrio o ciudad" autocomplete="off"><button type="button" id="desdeBuscar" aria-label="Buscar desde"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button></div>
+      <ul id="desdeRes" aria-label="Resultados de desde" hidden></ul>
+    </div>
+    <button class="boton" type="button" id="salidaGPS"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg>Salir desde mi ubicación</button>
+    <div class="campo-llegar">
+      <label for="hasta">Hasta</label>
+      <div><input id="hasta" type="search" placeholder="Calle, barrio o ciudad" autocomplete="off"><button type="button" id="hastaBuscar" aria-label="Buscar hasta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button></div>
+      <ul id="hastaRes" aria-label="Resultados de hasta" hidden></ul>
+    </div>
+    <div class="acciones-llegar">
+      <button class="boton prim" type="submit" id="calcular">Revisar camino</button>
+      <button class="boton" type="button" id="borrarCamino">Borrar</button>
+    </div>
+    <p id="estadoLlegar" role="status"></p>
+  </form>
+  <div id="resultadoLlegar" hidden></div>
+  <p><small>Los puntos se envían a los servicios de OpenStreetMap. <a href="privacidad/#ubicacion">Privacidad</a>. No reemplaza los avisos oficiales. Emergencias: <b>911</b></small></p>
+</section>
+<!-- /solo-demo -->
+
 <footer>
   Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.
   <br><span class="creditos"></span> · <a href="acerca/">Acerca del mapa</a> · <a href="privacidad/">Privacidad</a> · <a class="contacto" href="contacto/">Contacto</a>
@@ -417,6 +452,28 @@ if (conLuz) {
   estilos.href = 'comunidad/luz.css';
   document.head.append(estilos);
 }
+/* solo-demo */
+// Con ?ejemplo los reportes son inventados: no se usan para revisar un camino real.
+let vecinalesListos = false, camino;
+const conCamino = !new URLSearchParams(location.search).has('ejemplo');
+if (conCamino) {
+  VISTAS.llegar = 'llegar';
+  $('abrirLlegar').hidden = $('irPunto').hidden = false;
+}
+const abrirCamino = () => camino ??= import('./llegar.js').then(m => m.iniciar({
+  map, verAviso, abrirEnMapa, confirmarGPS, iconos: ICONOS, fecha: fFecha,
+  avisos: () => avisos.then(() => reportes), vecinales: () => ({lista: vecinales, listos: vecinalesListos}),
+  actualizado: () => $('actRep').textContent
+})).catch(() => {
+  camino = null;
+  $('estadoLlegar').textContent = 'No se pudo abrir la búsqueda de caminos. Recargá la página.';
+});
+// La ficha se cierra al cambiar de vista en el celular: el punto se toma al tocar el enlace.
+$('irPunto').onclick = () => {
+  const punto = {...consultado}, nombre = $('estadoTxt').querySelector('.lugar')?.textContent || 'Punto elegido';
+  abrirCamino().then(c => c?.usar(punto, nombre));
+};
+/* /solo-demo */
 let vista = 'mapa', tiempo, formulario, limpiarDespejar;
 // Punto de la ficha. Uno tocado en el mapa pasa solo a Reportar la próxima vez que se abre; el botón de la ficha lo pasa siempre.
 let consultado = null, pasarPunto = false, lugarReporte = null;
@@ -474,6 +531,9 @@ async function cambiarVista() {
       $('mensajeTiempo').textContent = 'No se pudo abrir el pronóstico. Recargá la página.';
     }
   }
+  /* solo-demo */
+  if (vista === 'llegar') abrirCamino();
+  /* /solo-demo */
   if (vista === 'luz') {
     try {
       const luz = await mapaElectricidad();
@@ -771,6 +831,9 @@ function listar(estado) {
 }
 
 function actualizarVecinales(zonas) {
+  /* solo-demo */
+  vecinalesListos = !!zonas;
+  /* /solo-demo */
   if (!zonas) {
     $('actVecinal').textContent = vecinales.length
       ? 'Sin conexión. Se muestran los últimos reportes disponibles.'
@@ -830,6 +893,9 @@ const crearMarca = punto => L.marker(punto, {interactive:false, keyboard:false, 
   html:'<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48S37 29 37 18A17 17 0 0 0 3 18c0 11 17 30 17 30Z"/><circle cx="20" cy="18" r="6" style="fill:#fff"/></svg>'})});
 // En Reportar se ve el lugar del reporte. En las otras vistas, el punto consultado.
 function mostrarMarcas() {
+  /* solo-demo */
+  if (vista === 'llegar') return void marca?.remove();
+  /* /solo-demo */
   const punto = vista === 'reportar' ? lugarReporte : consultado;
   if (!punto) return void marca?.remove();
   marca ??= crearMarca(punto);
@@ -1008,6 +1074,9 @@ $('yo').onclick = async () => {
 };
 // Tocar el mapa consulta el punto. Con Reportar abierto al lado, marca el lugar del reporte.
 map.on('click', ({latlng: {lat, lng}}) => {
+  /* solo-demo */
+  if (vista === 'llegar') return void abrirCamino().then(c => c?.tocar(lat, lng));
+  /* /solo-demo */
   if (vista !== 'reportar') return ubicar(lat, lng, 'Punto elegido en el mapa', 'toque');
   const nivel = map.getZoom();
   formulario?.then(f => f.usar({lat, lng, tipo: 'toque', nivel})).catch(() => {});

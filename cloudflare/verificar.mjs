@@ -70,8 +70,10 @@ if (produccion) {
   assert.equal((await vendedores.text()).trim(), 'google.com, pub-7832295076323576, DIRECT, f08c47fec0942fa0');
   assert.doesNotMatch(robots, /noindex/i);
   assert.match(html, /id="reportar"/);
+  assert.doesNotMatch(html, /routing\.openstreetmap\.de|id="llegar"/);
   assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org/i);
-  for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg']) {
+  for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg',
+    '/llegar.js', '/llegar.css', '/crecidas/tendencia.js', '/crecidas/tendencia.css']) {
     await pedir(ruta, 404);
   }
 } else {
@@ -81,6 +83,9 @@ if (produccion) {
   assert.match(robots, /noindex/);
   assert.match(html, /id="avisoDemo"/);
   assert.match(html, /Publicidad de ejemplo/);
+  assert.match(html, /id="llegar"/);
+  await pedir('/demo/llegar.js');
+  await pedir('/demo/crecidas/tendencia.js');
 }
 // Electricidad: la pestaña y las rutas del Worker. Un período inválido se rechaza sin consultar a Mapa de Emergencia,
 // así una caída de esa fuente no detiene una publicación.

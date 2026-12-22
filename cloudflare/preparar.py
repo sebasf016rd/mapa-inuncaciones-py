@@ -20,7 +20,8 @@ CRECIDAS = "demo/crecidas/teselas/indice.json"
 # y z13 (30 m) solo ya pasa de 18.000. demo/index.html las recorta del lote; el índice publicado dice "lote".
 LOTE = 4
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
-             "demo/comunidad/index.html"}
+             "demo/comunidad/index.html", "demo/llegar.js", "demo/llegar.css",
+             "demo/crecidas/tendencia.js", "demo/crecidas/tendencia.css"}
 
 # Identificador público del titular. La verificación no necesita el script de Google.
 PUBLICADOR = "pub-7832295076323576"
@@ -120,6 +121,8 @@ def para_produccion(origen):
     texto = re.sub(r"(?ms)^[ \t]*/\* solo-demo \*/.*?/\* /solo-demo \*/\n?", "", texto)
     if origen.name == "index.html":
         texto = texto.replace("Demo | ", "").replace(" https://demo.mapainundacionespy.org", "")
+        # Servicio de rutas de «¿Puedo llegar?», por ahora solo en la demo.
+        texto = texto.replace(" https://routing.openstreetmap.de", "")
         if origen.parent == RAIZ / "demo":
             texto = verificar_adsense(texto)
             texto = re.sub(r"""(["'(])\.\./""", r"\1/", texto)
