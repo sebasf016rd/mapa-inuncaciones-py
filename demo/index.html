@@ -461,7 +461,7 @@ if (conLuz) {
 }
 /* solo-demo */
 // Con ?ejemplo los reportes son inventados: no se usan para revisar un camino real.
-let vecinalesLeidos = 0, vecinalesFallo = false, vecinalesCompletos = false, avisosFallo = false, precisionGPS = 0, relectura, camino;
+let vecinalesLeidos = null, vecinalesFallo = false, vecinalesCompletos = false, avisosFallo = false, precisionGPS = 0, relectura, camino;
 const conCamino = !new URLSearchParams(location.search).has('ejemplo');
 if (conCamino) {
   VISTAS.llegar = 'llegar';
@@ -471,11 +471,11 @@ if (conCamino) {
 }
 const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
   // El navegador puede tener una copia de otra versión: no se usa a medias.
-  if (m.VERSION !== 5) throw new Error('Otra versión');
+  if (m.VERSION !== 6) throw new Error('Otra versión');
   return m.iniciar({
-    version: 5, map, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
-    fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosLeidos, avisosFecha, avisosFallo, avisosMalos, atraso: atrasoReloj(),
-      vecinales, vecinalesLeidos, vecinalesFallo, vecinalesCompletos}),
+    version: 6, map, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
+    fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosEdad: hace(avisosLeidos), avisosFecha, avisosFallo, avisosMalos, atraso: atrasoReloj(),
+      vecinales, vecinalesLeidos: vecinalesLeidos?.reloj, vecinalesEdad: hace(vecinalesLeidos), vecinalesFallo, vecinalesCompletos}),
     refrescar: maximo => Promise.all([releerAvisos(maximo), releerVecinales(maximo)])
   });
 }).then(c => {
@@ -489,16 +489,22 @@ const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
   $('formLlegar').inert = true;
   $('estadoLlegar').textContent = 'No se pudo abrir la búsqueda de caminos. Recargá la página.';
 });
+// Cuánto pasó desde una lectura. Si corrigieron el reloj del teléfono hacia atrás, la resta da de menos: también se mira el
+// contador de la página, que no depende del reloj pero puede frenarse con el teléfono dormido.
+function hace(lectura) {
+  const reloj = lectura ? Date.now() - lectura.reloj : -1;
+  return reloj < 0 ? Infinity : Math.max(reloj, performance.now() - lectura.contador);
+}
 // Antes de revisar un camino se vuelven a leer los avisos y los reportes, con un tiempo límite.
 function releerAvisos(maximo = 60000) {
-  if (!avisosFallo && Date.now() - avisosLeidos < maximo) return;
+  if (!avisosFallo && hace(avisosLeidos) < maximo) return;
   return relectura ??= fetch(urlAvisos, {cache: 'no-cache', signal: AbortSignal.timeout(10000)}).then(leerAvisos).then(R => {
     if (!recibirAvisos(R)) throw new Error('Copia vieja');
     avisosFallo = false;
   }).catch(() => { avisosFallo = true; }).finally(() => { relectura = null; });
 }
 function releerVecinales(maximo = 60000) {
-  if (!vecinalesFallo && Date.now() - vecinalesLeidos < maximo) return;
+  if (!vecinalesFallo && hace(vecinalesLeidos) < maximo) return;
   const limite = new Promise(ok => setTimeout(ok, 10000, 'tarde'));
   return Promise.race([comunidad.then(c => c ? c.actualizar() : 'tarde'), limite])
     .then(r => { if (r === 'tarde') vecinalesFallo = true; });
@@ -803,7 +809,7 @@ const fFecha = f => {
 };
 const estadoAviso = x => x.estado === 'vigente' ? 'vigente' : 'previo';
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
-let avisosLeidos = 0, avisosFecha = 0, avisosMalos = 0, inicioServidor = -Infinity;
+let avisosLeidos = null, avisosFecha = 0, avisosMalos = 0, inicioServidor = -Infinity;
 let actualizarCerca = () => {};  // Rehace el aviso cercano de la ficha abierta.
 let reportes = [], vecinales = [], vecinalesViejos = false, filtro = 'vigente';
 const filtros = document.querySelectorAll('#avisos [data-estado]');
@@ -839,25 +845,30 @@ function aplicarAvisos(R) {
   let malos = 0;
   // La lista nunca está vacía: los avisos resueltos pasan a previos.
   if (!R.reportes.length) throw new Error('Sin avisos');
+  // Si un aviso viene repetido y las copias no dicen lo mismo, hasta que se corrija vale la más grave de las que están
+  // bien cargadas, y la última si son iguales de graves. Lo que se sabía antes solo le gana a una copia que lo da por previo.
+  const orden = (x, copia) => x.estado !== 'vigente' ? copia ? 1 : 0 : !copia ? 2 : 3 + ({total: 2, parcial: 0, 'precaución': 0}[x.corte] ?? 1);
   for (const x of R.reportes) {
     const id = x?.id, anterior = anteriores.get(id), otro = porId.get(id), firma = JSON.stringify(x);
     let nuevo = anterior?.firma === firma ? anterior
-      : {...x, firma, clave: 'aviso ' + id + (anterior ? ' ' + Date.now() : ''), marca: null};
+      : {...x, firma, clave: 'aviso ' + id + (anterior ? ' ' + Date.now() : ''), marca: null}, copia = true;
     // Un aviso mal cargado no se lleva a los demás. Si antes estaba bien, queda como estaba.
     if (typeof id !== 'string' || typeof x.titulo !== 'string' || !Number.isFinite(x.lat) || !Number.isFinite(x.lon) || !zonaAvisos.contains([x.lat, x.lon])) {
       malos++;
       nuevo = anterior;
+      copia = false;
     } else if (x.estado !== 'vigente' && x.estado !== 'previo') {
       // Con el estado mal escrito no se sabe si sigue: queda como estaba o, si es nuevo, como vigente.
       malos++;
       nuevo = anterior || {...nuevo, estado: 'vigente'};
+      copia = false;
     }
-    if (!nuevo || otro?.firma === nuevo.firma) continue;
-    // Dos versiones del mismo aviso: hasta que se corrija vale la que dice que sigue vigente.
+    if (!nuevo || otro?.nuevo.firma === nuevo.firma) continue;
     if (otro) malos++;
-    if (!otro || (otro.estado !== 'vigente' && nuevo.estado === 'vigente')) porId.set(id, nuevo);
+    const peso = !copia && x.estado === 'previo' ? 0 : orden(nuevo, copia);
+    if (!otro || peso >= otro.peso) porId.set(id, {nuevo, peso});
   }
-  const lista = [...porId.values()];
+  const lista = [...porId.values()].map(v => v.nuevo);
   // Uno vigente que desaparece sin pasar a previo puede ser una copia incompleta: se conserva hasta recargar la página.
   for (const x of reportes) if (x.estado === 'vigente' && !porId.has(x.id)) {
     malos++;
@@ -884,7 +895,7 @@ function aplicarAvisos(R) {
   });
   // Recién acá se da por leída la lista: si un aviso está mal armado, queda la anterior y se avisa.
   reportes = lista;
-  avisosLeidos = Date.now();
+  avisosLeidos = {reloj: Date.now(), contador: performance.now()};
   avisosFecha = Date.parse(R.actualizado) || 0;
   avisosMalos = malos;
   grupos.then(g => {
@@ -948,7 +959,7 @@ function actualizarVecinales(zonas, completo) {
   /* solo-demo */
   vecinalesFallo = !zonas;
   if (zonas) {
-    vecinalesLeidos = Date.now();
+    vecinalesLeidos = {reloj: Date.now(), contador: performance.now()};
     vecinalesCompletos = completo === true;
   }
   // Después de guardar la lista nueva, más abajo.
@@ -958,7 +969,7 @@ function actualizarVecinales(zonas, completo) {
   if (!zonas) {
     if (filtro === 'vecinal') listarVecinales();
     $('actVecinal').textContent = vecinales.length
-      ? 'Sin conexión. Se muestran los últimos reportes disponibles: algunos pueden haber vencido.'
+      ? 'Sin actualizar. Se muestran los últimos reportes disponibles: algunos pueden haber vencido.'
       : 'No se pudieron cargar los reportes vecinales. Revisá tu conexión.';
     return;
   }

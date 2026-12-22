@@ -39,15 +39,14 @@ async function pedir(ruta, { token, espera = 15000, ...opciones } = {}) {
   if (token) headers.Authorization = 'Bearer ' + token;
   if (typeof opciones.body === 'string') headers['Content-Type'] = 'application/json';
   const control = new AbortController();
-  const limite = setTimeout(() => control.abort(), espera);
-  let res;
-  try {
-    res = await fetch(destino + ruta, { cache: 'no-store', ...opciones, headers, signal: control.signal });
-  } finally {
-    clearTimeout(limite);
-  }
-  if (res.ok) return res;
-  const { message } = await res.json().catch(() => ({}));
+  // El límite vale también para el contenido: con mala señal puede llegar el comienzo y quedarse ahí. A un envío le
+  // alcanza con el estado: si nadie lee el contenido, cortarlo después no cambia nada.
+  const limite = setTimeout(() => control.abort(), espera), listo = () => clearTimeout(limite);
+  const res = await fetch(destino + ruta, { cache: 'no-store', ...opciones, headers, signal: control.signal })
+    .catch(e => { listo(); throw e; });
+  const leer = () => res.json().finally(listo);
+  if (res.ok) return { status: res.status, json: leer };
+  const { message } = await leer().catch(() => ({}));
   throw Object.assign(new Error(message || 'Error ' + res.status), { estado: res.status });
 }
 

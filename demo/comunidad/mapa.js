@@ -3,9 +3,9 @@ import { local, leerZonas } from './datos.js';
 
 const hora = new Intl.DateTimeFormat('es-PY', { timeZone: 'America/Asuncion', day: 'numeric', month: 'short',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-const VISIBLES = 4; // Reportes que entran en el globo.
 // La base entrega los de las últimas 48 h. Sin conexión siguen a la vista los que ya se habían leído.
-const AL_DIA = 'Últimas 48 h', VIEJOS = 'Sin conexión: algunos pueden haber vencido';
+const AL_DIA = 'Últimas 48 h', VIEJOS = 'Sin actualizar: algunos pueden haber vencido';
+const VENCE = 12 * 60000;  // Se leen cada 5 minutos. Pasado este tiempo sin una lectura nueva, ya no se dan por recientes.
 
 function crear(etiqueta, texto, clase) {
   const e = document.createElement(etiqueta);
@@ -16,10 +16,10 @@ function crear(etiqueta, texto, clase) {
 
 function dibujar({ fila, columna, reportes }, margenes, anterior) {
   const punto = centro({ fila, columna }), cantidad = reportes.length;
-  const { principal, contradictorio, verificado, destacados, reportes: orden } = resumirZona(reportes);
+  const { principal, contradictorio, verificado, destacados, visibles, reportes: orden } = resumirZona(reportes);
   const estado = r => vias[r.via] || 'Sin detalle';
   const cuando = r => hora.format(Date.parse(r.creado)) + (r.revision === 'aprobado' ? ' · Verificado' : ' · Sin verificar');
-  const recientes = orden.slice(0, VISIBLES).map(r => ({
+  const recientes = orden.slice(0, visibles).map(r => ({
     titulo: (incidentes[r.incidente] || 'Inundación') + ' · ' + estado(r), detalle: cuando(r), manual: r.origen === 'manual'
   }));
   const aviso = destacados.length > 1 ? {
@@ -41,7 +41,7 @@ function dibujar({ fila, columna, reportes }, margenes, anterior) {
   popup.append(crear('h3', titulo + ' en esta zona'), nota);
   if (contradictorio) popup.append(crear('p', 'Los reportes se contradicen. Puede seguir cortado.'));
   popup.append(lista);
-  if (cantidad > VISIBLES) popup.append(crear('small', `Y ${cantidad - VISIBLES} más`));
+  if (cantidad > visibles) popup.append(crear('small', `Y ${cantidad - visibles} más`));
   const circulo = L.circle(punto, { radius: 100, color: '#006864', weight: 2, fillOpacity: 0.12, interactive: false,
     dashArray: verificado ? null : '6 6' });
   // De cerca, el estado se lee sin abrir el globo.
@@ -66,25 +66,35 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
   const info = document.createElement('div');
   info.className = 'info-vecinal';
   document.querySelector('.leyenda').append(info);
-  let puntos, pedido = 0, ultimaCarga = 0, viejos = false;
-  const marcar = sinConexion => {
-    viejos = sinConexion;
+  let puntos, pedido = 0, ultimaCarga = null, viejos = false;
+  // Si corrigieron el reloj del teléfono hacia atrás, la resta da de menos: también se mira el contador de la página.
+  const edad = () => {
+    if (!ultimaCarga) return Infinity;
+    const reloj = Date.now() - ultimaCarga.reloj;
+    return reloj < 0 ? Infinity : Math.max(reloj, performance.now() - ultimaCarga.contador);
+  };
+  const marcar = pasados => {
+    viejos = pasados;
     for (const p of puntos?.values() ?? []) p.vigencia.textContent = viejos ? VIEJOS : AL_DIA;
   };
   let actualizarConsulta = () => {};
+  // Se conservan los reportes que ya estaban en el mapa y se dice que pueden haber vencido.
+  function sinActualizar() {
+    puntos ??= null;
+    info.textContent = puntos?.size ? 'Sin actualizar. Se muestran los últimos reportes disponibles: algunos pueden haber vencido.' : 'Reportes vecinales no disponibles';
+    info.hidden = false;
+    marcar(true);
+    actualizarAvisos(null);
+    actualizarConsulta();
+  }
   async function actualizar() {
     const turno = ++pedido;
+    // Al volver después de un rato, lo vencido se marca antes de esperar a la red.
+    if (ultimaCarga && edad() > VENCE) sinActualizar();
     const zonas = await leerZonas().catch(() => null);
     if (turno !== pedido) return; // Ya hay una consulta más nueva en curso.
-    if (!zonas) { // Sin señal se conservan los reportes que ya estaban en el mapa.
-      puntos ??= null;
-      info.textContent = puntos?.size ? 'Sin conexión. Se muestran los últimos reportes disponibles: algunos pueden haber vencido.' : 'Reportes vecinales no disponibles';
-      info.hidden = false;
-      marcar(true);
-      actualizarAvisos(null);
-      return actualizarConsulta();
-    }
-    ultimaCarga = Date.now();
+    if (!zonas) return sinActualizar();
+    ultimaCarga = {reloj: Date.now(), contador: performance.now()};
     const nuevos = new Map();
     let total = 0;
     for (const zona of zonas) {
@@ -110,7 +120,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
     info.hidden = !total;
     actualizarConsulta();
   }
-  const refrescar = () => { if (!document.hidden && Date.now() - ultimaCarga >= 30000) actualizar(); };
+  const refrescar = () => { if (!document.hidden && edad() >= 30000) actualizar(); };
   map.whenReady(actualizar);
   setInterval(() => { if (!document.hidden) actualizar(); }, 300000);
   window.addEventListener('pageshow', e => { if (e.persisted) refrescar(); });
