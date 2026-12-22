@@ -142,7 +142,10 @@ if (!conexionLenta) {
   <p id="ayuda">Buscá una dirección, usá tu ubicación o tocá un punto del mapa para ver su riesgo.</p>
   <a class="boton" id="crecidas" href="crecidas/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2.5-2 4.5-2 2.5 2 4.5 2M3 20c2 0 2-2 4.5-2s2.5 2 4.5 2 2.5-2 4.5-2 2.5 2 4.5 2M12 3v7m-3-3 3 3 3-3"/></svg>Crecidas de los ríos</a>
 <!-- solo-demo -->
-  <a class="boton" id="abrirLlegar" href="#llegar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>¿Puedo llegar?</a>
+  <div id="accesoCamino" hidden>
+    <a class="boton" id="abrirLlegar" href="#llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>¿Puedo llegar?</a>
+    <button class="boton" type="button" id="quitarCamino" aria-label="Quitar el camino del mapa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Quitar</button>
+  </div>
 <!-- /solo-demo -->
   <div id="estado" hidden>
     <button type="button" aria-label="Cerrar" id="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
@@ -458,7 +461,7 @@ let vecinalesListos = false, camino;
 const conCamino = !new URLSearchParams(location.search).has('ejemplo');
 if (conCamino) {
   VISTAS.llegar = 'llegar';
-  $('abrirLlegar').hidden = $('irPunto').hidden = false;
+  $('accesoCamino').hidden = $('irPunto').hidden = false;
 }
 const abrirCamino = () => camino ??= import('./llegar.js').then(m => m.iniciar({
   map, verAviso, abrirEnMapa, confirmarGPS, iconos: ICONOS, fecha: fFecha,

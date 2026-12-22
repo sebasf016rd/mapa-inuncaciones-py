@@ -37,12 +37,20 @@
 .ver-camino{width:100%;margin-bottom:10px}
 .fuentes-camino{display:block;margin-top:12px;font-size:13px}
 .extremo{display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--ink);color:#fff;font:700 14px/1 var(--texto);box-shadow:0 1px 5px #0007}
-/* Acceso desde el mapa, debajo de Crecidas. */
-#abrirLlegar{position:absolute;top:176px;left:12px;flex:none;min-height:40px;padding:0 12px;gap:6px;font-size:14px;box-shadow:var(--sombra);border:0}
-#abrirLlegar svg{width:20px;height:20px}
-.con-estado #abrirLlegar,.con-globo #abrirLlegar,body:has(.leaflet-control-layers-expanded) #abrirLlegar{display:none}
+/* Acceso desde el mapa, debajo de Crecidas. Con un camino dibujado, al lado está el botón para quitarlo. */
+#accesoCamino{position:absolute;top:176px;left:12px;display:flex;gap:8px}
+#accesoCamino .boton{flex:none;min-height:40px;padding:0 12px;gap:6px;font-size:14px;box-shadow:var(--sombra);border:0}
+#accesoCamino svg{width:20px;height:20px}
+.con-estado #accesoCamino,.con-globo #accesoCamino,body:has(.leaflet-control-layers-expanded) #accesoCamino{display:none}
 @media(min-width:900px),(min-width:600px) and (max-height:520px){
-  #abrirLlegar{position:relative;inset:auto;order:5;grid-column:1/-1;min-height:46px;box-shadow:none;border:1px solid var(--borde-verde);font-size:15px}
-  .con-estado #abrirLlegar{display:flex}
+  #accesoCamino{position:relative;inset:auto;order:5;grid-column:1/-1}
+  #accesoCamino .boton{min-height:46px;box-shadow:none;border:1px solid var(--borde-verde);font-size:15px}
+  #accesoCamino #abrirLlegar{flex:1}
+  .con-estado #accesoCamino{display:flex}
   .ver-camino{display:none}
+}
+/* Se desvanece al mover el mapa, igual que el buscador (app.css). */
+@media(max-width:899px) and (min-height:521px),(max-width:599px){
+  #accesoCamino{transition:opacity .18s}
+  .moviendo #inundaciones #accesoCamino{opacity:0;pointer-events:none}
 }

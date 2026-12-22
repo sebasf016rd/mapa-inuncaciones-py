@@ -120,6 +120,7 @@ export function iniciar({map, avisos, vecinales, actualizado, verAviso, abrirEnM
       linea(opciones[elegida], '#1d4ed8', 5);
     }
     for (const c of campos) if (c.punto) marca(c).addTo(capa);
+    $('quitarCamino').hidden = !opciones.length;
     if (!!opciones.length !== conCredito) {
       conCredito = !conCredito;
       map.attributionControl[conCredito ? 'addAttribution' : 'removeAttribution'](credito);
@@ -314,11 +315,12 @@ export function iniciar({map, avisos, vecinales, actualizado, verAviso, abrirEnM
   }
   $('salidaGPS').onclick = ubicarme;
   $('formLlegar').addEventListener('submit', e => { e.preventDefault(); calcular(); });
-  $('borrarCamino').onclick = () => {
+  $('borrarCamino').onclick = $('quitarCamino').onclick = () => {
     busqueda?.abort();
     for (const c of campos) { c.punto = null; c.entrada.value = ''; c.lista.hidden = true; }
     descartar();
   };
+  $('quitarCamino').addEventListener('click', () => $('abrirLlegar').focus());
 
   const nombrar = (lat, lng) => `Punto ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
   return {
