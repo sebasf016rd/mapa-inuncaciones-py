@@ -457,7 +457,7 @@ if (conLuz) {
 }
 /* solo-demo */
 // Con ?ejemplo los reportes son inventados: no se usan para revisar un camino real.
-let vecinalesListos = false, camino;
+let vecinalesLeidos = 0, vecinalesFallo = false, avisosFallo = false, precisionGPS = 0, relectura, camino;
 const conCamino = !new URLSearchParams(location.search).has('ejemplo');
 if (conCamino) {
   VISTAS.llegar = 'llegar';
@@ -466,17 +466,42 @@ if (conCamino) {
   if (!ahorrarDatos) addEventListener('load', () => setTimeout(() => import('./llegar.js').catch(() => {}), 1500));
 }
 const abrirCamino = () => camino ??= import('./llegar.js').then(m => m.iniciar({
-  map, verAviso, abrirEnMapa, confirmarGPS, iconos: ICONOS, fecha: fFecha,
-  avisos: () => avisos.then(() => reportes), vecinales: () => ({lista: vecinales, listos: vecinalesListos}),
-  actualizado: () => $('actRep').textContent
-})).catch(() => {
+  map, verAviso, abrirEnMapa, confirmarGPS, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
+  fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosFecha, avisosFallo, vecinales, vecinalesLeidos, vecinalesFallo}),
+  refrescar: maximo => Promise.all([releerAvisos(maximo), releerVecinales(maximo)])
+})).then(c => {
+  // El formulario se habilita acá y no en el módulo: si no se pudo preparar, queda el mensaje de abajo.
+  if (!c?.revisarDeNuevo) throw new Error('Otra versión');
+  $('estadoLlegar').textContent = '';
+  $('formLlegar').inert = false;
+  return c;
+}).catch(() => {
   camino = null;
   $('estadoLlegar').textContent = 'No se pudo abrir la búsqueda de caminos. Recargá la página.';
 });
+// Antes de revisar un camino se vuelven a leer los avisos y los reportes, con un tiempo límite.
+function releerAvisos(maximo = 60000) {
+  if (!avisosFallo && Date.now() - avisosLeidos < maximo) return;
+  return relectura ??= fetch(urlAvisos, {cache: 'no-cache', signal: AbortSignal.timeout(10000)}).then(r => {
+    if (!r.ok) throw new Error('Error ' + r.status);
+    return r.json();
+  }).then(R => {
+    // Una copia más vieja que la que ya se leyó puede no tener un corte nuevo: se conserva la última.
+    if (avisosFecha <= Date.now() && !(Date.parse(R.actualizado) >= avisosFecha)) throw new Error('Copia vieja');
+    aplicarAvisos(R);
+    avisosFallo = false;
+  }).catch(() => { avisosFallo = true; }).finally(() => { relectura = null; });
+}
+function releerVecinales(maximo = 60000) {
+  if (!vecinalesFallo && Date.now() - vecinalesLeidos < maximo) return;
+  const limite = new Promise(ok => setTimeout(ok, 10000, 'tarde'));
+  return Promise.race([comunidad.then(c => c ? c.actualizar() : 'tarde'), limite])
+    .then(r => { if (r === 'tarde') vecinalesFallo = true; });
+}
 // La ficha se cierra al cambiar de vista en el celular: el punto se toma al tocar el enlace.
 $('irPunto').onclick = () => {
   const punto = {...consultado}, nombre = $('estadoTxt').querySelector('.lugar')?.textContent || 'Punto elegido';
-  abrirCamino().then(c => c?.usar(punto, nombre));
+  abrirCamino().then(c => c?.usar({...punto, precision: punto.tipo === 'gps' ? precisionGPS : 0}, nombre));
 };
 /* /solo-demo */
 let vista = 'mapa', tiempo, formulario, limpiarDespejar;
@@ -757,6 +782,8 @@ const fFecha = f => {
 };
 const estadoAviso = x => x.estado === 'vigente' ? 'vigente' : 'previo';
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
+let avisosLeidos = 0, avisosFecha = 0;
+let actualizarCerca = () => {};  // Rehace el aviso cercano de la ficha abierta.
 let reportes = [], vecinales = [], filtro = 'vigente';
 const filtros = document.querySelectorAll('#avisos [data-estado]');
 for (const b of filtros) b.onclick = () => listar(b.dataset.estado);
@@ -765,8 +792,18 @@ const grupos = import('./agrupar.js').then(m => m.iniciar(map, margenArriba, mar
 const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAvisos.then(r => {
   if (!r.ok) throw new Error('Error ' + r.status);
   return r.json();
-})).then(R => {
-  R.reportes.forEach(x => {
+})).then(R => { if (!avisosLeidos) aplicarAvisos(R); });
+// Se puede llamar otra vez con una lista más nueva: los avisos que no cambiaron conservan su marca y su globo.
+function aplicarAvisos(R) {
+  const anteriores = new Map(reportes.map(x => [x.id, x]));
+  const lista = R.reportes.map(x => {
+    const firma = JSON.stringify(x), anterior = anteriores.get(x.id);
+    return anterior?.firma === firma ? anterior : {...x, firma, clave: 'aviso ' + x.id + (anterior ? ' ' + Date.now() : '')};
+  });
+  const igual = avisosLeidos && lista.length === reportes.length && lista.every((x, i) => x === reportes[i]);
+  lista.forEach(x => {
+    if (x.marca) return;
+    if (!Number.isFinite(x.lat) || !Number.isFinite(x.lon)) throw new Error('Aviso sin ubicación');
     const est = estadoAviso(x);
     const ic = L.divIcon({className:'', html:`<div class="aviso ${est}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
     const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio o zona inundada'}[x.tipo] || '';
@@ -782,27 +819,34 @@ const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAviso
     x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: est === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
       .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes});
   });
-  reportes = R.reportes;
+  // Recién acá se da por leída la lista: si un aviso está mal armado, queda la anterior y se avisa.
+  reportes = lista;
+  avisosLeidos = Date.now();
+  avisosFecha = Date.parse(R.actualizado) || 0;
   grupos.then(g => {
     for (const [estado, capa] of [['vigente', capaVig], ['previo', capaPrev]]) {
       g.poner(capa, reportes.filter(x => estadoAviso(x) === estado)
-        .map(x => ({clave: 'aviso ' + x.id, posicion: x.marca.getLatLng(), tipo: estado, cantidad: 1, dibujo: x.marca})));
+        .map(x => ({clave: x.clave, posicion: x.marca.getLatLng(), tipo: estado, cantidad: 1, dibujo: x.marca})));
     }
   });
   for (const b of filtros) {
     if (b.dataset.estado === 'vecinal') continue;
     const n = reportes.filter(x => estadoAviso(x) === b.dataset.estado).length;
-    b.textContent += ' · ' + n;
-    if (b.dataset.estado === 'vigente' && n) {
+    b.textContent = (b.dataset.nombre ??= b.textContent) + ' · ' + n;
+    if (b.dataset.estado === 'vigente') {
       $('numAvisos').textContent = n;
-      $('numAvisos').hidden = false;
+      $('numAvisos').hidden = !n;
     }
   }
   $('actRep').textContent = 'Según medios.' + (R.actualizado ? ' Actualizado el ' + new Date(R.actualizado).toLocaleString('es-PY',
     {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '');
-  if (filtro !== 'vecinal') listar(filtro);
-});
-avisos.catch(() => { $('actRep').textContent = 'No se pudieron cargar los avisos. Recargá la página.'; });
+  if (filtro !== 'vecinal' && !igual) listar(filtro);
+  if (!igual) actualizarCerca();
+  /* solo-demo */
+  camino?.then(c => c?.revisarDeNuevo());
+  /* /solo-demo */
+}
+avisos.catch(() => { if (!avisosLeidos) $('actRep').textContent = 'No se pudieron cargar los avisos. Recargá la página.'; });
 
 function listar(estado) {
   filtro = estado;
@@ -816,7 +860,7 @@ function listar(estado) {
     const li = document.createElement('li');
     li.className = estado;
     li.innerHTML = `<button type="button" class="fila"><i>${ICONOS[x.tipo] || ICONOS.aviso}</i><span><b>${esc(x.titulo)}</b>
-      <small>${esc(x.lugar)}</small><small>${fFecha(x.fecha)}${x.fuentes[0] ? ' · ' + esc(x.fuentes[0].medio) : ''}</small></span></button>`;
+      <small>${esc(x.lugar)}</small><small>${fFecha(x.fecha)}${x.fuentes?.[0] ? ' · ' + esc(x.fuentes[0].medio) : ''}</small></span></button>`;
     li.firstChild.onclick = () => verAviso(x);
     return li;
   }));
@@ -835,9 +879,12 @@ function listar(estado) {
   /* /solo-demo */
 }
 
-function actualizarVecinales(zonas) {
+function actualizarVecinales(zonas, truncado) {
   /* solo-demo */
-  vecinalesListos = !!zonas;
+  vecinalesFallo = !zonas || truncado;
+  if (zonas) vecinalesLeidos = Date.now();
+  // Después de guardar la lista nueva, más abajo.
+  queueMicrotask(() => camino?.then(c => c?.revisarDeNuevo()));
   /* /solo-demo */
   if (!zonas) {
     $('actVecinal').textContent = vecinales.length
@@ -886,7 +933,7 @@ async function verAviso(x) {
   abrirEnMapa(() => {
     const capa = x.estado === 'vigente' ? capaVig : capaPrev;
     if (!map.hasLayer(capa)) capa.addTo(map);
-    map.setView([x.lat, x.lon], g.nivelSolo('aviso ' + x.id, 13), {animate:false});
+    map.setView([x.lat, x.lon], g.nivelSolo(x.clave, 13), {animate:false});
     x.marca.openPopup();
   });
 }
@@ -947,8 +994,9 @@ function completar(lat, lng, turno, quieto) {
   tituloTiempo.textContent = 'Pronóstico de 24 h';
   detalleTiempo.textContent = 'Lluvia, viento, sol y temperatura';
   $('avisoCerca').hidden = true;
-  avisos.then(() => {
+  actualizarCerca = () => {
     if (!vigente()) return;
+    $('avisoCerca').hidden = true;
     const [cerca] = reportes.map(x => ({x, d: map.distance([lat,lng], [x.lat,x.lon])})).filter(c => c.d < 3000)
       .sort((a, b) => (b.x.estado === 'vigente') - (a.x.estado === 'vigente') || a.d - b.d);
     if (!cerca) return;
@@ -957,7 +1005,8 @@ function completar(lat, lng, turno, quieto) {
     detalle.textContent = `Aviso ${x.estado} · ${fFecha(x.fecha)} · ` + (d < 500 ? 'a menos de 500 m' : `a unos ${numero.format(d / 1000)} km`) + (x.aprox ? ' (ubicación aproximada)' : '');
     $('avisoCerca').onclick = () => verAviso(x);
     $('avisoCerca').hidden = false;
-  }).catch(() => {});
+  };
+  avisos.then(actualizarCerca).catch(() => {});
   // La grilla completa pesa ~388 kB comprimida y se reutiliza en Pronóstico: no se baja con ahorro de datos.
   if (!ahorrarDatos) import('./pronostico.js').then(m => m.resumen(lat, lng)).then(p => {
     if (!p || !vigente()) return;
@@ -1071,6 +1120,9 @@ $('yo').onclick = async () => {
     p => {
       if (turno === consultaActual) {
         const lat = Math.round(p.coords.latitude*800)/800, lon = Math.round(p.coords.longitude*750)/750;
+        /* solo-demo */
+        precisionGPS = p.coords.accuracy;
+        /* /solo-demo */
         ubicar(lat, lon, 'Tu zona aproximada', 'gps');
       }
     },

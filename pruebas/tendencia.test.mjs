@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lecturas, cambio, tendencia, antiguedad } from '../demo/crecidas/tendencia.js';
+import { lecturas, cambio, tendencia, antiguedad, edad } from '../demo/crecidas/tendencia.js';
 
 const serie = (...niveles) => niveles.map((nivel, i) => ({fecha: '2026-12-' + String(10 + i), nivel}));
 
@@ -33,4 +33,15 @@ test('los datos publicados dan una tendencia para cada regla, sin los escenarios
     assert.ok(s.length > 1 && s.length <= dias, r.id);
     assert.ok(tendencia(s), r.id);
   }
+});
+
+test('cada regla dice de cuándo es su propia lectura', () => {
+  const ahora = Date.parse('2026-12-20T15:00:00Z');
+  assert.match(edad('2026-12-20', ahora).texto, /de hoy\.$/);
+  assert.equal(edad('2026-12-19', ahora).vieja, false);
+  assert.match(edad('2026-12-16', ahora).texto, /16\/12, de hace 4 días/);
+  assert.equal(edad('2026-12-16', ahora).vieja, true);
+  assert.match(edad('2026-12-25', ahora).texto, /posterior a hoy/);
+  // Con la página abierta dos días más, la misma lectura deja de ser «de hoy».
+  assert.match(edad('2026-12-20', ahora + 2 * 86400000).texto, /de hace 2 días/);
 });

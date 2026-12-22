@@ -179,6 +179,7 @@ assert.match(html, /href="crecidas\/"/);
 const visor = await (await pedir(base + '/crecidas/')).text();
 assert.match(visor, /id="play"/);
 assert.doesNotMatch(visor, sinAnuncios);
+assert.equal(/id="tendencia"|tendencia\.(js|css)/.test(visor), !produccion, 'La tendencia va solo en la demo');
 const niveles = await (await pedir(base + '/crecidas/niveles.json')).json();
 assert.ok(niveles.escenarios.some(e => e.tipo === 'serie') && niveles.escenarios.some(e => e.tipo === 'escenario'));
 const crecidas = await (await pedir(base + '/crecidas/teselas/indice.json')).json();

@@ -1,4 +1,4 @@
-import { celda, centro, vias, incidentes } from './zonas.js';
+import { celda, centro, vias, incidentes, resumirZona } from './zonas.js';
 import { local, leerZonas } from './datos.js';
 
 const hora = new Intl.DateTimeFormat('es-PY', { timeZone: 'America/Asuncion', day: 'numeric', month: 'short',
@@ -13,14 +13,17 @@ function crear(etiqueta, texto, clase) {
 }
 
 function dibujar({ fila, columna, reportes }, margenes, anterior) {
-  const punto = centro({ fila, columna }), cantidad = reportes.length, [ultimo] = reportes;
+  const punto = centro({ fila, columna }), cantidad = reportes.length;
+  // El peor reporte va primero: uno nuevo sin corte no tapa un corte anterior.
+  const {reportes: [peor], contradictorio} = resumirZona(reportes) || {reportes};
+  const orden = [peor, ...reportes.filter(r => r !== peor)];
   const verificados = reportes.filter(r => r.revision === 'aprobado').length;
-  const recientes = reportes.slice(0, VISIBLES).map(r => ({
+  const recientes = orden.slice(0, VISIBLES).map(r => ({
     titulo: (incidentes[r.incidente] || 'Inundación') + ' · ' + (vias[r.via] || 'Sin detalle'),
     detalle: hora.format(Date.parse(r.creado)) + (r.revision === 'aprobado' ? ' · Verificado' : ' · Sin verificar'),
     manual: r.origen === 'manual'
   }));
-  const clave = [fila, columna, cantidad, verificados, JSON.stringify(recientes)].join();
+  const clave = [fila, columna, cantidad, verificados, contradictorio, JSON.stringify(recientes)].join();
   // agrupar.js conserva la marca anterior si no cambió la clave. Avisos debe abrir esa misma marca.
   if (anterior?.clave === clave) return anterior;
   const titulo = cantidadVecinal(cantidad);
@@ -30,13 +33,15 @@ function dibujar({ fila, columna, reportes }, margenes, anterior) {
     item.append(crear('b', r.titulo), crear('small', r.detalle + (r.manual ? ' · Marcado en el mapa' : '')));
     lista.append(item);
   }
-  popup.append(crear('h3', titulo + ' en esta zona'), crear('small', 'Radio aprox. de 100 m · Últimas 48 h'), lista);
+  popup.append(crear('h3', titulo + ' en esta zona'), crear('small', 'Radio aprox. de 100 m · Últimas 48 h'));
+  if (contradictorio) popup.append(crear('p', 'Los reportes se contradicen. Puede seguir cortado.'));
+  popup.append(lista);
   if (cantidad > VISIBLES) popup.append(crear('small', `Y ${cantidad - VISIBLES} más`));
   const circulo = L.circle(punto, { radius: 100, color: '#006864', weight: 2, fillOpacity: 0.12, interactive: false,
     dashArray: verificados ? null : '6 6' });
-  // De cerca, el último estado se lee sin abrir el globo.
+  // De cerca, el peor estado se lee sin abrir el globo.
   const icono = crear('div'), etiqueta = crear('em');
-  etiqueta.append(incidentes[ultimo.incidente] || 'Inundación', crear('b', vias[ultimo.via] || 'Sin detalle'));
+  etiqueta.append(incidentes[peor.incidente] || 'Inundación', crear('b', (vias[peor.via] || 'Sin detalle') + (contradictorio ? ' (?)' : '')));
   etiqueta.hidden = true;
   icono.append(crear('span', String(cantidad)), etiqueta);
   const marca = L.marker(punto, { title: titulo, alt: titulo,
@@ -79,7 +84,8 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
     }
     puntos = nuevos;
     grupos.poner(capa, [...puntos.values()]);
-    actualizarAvisos(Array.from(puntos.entries(), ([claveZona, p]) => ({
+    actualizarAvisos(Array.from(puntos.entries(), ([claveZona, p], i) => ({
+      reportes: zonas[i].reportes,
       titulo: p.aviso.titulo, detalle: p.aviso.detalle, cantidad: p.cantidad, posicion: p.posicion,
       abrir() {
         const actual = puntos?.get(claveZona) || p;
@@ -88,7 +94,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
         map.setView(actual.posicion, 16, { animate: false });
         actual.marca.openPopup();
       }
-    })));
+    })), zonas.truncado);
     info.textContent = `${local?.titulo ?? 'Reportes vecinales'} · ${total} en 48 h`;
     info.hidden = !total;
     actualizarConsulta();

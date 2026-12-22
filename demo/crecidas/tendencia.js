@@ -33,16 +33,21 @@ export function antiguedad(fecha, ahora) {
   return Math.round((Date.parse(hoy) - Date.parse(fecha)) / DIA);
 }
 
+// De cuándo es una lectura, en palabras. `vieja` marca lo que no puede leerse como la situación actual.
+export function edad(fecha, ahora) {
+  const dias = antiguedad(fecha, ahora);
+  if (!Number.isFinite(dias) || dias < 0) return {vieja: true, texto: `Lectura con fecha ${corta(fecha)}, posterior a hoy: el dato puede estar mal.`};
+  const cuando = dias === 0 ? 'de hoy' : dias === 1 ? 'de ayer' : `de hace ${dias} días`;
+  return {vieja: dias > 1, texto: `Lectura del ${corta(fecha)}, ${cuando}.` + (dias ? ' El río puede haber cambiado desde entonces.' : '')};
+}
+
 const conSigno = cm => (cm > 0 ? '+' : cm < 0 ? '−' : '') + Math.abs(cm) + ' cm';
 
 function iniciar(niveles) {
   const $ = id => document.getElementById(id);
   const reglas = niveles.reglas.map(r => ({...r, serie: lecturas(niveles, r.id)})).filter(r => r.serie.length > 1);
   if (!reglas.length) return;
-  const ultima = reglas.map(r => r.serie.at(-1).fecha).sort().at(-1), dias = antiguedad(ultima, Date.now());
-  const cuando = dias <= 0 ? 'de hoy' : dias === 1 ? 'de ayer' : `de hace ${dias} días`;
-  $('fechaTendencia').textContent = `Lecturas del ${corta(ultima)}, ${cuando}.` + (dias > 0 ? ' El río puede haber cambiado desde entonces.' : '');
-  $('fechaTendencia').classList.toggle('vieja', dias > 1);
+  const ultima = reglas.map(r => r.serie.at(-1).fecha).sort().at(-1);
 
   const selector = $('reglaTendencia');
   for (const rio of new Set(reglas.map(r => r.rio))) {
@@ -58,16 +63,28 @@ function iniciar(niveles) {
     b.textContent = r.nombre;
     b.onclick = () => { selector.value = r.id; dibujar(); selector.scrollIntoView({block: 'nearest'}); };
     nombre.append(b);
-    const nivel = document.createElement('td'), delta = document.createElement('td');
+    const dia = document.createElement('td'), nivel = document.createElement('td'), delta = document.createElement('td');
+    // Cada regla tiene su propia última lectura: puede ser más vieja que la de las demás.
+    dia.textContent = corta(r.serie.at(-1).fecha);
+    if (r.serie.at(-1).fecha !== ultima) dia.className = 'atrasada';
     nivel.textContent = fmt(r.serie.at(-1).nivel) + ' m';
     delta.textContent = t ? FLECHAS[t] + ' ' + (t === 'repetida' ? 'igual' : conSigno(cm)) : '–';
     delta.className = t || '';
-    tr.append(nombre, nivel, delta);
+    tr.append(nombre, dia, nivel, delta);
     return tr;
   }));
 
   const ANCHO = 320, ALTO = 132, M = {izq: 38, der: 12, arr: 12, aba: 22};
+  // La página puede quedar abierta varios días: la edad se vuelve a calcular.
+  function fechar() {
+    const {texto, vieja} = edad(reglas.find(x => x.id === selector.value).serie.at(-1).fecha, Date.now()), p = $('fechaTendencia');
+    if (p.textContent !== texto) p.textContent = texto;
+    p.classList.toggle('vieja', vieja);
+  }
+  setInterval(fechar, 60000);
+  document.addEventListener('visibilitychange', fechar);
   function dibujar() {
+    fechar();
     const r = reglas.find(x => x.id === selector.value), s = r.serie, fin = s.at(-1), t = tendencia(s);
     const c1 = cambio(s, 1), c7 = cambio(s, 7);
     $('nivelTendencia').textContent = fmt(fin.nivel) + ' m';
@@ -115,6 +132,8 @@ function iniciar(niveles) {
   dibujar();
   const caja = $('tendencia');
   caja.hidden = false;
+  // Si al abrirla se esconde el botón de pausa, la simulación no sigue sola. `parar` es de crecidas.js.
+  caja.addEventListener('toggle', () => { if (caja.open && !$('play').offsetWidth) window.parar?.(); });
   // En pantallas anchas hay lugar para verla abierta. En el celular taparía el mapa.
   caja.open = location.hash === '#tendencia' || matchMedia('(min-width:900px)').matches;
 }

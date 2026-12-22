@@ -79,6 +79,7 @@ async function leerReportes() {
     reportes.push(...pagina);
     if (pagina.length < 500) return reportes;
   }
+  reportes.truncado = true;  // Puede haber más: quien los usa no debe darlos por completos.
   return reportes;
 }
 
@@ -89,7 +90,7 @@ function agruparPorZona(reportes) {
     if (!zonas.has(clave)) zonas.set(clave, { fila: r.fila, columna: r.columna, reportes: [] });
     zonas.get(clave).reportes.push(r);
   }
-  return [...zonas.values()];
+  return Object.assign([...zonas.values()], { truncado: Boolean(reportes.truncado) });
 }
 
 // Inicia la descarga en paralelo con Leaflet para evitar una espera en cascada al abrir el mapa.
