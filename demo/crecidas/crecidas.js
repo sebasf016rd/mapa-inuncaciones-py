@@ -63,7 +63,8 @@ function aguaEn(c, p) {
   return a[c] + (b[c] - a[c]) * t;
 }
 
-const activas = new Set();
+const activas = new Set(), fallidas = new Set();
+const avisarFallas = () => { $('fallaTeselas').hidden = !fallidas.size; };
 const Crecida = L.GridLayer.extend({
   createTile(coords, listo) {
     const c = document.createElement('canvas');
@@ -72,6 +73,8 @@ const Crecida = L.GridLayer.extend({
     if (!ys || !ys.includes(coords.y)) { setTimeout(() => listo(null, c), 0); return c; }
     const img = new Image();
     img.decoding = 'async';
+    let entregada = false;
+    const entregar = () => { if (!entregada) listo(null, c); entregada = true; };
     img.onload = () => {
       const t = document.createElement('canvas'); t.width = t.height = 256;
       const g = t.getContext('2d', {willReadFrequently: true});
@@ -87,16 +90,32 @@ const Crecida = L.GridLayer.extend({
       }
       c._d = {cad, F, z, x: coords.x, y: coords.y, ctx: c.getContext('2d'), im: null};
       activas.add(c);
+      fallidas.delete(c);
+      avisarFallas();
       pintar(c);
-      listo(null, c);
+      entregar();
     };
-    img.onerror = () => listo(null, c);
-    img.src = `teselas/${z}/${coords.x}/${coords.y}.png`;
+    // Sin la imagen, la zona se ve igual que si estuviera seca: se avisa y se vuelve a pedir.
+    const direccion = `teselas/${z}/${coords.x}/${coords.y}.png`;
+    let intentos = 0;
+    img.onerror = () => {
+      entregar();
+      if (c._fuera) return;
+      fallidas.add(c);
+      avisarFallas();
+      setTimeout(() => { if (!c._fuera) img.src = direccion + '?' + ++intentos; }, Math.min(60000, 3000 * 2 ** intentos));
+    };
+    img.src = direccion;
     return c;
   }
 });
 const capa = new Crecida({minZoom: 5, maxZoom: 18, minNativeZoom: 6, maxNativeZoom: 12, className: 'crecida', zIndex: 5});
-capa.on('tileunload', e => activas.delete(e.tile));
+capa.on('tileunload', ({tile}) => {
+  tile._fuera = true;
+  activas.delete(tile);
+  fallidas.delete(tile);
+  avisarFallas();
+});
 
 function pintar(c) {
   const d = c._d; if (!d) return;
@@ -128,8 +147,8 @@ function repintar() {
 let mostrado;
 function mostrar() {
   const e = NIV.escenarios[Math.round(pos)];
-  // Un globo abierto habla del escenario anterior.
-  if (mostrado && e !== mostrado) map.closePopup();
+  // Un globo abierto habla del escenario anterior. Entre dos escenarios el agua dibujada tampoco es la del globo.
+  if (mostrado && (e !== mostrado || !Number.isInteger(pos))) map.closePopup();
   mostrado = e;
   $('tipo').textContent = e.tipo === 'serie' ? 'Lecturas DMH (simulado)' : 'Escenario hipotético';
   $('etiqueta').textContent = e.etiqueta;
@@ -140,6 +159,7 @@ function mostrar() {
   });
   $('tablaReglas').innerHTML = filas.join('');
   $('tiempo').value = pos;
+  $('tiempo').setAttribute('aria-valuetext', e.etiqueta);
 }
 
 let reproduciendo = false, ultimo = 0;
@@ -171,12 +191,24 @@ function parar() {
 }
 $('play').addEventListener('click', () => reproduciendo ? parar() : reproducir());
 $('tiempo').addEventListener('input', e => { const valor = +e.target.value; parar(); pos = valor; repintar(); mostrar(); });
+// Con el teclado se pasa de a un día o escenario: el paso de la barra es mucho más chico, para poder arrastrarla.
+$('tiempo').addEventListener('keydown', e => {
+  const paso = {ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1}[e.key];
+  if (!paso || !NIV) return;
+  e.preventDefault();
+  parar();
+  pos = Math.max(0, Math.min(NIV.escenarios.length - 1, pos + paso));
+  repintar(); mostrar();
+});
 $('tiempo').addEventListener('change', e => { pos = Math.round(+e.target.value); repintar(); mostrar(); });
 
 // Consulta de un punto: decodifica el píxel de la tesela de máxima resolución.
 const ZN = 12;
 async function consultar(punto, lugar = '', globo) {
   if (!IDX) return;
+  // Se consulta siempre un día o escenario entero, el mismo que queda dibujado.
+  if (reproduciendo || !Number.isInteger(pos)) parar();
+  const consultado = pos;
   const p = map.project(punto, ZN), x = Math.floor(p.x / 256), y = Math.floor(p.y / 256);
   let txt = 'Fuera del área simulada.';
   if (IDX.teselas[ZN]?.[x]?.includes(y)) {
@@ -190,14 +222,15 @@ async function consultar(punto, lugar = '', globo) {
         const v = (r << 16) | (gg << 8) | b, f = v & 4095, c = v >>> 12;
         if (f === 0) txt = 'Cauce permanente del río.';
         else {
-          const F = IDX.f0 + f * IDX.fpaso, w = aguaEn(c, Math.round(pos)), prof = w - F;
+          const F = IDX.f0 + f * IDX.fpaso, w = aguaEn(c, consultado), prof = w - F;
           txt = prof > 0 ? `<b>Profundidad estimada: ${fmt(prof, 1)} m</b><br>Cota del agua ${fmt(w, 1)} m · terreno ${fmt(F, 1)} m`
                          : `Seco en este escenario.<br>Falta que el río suba ${fmt(-prof, 1)} m.`;
         }
       }
     } catch { txt = 'No se pudo leer el punto.'; }
   }
-  L.popup(globo).setLatLng(punto).setContent(txt + '<br><small>' + lugar + NIV.escenarios[Math.round(pos)].etiqueta + '</small>').openOn(map);
+  if (pos !== consultado) return;  // Mientras se leía cambió el escenario.
+  L.popup(globo).setLatLng(punto).setContent(txt + '<br><small>' + lugar + NIV.escenarios[consultado].etiqueta + '</small>').openOn(map);
 }
 map.on('click', ev => { avisar(''); consultar(ev.latlng); });
 

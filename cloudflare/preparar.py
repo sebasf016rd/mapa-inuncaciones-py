@@ -21,6 +21,7 @@ CRECIDAS = "demo/crecidas/teselas/indice.json"
 LOTE = 4
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
              "demo/comunidad/index.html", "demo/llegar.js", "demo/llegar.css", "demo/limite.js",
+             "demo/tramos.js",
              "demo/crecidas/tendencia.js", "demo/crecidas/tendencia.css"}
 
 # Identificador público del titular. La verificación no necesita el script de Google.

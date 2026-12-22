@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { decodificar, medir, revisar, elegir, alertas, problemas, leerRespuesta, separaciones, duracion,
-  metrosFuera, puntosDePaso, enlaceGoogle } from '../demo/llegar.js';
+  metrosFuera, puntosDePaso, enlaceGoogle, sobreTramo, ubicacion } from '../demo/llegar.js';
+import { TRAMOS } from '../demo/tramos.js';
 import { resumirZona } from '../demo/comunidad/zonas.js';
 
 // Un grado de latitud, de sur a norte: unos 111 km.
@@ -10,7 +11,7 @@ const aviso = (id, lat, lon, extra = {}) => ({id, lat, lon, tipo: 'puente', apro
 const AHORA = Date.parse('2026-12-22T12:00:00Z'), HORA = 3600000;
 const reporte = (via, horas = 1, revision = 'pendiente') => ({via, incidente: 'puente', revision, creado: new Date(AHORA - horas * HORA).toISOString()});
 const zona = (id, lat, lng, ...reportes) => ({id, posicion: {lat, lng}, reportes});
-const mirar = (avisos, vecinales = [], extremos) => revisar(camino, avisos, vecinales, extremos, AHORA);
+const mirar = (avisos, vecinales = [], extremos) => revisar(camino, avisos, vecinales, extremos);
 const ids = lista => lista.map(({x}) => x.id);
 
 test('decodifica la polilínea de ejemplo del formato', () => {
@@ -83,16 +84,17 @@ test('un corte vecinal verificado pesa más que uno sin verificar o contradicho'
 });
 
 test('un reporte nuevo sin corte no tapa un corte anterior', () => {
-  const r = resumirZona([reporte('sin_corte', 1), reporte('cortada', 5, 'aprobado')], AHORA);
+  const r = resumirZona([reporte('sin_corte', 1), reporte('cortada', 5, 'aprobado')]);
   assert.equal(r.peor, 'cortada');
   assert.equal(r.contradictorio, true);
   assert.equal(r.reportes.length, 2);
-  assert.equal(resumirZona([reporte('cortada'), reporte('parcial')], AHORA).contradictorio, false);
+  assert.equal(resumirZona([reporte('cortada'), reporte('parcial')]).contradictorio, false);
 });
 
-test('un reporte vence a las 48 h y uno sin estado conocido no cuenta como paso libre', () => {
-  assert.equal(resumirZona([reporte('cortada', 49)], AHORA), null);
-  assert.equal(mirar([], [zona('v', -25.5, -57, reporte('cortada', 49))]).vecinos.length, 0);
+test('el reloj del teléfono no borra un corte que la base todavía entrega, y uno sin estado conocido no es paso libre', () => {
+  // La base solo entrega los de las últimas 48 h. Con el reloj adelantado, uno de 47 h parecía vencido.
+  assert.equal(resumirZona([reporte('cortada', 49)]).peor, 'cortada');
+  assert.equal(mirar([], [zona('v', -25.5, -57, reporte('cortada', 24 * 365))]).nivel, 3);
   assert.equal(mirar([], [zona('v', -25.5, -57, reporte('nuevo_estado'))]).nivel, 2);
 });
 
@@ -110,6 +112,9 @@ test('sin fuentes completas y al día no se puede decir que no hay alertas', () 
   for (const falla of [{avisos: null}, {avisosFallo: true}, {avisosFecha: 0}, {avisosFecha: AHORA - 49 * HORA}, {avisosFecha: AHORA + HORA / 2}, {avisosLeidos: AHORA - HORA}, {avisosMalos: 1}, {vecinalesCompletos: undefined}, {vecinales: [{titulo: 'de otra versión'}]},
     {vecinalesLeidos: 0}, {vecinalesFallo: true}, {vecinalesLeidos: AHORA - HORA}])
     assert.equal(problemas({...bien, ...falla}, AHORA).length, 1, JSON.stringify(falla));
+  // Un reloj atrasado no hace parecer del futuro un aviso nuevo, ni nuevo uno viejo.
+  assert.deepEqual(problemas({...bien, avisosFecha: AHORA + HORA / 2, atraso: HORA}, AHORA), []);
+  assert.equal(problemas({...bien, avisosFecha: AHORA - 47 * HORA, atraso: 2 * HORA}, AHORA).length, 1);
 });
 
 test('rechaza una respuesta sin rutas y arma la duración', () => {
@@ -128,9 +133,9 @@ test('con GPS también cuenta lo que hay alrededor de la salida real', () => {
   const salida = [-26.5125, -56.328], sur = [[-26.5125, -56.328], [-26.56, -56.328]];
   const puente = [aviso('pirapo', -26.51165, -56.32898, {corte: 'total'})];
   assert.ok(medir(sur, puente[0].lat, puente[0].lon).distancia > 100);
-  assert.equal(revisar(sur, puente, [], [salida, sur[1]], AHORA).nivel, 1);
-  assert.equal(revisar(sur, puente, [], [salida, sur[1]], AHORA, 200).nivel, 3);
-  assert.equal(revisar(sur, [aviso('lejos', -26.5080, -56.328, {corte: 'total'})], [], [salida, sur[1]], AHORA, 200).nivel, 1);
+  assert.equal(revisar(sur, puente, [], [salida, sur[1]]).nivel, 1);
+  assert.equal(revisar(sur, puente, [], [salida, sur[1]], 200).nivel, 3);
+  assert.equal(revisar(sur, [aviso('lejos', -26.5080, -56.328, {corte: 'total'})], [], [salida, sur[1]], 200).nivel, 1);
 });
 
 test('una calle cortada con ubicación aproximada es grave solo a pocas cuadras; una ruta, no', () => {
@@ -148,18 +153,18 @@ test('una calle cortada con ubicación aproximada es grave solo a pocas cuadras;
 });
 
 test('un paso verificado después baja un corte viejo sin esconderlo', () => {
-  const r = resumirZona([reporte('sin_corte', .1, 'aprobado'), reporte('cortada', 40)], AHORA);
+  const r = resumirZona([reporte('sin_corte', .1, 'aprobado'), reporte('cortada', 40)]);
   assert.deepEqual([r.peor, r.contradictorio, r.mejoro, r.verificado], ['cortada', true, true, false]);
   assert.deepEqual(r.reportes.map(x => x.via), ['sin_corte', 'cortada']);
   assert.equal(mirar([], [zona('v', -25.5, -57, reporte('sin_corte', .1, 'aprobado'), reporte('cortada', 40))]).nivel, 2);
   assert.equal(mirar([], [zona('v', -25.5, -57, reporte('sin_corte', 1, 'aprobado'), reporte('cortada', 40, 'aprobado'))]).nivel, 3);
   // También una reapertura parcial, y aunque haya muchos cortes viejos queda entre los que se ven.
   const viejos = [30, 31, 32, 33, 34].map(h => reporte('cortada', h));
-  const p = resumirZona([...viejos, reporte('parcial', 1, 'aprobado')], AHORA);
+  const p = resumirZona([...viejos, reporte('parcial', 1, 'aprobado')]);
   assert.equal(p.contradictorio, true);
   assert.ok(p.reportes.slice(0, 2).some(x => x.via === 'parcial') && p.reportes.slice(0, 2).some(x => x.via === 'cortada'));
   // Un corte nuevo, aunque nadie lo haya revisado, vuelve a contar entero.
-  const n = resumirZona([reporte('cortada', 1), reporte('sin_corte', 5, 'aprobado')], AHORA);
+  const n = resumirZona([reporte('cortada', 1), reporte('sin_corte', 5, 'aprobado')]);
   assert.deepEqual([n.mejoro, n.reportes[0].via], [false, 'cortada']);
   assert.equal(mirar([], [zona('v', -25.5, -57, reporte('cortada', 1), reporte('sin_corte', 5, 'aprobado'))]).nivel, 3);
 });
@@ -176,25 +181,123 @@ test('avisa qué parte del camino queda fuera de Paraguay', () => {
   assert.equal(metrosFuera([encarnacion, [-27.2, -55.8]]), 0);
   assert.ok(metrosFuera([posadas, [-27.38, -55.90]]) > 1000);
   assert.ok(metrosFuera([[-27.45, -55.9], encarnacion, [-27.2, -55.8]]) > 5000);
-  for (const p of [[-25.28, -57.63], [-22.547, -55.733], [-25.51, -54.611], [-20.23, -58.17]])
+  // Clorinda, a unos 365 m del límite: con 500 m de tolerancia pasaba por revisado.
+  assert.ok(metrosFuera([[-25.269, -57.726], [-25.272, -57.724]]) > 300);
+  // Pegados al límite pero adentro: Falcón, Alberdi, la cabecera del puente de Ciudad del Este y la avenida de Pedro Juan.
+  for (const p of [[-25.261, -57.719], [-26.187, -58.142], [-25.5095, -54.6035], [-22.5478, -55.7265], [-27.335, -55.872], [-25.28, -57.63], [-22.547, -55.733], [-25.51, -54.611], [-20.23, -58.17]])
     assert.equal(metrosFuera([p, [p[0] + .001, p[1]]]), 0, String(p));
 });
 
+const recto = Array.from({length: 101}, (_, i) => [-26 + i / 100, -57]);
+const opcion = (puntos, avisos = [], extra = {}) => ({puntos, extremos: [puntos[0], puntos.at(-1)], margen: 0,
+  revision: revisar(puntos, avisos, []), ...extra});
+const paradas = enlace => (new URL(enlace).searchParams.get('waypoints') || '').split('|').filter(Boolean).map(p => p.split(',').map(Number));
+
 test('el enlace de Google Maps sigue el camino elegido y no manda la ubicación propia', () => {
-  const recto = Array.from({length: 101}, (_, i) => [-26 + i / 100, -57]);
   const desvio = recto.map(([lat], i) => [lat, -57 + (i > 60 && i < 80 ? .1 : 0)]);
-  const paso = puntosDePaso(desvio, [recto]);
+  const paso = puntosDePaso(desvio, [{puntos: recto}]);
   assert.equal(paso.length, 3);
   assert.ok(paso.some(p => p[1] === -56.9), 'pasa por donde se separa del otro');
   assert.deepEqual([...paso].sort((a, b) => a[0] - b[0]), paso, 'en orden de recorrido');
   assert.deepEqual(puntosDePaso([[-25.3, -57.6], [-25.301, -57.6], [-25.302, -57.6]], []), []);
-  const o = {puntos: desvio, extremos: [[-26, -57], [-25, -57]], margen: 0};
-  const u = new URL(enlaceGoogle(o, [recto]));
+  const o = opcion(desvio), enlace = enlaceGoogle(o, [opcion(recto)]), u = new URL(enlace);
   assert.equal(u.origin + u.pathname, 'https://www.google.com/maps/dir/');
   assert.equal(u.searchParams.get('api'), '1');
   assert.equal(u.searchParams.get('origin'), '-26.00000,-57.00000');
   assert.equal(u.searchParams.get('destination'), '-25.00000,-57.00000');
-  assert.equal(u.searchParams.get('waypoints').split('|').length, 3);
+  assert.equal(paradas(enlace).length, 3);
   assert.ok(u.href.length < 2048);
   assert.equal(new URL(enlaceGoogle({...o, margen: 120}, [])).searchParams.has('origin'), false);
+});
+
+test('no se abre en Google un camino que puede estar cortado, ni se marca una parada al lado de una alerta', () => {
+  const cerrado = aviso('pirapo', -25.5, -57, {corte: 'total'}), limitado = {...cerrado, corte: 'parcial'};
+  assert.equal(enlaceGoogle(opcion(recto, [cerrado]), []), null);
+  const p = paradas(enlaceGoogle(opcion(recto, [limitado]), []));
+  assert.ok(p.length > 0 && p.every(([lat, lng]) => medir([[lat, lng], [lat, lng]], -25.5, -57).distancia > 500), JSON.stringify(p));
+});
+
+test('si Google puede confundirlo con un camino peor, pasa por donde se separan o no se ofrece', () => {
+  // Un desvío corto de 150 m para no usar el puente cerrado: tiene que quedar marcado.
+  const fino = Array.from({length: 1001}, (_, i) => [-26 + i / 1000, -57]), puente = aviso('mboi', -25.5, -57, {corte: 'total'});
+  const lado = fino.map(([lat], i) => [lat, -57 + (i > 494 && i < 506 ? .0015 : 0)]);
+  const bueno = opcion(lado, [puente]), malo = opcion(fino, [puente]);
+  assert.deepEqual([bueno, malo].map(o => o.revision.nivel), [1, 3]);
+  assert.ok(paradas(enlaceGoogle(bueno, [malo])).some(p => p[1] === -56.9985));
+  // La misma calle, a 30 m: no hay por dónde distinguirlos.
+  const pegado = opcion(fino.map(([lat]) => [lat, -57.0003]));
+  assert.equal(enlaceGoogle(pegado, [malo]), null);
+  assert.ok(enlaceGoogle(pegado, [opcion(fino)]), 'si el otro no es peor, da lo mismo');
+});
+
+test('un camino que vuelve a pasar por la salida no la marca como parada', () => {
+  const [a, c, b] = [[-25.5, -57], [-25.4, -57], [-25.5, -56.9]], ida = (p, q) => Array.from({length: 40}, (_, i) => [p[0] + (q[0] - p[0]) * i / 40, p[1] + (q[1] - p[1]) * i / 40]);
+  const vuelta = [...ida(a, c), ...ida(c, a), ...ida(a, c), ...ida(c, b), b];
+  const p = paradas(enlaceGoogle({...opcion(vuelta), margen: 200}, []));
+  assert.ok(p.length > 0);
+  for (const [lat, lng] of p) assert.ok(medir([a, a], lat, lng).distancia > 700, 'lejos de la salida real');
+  for (let i = 1; i < p.length; i++) assert.ok(medir([p[i], p[i]], ...p[i - 1]).distancia > 300, 'sin repetir');
+});
+
+test('un tramo cerrado cuenta entero, no solo cerca del punto del aviso', () => {
+  const id = 'sp-py22-rosario-volendam', linea = decodificar(TRAMOS[id][0]);
+  const x = aviso(id, -24.35651, -57.10664, {tipo: 'ruta', aprox: true, corte: 'total', lugar: 'Ruta PY22, tramo Villa del Rosario – Colonia Volendam (San Pedro)'});
+  // Las dos partes que quedaban sin alerta, a más de 3 km del punto.
+  const lejos = linea.filter(p => medir([p, p], x.lat, x.lon).distancia > 3300), sur = lejos.filter(p => p[0] < x.lat), norte = lejos.filter(p => p[0] > x.lat);
+  for (const parte of [sur, norte]) {
+    assert.ok(medir(parte, x.lat, x.lon).distancia > 3000);
+    const r = revisar(parte, [x], []);
+    assert.equal(r.nivel, 3);
+    assert.deepEqual(ids(r.enCamino), [id]);
+    assert.ok(r.enCamino[0].usa > 1000);
+  }
+  // Cruzarlo no es usarlo: queda como alerta cercana. Lejos, no aparece.
+  const [lat, lng] = sur[Math.floor(sur.length / 2)];
+  assert.equal(revisar([[lat, lng - .05], [lat, lng + .05]], [x], []).nivel, 2);
+  assert.equal(revisar([[lat, lng - .5], [lat, lng - .4]], [x], []).nivel, 1);
+  assert.equal(revisar(sur, [{...x, estado: 'previo'}], []).nivel, 2);
+  // Con GPS, la salida puede estar sobre el tramo aunque el punto redondeado no lo esté.
+  const salida = [lat, lng - .0015];
+  assert.equal(revisar([salida, [lat, lng - .1]], [x], [], undefined, 200).nivel, 3);
+});
+
+test('los tramos se leen bien y los que comparten dibujo también', () => {
+  for (const [id, partes] of Object.entries(TRAMOS)) {
+    const lineas = (typeof partes === 'string' ? TRAMOS[partes] : partes).map(decodificar);
+    assert.ok(lineas.every(l => l.length > 1 && l.every(([lat, lng]) => lat > -28 && lat < -19 && lng > -63 && lng < -54)), id);
+    assert.ok(sobreTramo(lineas[0], id).metros > 1000, id);
+    assert.equal(metrosFuera(lineas[0]), 0, id);
+  }
+  // La salida de Asunción por el puente Héroes del Chaco y la PY09 sigue habilitada.
+  assert.ok(sobreTramo([[-25.2538, -57.6421], [-25.2311, -57.6927], [-25.2514, -57.714]], 'ph-gralbruguez').metros < 150);
+});
+
+test('un corte de ruta sin tramo ni kilómetro deja la revisión incompleta en la zona', () => {
+  const x = aviso('nuevo', -25.5, -57.2, {tipo: 'ruta', aprox: true, corte: 'total', lugar: 'Ruta PY99, tramo Uno – Dos'});
+  const faltan = (...a) => mirar(a).sinTramo.length;
+  assert.equal(faltan(x), 1);
+  assert.equal(mirar([x]).incompleto, true);
+  assert.equal(mirar([x]).nivel, 1);
+  assert.equal(faltan({...x, lon: -58}), 0, 'a más de 50 km');
+  assert.equal(faltan({...x, lugar: 'Ruta PY05 km 52, tramo Uno – Dos'}), 0, 'el kilómetro ya lo ubica');
+  assert.equal(faltan({...x, lugar: 'Itá Corá (Ñeembucú) – Puerto Itatí'}), 0, 'un paso fronterizo no es un tramo');
+  assert.equal(faltan({...x, aprox: false}, {...x, id: 'b', estado: 'previo'}, {...x, id: 'c', corte: 'parcial'}), 0);
+  assert.equal(mirar([{...x, lon: -57.01}]).sinTramo.length, 0, 'cerca del punto ya hay una alerta');
+});
+
+test('el último corte sin verificar no queda afuera del resumen', () => {
+  const r = resumirZona([reporte('cortada', 1), reporte('sin_corte', 2, 'aprobado'), reporte('cortada', 8, 'aprobado')]);
+  assert.deepEqual(r.destacados.map(x => x.via + ' ' + x.revision), ['cortada pendiente', 'sin_corte aprobado', 'cortada aprobado']);
+  assert.deepEqual([r.contradictorio, r.verificado], [true, false]);
+  // De acuerdo entre sí: se ve el más nuevo y el verificado, y la marca es la del verificado.
+  const s = resumirZona([reporte('cortada', 1), reporte('cortada', 8, 'aprobado'), reporte('cortada', 9)]);
+  assert.deepEqual([s.destacados.length, s.contradictorio, s.verificado], [2, false, true]);
+  assert.equal(resumirZona([reporte('cortada', 1)]).verificado, false);
+});
+
+test('la distancia al costado del camino no se lee como distancia a la salida', () => {
+  assert.equal(ubicacion(0, 940), 'A unos 940 m del camino, cerca de la salida');
+  assert.equal(ubicacion(12400, 940), 'A unos 940 m del camino, a la altura del km 12,4');
+  assert.equal(ubicacion(12400, 20), 'A 12,4 km de la salida');
+  assert.equal(ubicacion(90), 'Cerca de la salida');
 });

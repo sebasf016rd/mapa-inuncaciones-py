@@ -29,22 +29,24 @@ export const centro = ({ fila, columna }) => [fila / 800, columna / 750];
 // con otra (id, por ejemplo) Supabase rechaza todo el pedido. verificar-base.mjs prueba esta misma lectura.
 export const lecturaReportes = 'select=fila,columna,incidente,via,origen,creado,revision&order=creado.desc';
 
-// Los reportes vigentes de una zona y qué dicen en conjunto. Uno nuevo sin corte no tapa un corte anterior, ni un corte
-// viejo tapa uno verificado después: si se contradicen se muestran los dos, primero el más nuevo.
-export function resumirZona(reportes, ahora = Date.now()) {
+// Los reportes de una zona y qué dicen en conjunto. Uno nuevo sin corte no tapa un corte anterior, ni un corte viejo tapa
+// uno verificado después: si se contradicen se muestran los dos, primero el más nuevo.
+// La base ya entrega solo los de las últimas 48 h. No se vuelve a filtrar acá: con el reloj del teléfono adelantado se
+// perdería un corte que sigue vigente.
+export function resumirZona(reportes) {
   const gravedad = r => ({cortada: 3, parcial: 2, sin_corte: 0})[r.via] ?? 1;
   const fecha = r => Date.parse(r.creado), verificado = r => r.revision === 'aprobado';
-  const actuales = reportes.filter(r => ahora - fecha(r) < 48 * 3600000).sort((a, b) => fecha(b) - fecha(a));
+  const actuales = [...reportes].sort((a, b) => fecha(b) - fecha(a));
   if (!actuales.length) return null;
   const [principal] = [...actuales].sort((a, b) => gravedad(b) - gravedad(a) || verificado(b) - verificado(a));
-  const ultimoPeor = fecha(actuales.find(r => gravedad(r) === gravedad(principal)));
+  const peorNuevo = actuales.find(r => gravedad(r) === gravedad(principal));
   const leves = actuales.filter(r => gravedad(r) < gravedad(principal));
   // Un revisor confirmó algo menos grave después del último reporte grave.
-  const mejoro = leves.some(r => verificado(r) && fecha(r) > ultimoPeor);
+  const mejoro = leves.some(r => verificado(r) && fecha(r) > fecha(peorNuevo));
   const contradictorio = mejoro || leves.some(r => r.via === 'sin_corte');
-  const destacados = [principal];
-  if (contradictorio) destacados.push(leves.find(verificado) || leves.find(r => r.via === 'sin_corte'));
-  destacados.sort((a, b) => fecha(b) - fecha(a));
+  // Lo que no puede faltar: el último reporte, el último grave, el grave verificado y el que lo contradice.
+  const contrario = contradictorio && (leves.find(verificado) || leves.find(r => r.via === 'sin_corte'));
+  const destacados = actuales.filter(r => [actuales[0], peorNuevo, principal, contrario].includes(r));
   return {peor: Object.hasOwn(vias, principal.via) ? principal.via : 'desconocido', principal, contradictorio, mejoro, destacados,
-    verificado: destacados.every(verificado), reportes: [...destacados, ...actuales.filter(r => !destacados.includes(r))]};
+    verificado: contradictorio ? destacados.every(verificado) : verificado(principal), reportes: [...destacados, ...actuales.filter(r => !destacados.includes(r))]};
 }

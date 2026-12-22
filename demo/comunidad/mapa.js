@@ -14,16 +14,14 @@ function crear(etiqueta, texto, clase) {
 
 function dibujar({ fila, columna, reportes }, margenes, anterior) {
   const punto = centro({ fila, columna }), cantidad = reportes.length;
-  // Con el reloj del teléfono adelantado todos parecen vencidos: se resumen igual, contra el más nuevo.
-  const { principal, contradictorio, verificado, destacados, reportes: orden } =
-    resumirZona(reportes) || resumirZona(reportes, Date.parse(reportes[0].creado));
+  const { principal, contradictorio, verificado, destacados, reportes: orden } = resumirZona(reportes);
   const estado = r => vias[r.via] || 'Sin detalle';
   const cuando = r => hora.format(Date.parse(r.creado)) + (r.revision === 'aprobado' ? ' · Verificado' : ' · Sin verificar');
   const recientes = orden.slice(0, VISIBLES).map(r => ({
     titulo: (incidentes[r.incidente] || 'Inundación') + ' · ' + estado(r), detalle: cuando(r), manual: r.origen === 'manual'
   }));
-  const aviso = contradictorio ? {
-    titulo: (incidentes[principal.incidente] || 'Inundación') + ' · Reportes contradictorios',
+  const aviso = destacados.length > 1 ? {
+    titulo: (incidentes[principal.incidente] || 'Inundación') + ' · ' + (contradictorio ? 'Reportes contradictorios' : estado(principal)),
     detalle: destacados.map(r => estado(r) + ', ' + cuando(r)).join(' / ')
   } : recientes[0];
   const clave = [fila, columna, cantidad, verificado, contradictorio, JSON.stringify(recientes)].join();

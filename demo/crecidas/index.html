@@ -2,7 +2,7 @@
 <html lang="es-PY">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crecidas de los ríos · Mapa de inundaciones</title>
 <link rel="preload" href="niveles.json" as="fetch" crossorigin>
@@ -30,6 +30,7 @@
       <span id="area"></span>
     </div>
   </div>
+  <p id="fallaTeselas" role="status" hidden>No se pudo cargar toda la simulación de esta zona. Lo que falta no se ve, aunque esté inundado.</p>
   <input id="tiempo" type="range" min="0" max="0" step="0.01" value="0" aria-label="Día o escenario">
   <div class="eje"><span id="ejeIni"></span><span id="ejeMed"></span><span id="ejeFin"></span></div>
 <!-- solo-demo -->

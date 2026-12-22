@@ -73,7 +73,7 @@ if (produccion) {
   assert.doesNotMatch(html, /routing\.openstreetmap\.de|id="llegar"/);
   assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org/i);
   for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg',
-    '/llegar.js', '/llegar.css', '/limite.js', '/crecidas/tendencia.js', '/crecidas/tendencia.css']) {
+    '/llegar.js', '/llegar.css', '/limite.js', '/tramos.js', '/crecidas/tendencia.js', '/crecidas/tendencia.css']) {
     await pedir(ruta, 404);
   }
 } else {
@@ -86,6 +86,7 @@ if (produccion) {
   assert.match(html, /id="llegar"/);
   await pedir('/demo/llegar.js');
   await pedir('/demo/limite.js');
+  await pedir('/demo/tramos.js');
   await pedir('/demo/crecidas/tendencia.js');
 }
 // Electricidad: la pestaña y las rutas del Worker. Un período inválido se rechaza sin consultar a Mapa de Emergencia,

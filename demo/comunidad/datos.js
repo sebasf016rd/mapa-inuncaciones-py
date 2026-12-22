@@ -100,14 +100,14 @@ export function precargar() {
   precarga.catch(() => {});
 }
 
-// Agrupa los reportes de 48 h por zona, del más nuevo al más viejo.
-export async function leerZonas() {
-  if (precarga) {
-    const inicial = precarga;
+// Agrupa los reportes de 48 h por zona, del más nuevo al más viejo. Quien pregunta mientras hay una lectura en curso,
+// también la inicial, recibe esa misma: dos a la vez podían llegar al revés y dejar la más vieja.
+export function leerZonas() {
+  if (!leyendo) {
+    leyendo = (precarga || leerReportes().then(agruparPorZona)).finally(() => { leyendo = null; });
     precarga = null;
-    return inicial;
   }
-  return leyendo ??= leerReportes().then(agruparPorZona).finally(() => { leyendo = null; });
+  return leyendo;
 }
 
 async function enviar(ruta, datos, desafio) {
