@@ -16,7 +16,7 @@
 .campo-llegar li button{width:100%;min-height:44px;padding:9px 12px;border:0;background:none;text-align:left;font-size:15px;line-height:1.3}
 .campo-llegar li button:hover{background:var(--suave-fondo)}
 .acciones-llegar{display:flex;gap:10px}
-#calcular:disabled{opacity:.6}
+#calcular:disabled,.google-camino button{opacity:.6}
 #borrarCamino{flex:none}
 #estadoLlegar:empty{display:none}
 #resultadoLlegar{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
@@ -38,7 +38,8 @@
 .lista-camino i{flex:none;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:var(--rojo);color:#fff}
 .lista-camino .previo i{background:var(--amarillo);color:var(--ink)}
 .lista-camino .vecinal i{background:var(--verde)}
-.salidas-camino{display:grid;gap:8px;margin:14px 0 4px}
+.salidas-camino,.google-camino{display:grid;gap:8px}
+.salidas-camino{margin:14px 0 4px}
 .salidas-camino .boton{width:100%}
 #cambioCamino{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .fuentes-camino{display:block;margin-top:12px;font-size:13px}

@@ -17,6 +17,10 @@
 /demo/fuentes/*
   Cache-Control: public, max-age=31536000, immutable
 
+# Calles para buscar caminos. Se piden con el hash de cada archivo, y el índice se revalida siempre.
+/demo/calles/*
+  Cache-Control: public, max-age=86400
+
 # La página de revisión tiene una sesión con permisos: otro sitio no puede mostrarla (regla general de arriba)
 # ni controlarla desde una ventana que la haya abierto. Solo se publica en el sitio principal.
 /revision/*

@@ -16,6 +16,9 @@ on:
       - 'pruebas/luz.test.mjs'
       - 'pruebas/llegar.test.mjs'
       - 'pruebas/tramos.test.mjs'
+      - 'pruebas/ruteo.test.mjs'
+      - 'pruebas/test_calles.py'
+      - 'herramientas/calles.py'
       - 'pruebas/avisos.test.mjs'
       - 'pruebas/datos.test.mjs'
       - 'pruebas/tendencia.test.mjs'
@@ -45,7 +48,8 @@ jobs:
       - run: npm ci --prefix cloudflare --ignore-scripts --no-audit --no-fund
       # preparar.py arma los lotes de z13 con Pillow.
       - run: python -m pip install --user 'pillow~=13.0'
-      - run: node --test pruebas/worker.test.mjs pruebas/worker-luz.test.mjs pruebas/agrupar.test.mjs pruebas/luz.test.mjs pruebas/llegar.test.mjs pruebas/tramos.test.mjs pruebas/avisos.test.mjs pruebas/datos.test.mjs pruebas/tendencia.test.mjs pruebas/pronostico.test.mjs
+      - run: node --test pruebas/worker.test.mjs pruebas/worker-luz.test.mjs pruebas/agrupar.test.mjs pruebas/luz.test.mjs pruebas/llegar.test.mjs pruebas/tramos.test.mjs pruebas/ruteo.test.mjs pruebas/avisos.test.mjs pruebas/datos.test.mjs pruebas/tendencia.test.mjs pruebas/pronostico.test.mjs
+      - run: python -m unittest pruebas.test_calles
       - name: Comprobar el filtro de reportes antes de publicar
         run: node cloudflare/verificar-base.mjs
       - name: Publicar y verificar la demo (con vuelta atrás si falla)

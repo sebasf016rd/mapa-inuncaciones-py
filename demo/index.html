@@ -2,7 +2,7 @@
 <html lang="es-PY">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://demo.mapainundacionespy.org https://ednqlbtpltyflissutgn.supabase.co https://nominatim.openstreetmap.org https://routing.openstreetmap.de https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://demo.mapainundacionespy.org https://ednqlbtpltyflissutgn.supabase.co https://nominatim.openstreetmap.org https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="preload" href="teselas/indice.json" as="fetch" crossorigin>
 <link rel="preload" href="../vendor/leaflet-1.9.4/leaflet.min.js" as="script">
@@ -372,7 +372,7 @@ if (!conexionLenta) {
   </form>
   <p id="estadoLlegar" role="status">Cargando…</p>
   <div id="resultadoLlegar" hidden></div>
-  <p><small>Los puntos se envían a los servicios de OpenStreetMap. <a href="privacidad/#ubicacion">Privacidad</a>. No reemplaza los avisos oficiales. Emergencias: <b>911</b></small></p>
+  <p><small>Lo que escribís se busca en OpenStreetMap. El camino se calcula en tu dispositivo. <a href="privacidad/#ubicacion">Privacidad</a>. No reemplaza los avisos oficiales. Emergencias: <b>911</b></small></p>
 </section>
 <!-- /solo-demo -->
 
@@ -471,9 +471,9 @@ if (conCamino) {
 }
 const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
   // El navegador puede tener una copia de otra versión: no se usa a medias.
-  if (m.VERSION !== 6) throw new Error('Otra versión');
+  if (m.VERSION !== 7) throw new Error('Otra versión');
   return m.iniciar({
-    version: 6, map, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
+    version: 7, adelantar: !ahorrarDatos, map, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
     fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosEdad: hace(avisosLeidos), avisosFecha, avisosFallo, avisosMalos, atraso: atrasoReloj(),
       vecinales, vecinalesLeidos: vecinalesLeidos?.reloj, vecinalesEdad: hace(vecinalesLeidos), vecinalesFallo, vecinalesCompletos}),
     refrescar: maximo => Promise.all([releerAvisos(maximo), releerVecinales(maximo)])
@@ -850,8 +850,11 @@ const zonaAvisos = L.latLngBounds(PARAGUAY).pad(.05);
 function unaPorAviso(recibidos, anteriores) {
   const porId = new Map();
   let malos = 0;
-  for (const x of recibidos) {
-    const id = x?.id, anterior = anteriores.get(id), otro = porId.get(id), firma = JSON.stringify(x);
+  for (const recibido of recibidos) {
+    const x = {...recibido}, id = x.id, anterior = anteriores.get(id), otro = porId.get(id), firma = JSON.stringify(recibido);
+    // Lo que tiene que ser texto y no lo es queda vacío: así no falla lo que lo muestra o lo compara.
+    const rotos = ['lugar', 'detalle', 'ubicacion', 'fecha', 'tipo', 'corte'].filter(k => x[k] != null && typeof x[k] !== 'string');
+    for (const k of rotos) x[k] = '';
     let nuevo = anterior?.firma === firma ? anterior
       : {...x, firma, clave: 'aviso ' + id + (anterior ? ' ' + Date.now() : ''), marca: null}, peso;
     // Un aviso mal cargado no se lleva a los demás. Si antes estaba bien, queda como estaba.
@@ -864,7 +867,10 @@ function unaPorAviso(recibidos, anteriores) {
       malos++;
       nuevo = anterior || {...nuevo, estado: 'vigente'};
       peso = nuevo.estado === 'vigente' ? 2 : 0;
-    } else peso = x.estado === 'previo' ? 1 : 3 + ({total: 2, parcial: 0, 'precaución': 0}[x.corte] ?? 1);
+    } else {
+      if (rotos.length) malos++;
+      peso = x.estado === 'previo' ? 1 : 3 + ({total: 2, parcial: 0, 'precaución': 0}[x.corte] ?? 1);
+    }
     if (!nuevo) continue;
     if (otro && otro.nuevo.firma !== nuevo.firma) malos++;
     // Se comparan los pesos aunque el contenido sea igual: lo que se recordaba puede venir después, bien cargado, y vale más.

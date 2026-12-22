@@ -38,6 +38,15 @@ test('lo que se sabía antes solo le gana a una copia que lo da por previo', () 
   assert.equal(uno(['total', 'otroLugar']), 'vigente,total,-56', 'igual de graves: la última');
 });
 
+test('lo que tiene que ser texto y no lo es queda vacío, y el aviso se cuenta como mal cargado', () => {
+  const roto = {...COPIAS.total, lugar: ['Lugar'], detalle: 3, fecha: {}, corte: ['total'], tipo: null}, {lista: [x], malos} = unaPorAviso([roto], new Map());
+  assert.deepEqual([x.lugar, x.detalle, x.fecha, x.corte, x.tipo, x.titulo, x.estado, malos], ['', '', '', '', null, 'Aviso', 'vigente', 1]);
+  // Otra vez igual: sigue siendo el mismo aviso, y sigue mal cargado.
+  const otra = unaPorAviso([roto], new Map([['a', x]]));
+  assert.deepEqual([otra.lista[0] === x, otra.malos], [true, 1]);
+  assert.deepEqual(unaPorAviso([null, 5, 'a', roto], new Map()).lista.length, 1);
+});
+
 test('un aviso igual conserva su marca, y solo las copias distintas se cuentan como mal cargadas', () => {
   assert.equal(ver(['total'], 'total').lista[0].marca, 'la del mapa');
   assert.deepEqual([ver(['total'], 'total').malos, ver(['total', 'total']).malos, ver(['total', 'parcial']).malos, ver(['rota', 'total'], 'total').malos], [0, 0, 1, 1]);

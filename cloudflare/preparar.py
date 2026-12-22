@@ -16,12 +16,13 @@ MAX_ARCHIVOS = 20_000
 MAX_BYTES = 25 * 1024 * 1024
 INDICE = "demo/teselas/indice.json"
 CRECIDAS = "demo/crecidas/teselas/indice.json"
+CALLES = "demo/calles/"
 # Las teselas del nivel máximo se publican en lotes de LOTE x LOTE: Workers gratis admite 20.000 archivos
 # y z13 (30 m) solo ya pasa de 18.000. demo/index.html las recorta del lote; el índice publicado dice "lote".
 LOTE = 4
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
              "demo/comunidad/index.html", "demo/llegar.js", "demo/llegar.css", "demo/limite.js",
-             "demo/tramos.js",
+             "demo/tramos.js", "demo/ruteo.js", "demo/ruteo-worker.js",
              "demo/crecidas/tendencia.js", "demo/crecidas/tendencia.css"}
 
 # Identificador público del titular. La verificación no necesita el script de Google.
@@ -69,6 +70,12 @@ def archivos_publicos():
         archivos |= {CRECIDAS, "demo/crecidas/niveles.json"}
         archivos |= {f"demo/crecidas/teselas/{z}/{x}/{y}.png"
                      for z, columnas in crecidas["teselas"].items() for x, filas in columnas.items() for y in filas}
+    # Las calles de «¿Puedo llegar?» (herramientas/calles.py). El navegador pide cada archivo por su hash.
+    calles = json.loads((RAIZ / CALLES / "indice.json").read_bytes())["archivos"]
+    for nombre, esperado in calles.items():
+        if hashlib.sha256((RAIZ / CALLES / f"{nombre}.json").read_bytes()).hexdigest()[:8] != esperado:
+            raise ValueError(f"Las calles no coinciden con el índice: {nombre}")
+    archivos |= {CALLES + "indice.json", CALLES + "LEEME.txt", *(f"{CALLES}{nombre}.json" for nombre in calles)}
     for z, info in indice["mosaicos"].items():
         ruta = f"demo/teselas/inicio-{z}.webp"
         if hashlib.sha256((RAIZ / ruta).read_bytes()).hexdigest() != info["sha256"]:
@@ -122,8 +129,6 @@ def para_produccion(origen):
     texto = re.sub(r"(?ms)^[ \t]*/\* solo-demo \*/.*?/\* /solo-demo \*/\n?", "", texto)
     if origen.name == "index.html":
         texto = texto.replace("Demo | ", "").replace(" https://demo.mapainundacionespy.org", "")
-        # Servicio de rutas de «¿Puedo llegar?», por ahora solo en la demo.
-        texto = texto.replace(" https://routing.openstreetmap.de", "")
         if origen.parent == RAIZ / "demo":
             texto = verificar_adsense(texto)
             texto = re.sub(r"""(["'(])\.\./""", r"\1/", texto)
@@ -184,10 +189,10 @@ def aislar_revision(sitio):
 
 
 def guardar_aplicacion(sitio, publicados, base):
-    """Escribir sw.js con la lista de lo que el navegador guarda: todo menos las teselas sueltas y la revisión."""
+    """Escribir sw.js con la lista de lo que el navegador guarda: todo menos las teselas sueltas, las calles y la revisión."""
     rutas = {}
     for ruta in sorted(publicados):
-        if re.search(r"(^|/)(teselas/\d+|revision)/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
+        if re.search(r"(^|/)(teselas/\d+|calles|revision)/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
             continue
         # Una carpeta se guarda con su dirección real: /contacto/index.html redirige a /contacto/.
         rutas["/" + ruta.removesuffix("index.html")] = hashlib.sha256((sitio / ruta).read_bytes()).hexdigest()
@@ -220,7 +225,7 @@ def reglas(sitio, produccion):
             filtradas = []
             saltar = False
             for linea in lineas:
-                if linea.startswith("/demo/teselas/"):
+                if linea.startswith(("/demo/teselas/", "/demo/calles/")):
                     saltar = True
                     continue
                 if saltar:
@@ -241,7 +246,7 @@ def preparar(produccion=False):
     salida = CARPETA / ("dist-produccion" if produccion else "dist")
     archivos = archivos_publicos()
     if produccion:
-        archivos -= SOLO_DEMO
+        archivos = {ruta for ruta in archivos - SOLO_DEMO if not ruta.startswith(CALLES)}
     else:
         # La demo se publica sola con cada cambio en main: no debe pedir la contraseña de un revisor.
         archivos = {ruta for ruta in archivos if not ruta.startswith("demo/revision/")}

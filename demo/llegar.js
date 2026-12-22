@@ -1,15 +1,13 @@
 // «¿Puedo llegar?»: busca un camino y lo compara con los avisos de medios y los reportes vecinales.
 // Nunca dice que un camino es seguro: solo muestra lo que se sabe de él.
-// El camino lo calcula OSRM en el servidor de FOSSGIS. Es un servicio de uso liviano: una consulta por segundo
-// como máximo, con la atribución a la vista. Un sitio con muchas visitas necesita otro proveedor.
+// El camino se busca en el navegador, con calles de OpenStreetMap (ruteo.js): la salida y el destino no se mandan a un
+// servicio de rutas. Los cortes conocidos se le pasan para que proponga cómo rodearlos.
 import { vias, incidentes, resumirZona } from './comunidad/zonas.js';
 import { LIMITE } from './limite.js';
 import { TRAMOS } from './tramos.js';
 
 // La página pide esta misma versión. Se cambia cuando cambia lo que se pasan entre las dos.
-export const VERSION = 6;
-
-const SERVICIO = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/';
+export const VERSION = 7;
 
 // Un aviso de ruta o puente con ubicación exacta queda a pocos metros de la ruta dibujada. Los aproximados
 // pueden estar lejos del corte real y los barrios ocupan una zona: esos se muestran como «cerca».
@@ -66,7 +64,7 @@ const REDONDEO = 100;
 // Sin una lectura nueva en este tiempo, lo que se muestra puede haber cambiado.
 const AL_DIA = 12 * 60000;
 
-// Polilínea codificada de OSRM (precisión 5) a [[lat, lng], …].
+// Polilínea codificada (precisión 5) a [[lat, lng], …].
 export function decodificar(texto) {
   const puntos = [];
   let i = 0, lat = 0, lng = 0;
@@ -187,8 +185,30 @@ export function sobreTramo(camino, t) {
     dudoso: !usos.length && (largas(pegado).length > 0 || suma(encima.partes) >= ALGO), alLado: suma(alLado.partes)};
 }
 
+// El dibujo solo desmiente al punto del aviso si es de este aviso, tal como está ahora, y llega hasta ese punto.
+const dibujado = (x, t) => t && !sinUbicar(x) && hastaTramo(t)(x.lat, x.lon).d <= EN_CAMINO;
+
+// Los cortes que el buscador trata de rodear, con las mismas distancias que mira `revisar`. Sirve para proponer caminos: si uno
+// queda libre o no lo dice la revisión. Por un corte de lugar aproximado o que nadie verificó no se propone cualquier desvío.
+export function paraRodear(avisos, vecinales) {
+  const tramos = new Set(), puntos = [], quizas = [], conAviso = new Set(avisos.map(tramoDe));
+  for (const x of avisos) {
+    if (x.estado !== 'vigente' || x.tipo === 'barrio' || x.corte === 'parcial' || x.corte === 'precaución') continue;
+    const t = tramoDe(x);
+    if (t) tramos.add(t);
+    if (!x.aprox) puntos.push([x.lat, x.lon, EN_CAMINO]);
+    else if (!dibujado(x, t)) quizas.push([x.lat, x.lon, esCalle(x) ? CERCA_CALLE : CERCA_APROX]);
+  }
+  for (const t of Object.values(TRAMOS)) if (!conAviso.has(t)) tramos.add(t);
+  for (const {posicion: {lat, lng}, reportes} of vecinales) {
+    const r = reportes && resumirZona(reportes);
+    if (r && pesarZona(r) > 2) (r.principal.revision === 'aprobado' ? puntos : quizas).push([lat, lng, CERCA_VECINAL]);
+  }
+  return {firmes: {lineas: [...tramos].flatMap(t => t.lineas.map(decodificar)), puntos}, quizas};
+}
+
 // Avisos y reportes que tocan un camino, en el orden en que se los encuentra.
-// `extremos` son la salida y el destino pedidos: el servicio empieza y termina en la calle más cercana, y lo que
+// `extremos` son la salida y el destino pedidos: el camino empieza y termina en la calle más cercana, y lo que
 // queda en el medio también se revisa, en línea recta. Con GPS, la salida real está a menos de `margen` metros de la
 // que se usa: lo que hay alrededor también cuenta. `rutas` son las partes del camino que tienen número de ruta.
 // `medidas` guarda lo ya medido de este camino: con avisos nuevos, solo se mide lo que cambió de lugar.
@@ -224,8 +244,6 @@ export function revisar(camino, avisos, vecinales, extremos = [camino[0], camino
     return {...m, usa, punta: !usa && enPunta(t), dudoso: m.dudoso || (!usa && alLado >= ALGO && mismas() >= ALGO)};
   });
   const porRuta = x => una([x.lugar, x.lat, x.lon].join('/'), () => conNumero(x.lugar).some(r => medir(r.puntos, x.lat, x.lon).distancia <= MISMA_RUTA));
-  // El dibujo solo desmiente al punto del aviso si es de este aviso, tal como está ahora, y llega hasta ese punto.
-  const dibujado = (x, t) => t && !sinUbicar(x) && hastaTramo(t)(x.lat, x.lon).d <= EN_CAMINO;
   const enCamino = [], cerca = [], previos = [], vecinos = [], sinTramo = [], dudosos = [];
   for (const x of avisos) {
     const vigente = x.estado === 'vigente', t = tramoDe(x), tramo = t && medirTramo(t), usa = !!tramo?.usa, grupo = t && (t.grupo || t.titulo);
@@ -287,7 +305,7 @@ export const alertas = r => r.enCamino.length + r.cerca.length + r.previos.lengt
 
 // El camino con la alerta menos grave. Los posibles cortes se comparan de a uno, del más grave al menos: así lo que
 // comparten dos caminos no esconde la diferencia. Las alertas leves cuentan una sola vez.
-// Después, gana el que se pudo revisar entero. En un empate queda el orden del servicio.
+// Después, gana el que se pudo revisar entero. En un empate queda el primero, que es el más rápido.
 export function elegir(opciones) {
   const claves = opciones.map(({revision: {pesos, incompleto}}) => [...pesos.filter(p => p > 2), pesos.includes(2) ? 2 : 1, incompleto ? 1 : 0]);
   const menor = (a, b) => {
@@ -296,6 +314,20 @@ export function elegir(opciones) {
   };
   return claves.reduce((mejor, c, i) => menor(c, claves[mejor]) ? i : mejor, 0);
 }
+
+// Un camino del buscador, con lo que hace falta para revisarlo.
+export const armarOpcion = (c, extremos, margen) => ({...c, extremos, margen, desvios: separaciones(c.puntos, extremos), medidas: new Map(),
+  // Qué partes van por una ruta con número, para los cortes que dicen la ruta y no el lugar.
+  rutas: c.rutas.map(({ref, puntos}) => ({numeros: numeros(ref), puntos})).filter(r => r.numeros.length),
+  fuera: metrosFuera([extremos[0], ...c.puntos, extremos[1]])});
+export function revisarOpcion(o, avisos, vecinales) {
+  const r = revisar(o.puntos, avisos || [], vecinales.filter(z => z.reportes), o.extremos, o.margen, o.rutas, o.medidas);
+  r.incompleto ||= o.fuera > 0 || o.balsa || o.vados.length > 0 || o.cuatro > 0;
+  return r;
+}
+
+// Sin los caminos mucho más largos que el habitual (el primero) que igual pasan por un posible corte: no ayudan.
+export const utiles = opciones => opciones.filter(o => o === opciones[0] || o.revision.nivel < 3 || o.segundos <= opciones[0].segundos * 1.5 + 1200);
 
 // Qué falta para poder decir que no hay alertas conocidas. `avisosEdad` y `vecinalesEdad`: hace cuánto se leyeron.
 export function problemas(f, ahora) {
@@ -317,20 +349,7 @@ export function problemas(f, ahora) {
   return lista;
 }
 
-export function leerRespuesta(datos) {
-  if (datos?.code !== 'Ok' || !datos.routes?.length) throw new Error('Sin ruta');
-  return datos.routes.slice(0, 3).map(r => {
-    const puntos = decodificar(r.geometry);
-    if (puntos.length < 2 || !(r.distance >= 0) || !(r.duration >= 0)) throw new Error('Ruta inválida');
-    // Qué partes van por una ruta con número, para los cortes que dicen la ruta y no el lugar.
-    // Si falta la referencia, el número puede estar en el nombre.
-    const rutas = (r.legs || []).flatMap(l => l.steps || []).map(s => ({s, numeros: [s.ref, s.name].map(numeros).find(n => n.length)}))
-      .filter(p => p.numeros).map(({s, numeros}) => ({numeros, puntos: decodificar(s.geometry)})).filter(p => p.puntos.length > 1);
-    return {puntos, metros: r.distance, segundos: r.duration, rutas};
-  });
-}
-
-// Metros entre cada punto pedido y la punta del camino. Se miden acá: la respuesta del servicio puede no traerlos.
+// Metros entre cada punto pedido y la punta del camino.
 export const separaciones = (puntos, extremos) => [[extremos[0], puntos[0]], [puntos.at(-1), extremos[1]]]
   .map(t => medir(t, ...t[1]).avance);
 
@@ -404,11 +423,11 @@ export function puntosDePaso(puntos, otros, evitar = () => false) {
   return elegidos.sort((a, b) => a - b).map(i => puntos[i]);
 }
 
-// Enlace público de Google Maps, sin clave. Con salida por GPS no se manda la salida, ni un punto cercano a ella: Google
-// usa la del dispositivo. No hay enlace para un camino que puede estar cortado: Google no lo sabe y lo daría por bueno.
-// Tampoco si hay un corte que no se sabe ubicar. Las paradas se alejan de todos los avisos, aunque no estén en este camino.
-export function enlaceGoogle(o, otros, avisos = [], vecinales = []) {
-  const {puntos, extremos: [salida, destino], margen, revision: r} = o;
+// Paradas para abrir el camino elegido en Google Maps, o null si no se ofrece: uno que puede estar cortado, porque Google no lo
+// sabe y lo daría por bueno, o si hay un corte que no se sabe ubicar. Se alejan de todos los avisos, aunque no estén en este
+// camino, y de la salida por GPS.
+export function paradasGoogle(o, otros, avisos = [], vecinales = []) {
+  const {puntos, extremos: [salida], margen, revision: r} = o;
   if (r.nivel === 3 || r.sinSaber) return null;
   const metros = (p, lat, lng) => medir([p, p], lat, lng).distancia;
   const caja = [0, 1].map(k => puntos.reduce(([a, b], p) => [Math.min(a, p[k]), Math.max(b, p[k])], [Infinity, -Infinity]));
@@ -418,16 +437,45 @@ export function enlaceGoogle(o, otros, avisos = [], vecinales = []) {
   const cerrados = [...new Set(avisos.map(tramoDe))].filter(Boolean).map(hastaTramo);
   const evitar = (lat, lng) => (margen && metros(salida, lat, lng) < margen + 500) ||
     lejosDe.some(({p, radio}) => metros(p, lat, lng) < radio) || cerrados.some(hasta => hasta(lat, lng).d < CERCA_TRAMO);
-  const paso = puntosDePaso(puntos, otros.map(p => ({puntos: p.puntos, peor: elegir([p, o]) === 1})), evitar);
-  if (!paso) return null;
+  return puntosDePaso(puntos, otros.map(p => ({puntos: p.puntos, peor: elegir([p, o]) === 1})), evitar);
+}
+
+// Enlace público, sin clave. Con salida por GPS no se la manda: Google usa la del dispositivo.
+export function direccionGoogle({extremos: [salida, destino], margen}, paso) {
   const punto = p => p.map(v => v.toFixed(5)).join(',');
   return 'https://www.google.com/maps/dir/?' + new URLSearchParams({api: 1, travelmode: 'driving', destination: punto(destino),
     ...(margen ? {} : {origin: punto(salida)}), ...(paso.length && {waypoints: paso.map(punto).join('|')})});
 }
 
+// Google une las paradas por donde le conviene. `guiar` dice por dónde iría quien no conoce los cortes: si es peor que el camino
+// elegido, se prueba con paradas que también lo separen de ese. Si no hay unas que sirvan, no hay enlace.
+export async function enlaceGoogle(o, otros, avisos, vecinales, guiar) {
+  const evitar = [...otros];
+  for (let intento = 0; intento < 4; intento++) {
+    const paso = paradasGoogle(o, evitar, avisos, vecinales), guia = paso && await guiar([o.extremos[0], ...paso, o.extremos[1]]);
+    if (!guia) return null;
+    const suya = armarOpcion(guia, o.extremos, o.margen);
+    suya.revision = revisarOpcion(suya, avisos, vecinales);
+    if (elegir([suya, o]) === 0) return direccionGoogle(o, paso);
+    evitar.push(suya);
+  }
+  return null;
+}
+
+const minutos = segundos => Math.max(1, Math.round(segundos / 60));
 export function duracion(segundos) {
-  const minutos = Math.max(1, Math.round(segundos / 60)), h = Math.floor(minutos / 60), m = minutos % 60;
+  const total = minutos(segundos), h = Math.floor(total / 60), m = total % 60;
   return h ? h + ' h' + (m ? ' ' + m + ' min' : '') : m + ' min';
+}
+
+// Qué se dice de un camino sin posibles cortes cuando el habitual (el primero que da el buscador) tiene. Que lo evita solo se
+// puede decir si se sabe dónde está el corte. La diferencia es la de los minutos que se leen en los botones.
+export function comparar(o, habitual) {
+  const {enCamino, cerca} = habitual.revision, ubicado = x => x.aprox ? dibujado(x, tramoDe(x)) : !sinUbicar(x);
+  const mas = minutos(o.segundos) - minutos(habitual.segundos), tiempo = mas ? duracion(Math.abs(mas) * 60) + (mas > 0 ? ' más' : ' menos') : 'casi lo mismo';
+  return !o.revision.sinSaber && [...enCamino, ...cerca].every(({x, peso}) => peso <= 2 || ubicado(x))
+    ? `El camino habitual tiene un posible corte. Este lo evita y tarda ${tiempo}.`
+    : `El camino habitual puede estar cortado. Este va por otro lado y tarda ${tiempo}, pero no sabemos si evita el corte.`;
 }
 
 const CORTES = {total: 'Corte total', parcial: 'Paso limitado: mirá el detalle', 'precaución': 'Se pasa con precaución'};
@@ -450,8 +498,46 @@ function crear(etiqueta, texto, clase) {
   return e;
 }
 
+// El buscador corre en otro hilo. Donde el navegador no puede, corre en la página.
+export function abrirBuscador() {
+  const esperan = new Map();
+  let hilo = null, numero = 0, ultimo = 0, propio;
+  const aca = async ({id, accion, dato}) => {
+    propio ??= import('./ruteo.js').then(m => m.buscadorDelSitio());
+    const b = await propio.catch(error => { propio = null; throw error; });
+    return b[accion](dato, () => id === ultimo);
+  };
+  const sinHilo = () => {
+    hilo?.terminate();
+    hilo = null;
+    for (const {mensaje, listo} of esperan.values()) listo(aca(mensaje));
+    esperan.clear();
+  };
+  try {
+    hilo = new Worker(new URL('./ruteo-worker.js', import.meta.url), {type: 'module'});
+    hilo.onerror = e => { e.preventDefault(); sinHilo(); };
+    hilo.onmessage = ({data: {id, respuesta, error}}) => {
+      const {listo} = esperan.get(id) || {};
+      esperan.delete(id);
+      listo?.(error ? Promise.reject(Object.assign(new Error(error), {codigo: error})) : respuesta);
+    };
+  } catch { hilo = null; }
+  const pedir = accion => dato => {
+    const mensaje = {id: ++numero, accion, dato};
+    if (accion === 'buscar') ultimo = mensaje.id;
+    if (!hilo) return aca(mensaje);
+    return new Promise(listo => {
+      esperan.set(mensaje.id, {mensaje, listo});
+      hilo.postMessage(mensaje);
+    });
+  };
+  return {buscar: pedir('buscar'), guiar: pedir('guiar'), preparar: pedir('preparar')};
+}
+// Los reportes vecinales se arman de nuevo en cada lectura. Esto dice si cambiaron.
+const dicen = zonas => JSON.stringify(zonas?.map(z => [z.posicion, z.reportes]));
+
 // `fuentes()` da lo último que se leyó y `refrescar()` vuelve a leerlo. `activa()` dice si se está viendo este panel.
-export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos, fecha}) {
+export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos, fecha, adelantar}) {
   const $ = id => document.getElementById(id);
   // La página y este código se publican juntos, pero el navegador puede tener una de otra versión.
   if (version !== VERSION) {
@@ -459,11 +545,13 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     return null;
   }
   const capa = L.layerGroup().addTo(map);
-  const credito = 'Camino: <a href="https://routing.openstreetmap.de/about.html">OSRM · FOSSGIS</a>';
+  const buscador = abrirBuscador();
+  // Mientras se escriben la salida y el destino ya se baja lo que usan todos los viajes.
+  if (adelantar) buscador.preparar().catch(() => {});
   const campos = ['desde', 'hasta'].map((id, i) => ({
     id, letra: 'AB'[i], entrada: $(id), lista: $(id + 'Res'), punto: null, margen: 0, busqueda: null, buscando: ''
   }));
-  let turno = 0, ultimoPedido = -Infinity, pedido, opciones = [], elegida = 0, conCredito = false;
+  let turno = 0, opciones = [], elegida = 0, rodeados = '', calles = '';
   let calculando = false, gps = null, movimientos = 0, encuadrado = -1, contenido = '', resumen = '';
   // También el teclado y los botones. Acomodar el tamaño del mapa no lo dispara.
   map.on('movestart zoomstart', () => { movimientos++; });
@@ -482,7 +570,7 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     if (o) {
       linea(o.puntos, '#fff', 9);
       linea(o.puntos, '#1d4ed8', 5);
-      // Punteado: el tramo que el servicio no calculó.
+      // Punteado: lo que queda hasta la calle más cercana.
       if (o.desvios[0] > SIN_REVISAR) linea([o.extremos[0], o.puntos[0]], '#1d4ed8', 3, '4 8');
       if (o.desvios[1] > SIN_REVISAR) linea([o.puntos.at(-1), o.extremos[1]], '#1d4ed8', 3, '4 8');
     }
@@ -494,10 +582,6 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     if (v) acceso.setAttribute('aria-label', v.titulo + '. Ver la revisión');
     else acceso.removeAttribute('aria-label');
     $('quitarCamino').hidden = !opciones.length;
-    if (!!opciones.length !== conCredito) {
-      conCredito = !conCredito;
-      map.attributionControl[conCredito ? 'addAttribution' : 'removeAttribution'](credito);
-    }
   }
 
   // Deja el camino en la parte del mapa que no tapan los controles visibles.
@@ -526,7 +610,6 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
   // Un cambio en la salida o la llegada descarta el resultado anterior: ya no corresponde a lo que se lee arriba.
   function descartar() {
     ++turno;
-    pedido?.abort();
     opciones = [];
     encuadrado = -1;
     $('cambioCamino').textContent = '';
@@ -598,7 +681,7 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
 
   async function ubicarme() {
     if (!navigator.geolocation) return estado('Tu navegador no permite obtener la ubicación.');
-    if (!await confirmarGPS('Usamos tu zona aproximada como punto de salida. Al buscar el camino, esa zona se envía al servicio de rutas de OpenStreetMap Alemania (FOSSGIS).')) return;
+    if (!await confirmarGPS('Usamos tu zona aproximada como punto de salida. El camino se calcula en tu dispositivo: solo bajamos las calles de esa parte del país.')) return;
     // La salida anterior deja de valer ya: calcular espera a la nueva. Escribir otra salida cancela esta lectura.
     const [salida] = campos, lectura = {};
     soltar(salida);
@@ -623,28 +706,33 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     if (falta) return falta.entrada.value.trim() ? buscar(falta)
       : (estado(falta.id === 'desde' ? 'Falta el punto de salida.' : 'Falta el destino.'), falta.entrada.focus());
     descartar();
-    const actual = turno, quieto = movimientos, control = pedido = new AbortController();
+    const actual = turno, quieto = movimientos;
     const extremos = campos.map(c => c.punto), {margen} = campos[0];
     calculando = true;
     boton();
     estado('Buscando caminos y revisando los avisos…');
-    const limite = setTimeout(() => control.abort(), 20000);
+    const demora = setTimeout(() => { if (actual === turno) estado('Seguimos buscando. Con poca señal puede tardar hasta un minuto…'); }, 6000);
+    let limite;
     try {
-      const espera = ultimoPedido + 1100 - performance.now();
-      if (espera > 0) await new Promise(ok => setTimeout(ok, espera));
+      const buscar = async () => {
+        // No se espera a los avisos nuevos para empezar. Si cambian los cortes se busca otra vez, con las calles ya bajadas.
+        const cortes = cortesAhora();
+        let [r] = await Promise.all([buscador.buscar({extremos, ...cortes}), refrescar()]);
+        const nuevos = cortesAhora();
+        rodeados = JSON.stringify(nuevos);
+        if (actual === turno && rodeados !== JSON.stringify(cortes)) r = await buscador.buscar({extremos, ...nuevos});
+        return r;
+      };
+      const respuesta = await Promise.race([buscar(), new Promise((_, no) => {
+        limite = setTimeout(() => no(Object.assign(new Error('Tarda mucho'), {codigo: 'red'})), 60000);
+      })]);
       if (actual !== turno) return;
-      ultimoPedido = performance.now();
-      const tramo = extremos.map(p => p[1].toFixed(5) + ',' + p[0].toFixed(5)).join(';');
-      const [datos] = await Promise.all([
-        fetch(SERVICIO + tramo + '?overview=full&geometries=polyline&alternatives=true&steps=true', {signal: control.signal}).then(r => r.json()),
-        refrescar()
-      ]);
-      if (actual !== turno) return;
-      if (datos.code === 'NoRoute' || datos.code === 'NoSegment') return estado('No encontramos un camino en auto entre esos puntos.');
-      const respuesta = leerRespuesta(datos);
-      opciones = respuesta.map(c => ({...c, extremos, margen, desvios: separaciones(c.puntos, extremos),
-        fuera: metrosFuera([extremos[0], ...c.puntos, extremos[1]])}));
+      if (respuesta.codigo === 'lejos') return estado('No hay calles de Paraguay cerca de la salida o del destino.');
+      if (respuesta.codigo !== 'ok') return estado('No encontramos un camino en auto entre esos puntos con las calles de Paraguay que figuran en el mapa.');
+      calles = respuesta.fecha;
+      opciones = respuesta.caminos.map(c => armarOpcion(c, extremos, margen));
       evaluar();
+      opciones = utiles(opciones);
       elegida = elegir(opciones);
       estado('');
       const titulo = mostrar();
@@ -659,36 +747,45 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
           titulo.scrollIntoView({block: 'start'});
         }
       } else $('cambioCamino').textContent = titulo.textContent + '.';
-    } catch {
-      if (actual === turno) estado('El servicio de rutas no respondió. Intentá de nuevo en un rato.');
+    } catch (error) {
+      if (actual !== turno) return;
+      descartar();
+      estado(error.codigo === 'red' ? 'No pudimos bajar las calles de la zona. Revisá tu conexión e intentá de nuevo.'
+        : error.codigo === 'version' ? 'Hay una versión nueva del mapa. Recargá la página.' : 'No pudimos buscar el camino. Intentá de nuevo o recargá la página.');
     } finally {
       clearTimeout(limite);
+      clearTimeout(demora);
       if (actual === turno) { calculando = false; boton(); }
     }
   }
 
-  // Con las mismas listas de antes el resultado es el mismo: no se vuelve a calcular.
+  const cortesAhora = () => { const f = fuentes(); return paraRodear(f.avisos || [], f.vecinales); };
+  // Con las mismas listas de antes el resultado es el mismo: no se vuelve a calcular. Las listas se dan por revisadas al final:
+  // si algo falla, la próxima vez se intenta de nuevo.
   function evaluar() {
-    const f = fuentes();
-    for (const o of opciones) if (!o.revision || o.avisos !== f.avisos || o.vecinales !== f.vecinales) {
-      Object.assign(o, {avisos: f.avisos, vecinales: f.vecinales, enlace: undefined, medidas: o.medidas || new Map()});
-      o.revision = revisar(o.puntos, f.avisos || [], f.vecinales.filter(z => z.reportes), o.extremos, o.margen, o.rutas, o.medidas);
-      o.revision.incompleto ||= o.fuera > 0;
+    const {avisos, vecinales} = fuentes();
+    for (const o of opciones) if (!o.revision || o.avisos !== avisos || o.vecinales !== vecinales) {
+      const revision = revisarOpcion(o, avisos, vecinales);
+      if (o.avisos !== avisos || dicen(o.vecinales) !== dicen(vecinales)) o.enlace = o.comprobando = undefined;
+      Object.assign(o, {revision, avisos, vecinales});
     }
   }
   // Con un camino a la vista, los avisos y reportes nuevos se comparan apenas llegan. No se cambia el camino elegido.
   function revisarDeNuevo() {
     if (!opciones.length) return;
-    const antes = resumen;
-    evaluar();
-    const foco = $('resultadoLlegar').contains(document.activeElement), titulo = mostrar();
-    if (!titulo) return;
-    if (resumen !== antes) {
-      const texto = 'La revisión cambió: ' + titulo.textContent + '.';
+    const antes = resumen, caja = $('resultadoLlegar'), foco = caja.contains(document.activeElement);
+    const anunciar = texto => {
       estado(texto);
       if (!activa()) $('cambioCamino').textContent = texto;
+    };
+    try { evaluar(); } catch {
+      // Lo que se ve es de antes de los avisos nuevos: puede decir que no hay nada donde ahora hay un corte.
+      descartar();
+      if (foco) $('calcular').focus({preventScroll: true});
+      return anunciar('No pudimos comparar tu camino con los últimos avisos. Tocá «Revisar camino» para intentar de nuevo.');
     }
-    if (foco) titulo.focus({preventScroll: true});
+    if (mostrar() && resumen !== antes) anunciar('La revisión cambió: ' + caja.querySelector('h3').textContent + '.');
+    if (foco && !caja.contains(document.activeElement)) caja.querySelector('h3').focus({preventScroll: true});
   }
 
   // Lo que falta revisar de un camino: lo de las fuentes vale para todos, el resto es de cada uno.
@@ -697,6 +794,12 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     ['la salida', 'el destino'].forEach((nombre, i) => {
       if (o.desvios[i] > SIN_REVISAR) lista.push(`Entre ${nombre} y la calle más cercana hay ${distancia(o.desvios[i])} sin camino calculado (línea punteada).`);
     });
+    if (o.balsa) lista.push('El camino cruza un río en balsa. No sabemos si está funcionando.');
+    if (o.vados.length) {
+      const [cuantos, lluvia] = o.vados.length === 1 ? ['un arroyo sin puente (vado o badén)', 'puede ser intransitable'] : [o.vados.length + ' arroyos sin puente (vados o badenes), el primero', 'pueden ser intransitables'];
+      lista.push(`Según el mapa, el camino cruza ${cuantos} ${ubicacion(o.vados[0]).toLowerCase()}. Con lluvia ${lluvia}.`);
+    }
+    if (o.cuatro > 0) lista.push(`Según el mapa, ${distancia(Math.max(10, o.cuatro))} del camino son solo para vehículos 4x4.`);
     if (o.fuera > 0) lista.push(`Hay ${distancia(o.fuera)} fuera de Paraguay. Ahí no tenemos avisos.`);
     for (const x of o.revision.sinTramo) lista.push(`No sabemos en qué parte de la ruta es este corte: ${x.titulo}.`);
     for (const x of o.revision.dudosos) lista.push(`Tu camino va al lado de este corte y no sabemos si es la misma ruta: ${x.titulo}.`);
@@ -725,6 +828,47 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     return li;
   }
 
+  // El botón de Google Maps, o por qué no está. A dónde llevaría se comprueba después de mostrar el resultado, que no lo espera:
+  // `o.enlace` no está definido hasta que se sabe, y es null si no se ofrece.
+  function ponerGoogle(o) {
+    const {revision: {nivel, sinSaber}, avisos, enlace} = o, nuevo = crear('div', '', 'google-camino'), texto = t => nuevo.append(crear('small', t));
+    const viejo = $('resultadoLlegar').querySelector('.google-camino');
+    // Sin la lista de avisos no se conocen los cortes: los reportes vecinales solos no alcanzan para ofrecer Google Maps.
+    if (nivel === 3) texto('Este camino puede estar cortado y Google Maps podría no saberlo. Por eso no ofrecemos abrirlo ahí.');
+    else if (!avisos) texto('No pudimos cargar los avisos de cortes. Por eso no ofrecemos abrirlo en Google Maps.');
+    else if (sinSaber) texto('Hay un corte que no sabemos si toca tu camino, y Google Maps podría no conocerlo. Por eso no ofrecemos abrirlo ahí.');
+    else if (enlace) {
+      const google = crear('a', 'Abrir en Google Maps', 'boton');
+      google.href = enlace;
+      google.target = '_blank';
+      google.rel = 'noopener noreferrer';
+      nuevo.append(google);
+      texto('Google Maps vuelve a calcular el camino: puede elegir otro y no conocer los cortes de este mapa.' +
+        (enlace.includes('waypoints=') ? ' Los puntos intermedios aparecen como paradas.' : ''));
+    } else if (enlace === null) texto('No ofrecemos abrirlo en Google Maps: podría llevarte por un camino parecido que tiene más alertas.');
+    else {
+      const espera = crear('button', 'Abrir en Google Maps', 'boton');
+      espera.type = 'button';
+      espera.disabled = true;
+      nuevo.append(espera);
+      texto('Comprobando por dónde te llevaría Google Maps…');
+      comprobarGoogle(o);
+    }
+    if (!viejo.isEqualNode(nuevo)) viejo.replaceWith(nuevo);
+  }
+  async function comprobarGoogle(o) {
+    if (o.comprobando) return;
+    const esta = o.comprobando = {}, otros = opciones.filter(p => p !== o);
+    let limite;
+    // Primero se dibuja el resultado.
+    const enlace = await Promise.race([new Promise(listo => setTimeout(listo)).then(() => enlaceGoogle(o, otros, o.avisos, o.vecinales, buscador.guiar)),
+      new Promise(listo => { limite = setTimeout(listo, 20000, null); })]).catch(() => null);
+    clearTimeout(limite);
+    if (o.comprobando !== esta) return;  // Llegaron otros avisos: hay que comprobarlo de nuevo.
+    o.enlace = enlace;
+    if (o === opciones[elegida]) ponerGoogle(o);
+  }
+
   // Dibuja el resultado y devuelve su título, o null si ya mostraba lo mismo.
   function mostrar() {
     const caja = $('resultadoLlegar'), o = opciones[elegida], {enCamino, cerca, previos, vecinos, nivel} = o.revision;
@@ -747,9 +891,15 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
       ul.append(...faltas.map(t => crear('li', t)));
       partes.push(crear('p', 'La revisión está incompleta:'), ul);
     }
-    if (nivel === 3 && opciones.length > 1 && opciones.every(p => p.revision.nivel === 3))
-      partes.push(crear('p', 'Todos los caminos que encontramos tienen posibles cortes.'));
+    const [habitual] = opciones;
+    if (nivel < 3 && habitual.revision.nivel === 3) partes.push(crear('p', comparar(o, habitual)));
+    // Un corte que se supo después de buscar todavía no se intentó rodear.
+    if (opciones.every(p => p.revision.nivel === 3)) partes.push(crear('p', JSON.stringify(cortesAhora()) === rodeados
+      ? 'No encontramos un camino razonable que evite todos los posibles cortes.'
+      : 'Los cortes cambiaron desde que buscaste. Tocá «Revisar camino» para ver si hay otro camino.'));
     if (nivel < 3) partes.push(crear('p', 'Puede haber cortes que nadie informó. No cruces si el agua cubre el camino.'));
+    if (o.tierra >= 1000) partes.push(crear('p', `Según el mapa, al menos ${distancia(o.tierra)} son de tierra: con lluvia pueden quedar intransitables.`));
+    if (o.privado) partes.push(crear('p', 'Parte del camino es privada o pasa por un portón privado: puede que necesites permiso.'));
 
     const selector = crear('div', '', 'opciones-camino');
     selector.setAttribute('role', 'group');
@@ -796,30 +946,15 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     const ver = crear('button', 'Ver el camino en el mapa', 'boton prim ver-camino');
     ver.type = 'button';
     ver.onclick = () => abrirEnMapa(encuadrar);
-    // Sin la lista de avisos no se conocen los cortes: los reportes vecinales solos no alcanzan para ofrecer Google Maps.
-    const salidas = crear('div', '', 'salidas-camino');
-    if (o.enlace === undefined) o.enlace = f.avisos ? enlaceGoogle(o, opciones.filter(p => p !== o), f.avisos, f.vecinales) : null;
-    const {enlace} = o;
-    salidas.append(ver);
-    if (enlace) {
-      const google = crear('a', 'Abrir en Google Maps', 'boton');
-      google.href = enlace;
-      google.target = '_blank';
-      google.rel = 'noopener noreferrer';
-      salidas.append(google, crear('small', 'Google Maps vuelve a calcular el camino: puede elegir otro y no conocer los cortes de este mapa.' +
-        (enlace.includes('waypoints=') ? ' Los puntos intermedios aparecen como paradas.' : '')));
-    } else salidas.append(crear('small', nivel === 3 ? 'Este camino puede estar cortado y Google Maps podría no saberlo. Por eso no ofrecemos abrirlo ahí.'
-      : !f.avisos ? 'No pudimos cargar los avisos de cortes. Por eso no ofrecemos abrirlo en Google Maps.'
-      : o.revision.sinSaber ? 'Hay un corte que no sabemos si toca tu camino, y Google Maps podría no conocerlo. Por eso no ofrecemos abrirlo ahí.'
-      : 'No ofrecemos abrirlo en Google Maps: podría llevarte por un camino parecido que tiene más alertas.'));
-    const grave = partes.length;
+    const salidas = crear('div', '', 'salidas-camino'), grave = partes.length;
+    salidas.append(ver, crear('div', '', 'google-camino'));
     bloque('Cerca del camino', 'Barrios afectados, pasos limitados y cortes que tu camino cruza o tiene cerca.', cercaLeve.map(deAviso));
     bloque('Otros reportes vecinales', notaVecinos, otros.map(deVecinos));
     bloque('Avisos previos en el camino', 'Sin novedades recientes. Pueden seguir igual o estar resueltos.', previos.map(deAviso));
-    partes.splice(grave, 0, salidas);
 
     const fuentesTexto = crear('small', '', 'fuentes-camino');
-    fuentesTexto.innerHTML = 'Tiempos sin contar tránsito, agua ni desvíos. Camino: <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">OSRM · FOSSGIS</a>, datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL). <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Corregir el mapa</a>.';
+    fuentesTexto.innerHTML = 'Tiempos sin contar tránsito, agua ni desvíos. Camino calculado en tu dispositivo con datos © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (<a href="calles/LEEME.txt" target="_blank" rel="noopener">datos y licencia ODbL</a>). <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">Corregir el mapa</a>.';
+    if (calles) fuentesTexto.append(` Calles del ${fecha(calles)}.`);
     const {avisosFecha} = f;
     if (o.margen) partes.push(crear('small', `Tu salida es aproximada: puede estar a ${distancia(o.margen)} de donde estás. También revisamos esa zona.`, 'fuentes-camino'));
     partes.push(crear('small', avisosFecha ? 'Avisos de medios actualizados el ' + momento.format(avisosFecha) + '.' : '', 'fuentes-camino'), fuentesTexto);
@@ -827,13 +962,14 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     resumen = titulo.textContent + '|' + alertas(o.revision);
     const nuevo = elegida + '|' + partes.map(p => p.textContent).join('|');
     if (nuevo === contenido && !caja.hidden) {
-      // Las paradas de Google Maps pueden cambiar sin que cambie nada de lo que se lee.
-      const abierto = caja.querySelector('.salidas-camino a');
-      if (abierto) abierto.href = enlace;
+      // Lo de Google Maps puede cambiar sin que cambie el resto.
+      ponerGoogle(o);
       return null;
     }
     contenido = nuevo;
+    partes.splice(grave, 0, salidas);
     caja.replaceChildren(...partes);
+    ponerGoogle(o);
     caja.hidden = false;
     dibujar();
     return titulo;

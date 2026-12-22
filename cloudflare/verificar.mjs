@@ -60,6 +60,7 @@ const html = await pagina.text();
 const robots = pagina.headers.get('x-robots-tag') || '';
 const sinAnuncios = /adsbygoogle|googlesyndication|doubleclick\.net|googleadservices|fundingchoicesmessages|data-ad-(slot|client)/i;
 assert.doesNotMatch(html, sinAnuncios);
+assert.doesNotMatch(html, /routing\.openstreetmap\.de/, 'El camino se calcula en el navegador');
 if (produccion) {
   const etiquetas = html.match(/<meta name="google-adsense-account"[^>]*>/g) || [];
   assert.deepEqual(etiquetas, ['<meta name="google-adsense-account" content="ca-pub-7832295076323576">']);
@@ -70,10 +71,10 @@ if (produccion) {
   assert.equal((await vendedores.text()).trim(), 'google.com, pub-7832295076323576, DIRECT, f08c47fec0942fa0');
   assert.doesNotMatch(robots, /noindex/i);
   assert.match(html, /id="reportar"/);
-  assert.doesNotMatch(html, /routing\.openstreetmap\.de|id="llegar"/);
+  assert.doesNotMatch(html, /id="llegar"/);
   assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org/i);
   for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg',
-    '/llegar.js', '/llegar.css', '/limite.js', '/tramos.js', '/crecidas/tendencia.js', '/crecidas/tendencia.css']) {
+    '/llegar.js', '/llegar.css', '/limite.js', '/tramos.js', '/ruteo.js', '/ruteo-worker.js', '/calles/indice.json', '/crecidas/tendencia.js', '/crecidas/tendencia.css']) {
     await pedir(ruta, 404);
   }
 } else {
@@ -87,6 +88,20 @@ if (produccion) {
   await pedir('/demo/llegar.js');
   await pedir('/demo/limite.js');
   await pedir('/demo/tramos.js');
+  await pedir('/demo/ruteo.js');
+  await pedir('/demo/ruteo-worker.js');
+  // Las rutas principales y las calles de Asunción, tal como las pide el navegador.
+  const calles = await (await pedir('/demo/calles/indice.json')).json();
+  assert.ok(Object.keys(calles.archivos).length > 500);
+  // La licencia va con los datos.
+  const licencia = await pedir('/demo/calles/LEEME.txt');
+  assert.match(licencia.headers.get('content-type') || '', /^text\/plain\b/);
+  for (const texto of [calles.licencia, await licencia.text()]) assert.match(texto, /https:\/\/opendatacommons\.org\/licenses\/odbl\/1-0\//);
+  for (const nombre of ['principal', '-231_-102']) {
+    const r = await pedir(`/demo/calles/${nombre}.json?${calles.archivos[nombre]}`);
+    assert.match(r.headers.get('cache-control') || '', /max-age=86400/);
+    assert.ok(createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex').startsWith(calles.archivos[nombre]), nombre);
+  }
   await pedir('/demo/crecidas/tendencia.js');
 }
 // Electricidad: la pestaña y las rutas del Worker. Un período inválido se rechaza sin consultar a Mapa de Emergencia,
@@ -165,7 +180,7 @@ for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/tes
   assert.ok(guardados.includes(base + ruta), 'sw.js no guarda ' + ruta);
 }
 assert.ok(guardados.includes('/vendor/leaflet-1.9.4/leaflet.min.js'));
-assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/api\/|\/revision\//.test(ruta)), 'sw.js no debe guardar datos, teselas sueltas ni la revisión');
+assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/calles\/|\/api\/|\/revision\//.test(ruta)), 'sw.js no debe guardar datos, teselas sueltas, calles ni la revisión');
 await Promise.all(guardados.map(async ruta => {
   assert.equal((await pedir(ruta)).redirected, false, ruta);
 }));

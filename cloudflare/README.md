@@ -56,6 +56,24 @@ Para cada tesela del índice usa la versión de agua si existe en `propias`
 y, en caso contrario, la original. Verifica el mosaico y los
 [límites del plan gratuito](https://developers.cloudflare.com/workers/platform/limits/#static-assets).
 
+## Las calles de «¿Puedo llegar?»
+
+El camino se busca en el navegador, sin un servicio de rutas: [`ruteo.js`](../demo/ruteo.js) corre en otro hilo y usa las
+calles de OpenStreetMap que están en `demo/calles/`. `principal.json` tiene las rutas de todo el país (unos 540 KB
+comprimido) y cada `x_y.json`, las demás calles de un cuadro de 25 km. Un viaje baja solo los cuadros por donde puede ir.
+La demo los publica con un día de caché, y `sw.js` no los guarda. Todavía no están en el sitio principal.
+
+Una calle o un portón privado sirve para salir de ahí o para llegar, nunca para pasar. Los vados y lo que es solo para 4x4 se
+evitan si hay otro camino. Si no hay, el resultado dice dónde están y la revisión queda incompleta.
+
+Las calles no se actualizan solas. Para traer las nuevas, seguí los pasos de
+[`herramientas/calles.py`](../herramientas/calles.py). La fecha de los datos se ve al pie de cada resultado.
+
+`demo/calles/` es una base de datos derivada de OpenStreetMap, © los colaboradores de OpenStreetMap, y se publica con la misma
+licencia, [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/): quien publique una versión
+modificada tiene que usar esa licencia y conservar los créditos. Lo dicen `indice.json` y `LEEME.txt`, que se publican con los
+datos, y cada resultado tiene un enlace a `LEEME.txt`. El código de este repositorio no es parte de esa base.
+
 ## La aplicación queda guardada en el navegador
 
 `preparar.py` escribe `sw.js` a partir de [`sw.js`](sw.js) y agrega su registro
