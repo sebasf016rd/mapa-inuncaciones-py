@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T23:15:21-03:00",
+ "actualizado": "2026-12-21T23:22:37-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -2219,6 +2219,27 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/21/rio-paraguay-llega-a-910-metros-y-cierran-el-cruce-fronterizo-alberdi-formosa/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "ne-paso-puertoita",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Puerto Itá – Itatí cerrado",
+   "lugar": "Puerto Itá (Ñeembucú) – Puerto Itatí (Corrientes, Argentina)",
+   "lat": -27.23528,
+   "lon": -58.21111,
+   "aprox": false,
+   "ubicacion": "ubicación indicada por Sebastián (27°14'07.0\"S 58°12'40.0\"W)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: clausurado temporalmente por afectaciones del lado argentino.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
     }
    ],
