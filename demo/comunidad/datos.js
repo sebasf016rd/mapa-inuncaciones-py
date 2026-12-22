@@ -103,7 +103,7 @@ export function precargar() {
 // también la inicial, recibe esa misma: dos a la vez podían llegar al revés y dejar la más vieja.
 export function leerZonas() {
   if (!leyendo) {
-    leyendo = (precarga || leerReportes().then(agruparPorZona)).finally(() => { leyendo = null; });
+    const esta = leyendo = (precarga || leerReportes().then(agruparPorZona)).finally(() => { if (leyendo === esta) leyendo = null; });
     precarga = null;
   }
   return leyendo;
@@ -126,7 +126,10 @@ export async function enviarContacto({ correo, motivo, mensaje }, desafio) {
 // Devuelve false si el reporte se guardó pero la foto no.
 export async function guardar({ descripcion, ...reporte }, foto, desafio) {
   if (local) return local.guardar(reporte);
-  const token = await enviar('/api/reportes', { ...reporte, descripcion: descripcion || null }, desafio);
+  // Una lectura que empezó antes puede no traer el reporte nuevo: la próxima empieza de cero. También si falló el envío,
+  // porque pudo guardarse sin que llegara la respuesta.
+  const token = await enviar('/api/reportes', { ...reporte, descripcion: descripcion || null }, desafio)
+    .finally(() => { leyendo = precarga = null; });
   if (!foto) return true;
   return pedir(`/storage/v1/object/fotos-vecinales/${desafio.id}.jpg`, { method: 'POST', token, espera: 60000,
     headers: { 'Content-Type': 'image/jpeg' }, body: foto }).then(() => true, () => false);

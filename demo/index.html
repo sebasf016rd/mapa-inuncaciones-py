@@ -607,7 +607,13 @@ async function cambiarVista() {
     }, () => ({punto: consultado || map.getCenter(), nivel: map.getZoom()}),
     punto => { lugarReporte = punto; mostrarMarcas(); },
     // La ficha del punto ya cumplió su función y podría tapar el reporte nuevo.
-    () => { cerrarEstado(); comunidad.then(c => c?.actualizar()); }, confirmarGPS));
+    () => {
+      cerrarEstado();
+      /* solo-demo */
+      vecinalesFallo = true;  // Hasta leer el reporte nuevo, los que hay no alcanzan para revisar un camino.
+      /* /solo-demo */
+      comunidad.then(c => c?.actualizar());
+    }, confirmarGPS));
     const elegido = pasarPunto && consultado;
     pasarPunto = false;
     try {
@@ -838,39 +844,43 @@ function recibirAvisos(R) {
 }
 const zonaAvisos = L.latLngBounds(PARAGUAY).pad(.05);
 
-// Se puede llamar otra vez con una lista más nueva: los avisos que no cambiaron conservan su marca y su globo.
-function aplicarAvisos(R) {
-  const anteriores = new Map(reportes.map(x => [x.id, x]));
+// Una versión de cada aviso. Si viene repetido y las copias no dicen lo mismo, hasta que se corrija vale la más grave de las
+// que están bien cargadas, y la última si son iguales de graves. Lo que se sabía antes solo le gana a una copia que lo da por
+// previo. Es una función aparte para probarla sin la página: pruebas/avisos.test.mjs.
+function unaPorAviso(recibidos, anteriores) {
   const porId = new Map();
   let malos = 0;
-  // La lista nunca está vacía: los avisos resueltos pasan a previos.
-  if (!R.reportes.length) throw new Error('Sin avisos');
-  // Si un aviso viene repetido y las copias no dicen lo mismo, hasta que se corrija vale la más grave de las que están
-  // bien cargadas, y la última si son iguales de graves. Lo que se sabía antes solo le gana a una copia que lo da por previo.
-  const orden = (x, copia) => x.estado !== 'vigente' ? copia ? 1 : 0 : !copia ? 2 : 3 + ({total: 2, parcial: 0, 'precaución': 0}[x.corte] ?? 1);
-  for (const x of R.reportes) {
+  for (const x of recibidos) {
     const id = x?.id, anterior = anteriores.get(id), otro = porId.get(id), firma = JSON.stringify(x);
     let nuevo = anterior?.firma === firma ? anterior
-      : {...x, firma, clave: 'aviso ' + id + (anterior ? ' ' + Date.now() : ''), marca: null}, copia = true;
+      : {...x, firma, clave: 'aviso ' + id + (anterior ? ' ' + Date.now() : ''), marca: null}, peso;
     // Un aviso mal cargado no se lleva a los demás. Si antes estaba bien, queda como estaba.
     if (typeof id !== 'string' || typeof x.titulo !== 'string' || !Number.isFinite(x.lat) || !Number.isFinite(x.lon) || !zonaAvisos.contains([x.lat, x.lon])) {
       malos++;
       nuevo = anterior;
-      copia = false;
+      peso = nuevo?.estado === 'vigente' && x.estado !== 'previo' ? 2 : 0;
     } else if (x.estado !== 'vigente' && x.estado !== 'previo') {
       // Con el estado mal escrito no se sabe si sigue: queda como estaba o, si es nuevo, como vigente.
       malos++;
       nuevo = anterior || {...nuevo, estado: 'vigente'};
-      copia = false;
-    }
-    if (!nuevo || otro?.nuevo.firma === nuevo.firma) continue;
-    if (otro) malos++;
-    const peso = !copia && x.estado === 'previo' ? 0 : orden(nuevo, copia);
+      peso = nuevo.estado === 'vigente' ? 2 : 0;
+    } else peso = x.estado === 'previo' ? 1 : 3 + ({total: 2, parcial: 0, 'precaución': 0}[x.corte] ?? 1);
+    if (!nuevo) continue;
+    if (otro && otro.nuevo.firma !== nuevo.firma) malos++;
+    // Se comparan los pesos aunque el contenido sea igual: lo que se recordaba puede venir después, bien cargado, y vale más.
     if (!otro || peso >= otro.peso) porId.set(id, {nuevo, peso});
   }
-  const lista = [...porId.values()].map(v => v.nuevo);
+  return {lista: [...porId.values()].map(v => v.nuevo), malos};
+}
+
+// Se puede llamar otra vez con una lista más nueva: los avisos que no cambiaron conservan su marca y su globo.
+function aplicarAvisos(R) {
+  // La lista nunca está vacía: los avisos resueltos pasan a previos.
+  if (!R.reportes.length) throw new Error('Sin avisos');
+  let {lista, malos} = unaPorAviso(R.reportes, new Map(reportes.map(x => [x.id, x])));
+  const estan = new Set(lista.map(x => x.id));
   // Uno vigente que desaparece sin pasar a previo puede ser una copia incompleta: se conserva hasta recargar la página.
-  for (const x of reportes) if (x.estado === 'vigente' && !porId.has(x.id)) {
+  for (const x of reportes) if (x.estado === 'vigente' && !estan.has(x.id)) {
     malos++;
     lista.push(x);
   }
@@ -894,7 +904,7 @@ function aplicarAvisos(R) {
       .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes});
   });
   // Recién acá se da por leída la lista: si un aviso está mal armado, queda la anterior y se avisa.
-  reportes = lista;
+  if (!igual) reportes = lista;
   avisosLeidos = {reloj: Date.now(), contador: performance.now()};
   avisosFecha = Date.parse(R.actualizado) || 0;
   avisosMalos = malos;

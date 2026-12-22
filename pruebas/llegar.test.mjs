@@ -1,9 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { decodificar, medir, revisar, elegir, alertas, problemas, leerRespuesta, separaciones, duracion,
-  metrosFuera, puntosDePaso, enlaceGoogle, sobreTramo, tramoDe, sinUbicar, ubicacion } from '../demo/llegar.js';
-import { TRAMOS } from '../demo/tramos.js';
+import { registerHooks } from 'node:module';
+import { TRAMOS } from './tramos-fijos.js';
+import { TRAMOS as PUBLICADOS } from '../demo/tramos.js';
 import { resumirZona } from '../demo/comunidad/zonas.js';
+
+// Los tramos publicados cambian con los avisos: estas pruebas usan siempre los mismos.
+registerHooks({resolve: (nombre, contexto, seguir) => seguir(nombre === './tramos.js' ? new URL('tramos-fijos.js', import.meta.url).href : nombre, contexto)});
+const { decodificar, medir, revisar, elegir, alertas, problemas, leerRespuesta, separaciones, duracion,
+  metrosFuera, puntosDePaso, enlaceGoogle, sobreTramo, tramoDe, sinUbicar, ubicacion } = await import('../demo/llegar.js');
 
 // Un grado de latitud, de sur a norte: unos 111 km.
 const camino = [[-26, -57], [-25.5, -57], [-25, -57]];
@@ -276,8 +281,8 @@ test('un tramo cerrado cuenta entero, no solo cerca del punto del aviso', () => 
   assert.equal(revisar([salida, [lat, lng - .1]], [x], [], undefined, 200).nivel, 3);
 });
 
-test('los tramos se leen bien', () => {
-  for (const [clave, t] of Object.entries(TRAMOS)) {
+test('los tramos publicados se leen bien', () => {
+  for (const [clave, t] of Object.entries(PUBLICADOS)) {
     const lineas = t.lineas.map(decodificar);
     assert.ok(lineas.every(l => l.length > 1 && l.every(([lat, lng]) => lat > -28 && lat < -19 && lng > -63 && lng < -54)), clave);
     assert.ok(sobreTramo(lineas[0], t).metros > 500, clave);
@@ -298,7 +303,7 @@ const conTodos = (...a) => [...a, ...Object.values(TRAMOS).filter(t => !a.some(x
   .map(t => aviso(Object.keys(t.avisos)[0], -20.5, -61, {tipo: 'ruta', lugar: Object.values(t.avisos)[0], estado: 'previo'}))];
 
 test('cada tramo llega hasta el punto de sus avisos, y ahí también es un posible corte', () => {
-  // Los puntos del 21/12/2026. Los de reportes.json los compara «tramos.mjs --revisar».
+  // Los puntos del 21/12/2026. Los publicados los compara «tramos.mjs --revisar».
   const puntos = {'sp-py22-rosario-volendam': [-24.35651, -57.10664], 'ph-gralbruguez': [-24.74837, -58.83319], 'ph-ninfa-py12': [-24.75729, -58.42105], 'ph-esteban-martinez-py12': [-24.06702, -59.80365],
     'ph-generaldiaz-py05': [-23.57366, -60.57548], 'ap-toropampa-d095': [-21.02318, -58.48267], 'ap-bahianegra-py14': [-20.23839, -58.17217], 'as-costanera-gralsantos': [-25.27081, -57.61342]};
   for (const [clave, t] of Object.entries(TRAMOS)) for (const id of Object.keys(t.avisos)) {
@@ -386,7 +391,47 @@ test('si cambian el id o el lugar de un aviso, el tramo no se pierde', () => {
   const lista = conTodos(MARTINEZ).filter(x => x !== MARTINEZ), r = revisar(viaje, [...lista, {...otro, id: 'nuevo'}], []);
   assert.deepEqual([r.nivel, r.incompleto, r.sinAviso.length], [1, true, 1]);
   assert.equal(enlaceGoogle({puntos: viaje, extremos: viaje, margen: 0, revision: r}, []), null);
-  assert.equal(revisar(viaje, [], []).sinAviso.length, 0, 'sin la lista de avisos ya se dice que falta');
+});
+
+test('sin la lista de avisos, un tramo que figuraba cerrado sigue contando', () => {
+  const viaje = decodificar('ziozBnbbbJlLcc@RyBBKZcB'), google = r => enlaceGoogle({puntos: viaje, extremos: [viaje[0], viaje.at(-1)], margen: 0, revision: r}, []);
+  const r = revisar(viaje, [], []);
+  assert.deepEqual([r.nivel, r.incompleto, r.sinAviso.length, google(r)], [1, true, 1, null]);
+  // Pegado al tramo, tampoco.
+  assert.equal(revisar(viaje.map(([lat, lng]) => [lat + .00016, lng]), [], []).sinAviso.length, 1);
+  assert.equal(revisar(camino, [], []).sinAviso.length, 0);
+});
+
+test('ir y volver por el mismo camino da la misma revisión', () => {
+  // A unos 32 m de la PY22, con el número recién a los 100 m de empezar a ir al lado.
+  const p = [[-24.38938, -57.09659], [-24.38935, -57.10417], [-24.38845, -57.10417], [-24.38036, -57.10414], [-24.38038, -57.09655]];
+  const ver = (p, numerada) => { const r = revisar(p, conTodos(PY22), [], undefined, 0, [{numeros: ['PY22'], puntos: numerada}]); return [r.nivel, r.dudosos.length, r.incompleto]; };
+  assert.deepEqual(ver(p, [p[2], p[3]]), [2, 1, true]);
+  assert.deepEqual(ver([...p].reverse(), [p[3], p[2]]), [2, 1, true]);
+  // Todos los tramos, corridos y cortados en varios lugares.
+  for (const [clave, t] of Object.entries(TRAMOS)) for (const linea of t.lineas.map(decodificar)) for (const corrido of [0, .00012, .0002, .0003]) {
+    const parte = linea.slice(0, 60).map(([lat, lng]) => [lat + corrido, lng + corrido]), rutas = [{numeros: ['PY5', 'PY12', 'PY14', 'PY22', 'D95'], puntos: parte.slice(5)}];
+    const [ida, vuelta] = [parte, [...parte].reverse()].map(c => { const r = revisar(c, conTodos(), [], undefined, 0, rutas); return [r.nivel, r.sinAviso.length, r.dudosos.length]; });
+    assert.deepEqual(ida, vuelta, `${clave} ${corrido}`);
+  }
+});
+
+test('avanzar poco al lado de un tramo, por la misma ruta, no se da por revisado', () => {
+  const lng = lat => -57.1045 + (lat + 24.39295) * (.00021 / .03365), m = 1 / (111195 * Math.cos(24.38 * Math.PI / 180));
+  const dudosos = (metros, lado, numero) => {
+    const [a, b] = [-24.383, -24.383 + metros / 111195], p = [[a, lng(a) + .01], [a, lng(a) + lado * m], [b, lng(b) + lado * m], [b, lng(b) + .01]];
+    return revisar(p, conTodos(PY22), [], undefined, 0, [{numeros: [numero], puntos: p.slice(1, 3)}]).dudosos.length;
+  };
+  assert.deepEqual([dudosos(72, 16, 'PY22'), dudosos(60, 24, 'PY22'), dudosos(72, 16, 'PY3'), dudosos(25, 20, 'PY22')], [1, 1, 0, 0]);
+});
+
+test('lo que ya se midió de un camino sirve para la lista nueva', () => {
+  const viaje = decodificar('ziozBnbbbJlLcc@RyBBKZcB'), medidas = new Map();
+  const listas = [[], conTodos(NEGRA), conTodos({...NEGRA, estado: 'previo'}), conTodos({...NEGRA, lat: -20.3, lon: -58.3}), conTodos({...NEGRA, lugar: 'Ruta PY14, otro lugar'}), conTodos(NEGRA)];
+  for (const lista of listas) assert.deepEqual(revisar(viaje, lista, [], undefined, 0, [], medidas), revisar(viaje, lista, []));
+  const antes = medidas.size;
+  revisar(viaje, conTodos(NEGRA), [], undefined, 0, [], medidas);
+  assert.equal(medidas.size, antes);
 });
 
 test('un corte que nombra la ruta y no el lugar vale lejos del punto si el camino va por esa ruta', () => {
@@ -406,7 +451,12 @@ test('una parte de la ruta entre dos kilómetros no es un punto', () => {
   const x = aviso('nuevo', -25.5, -57.05, {tipo: 'ruta', aprox: true, corte: 'total'}), sin = lugar => sinUbicar({...x, lugar});
   for (const lugar of ['Ruta PY22, tramo entre km 10 y km 35', 'Ruta PY22 del km 10 al 35', 'Ruta PY22 km 10-35', 'Ruta PY22, desde el km 10,5 hasta el km 35', 'Ruta PY22, kilómetros 10 a 35'])
     assert.equal(sin(lugar), true, lugar);
-  for (const lugar of ['Ruta PY05 km 52, tramo Pedro Juan Caballero – Yby Yaú', 'Ruta PY22 km 10, San Pablo', 'Ruta PY22, kilómetro 10']) assert.equal(sin(lugar), false, lugar);
+  for (const lugar of ['Ruta PY05 km 52, tramo Pedro Juan Caballero – Yby Yaú', 'Ruta PY22 km 10, San Pablo', 'Ruta PY22, kilómetro 10', 'Ruta PY22 km 10 - 21/12/26', 'Ruta PY22 km 10 – 15:00',
+    'Ruta PY22 km 10 - 2° puente', 'Ruta PY22 km 10 - acceso 2']) assert.equal(sin(lugar), false, lugar);
+  // Con palabras en el medio, o con un solo kilómetro y otra punta.
+  for (const lugar of ['Ruta PY02 desde el km 10 hasta el puente del km 35', 'Ruta PY02 desde km 10 hasta San Lorenzo', 'Ruta PY02 desde San Lorenzo hasta el km 10']) assert.equal(sin(lugar), true, lugar);
+  // Lo dice el título y no el lugar.
+  assert.deepEqual(['PY22 cerrada entre el km 10 y el km 35', 'PY22 cerrada entre Uno y Dos', 'PY22 cortada en el km 10'].map(titulo => sinUbicar({...x, titulo, lugar: 'Ruta PY22 km 10'})), [true, true, false]);
   const r = mirar([{...x, lugar: 'Ruta PY22, tramo entre km 10 y km 35'}]);
   assert.deepEqual([r.nivel, r.incompleto], [1, true]);
 });
@@ -442,6 +492,11 @@ test('un corte de ruta sin tramo ni kilómetro deja la revisión incompleta en l
   assert.equal(faltan({...x, lugar: 'Itá Corá (Ñeembucú) – Puerto Itatí'}), 0, 'un paso fronterizo no es un tramo');
   assert.equal(faltan({...x, aprox: false, lugar: 'Ruta PY99 en Uno'}, {...x, id: 'b', estado: 'previo'}, {...x, id: 'c', corte: 'parcial'}), 0);
   assert.equal(faltan({...x, aprox: false}), 1, 'un punto exacto no alcanza si nombra un tramo');
+  // Con una ruta con número y ubicación aproximada no hace falta que diga «tramo». Un punto exacto tiene que decirlo.
+  const sin = (lugar, aprox) => sinUbicar({...x, lugar, aprox});
+  assert.deepEqual(['PY02 de Caacupé a Coronel Oviedo', 'PY02 en Caacupé', 'Acceso a Tal, ruta PY12', 'Ruta PY06 desde Tal hasta Cual'].map(l => sin(l, true)), [true, true, true, true]);
+  assert.deepEqual(['PY02 de Caacupé a Coronel Oviedo', 'Ruta PY06 desde Tal hasta Cual'].map(l => sin(l, false)), [true, true]);
+  assert.deepEqual(['Ruta PY06, arroyo Porã, Cambyretá / Encarnación', 'Acceso a Juan de Mena desde la PY03 (Cordillera)', 'Camino de acceso a General Bruguez, ruta PY12'].map(l => sin(l, false)), [false, false, false]);
   // Al lado del punto tampoco se sabe hasta dónde llega: es un posible corte y la revisión queda incompleta.
   const r = mirar([{...x, lon: -57.01}]);
   assert.deepEqual([r.nivel, r.sinTramo.length, r.incompleto], [3, 1, true]);

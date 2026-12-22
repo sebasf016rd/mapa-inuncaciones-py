@@ -20,7 +20,7 @@ globalThis.fetch = async (url, o) => {
   if (o?.body) return {ok: true, json: async () => ({elements: String(o.body.get('data')).match(/id:([\\d,]+)/)[1].split(',').map((id, i) => ({id: +id, geometry: [{lat: -25 - i / 100, lon: -57}, {lat: -25.01 - i / 100, lon: -57}]}))})};
   const puntos = url.split('/driving/')[1].split('?')[0].split(';').map(p => p.split(',').map(Number).reverse());
   return {ok: true, json: async () => ({code: 'Ok', waypoints: puntos.map(() => ({distance: +process.env.LEJOS || 1})),
-    routes: [{geometry: codificar(puntos), legs: [{steps: [{distance: 1000, ref: process.env.RUTA || 'PY22', name: ''}]}]}]})};
+    routes: [{geometry: codificar(puntos), legs: [{steps: [{distance: 1000, ref: process.env.RUTA ?? 'PY22', name: process.env.NOMBRE || ''}]}]}]})};
 };`;
 
 // Corre la herramienta con los avisos cambiados y devuelve lo que escribió, o el error.
@@ -34,9 +34,9 @@ async function correr(cambiar, entorno = {}, ...pedidos) {
     writeFileSync(join(lugar, 'servicios.mjs'), SERVICIOS);
     const antes = readFileSync(join(lugar, 'demo/tramos.js'), 'utf8');
     const node = (...args) => new Promise(ok => execFile(process.execPath, args, {cwd: lugar, env: {...process.env, NODE_OPTIONS: '', ...entorno}}, (error, salida, fallas) => ok({error, salida, fallas})));
-    const {error, fallas} = await node('--import', pathToFileURL(join(lugar, 'servicios.mjs')).href, 'herramientas/tramos.mjs', ...pedidos);
+    const {error, fallas, salida} = await node('--import', pathToFileURL(join(lugar, 'servicios.mjs')).href, 'herramientas/tramos.mjs', ...pedidos);
     const texto = readFileSync(join(lugar, 'demo/tramos.js'), 'utf8');
-    return {error: error && fallas, igual: texto === antes, sobran: readdirSync(join(lugar, 'demo')).filter(f => f.endsWith('.nuevo')),
+    return {error: error && fallas, salida, igual: texto === antes, sobran: readdirSync(join(lugar, 'demo')).filter(f => f.endsWith('.nuevo')),
       tramos: JSON.parse(texto.slice(texto.indexOf('= {') + 2, texto.lastIndexOf(';'))), revisar: (await node('herramientas/tramos.mjs', '--revisar')).salida};
   } finally {
     rmSync(lugar, {recursive: true, force: true});
@@ -52,6 +52,9 @@ test('un "tramo" de reportes.json se dibuja, y reemplaza al que ya tenía el avi
       assert.equal(r.error, null);
       assert.deepEqual(r.tramos.nuevo.lineas.map(decodificar), [PUNTOS]);
       assert.doesNotMatch(r.revisar, /nuevo/);
+    }),
+    t.test('la ruta puede venir solo en el nombre', async () => {
+      assert.equal((await correr(nuevo(PUNTOS, {lugar: 'Ruta PY09 en Tal'}), {RUTA: '', NOMBRE: 'Ruta Nacional 9'})).error, null);
     }),
     t.test('aviso con un tramo ya dibujado', async () => {
       const r = await correr(l => { l.find(x => x.id === 'sp-py22-rosario-volendam').tramo = PUNTOS; });
@@ -80,6 +83,41 @@ test('se puede dibujar uno solo: los demás quedan guardados como estaban, tambi
   assert.equal(mal.igual, true);
 });
 
+test('volver a dibujar los mismos puntos no da por revisado un corte que cambió', {concurrency: true}, async t => {
+  const PY22 = 'sp-py22-rosario-volendam', pendiente = (r, id) => r.revisar.split('\n').some(l => l.startsWith(id + ': sin tramo, o cambió'));
+  const cambiar = (id, otro = {}) => l => Object.assign(l.find(x => x.id === id), {lugar: 'Ruta PY22, tramo Villa del Rosario – Puerto Rosario'}, otro);
+  await Promise.all([
+    t.test('pide que se confirme', async () => {
+      const r = await correr(cambiar(PY22), {}, 'py22-rosario-volendam');
+      assert.equal(r.error, null);
+      assert.match(r.salida, /REVISAR py22-rosario-volendam: cambió el lugar/);
+      assert.equal(pendiente(r, PY22), true);
+      const todos = await correr(cambiar(PY22));
+      assert.equal(pendiente(todos, PY22), true, 'tampoco al dibujar todos');
+    }),
+    t.test('confirmado queda al día', async () => {
+      const r = await correr(cambiar(PY22), {}, 'py22-rosario-volendam', '--confirmar');
+      assert.equal(pendiente(r, PY22), false);
+      assert.match((await correr(() => {}, {}, '--confirmar')).error, /hay que decir qué tramo/);
+    }),
+    t.test('puntos nuevos en reportes.json ya son una revisión', async () => {
+      const r = await correr(cambiar(PY22, {tramo: PUNTOS}), {}, PY22);
+      assert.equal(pendiente(r, PY22), false);
+      assert.equal(r.tramos['py22-rosario-volendam'], undefined);
+    }),
+    t.test('un pedido no toca los demás, aunque un aviso haya pasado a tener su tramo', async () => {
+      const separar = l => { l.find(x => x.id === 'ph-ninfa-py12').tramo = PUNTOS; l.find(x => x.id === 'ph-gralbruguez').lugar += ' y 15 km más'; };
+      const otro = await correr(separar, {}, 'py22-rosario-volendam');
+      assert.deepEqual(Object.keys(otro.tramos).filter(c => JSON.stringify(otro.tramos[c]) !== JSON.stringify(TRAMOS[c])), ['py22-rosario-volendam']);
+      assert.equal(pendiente(otro, 'ph-gralbruguez'), true);
+      const suyo = await correr(separar, {RUTA: 'PY12'}, 'ph-ninfa-py12');
+      assert.deepEqual(Object.keys(suyo.tramos['py12-bruguez'].avisos), ['ph-gralbruguez']);
+      assert.deepEqual(suyo.tramos['py12-bruguez'].lineas, TRAMOS['py12-bruguez'].lineas);
+      assert.deepEqual([pendiente(suyo, 'ph-gralbruguez'), pendiente(suyo, 'ph-ninfa-py12')], [true, false]);
+    })
+  ]);
+});
+
 test('con algo mal no se escribe nada y se dice qué es', {concurrency: true}, async t => {
   await Promise.all([
     ['al revés', nuevo(PUNTOS.map(([a, b]) => [b, a])), /al revés/],
@@ -88,7 +126,8 @@ test('con algo mal no se escribe nada y se dice qué es', {concurrency: true}, a
     ['un solo punto', nuevo([PUNTOS[0]]), /2 a 20 puntos/],
     ['texto', nuevo([['-25', '-56'], PUNTOS[1]]), /con números/],
     ['lejos de la ruta', nuevo(PUNTOS), /1200 m de la ruta/, {LEJOS: '1200'}],
-    ['otra ruta', nuevo(PUNTOS), /0 % del camino va por PY22/, {RUTA: 'PY03'}]
+    ['otra ruta', nuevo(PUNTOS), /0 % del camino va por PY22/, {RUTA: 'PY03'}],
+    ['otra ruta, con el nombre largo', nuevo(PUNTOS, {lugar: 'Ruta Nacional 9 en Tal'}), /0 % del camino va por PY9/, {RUTA: 'PY03'}]
   ].map(([nombre, cambiar, espera, entorno]) => t.test(nombre, async () => {
     const r = await correr(cambiar, entorno);
     assert.match(r.error, espera);

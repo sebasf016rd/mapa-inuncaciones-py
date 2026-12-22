@@ -1,0 +1,64 @@
+// Copia de demo/tramos.js del 21/12/2026, para que las pruebas no cambien cuando se dibuja o se reemplaza un tramo.
+// Polilíneas codificadas (precisión 5). © OpenStreetMap contributors, ODbL; caminos de OSRM · FOSSGIS.
+export const TRAMOS = {
+  "py22-rosario-volendam": {
+    "titulo": "Ruta PY22 cerrada entre Villa del Rosario y Volendam",
+    "avisos": {
+      "sp-py22-rosario-volendam": "Ruta PY22, tramo Villa del Rosario – Colonia Volendam (San Pedro)"
+    },
+    "lineas": [
+      "hc`tC~go{IEr@`@d@\\?^W@}@g@]s@XcF_@cC@_Db@gDxBgApAy@vAkA~DsBrDeChBeBv@yEr@oBC{VsDiCXuHbCmBX{b@?}\\nAy_BKuh@[yfAAiDbAqEfCiBzBgAlCaAtEwC~VqA~CmAlBaDrCub@zOwDB}E}@}AiAuAaB_BiDuC}[]mAo^gn@saAo|@cBoB{]{cAwOub@mAcCayAqlA_HkGuEaDyBy@gFiAgIYaLHwF}@uwByv@cFqC_EqFwBwF}HcYwN_d@eKcT}JmPeDiEmC_F"
+    ]
+  },
+  "py12-bruguez": {
+    "titulo": "General Bruguez: ruta cerrada por lluvia",
+    "grupo": "py12",
+    "avisos": {
+      "ph-gralbruguez": "Camino de acceso a General José María Bruguez, ruta PY12 (Presidente Hayes)",
+      "ph-ninfa-py12": "Ruta PY12 (Chaco'i – General Bruguez) a la altura de Ninfa (Presidente Hayes)"
+    },
+    "lineas": [
+      "pu~xCrlc_J}nGbsHaNlOaBj@wsB~Wk@RivBp{Acy@t\\iAf@q@p@_]tp@{AhCyLjPeE`H{dD~rGcrDhkFsE~G{CzGqAtB_jArtAa^lQyArAy@rAw{BtzEw@~@_gAr~@mr@xbAgc@lk@gKlKsOjUqeCtxCmB|C_JpQ_GzGsQjMmi@to@_AbBuArDw@fEcUhbBmAbFsFdNiApDyUzkBi@bBw@tBwAzBkAxAgEhDi|@`i@kB~AgDzFaAzByLdh@IdATbDn@vAhg@`|@h@tAd@zDWjGma@lqC?hHtH|c@le@tu@~@~A|DjJbTts@lAnGIfEe@fC{e@nnA{BjEqEvDaYjSgCpD}BjFcSpz@a}@ppD_B~CslArcB}N|TgiAvmAcUpUiB|C}`A~`Cy@rAms@rz@a|IngKgB~CeA`D_AtDc@xCuMtgBgApEip@|gBw_@tfA{qAbwDeC~C}|EnnEaBlBy@`CMjAiBn[}]d`IIvoCd@lq@IvBoAdFye@n|Aq`Af_Dcz@fnCs^`jA}BjEuB~BuAdAufCbdBaEhD{cApcAmqEtnEwAlCw@pD{Bzk@c@~DgU|gAoChM{@lCwbDnrGuItP}JvOc@jBc@lEyEzr@o\\~pCG`F|HliBy@vDgBtCvDy@`EAduBp\\nBNzBWfrBea@hM[dEu@tCQje@qAf`@rGb~A|Xt~Axb@fGhBbAl@`BhBho@diAvBhCjrCnfBbGlGlnAbyAp@GpXgZv@L`PjM"
+    ]
+  },
+  "py12-esteban-martinez": {
+    "titulo": "Teniente Esteban Martínez: ruta cerrada por lluvia",
+    "grupo": "py12",
+    "avisos": {
+      "ph-esteban-martinez-py12": "Ruta PY12 a la altura de Fortín Tte. Esteban Martínez (Presidente Hayes)"
+    },
+    "lineas": [
+      "pu~xCrlc_J}nGbsHaNlOaBj@wsB~Wk@RivBp{Acy@t\\iAf@q@p@_]tp@{AhCyLjPeE`H{dD~rGcrDhkFsE~G{CzGqAtB_jArtAa^lQyArAy@rAw{BtzEw@~@_gAr~@mr@xbAgc@lk@gKlKsOjUqeCtxCmB|C_JpQ_GzGsQjMmi@to@_AbBuArDw@fEcUhbBmAbFsFdNiApDyUzkBi@bBw@tBwAzBkAxAgEhDi|@`i@kB~AgDzFaAzByLdh@IdATbDn@vAhg@`|@h@tAd@zDWjGma@lqC?hHtH|c@le@tu@~@~A|DjJbTts@lAnGIfEe@fC{e@nnA{BjEqEvDaYjSgCpD}BjFcSpz@mz@viDsAxE_B~CslArcB}N|TgiAvmAcUpUiB|C}`A~`Cy@rAms@rz@a|IngKgB~CeCvIc@xCuMtgBgApEip@|gBw_@tfA{qAbwDeC~C}|EnnEw@t@kAtBe@nCiBn[}]d`IIvoCd@lq@IvBoAdFobD~kKy_@jlAiC|DyChCufCbdBaEhD{cApcAyoExlEcB~BiA`Da@pDoBbi@c@~DgU|gAoChM{@lCwbDnrGuItPaJfNo@~As@hGyEzr@o\\~pCG`F|HliBc@fCqApCuBlB_JhE_|HfgEa_Abh@}CfCyApBehA`rBiCfGsBbIwPhfAQrD@zCrBv[M~G{@pG_x@pgC_ClGgArBiD|EiBlBqF~DqEvBo_Cdu@aD|AcFfEoC`EwX`n@{@xCe@bDOzGdExsAhItnDlBhcAm@tpCiKjjCwMnzCgWrjFw@rL]lJa@fEoUfuAyOz|@ozH|la@uAnEsBvEuhBraDeCrHw@xF}Cd[wa@zoEsZnaDiA~Hq@tCiAtCcEnGaWx\\ghA~{AgFvHmBpEk@pBiOxu@aAdEgB~Es`Ab_B_FnHiEfFm}BzfCsk@fn@ciAnfAooFntEeD`CsFhCoDv@cwC`[gkEle@mCf@{EpBkJxGyAr@eEd@_CScA[g[iOoHiAwu@UyMoEqxCsyAoE~b@k~EdyF{BvEgAdF_]ltCsk@xfEK~E|@tnD?dGm@|FysIplWu@dDYdBEhCX|bG"
+    ]
+  },
+  "py05-general-diaz": {
+    "titulo": "General Díaz: ruta cerrada por lluvia",
+    "avisos": {
+      "ph-generaldiaz-py05": "Ruta PY05 en General Díaz (Presidente Hayes)"
+    },
+    "lineas": [
+      "fgbnCzqifJ[fDYvK{EjcC?jC`@hIZtCv@zDnq@vgCh@rCT|C?xCOjCOnAkAvDuQ|\\oErHuAfD_BvH]rHLfH~VbmD`@bMOhP_@vFwL|fAmmBt|Pg@hHW`LFlIn@xLhbAlyNhAjHpClJpB~DjM~RjBnFz@pFPzFu@tJcGdUcA~Fi@~H?tJjz@v_MhBpMrBxIbj@fuA|AtEvBjJ|@hMHxkHdCv`@r@bS\\pmFY~EaAtHmP`eAcBhPyWpkHcTpjFOr_LgBbbNN|GzF`]b@tDTzCDnIuFvmBDvyCH`CrVt`DxHfeAfAhL`BrHbn@z~At@fCXrBAzAsRlcBGnGvm@nuHr@xK^~`@|LbmJlAvErAnBpbB`cB`DbF|@dCXbCb@`hGApBY~Cg@jCq}BhrGsAtGOnDI`{CuAvyKXnEbAvDndBpoBhXz[jDzHzJbYxjB`tFll@htDd]z{Bd@fBnn@n|AdBhG\\lCjg@p}IfnAbxTrBjb@p\\|aGjg@xfJxDvv@pi@l~JtLxqBUfCeIrRJ`NtAbHvBlHdHfi@"
+    ]
+  },
+  "toro-pampa-bahia-negra": {
+    "titulo": "Toro Pampa: tramo a Bahía Negra y Puerto Casado cerrado",
+    "avisos": {
+      "ap-toropampa-d095": "Ruta D095 en Toro Pampa (Alto Paraguay)",
+      "ap-bahianegra-py14": "Ruta PY14 en Bahía Negra (Alto Paraguay)"
+    },
+    "lineas": [
+      "|g`gCnheaJ_@`Iu@vHu{BdaRi_ArvHa}@npHu|ArfMyBvKkEtJgFrG}GdFuH~CcHvAeG\\gbB]sHc@qkAwUgFa@mkFvEeiDAeHh@sFnAgBj@iHzD_FhEmBdCgFdJmA`E}@pEk@xFGvESjm_@C`eAYhE{AvIi`C`lKu@zB}kBpdEkC`Kg@vEQdFo@`~JDhQd@hUa_@fCo@V",
+      "zdlcC`w`dJyAIenKqbDwCGeq@pBsl@~@cl@rAol@hB_x@j@q`CuE_a@RaGsA}H\\_WJ{DlAu`@HgXrDumGfOukCjFodCbGswCjGkmJ`O}aFxKyl@`A{fChCojFjGovExGkvC`BqCUcfB_V{|AkT_zAmVsg@kKayExCqnFrEavDzFmm@pA_uCfEaXNe\\yAu@LmBrA}cAreAoC|Am{BiB_eEuAy{KaFyeEo@cfG|n@epQt`ByrDtPixJtz@}fCzVe}@vJcj@lFq{C|[uCJc@{@eP}yAqDmXsKkp@wGiq@mI{o@mJqq@u\\}oCcAcAy@QcuDpc@eADeA[m@i@ynAeuAsgA{gAeO}Oob@ep@k\\co@mn@kpAqKySy@_AmNiJi@y@cQ_kDSi@mX{WyT_HkJuTyEqJ}EaIoa@aFgMq@}LKmMpAiKbBk[oAeGFqLdB}|@jFktBbOaAc@k@{AmDyz@w@eAm@Ku]zCqgCdQk_AjCap@|E}@Ym@{@_AqMi@sUsCcYkAsYyJgSkIgS_Ak@kTyC{HW{a@vC_c@jFkADaIaAw@e@uB{RkB}XiJii@kFie@QkFq@sBeIiNk@yBs@{MJ{AjCeHj@kFPiF?_Ga@uE}CwU_JySiJgOoTeZuv@_}@uXqf@aZ{d@_\\{c@sAq@_GAuAY{WoMs@o@q@{AaDcKuMmPkAMuEjAkNtBmFb@sNGuKe@yNkFoLyJm\\iv@ytCy`Hu{@ioB_@kCb@eZvOal@r@iF"
+    ]
+  },
+  "general-santos": {
+    "titulo": "Av. General Santos cerrada en el acceso a la Costanera",
+    "avisos": {
+      "as-costanera-gralsantos": "Av. General Santos entre Artigas y Costanera Norte, Asunción"
+    },
+    "lineas": [
+      "rrgyC`|r~IqH^kL|HwCzDe@pBElA",
+      "vxfyCdjs~IqBnB}Bd@"
+    ]
+  }
+};

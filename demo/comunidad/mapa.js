@@ -66,7 +66,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
   const info = document.createElement('div');
   info.className = 'info-vecinal';
   document.querySelector('.leyenda').append(info);
-  let puntos, pedido = 0, ultimaCarga = null, viejos = false;
+  let puntos, pedido = 0, ultima, ultimaCarga = null, viejos = false;
   // Si corrigieron el reloj del teléfono hacia atrás, la resta da de menos: también se mira el contador de la página.
   const edad = () => {
     if (!ultimaCarga) return Infinity;
@@ -87,12 +87,12 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
     actualizarAvisos(null);
     actualizarConsulta();
   }
-  async function actualizar() {
-    const turno = ++pedido;
+  const actualizar = () => ultima = leer(++pedido);
+  async function leer(turno) {
     // Al volver después de un rato, lo vencido se marca antes de esperar a la red.
     if (ultimaCarga && edad() > VENCE) sinActualizar();
     const zonas = await leerZonas().catch(() => null);
-    if (turno !== pedido) return; // Ya hay una consulta más nueva en curso.
+    if (turno !== pedido) return ultima; // Ya hay una consulta más nueva en curso: quien espera, espera a esa.
     if (!zonas) return sinActualizar();
     ultimaCarga = {reloj: Date.now(), contador: performance.now()};
     const nuevos = new Map();

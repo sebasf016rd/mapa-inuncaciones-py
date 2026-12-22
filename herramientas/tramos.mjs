@@ -3,8 +3,10 @@
 // ese punto no se daba por afectado.
 //
 //   node herramientas/tramos.mjs            vuelve a dibujar todos y escribe demo/tramos.js
-//   node herramientas/tramos.mjs py12-bruguez  dibuja solo ese (o esos). Los demás quedan como están guardados, sin darlos por
-//                                           revisados. Un aviso con "tramo" en reportes.json usa su propio id como nombre.
+//   node herramientas/tramos.mjs py12-bruguez  dibuja solo ese (o esos). Los demás quedan como están guardados. Un aviso con
+//                                           "tramo" en reportes.json usa su propio id como nombre.
+//   node herramientas/tramos.mjs py12-bruguez --confirmar  lo mismo, cuando cambió el lugar del aviso y ya se miró que los
+//                                           puntos siguen valiendo. Sin esto se guarda el lugar anterior y sigue pendiente.
 //   node herramientas/tramos.mjs --revisar  solo dice qué avisos necesitan un tramo, cambiaron o tienen algo mal. No usa la red.
 //
 // Hay dos formas de agregar un tramo nuevo:
@@ -15,9 +17,12 @@
 //    OpenStreetMap, para lo que el servicio de rutas no recorre entero. `grupo`: tramos que comparten el mismo corte.
 //
 // Se guarda también el `lugar` de cada aviso. Si cambia el id, el tramo se reconoce por el lugar; si cambia el lugar, o el
-// aviso desaparece, «¿Puedo llegar?» sigue usando el dibujo y dice que la revisión está incompleta.
+// aviso desaparece, «¿Puedo llegar?» sigue usando el dibujo y dice que la revisión está incompleta. Volver a dibujar los
+// mismos puntos no alcanza para darlo por revisado: el corte nuevo puede ser más largo.
 // Si algo no cierra (coordenadas al revés, un punto lejos de la ruta, otra ruta), se detiene y demo/tramos.js queda como estaba.
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { decodificar, medir, numeros, sinUbicar, tramoDe } from '../demo/llegar.js';
+import { TRAMOS as guardados } from '../demo/tramos.js';
 
 const TRAMOS = {
   // PY22, 21/12 MOPC: cerrado entre Villa del Rosario y Volendam.
@@ -73,8 +78,6 @@ for (const x of reportes) if (x.tramo) {
 }
 
 if (process.argv.includes('--revisar')) {
-  const { TRAMOS: guardados } = await import(new URL('demo/tramos.js', RAIZ));
-  const { sinUbicar, tramoDe, decodificar, medir } = await import(new URL('demo/llegar.js', RAIZ));
   let pendientes = 0;
   const decir = (...a) => { pendientes++; console.log(...a); };
   for (const [clave, t] of Object.entries(guardados)) for (const id of Object.keys(t.avisos))
@@ -94,17 +97,6 @@ const SERVICIO = 'https://routing.openstreetmap.de/routed-car/route/v1/driving/'
 const VIAS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 if (errores.length) throw new Error(errores.join('\n'));
 
-function decodificar(texto) {
-  const puntos = [];
-  let i = 0, lat = 0, lng = 0;
-  const numero = () => {
-    let b, corrimiento = 0, valor = 0;
-    do { b = texto.charCodeAt(i++) - 63; valor |= (b & 31) << corrimiento; corrimiento += 5; } while (b >= 32);
-    return valor & 1 ? ~(valor >> 1) : valor >> 1;
-  };
-  while (i < texto.length) puntos.push([(lat += numero()) / 1e5, (lng += numero()) / 1e5]);
-  return puntos;
-}
 function codificar(puntos) {
   let texto = '', lat = 0, lng = 0;
   const numero = v => {
@@ -151,7 +143,6 @@ function unir(lineas) {
   return salida;
 }
 const esperar = ms => new Promise(ok => setTimeout(ok, ms));
-const numeros = texto => [...String(texto || '').matchAll(/\b(PY|D)[\s.-]*0*(\d+)/gi)].map(m => m[1].toUpperCase() + m[2]);
 async function porRutas(clave, puntos, {deReportes, avisos}) {
   await esperar(1200);  // El servicio acepta una consulta por segundo.
   const r = await fetch(SERVICIO + puntos.map(([a, b]) => b + ',' + a).join(';') + '?overview=full&geometries=polyline&steps=true');
@@ -183,26 +174,38 @@ async function leerVias(ids) {
     await esperar(5000);
   }
 }
-// Un tramo guardado se deja tal cual, con el lugar que tenía el aviso cuando se dibujó: si después cambió, «--revisar» lo dice.
-const pedidos = process.argv.slice(2), guardados = pedidos.length ? (await import(new URL('demo/tramos.js', RAIZ))).TRAMOS : {};
+const pedidos = process.argv.slice(2).filter(a => a !== '--confirmar'), confirmar = process.argv.includes('--confirmar');
 for (const p of pedidos) if (!TRAMOS[p]) throw new Error(`No hay un tramo «${p}». Están: ${Object.keys(TRAMOS).join(', ')}`);
-const queda = clave => !pedidos.includes(clave) && guardados[clave] && Object.keys(guardados[clave].avisos).join() === TRAMOS[clave].avisos.join();
-const vias = await leerVias(Object.entries(TRAMOS).filter(([clave]) => !queda(clave)).flatMap(([, t]) => t.vias || []));
+if (confirmar && !pedidos.length) throw new Error('Con --confirmar hay que decir qué tramo se miró.');
+const claves = pedidos.length ? pedidos : Object.keys(TRAMOS);
+const vias = await leerVias(claves.flatMap(clave => TRAMOS[clave].vias || []));
 function porVias(clave, ids) {
   const faltan = ids.filter(id => !vias.has(id));
   if (faltan.length) throw new Error(`${clave}: OpenStreetMap ya no tiene las vías ${faltan}`);
   return unir(ids.map(id => vias.get(id)));
 }
+// El lugar que se guarda dice para qué corte se miraron los puntos. Si cambió y los puntos son los mismos, queda el anterior
+// hasta que alguien lo confirme: así «--revisar» y el mapa lo siguen dando por pendiente.
+function revisado(clave, x) {
+  const puntos = x.tramo ? JSON.stringify(x.tramo) : '', ahora = x.lugar + puntos, antes = guardados[clave]?.avisos[x.id];
+  if (antes === undefined || antes === ahora || confirmar || (puntos && !antes.endsWith(puntos))) return ahora;
+  console.log(`REVISAR ${clave}: cambió el lugar de ${x.id}\n  antes: ${antes}\n  ahora: ${ahora}\n  Si los puntos siguen valiendo: node herramientas/tramos.mjs ${clave} --confirmar`);
+  return antes;
+}
 
-const salida = {};
-for (const [clave, t] of Object.entries(TRAMOS)) {
-  if (queda(clave)) { salida[clave] = guardados[clave]; continue; }
-  const avisos = t.avisos.map(id => porId.get(id) || (() => { throw new Error(`${clave}: no existe el aviso ${id}`); })());
+const salida = pedidos.length ? structuredClone(guardados) : {};
+for (const clave of claves) {
+  const t = TRAMOS[clave], avisos = t.avisos.map(id => porId.get(id) || (() => { throw new Error(`${clave}: no existe el aviso ${id}`); })());
   const partes = t.vias ? porVias(clave, t.vias) : [];
   for (const puntos of t.por || []) partes.push(await porRutas(clave, puntos, {...t, avisos}));
   const lineas = partes.map(p => simplificar(p, 5));
+  // Un aviso que ahora tiene su propio tramo sale del que compartía. El otro no se vuelve a dibujar.
+  for (const [otra, o] of Object.entries(salida)) if (otra !== clave) {
+    for (const id of t.avisos) delete o.avisos[id];
+    if (!Object.keys(o.avisos).length) delete salida[otra];
+  }
   salida[clave] = {titulo: avisos[0].titulo, ...(t.grupo && {grupo: t.grupo}),
-    avisos: Object.fromEntries(avisos.map(x => [x.id, x.lugar + (x.tramo ? JSON.stringify(x.tramo) : '')])), lineas: lineas.map(codificar)};
+    avisos: Object.fromEntries(avisos.map(x => [x.id, revisado(clave, x)])), lineas: lineas.map(codificar)};
   console.log(clave, lineas.map(l => (largo(l) / 1000).toFixed(1) + ' km, ' + l.length + ' puntos').join(' + '));
 }
 // Primero en un archivo aparte: si se corta a la mitad, demo/tramos.js queda entero.
