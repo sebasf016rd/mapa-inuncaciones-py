@@ -349,7 +349,7 @@ if (!conexionLenta) {
   <a class="volver-mapa" href="#mapa">← Volver al mapa</a>
   <h2 id="tituloLlegar">¿Puedo llegar?</h2>
   <p>Buscamos caminos en auto y los comparamos con los avisos y reportes del mapa.</p>
-  <form id="formLlegar" autocomplete="off">
+  <form id="formLlegar" autocomplete="off" inert>
     <div class="campo-llegar">
       <label for="desde">Desde</label>
       <div><input id="desde" type="search" placeholder="Calle, barrio o ciudad" autocomplete="off"><button type="button" id="desdeBuscar" aria-label="Buscar desde"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button></div>
@@ -365,8 +365,8 @@ if (!conexionLenta) {
       <button class="boton prim" type="submit" id="calcular">Revisar camino</button>
       <button class="boton" type="button" id="borrarCamino">Borrar</button>
     </div>
-    <p id="estadoLlegar" role="status"></p>
   </form>
+  <p id="estadoLlegar" role="status">Cargando…</p>
   <div id="resultadoLlegar" hidden></div>
   <p><small>Los puntos se envían a los servicios de OpenStreetMap. <a href="privacidad/#ubicacion">Privacidad</a>. No reemplaza los avisos oficiales. Emergencias: <b>911</b></small></p>
 </section>
@@ -462,6 +462,8 @@ const conCamino = !new URLSearchParams(location.search).has('ejemplo');
 if (conCamino) {
   VISTAS.llegar = 'llegar';
   $('accesoCamino').hidden = $('irPunto').hidden = false;
+  // Con la página ya cargada se pide el código, para que el panel abra sin esperarlo.
+  if (!ahorrarDatos) addEventListener('load', () => setTimeout(() => import('./llegar.js').catch(() => {}), 1500));
 }
 const abrirCamino = () => camino ??= import('./llegar.js').then(m => m.iniciar({
   map, verAviso, abrirEnMapa, confirmarGPS, iconos: ICONOS, fecha: fFecha,

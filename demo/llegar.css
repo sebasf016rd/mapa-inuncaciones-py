@@ -5,6 +5,7 @@
 #llegar .volver-mapa{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-underline-offset:3px}
 #llegar p{margin:6px 0}
 #formLlegar{display:grid;gap:10px;margin-top:12px}
+#formLlegar[inert]{opacity:.5}
 #formLlegar label{font-weight:600}
 .campo-llegar{display:grid;gap:4px;position:relative}
 .campo-llegar>div{display:flex;border:1px solid #8ca09f;border-radius:10px;background:#fff}

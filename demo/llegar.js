@@ -322,6 +322,10 @@ export function iniciar({map, avisos, vecinales, actualizado, verAviso, abrirEnM
   };
   $('quitarCamino').addEventListener('click', () => $('abrirLlegar').focus());
 
+  // Hasta acá los botones no respondían: recién ahora se habilita el formulario.
+  estado('');
+  $('formLlegar').inert = false;
+
   const nombrar = (lat, lng) => `Punto ${lat.toFixed(4)}, ${lng.toFixed(4)}`;
   return {
     // Desde la ficha de un punto: la ubicación propia es la salida; cualquier otro lugar, el destino.
