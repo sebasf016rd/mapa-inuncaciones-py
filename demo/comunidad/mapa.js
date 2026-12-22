@@ -14,16 +14,19 @@ function crear(etiqueta, texto, clase) {
 
 function dibujar({ fila, columna, reportes }, margenes, anterior) {
   const punto = centro({ fila, columna }), cantidad = reportes.length;
-  // El peor reporte va primero: uno nuevo sin corte no tapa un corte anterior.
-  const {reportes: [peor], contradictorio} = resumirZona(reportes) || {reportes};
-  const orden = [peor, ...reportes.filter(r => r !== peor)];
-  const verificados = reportes.filter(r => r.revision === 'aprobado').length;
+  // Con el reloj del teléfono adelantado todos parecen vencidos: se resumen igual, contra el más nuevo.
+  const { principal, contradictorio, verificado, destacados, reportes: orden } =
+    resumirZona(reportes) || resumirZona(reportes, Date.parse(reportes[0].creado));
+  const estado = r => vias[r.via] || 'Sin detalle';
+  const cuando = r => hora.format(Date.parse(r.creado)) + (r.revision === 'aprobado' ? ' · Verificado' : ' · Sin verificar');
   const recientes = orden.slice(0, VISIBLES).map(r => ({
-    titulo: (incidentes[r.incidente] || 'Inundación') + ' · ' + (vias[r.via] || 'Sin detalle'),
-    detalle: hora.format(Date.parse(r.creado)) + (r.revision === 'aprobado' ? ' · Verificado' : ' · Sin verificar'),
-    manual: r.origen === 'manual'
+    titulo: (incidentes[r.incidente] || 'Inundación') + ' · ' + estado(r), detalle: cuando(r), manual: r.origen === 'manual'
   }));
-  const clave = [fila, columna, cantidad, verificados, contradictorio, JSON.stringify(recientes)].join();
+  const aviso = contradictorio ? {
+    titulo: (incidentes[principal.incidente] || 'Inundación') + ' · Reportes contradictorios',
+    detalle: destacados.map(r => estado(r) + ', ' + cuando(r)).join(' / ')
+  } : recientes[0];
+  const clave = [fila, columna, cantidad, verificado, contradictorio, JSON.stringify(recientes)].join();
   // agrupar.js conserva la marca anterior si no cambió la clave. Avisos debe abrir esa misma marca.
   if (anterior?.clave === clave) return anterior;
   const titulo = cantidadVecinal(cantidad);
@@ -38,17 +41,17 @@ function dibujar({ fila, columna, reportes }, margenes, anterior) {
   popup.append(lista);
   if (cantidad > VISIBLES) popup.append(crear('small', `Y ${cantidad - VISIBLES} más`));
   const circulo = L.circle(punto, { radius: 100, color: '#006864', weight: 2, fillOpacity: 0.12, interactive: false,
-    dashArray: verificados ? null : '6 6' });
-  // De cerca, el peor estado se lee sin abrir el globo.
+    dashArray: verificado ? null : '6 6' });
+  // De cerca, el estado se lee sin abrir el globo.
   const icono = crear('div'), etiqueta = crear('em');
-  etiqueta.append(incidentes[peor.incidente] || 'Inundación', crear('b', (vias[peor.via] || 'Sin detalle') + (contradictorio ? ' (?)' : '')));
+  etiqueta.append(incidentes[principal.incidente] || 'Inundación', crear('b', contradictorio ? 'Contradictorio' : estado(principal)));
   etiqueta.hidden = true;
   icono.append(crear('span', String(cantidad)), etiqueta);
   const marca = L.marker(punto, { title: titulo, alt: titulo,
-    icon: L.divIcon({ className: 'zona-vecinal' + (verificados ? '' : ' sin-verificar'), html: icono, iconSize: [34, 34] })
+    icon: L.divIcon({ className: 'zona-vecinal' + (verificado ? '' : ' sin-verificar'), html: icono, iconSize: [34, 34] })
   }).bindPopup(popup, { offset: [0, -10], ...margenes });
   return { clave, posicion: L.latLng(punto), tipo: 'vecinal', cantidad,
-    dibujo: L.layerGroup([circulo, marca]), etiqueta, marca, aviso: recientes[0] };
+    dibujo: L.layerGroup([circulo, marca]), etiqueta, marca, aviso };
 }
 
 function cantidadVecinal(n) {
@@ -94,7 +97,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
         map.setView(actual.posicion, 16, { animate: false });
         actual.marca.openPopup();
       }
-    })), zonas.truncado);
+    })), zonas.completo);
     info.textContent = `${local?.titulo ?? 'Reportes vecinales'} · ${total} en 48 h`;
     info.hidden = !total;
     actualizarConsulta();

@@ -47,3 +47,13 @@
   #tendencia td:first-child{white-space:normal}
   #tendencia td button{text-align:left}
 }
+/* La fecha o el escenario que se ve en el mapa no se va al desplazar el panel. */
+@media(min-width:560px) and (max-width:899px) and (max-height:520px),(min-width:900px){
+  .panel:has(#tendencia[open]) .estado{position:sticky;top:0;z-index:1;background:#fff;box-shadow:0 -12px 0 #fff,0 1px 0 var(--line)}
+  #reglaTendencia{scroll-margin-top:110px}
+}
+@media(min-width:560px) and (max-width:899px) and (max-height:520px){
+  .panel:has(#tendencia[open]) .estado{padding-bottom:4px}
+  .panel:has(#tendencia[open]) .play{width:40px;height:40px}
+  .panel:has(#tendencia[open]) #area{display:none}
+}

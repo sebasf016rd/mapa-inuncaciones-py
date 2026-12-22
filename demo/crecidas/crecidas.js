@@ -57,7 +57,9 @@ function decodificarNiveles(n) {
 
 function aguaEn(c, p) {
   if (!NIV.valido[c]) return -Infinity;
-  const k = Math.floor(p), t = p - k, a = W[k], b = W[Math.min(k + 1, W.length - 1)];
+  const k = Math.floor(p), n = Math.min(k + 1, W.length - 1), a = W[k], b = W[n], e = NIV.escenarios;
+  // Entre la última lectura y el primer escenario hipotético no hay niveles intermedios: se pasa de uno al otro.
+  const t = (e[k].tipo === 'serie') === (e[n].tipo === 'serie') ? p - k : Math.round(p - k);
   return a[c] + (b[c] - a[c]) * t;
 }
 
@@ -123,8 +125,12 @@ function repintar() {
 }
 
 // ---- Panel ----
+let mostrado;
 function mostrar() {
   const e = NIV.escenarios[Math.round(pos)];
+  // Un globo abierto habla del escenario anterior.
+  if (mostrado && e !== mostrado) map.closePopup();
+  mostrado = e;
   $('tipo').textContent = e.tipo === 'serie' ? 'Lecturas DMH (simulado)' : 'Escenario hipotético';
   $('etiqueta').textContent = e.etiqueta;
   $('area').textContent = e.km2 != null ? `Área inundada: ${Math.round(e.km2).toLocaleString('es-PY')} km² fuera del cauce` : '';
@@ -157,10 +163,14 @@ function reproducir() {
 }
 function parar() {
   reproduciendo = false;
+  if (!NIV) return;
+  // Queda en un día o escenario entero: el mapa, el título y los globos dicen lo mismo.
+  pos = Math.round(pos);
+  repintar(); mostrar();
   $('icono').setAttribute('d', 'M8 5v14l11-7z'); $('play').setAttribute('aria-label', 'Reproducir');
 }
 $('play').addEventListener('click', () => reproduciendo ? parar() : reproducir());
-$('tiempo').addEventListener('input', e => { parar(); pos = +e.target.value; repintar(); mostrar(); });
+$('tiempo').addEventListener('input', e => { const valor = +e.target.value; parar(); pos = valor; repintar(); mostrar(); });
 $('tiempo').addEventListener('change', e => { pos = Math.round(+e.target.value); repintar(); mostrar(); });
 
 // Consulta de un punto: decodifica el píxel de la tesela de máxima resolución.

@@ -77,9 +77,9 @@ async function leerReportes() {
     const pagina = await (await pedir('/rest/v1/reportes_vecinales?' + lecturaReportes
       + '&canal=eq.' + canal + '&limit=500&offset=' + offset)).json();
     reportes.push(...pagina);
-    if (pagina.length < 500) return reportes;
+    // Sin esta marca puede haber más reportes: quien los usa no debe darlos por completos.
+    if (pagina.length < 500) return Object.assign(reportes, { completo: true });
   }
-  reportes.truncado = true;  // Puede haber más: quien los usa no debe darlos por completos.
   return reportes;
 }
 
@@ -90,7 +90,7 @@ function agruparPorZona(reportes) {
     if (!zonas.has(clave)) zonas.set(clave, { fila: r.fila, columna: r.columna, reportes: [] });
     zonas.get(clave).reportes.push(r);
   }
-  return Object.assign([...zonas.values()], { truncado: Boolean(reportes.truncado) });
+  return Object.assign([...zonas.values()], { completo: reportes.completo === true });
 }
 
 // Inicia la descarga en paralelo con Leaflet para evitar una espera en cascada al abrir el mapa.

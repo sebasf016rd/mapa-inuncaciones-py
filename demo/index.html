@@ -143,8 +143,9 @@ if (!conexionLenta) {
   <a class="boton" id="crecidas" href="crecidas/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2.5-2 4.5-2 2.5 2 4.5 2M3 20c2 0 2-2 4.5-2s2.5 2 4.5 2 2.5-2 4.5-2 2.5 2 4.5 2M12 3v7m-3-3 3 3 3-3"/></svg>Crecidas de los ríos</a>
 <!-- solo-demo -->
   <div id="accesoCamino" hidden>
-    <a class="boton" id="abrirLlegar" href="#llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg>¿Puedo llegar?</a>
+    <a class="boton" id="abrirLlegar" href="#llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg><span id="textoLlegar">¿Puedo llegar?</span></a>
     <button class="boton" type="button" id="quitarCamino" aria-label="Quitar el camino del mapa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Quitar</button>
+    <p id="cambioCamino" role="status"></p>
   </div>
 <!-- /solo-demo -->
   <div id="estado" hidden>
@@ -457,7 +458,7 @@ if (conLuz) {
 }
 /* solo-demo */
 // Con ?ejemplo los reportes son inventados: no se usan para revisar un camino real.
-let vecinalesLeidos = 0, vecinalesFallo = false, avisosFallo = false, precisionGPS = 0, relectura, camino;
+let vecinalesLeidos = 0, vecinalesFallo = false, vecinalesCompletos = false, avisosFallo = false, precisionGPS = 0, relectura, camino;
 const conCamino = !new URLSearchParams(location.search).has('ejemplo');
 if (conCamino) {
   VISTAS.llegar = 'llegar';
@@ -465,18 +466,24 @@ if (conCamino) {
   // Con la página ya cargada se pide el código, para que el panel abra sin esperarlo.
   if (!ahorrarDatos) addEventListener('load', () => setTimeout(() => import('./llegar.js').catch(() => {}), 1500));
 }
-const abrirCamino = () => camino ??= import('./llegar.js').then(m => m.iniciar({
-  map, verAviso, abrirEnMapa, confirmarGPS, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
-  fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosFecha, avisosFallo, vecinales, vecinalesLeidos, vecinalesFallo}),
-  refrescar: maximo => Promise.all([releerAvisos(maximo), releerVecinales(maximo)])
-})).then(c => {
+const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
+  // El navegador puede tener una copia de otra versión: no se usa a medias.
+  if (m.VERSION !== 3) throw new Error('Otra versión');
+  return m.iniciar({
+    version: 3, map, verAviso, abrirEnMapa, confirmarGPS, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
+    fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosLeidos, avisosFecha, avisosFallo, avisosMalos,
+      vecinales, vecinalesLeidos, vecinalesFallo, vecinalesCompletos}),
+    refrescar: maximo => Promise.all([releerAvisos(maximo), releerVecinales(maximo)])
+  });
+}).then(c => {
   // El formulario se habilita acá y no en el módulo: si no se pudo preparar, queda el mensaje de abajo.
-  if (!c?.revisarDeNuevo) throw new Error('Otra versión');
+  if (!c) throw new Error('Otra versión');
   $('estadoLlegar').textContent = '';
   $('formLlegar').inert = false;
   return c;
 }).catch(() => {
   camino = null;
+  $('formLlegar').inert = true;
   $('estadoLlegar').textContent = 'No se pudo abrir la búsqueda de caminos. Recargá la página.';
 });
 // Antes de revisar un camino se vuelven a leer los avisos y los reportes, con un tiempo límite.
@@ -486,9 +493,7 @@ function releerAvisos(maximo = 60000) {
     if (!r.ok) throw new Error('Error ' + r.status);
     return r.json();
   }).then(R => {
-    // Una copia más vieja que la que ya se leyó puede no tener un corte nuevo: se conserva la última.
-    if (avisosFecha <= Date.now() && !(Date.parse(R.actualizado) >= avisosFecha)) throw new Error('Copia vieja');
-    aplicarAvisos(R);
+    if (!recibirAvisos(R)) throw new Error('Copia vieja');
     avisosFallo = false;
   }).catch(() => { avisosFallo = true; }).finally(() => { relectura = null; });
 }
@@ -563,6 +568,7 @@ async function cambiarVista() {
   }
   /* solo-demo */
   if (vista === 'llegar') abrirCamino();
+  if (vista === 'mapa') camino?.then(c => c?.alVerMapa());
   /* /solo-demo */
   if (vista === 'luz') {
     try {
@@ -782,7 +788,7 @@ const fFecha = f => {
 };
 const estadoAviso = x => x.estado === 'vigente' ? 'vigente' : 'previo';
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
-let avisosLeidos = 0, avisosFecha = 0;
+let avisosLeidos = 0, avisosFecha = 0, avisosMalos = 0;
 let actualizarCerca = () => {};  // Rehace el aviso cercano de la ficha abierta.
 let reportes = [], vecinales = [], filtro = 'vigente';
 const filtros = document.querySelectorAll('#avisos [data-estado]');
@@ -792,18 +798,40 @@ const grupos = import('./agrupar.js').then(m => m.iniciar(map, margenArriba, mar
 const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAvisos.then(r => {
   if (!r.ok) throw new Error('Error ' + r.status);
   return r.json();
-})).then(R => { if (!avisosLeidos) aplicarAvisos(R); });
+})).then(recibirAvisos);
+// Todas las lecturas pasan por acá. Una copia más vieja que la actual, o con fecha futura, puede no tener un corte nuevo:
+// no la reemplaza. La primera se muestra igual. Los cinco minutos son por los relojes mal puestos.
+function recibirAvisos(R) {
+  const fecha = Date.parse(R.actualizado) || 0, tope = Date.now() + 5 * 60000;
+  if (avisosLeidos && (fecha > tope || (fecha < avisosFecha && avisosFecha <= tope))) return false;
+  aplicarAvisos(R);
+  return true;
+}
+const zonaAvisos = L.latLngBounds(PARAGUAY).pad(.05);
+
 // Se puede llamar otra vez con una lista más nueva: los avisos que no cambiaron conservan su marca y su globo.
 function aplicarAvisos(R) {
   const anteriores = new Map(reportes.map(x => [x.id, x]));
-  const lista = R.reportes.map(x => {
-    const firma = JSON.stringify(x), anterior = anteriores.get(x.id);
-    return anterior?.firma === firma ? anterior : {...x, firma, clave: 'aviso ' + x.id + (anterior ? ' ' + Date.now() : '')};
+  const vistos = new Set();
+  let malos = 0;
+  const lista = R.reportes.flatMap(x => {
+    const id = x?.id, anterior = anteriores.get(id), repetido = vistos.has(id);
+    vistos.add(id);
+    // Un aviso mal cargado no se lleva a los demás. Si antes estaba bien, queda como estaba.
+    if (repetido || typeof id !== 'string' || typeof x.titulo !== 'string' || !Number.isFinite(x.lat) || !Number.isFinite(x.lon) ||
+        !zonaAvisos.contains([x.lat, x.lon])) {
+      malos++;
+      return anterior && !repetido ? [anterior] : [];
+    }
+    if (x.estado !== 'vigente' && x.estado !== 'previo') malos++;
+    const firma = JSON.stringify(x);
+    return [anterior?.firma === firma ? anterior
+      : {...x, firma, clave: 'aviso ' + id + (anterior ? ' ' + Date.now() : ''), marca: null}];
   });
+  if (malos && !lista.length) throw new Error('Avisos mal cargados');
   const igual = avisosLeidos && lista.length === reportes.length && lista.every((x, i) => x === reportes[i]);
   lista.forEach(x => {
     if (x.marca) return;
-    if (!Number.isFinite(x.lat) || !Number.isFinite(x.lon)) throw new Error('Aviso sin ubicación');
     const est = estadoAviso(x);
     const ic = L.divIcon({className:'', html:`<div class="aviso ${est}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
     const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio o zona inundada'}[x.tipo] || '';
@@ -823,6 +851,7 @@ function aplicarAvisos(R) {
   reportes = lista;
   avisosLeidos = Date.now();
   avisosFecha = Date.parse(R.actualizado) || 0;
+  avisosMalos = malos;
   grupos.then(g => {
     for (const [estado, capa] of [['vigente', capaVig], ['previo', capaPrev]]) {
       g.poner(capa, reportes.filter(x => estadoAviso(x) === estado)
@@ -879,10 +908,13 @@ function listar(estado) {
   /* /solo-demo */
 }
 
-function actualizarVecinales(zonas, truncado) {
+function actualizarVecinales(zonas, completo) {
   /* solo-demo */
-  vecinalesFallo = !zonas || truncado;
-  if (zonas) vecinalesLeidos = Date.now();
+  vecinalesFallo = !zonas;
+  if (zonas) {
+    vecinalesLeidos = Date.now();
+    vecinalesCompletos = completo === true;
+  }
   // Después de guardar la lista nueva, más abajo.
   queueMicrotask(() => camino?.then(c => c?.revisarDeNuevo()));
   /* /solo-demo */
@@ -1006,7 +1038,7 @@ function completar(lat, lng, turno, quieto) {
     $('avisoCerca').onclick = () => verAviso(x);
     $('avisoCerca').hidden = false;
   };
-  avisos.then(actualizarCerca).catch(() => {});
+  actualizarCerca();  // Si los avisos todavía no llegaron, aplicarAvisos la vuelve a llamar.
   // La grilla completa pesa ~388 kB comprimida y se reutiliza en Pronóstico: no se baja con ahorro de datos.
   if (!ahorrarDatos) import('./pronostico.js').then(m => m.resumen(lat, lng)).then(p => {
     if (!p || !vigente()) return;

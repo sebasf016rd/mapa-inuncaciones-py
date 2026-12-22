@@ -20,7 +20,7 @@ CRECIDAS = "demo/crecidas/teselas/indice.json"
 # y z13 (30 m) solo ya pasa de 18.000. demo/index.html las recorta del lote; el índice publicado dice "lote".
 LOTE = 4
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
-             "demo/comunidad/index.html", "demo/llegar.js", "demo/llegar.css",
+             "demo/comunidad/index.html", "demo/llegar.js", "demo/llegar.css", "demo/limite.js",
              "demo/crecidas/tendencia.js", "demo/crecidas/tendencia.css"}
 
 # Identificador público del titular. La verificación no necesita el script de Google.

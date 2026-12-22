@@ -132,8 +132,10 @@ function iniciar(niveles) {
   dibujar();
   const caja = $('tendencia');
   caja.hidden = false;
-  // Si al abrirla se esconde el botón de pausa, la simulación no sigue sola. `parar` es de crecidas.js.
-  caja.addEventListener('toggle', () => { if (caja.open && !$('play').offsetWidth) window.parar?.(); });
+  // Si se esconde el botón de pausa, al abrirla o al girar el celular, la simulación no sigue sola. `parar` es de crecidas.js.
+  const pausar = () => { if (caja.open && !$('play').offsetWidth) window.parar?.(); };
+  caja.addEventListener('toggle', pausar);
+  addEventListener('resize', pausar);
   // En pantallas anchas hay lugar para verla abierta. En el celular taparía el mapa.
   caja.open = location.hash === '#tendencia' || matchMedia('(min-width:900px)').matches;
 }
