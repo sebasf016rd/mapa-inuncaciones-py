@@ -63,8 +63,14 @@ function aguaEn(c, p) {
   return a[c] + (b[c] - a[c]) * t;
 }
 
-const activas = new Set(), fallidas = new Set();
-const avisarFallas = () => { $('fallaTeselas').hidden = !fallidas.size; };
+const activas = new Set(), fallidas = new Set(), demoradas = new Set();
+// Sin la imagen, la zona se ve igual que si estuviera seca: se dice, tanto si falló como si todavía no llegó.
+const avisarFallas = () => {
+  $('fallaTeselas').hidden = !fallidas.size && !demoradas.size;
+  const texto = (fallidas.size ? 'No se pudo cargar toda la simulación de esta zona.' : 'La simulación de esta zona todavía se está cargando.') +
+    ' Lo que falta no se ve, aunque esté inundado.';
+  if ($('fallaTeselas').textContent !== texto) $('fallaTeselas').textContent = texto;
+};
 const Crecida = L.GridLayer.extend({
   createTile(coords, listo) {
     const c = document.createElement('canvas');
@@ -75,6 +81,17 @@ const Crecida = L.GridLayer.extend({
     img.decoding = 'async';
     let entregada = false;
     const entregar = () => { if (!entregada) listo(null, c); entregada = true; };
+    const demora = setTimeout(() => { demoradas.add(c); avisarFallas(); }, 2500);
+    let reintento;
+    // Al salir de la vista se corta la descarga: si llegara después, quedaría guardada y se seguiría pintando.
+    c._soltar = () => {
+      clearTimeout(demora);
+      clearTimeout(reintento);
+      img.onload = img.onerror = null;
+      img.removeAttribute('src');
+      for (const lista of [activas, fallidas, demoradas]) lista.delete(c);
+      avisarFallas();
+    };
     img.onload = () => {
       const t = document.createElement('canvas'); t.width = t.height = 256;
       const g = t.getContext('2d', {willReadFrequently: true});
@@ -90,32 +107,29 @@ const Crecida = L.GridLayer.extend({
       }
       c._d = {cad, F, z, x: coords.x, y: coords.y, ctx: c.getContext('2d'), im: null};
       activas.add(c);
+      clearTimeout(demora);
       fallidas.delete(c);
+      demoradas.delete(c);
       avisarFallas();
       pintar(c);
       entregar();
     };
-    // Sin la imagen, la zona se ve igual que si estuviera seca: se avisa y se vuelve a pedir.
     const direccion = `teselas/${z}/${coords.x}/${coords.y}.png`;
     let intentos = 0;
     img.onerror = () => {
       entregar();
-      if (c._fuera) return;
+      clearTimeout(demora);
+      demoradas.delete(c);
       fallidas.add(c);
       avisarFallas();
-      setTimeout(() => { if (!c._fuera) img.src = direccion + '?' + ++intentos; }, Math.min(60000, 3000 * 2 ** intentos));
+      reintento = setTimeout(() => { img.src = direccion + '?' + ++intentos; }, Math.min(60000, 3000 * 2 ** intentos));
     };
     img.src = direccion;
     return c;
   }
 });
 const capa = new Crecida({minZoom: 5, maxZoom: 18, minNativeZoom: 6, maxNativeZoom: 12, className: 'crecida', zIndex: 5});
-capa.on('tileunload', ({tile}) => {
-  tile._fuera = true;
-  activas.delete(tile);
-  fallidas.delete(tile);
-  avisarFallas();
-});
+capa.on('tileunload', ({tile}) => tile._soltar?.());
 
 function pintar(c) {
   const d = c._d; if (!d) return;

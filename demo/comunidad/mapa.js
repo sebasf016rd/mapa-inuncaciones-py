@@ -4,6 +4,8 @@ import { local, leerZonas } from './datos.js';
 const hora = new Intl.DateTimeFormat('es-PY', { timeZone: 'America/Asuncion', day: 'numeric', month: 'short',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 const VISIBLES = 4; // Reportes que entran en el globo.
+// La base entrega los de las últimas 48 h. Sin conexión siguen a la vista los que ya se habían leído.
+const AL_DIA = 'Últimas 48 h', VIEJOS = 'Sin conexión: algunos pueden haber vencido';
 
 function crear(etiqueta, texto, clase) {
   const e = document.createElement(etiqueta);
@@ -34,7 +36,9 @@ function dibujar({ fila, columna, reportes }, margenes, anterior) {
     item.append(crear('b', r.titulo), crear('small', r.detalle + (r.manual ? ' · Marcado en el mapa' : '')));
     lista.append(item);
   }
-  popup.append(crear('h3', titulo + ' en esta zona'), crear('small', 'Radio aprox. de 100 m · Últimas 48 h'));
+  const vigencia = crear('span', AL_DIA), nota = crear('small', 'Radio aprox. de 100 m · ');
+  nota.append(vigencia);
+  popup.append(crear('h3', titulo + ' en esta zona'), nota);
   if (contradictorio) popup.append(crear('p', 'Los reportes se contradicen. Puede seguir cortado.'));
   popup.append(lista);
   if (cantidad > VISIBLES) popup.append(crear('small', `Y ${cantidad - VISIBLES} más`));
@@ -49,7 +53,7 @@ function dibujar({ fila, columna, reportes }, margenes, anterior) {
     icon: L.divIcon({ className: 'zona-vecinal' + (verificado ? '' : ' sin-verificar'), html: icono, iconSize: [34, 34] })
   }).bindPopup(popup, { offset: [0, -10], ...margenes });
   return { clave, posicion: L.latLng(punto), tipo: 'vecinal', cantidad,
-    dibujo: L.layerGroup([circulo, marca]), etiqueta, marca, aviso };
+    dibujo: L.layerGroup([circulo, marca]), etiqueta, marca, aviso, vigencia };
 }
 
 function cantidadVecinal(n) {
@@ -62,7 +66,11 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
   const info = document.createElement('div');
   info.className = 'info-vecinal';
   document.querySelector('.leyenda').append(info);
-  let puntos, pedido = 0, ultimaCarga = 0;
+  let puntos, pedido = 0, ultimaCarga = 0, viejos = false;
+  const marcar = sinConexion => {
+    viejos = sinConexion;
+    for (const p of puntos?.values() ?? []) p.vigencia.textContent = viejos ? VIEJOS : AL_DIA;
+  };
   let actualizarConsulta = () => {};
   async function actualizar() {
     const turno = ++pedido;
@@ -70,8 +78,9 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
     if (turno !== pedido) return; // Ya hay una consulta más nueva en curso.
     if (!zonas) { // Sin señal se conservan los reportes que ya estaban en el mapa.
       puntos ??= null;
-      info.textContent = puntos?.size ? 'Sin conexión. Se muestran los últimos reportes disponibles.' : 'Reportes vecinales no disponibles';
+      info.textContent = puntos?.size ? 'Sin conexión. Se muestran los últimos reportes disponibles: algunos pueden haber vencido.' : 'Reportes vecinales no disponibles';
       info.hidden = false;
+      marcar(true);
       actualizarAvisos(null);
       return actualizarConsulta();
     }
@@ -84,6 +93,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
       total += zona.reportes.length;
     }
     puntos = nuevos;
+    marcar(false);
     grupos.poner(capa, [...puntos.values()]);
     actualizarAvisos(Array.from(puntos.entries(), ([claveZona, p], i) => ({
       reportes: zonas[i].reportes,
@@ -113,7 +123,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
     salida.append(dato);
     actualizarConsulta = () => {
       dato.textContent = puntos
-        ? cantidadVecinal(puntos.get(fila + '/' + columna)?.cantidad || 0) + ' en esta zona · Últimas 48 h'
+        ? cantidadVecinal(puntos.get(fila + '/' + columna)?.cantidad || 0) + ' en esta zona · ' + (viejos ? VIEJOS : AL_DIA)
         : puntos === null ? 'Reportes vecinales no disponibles' : 'Consultando reportes vecinales…';
     };
     actualizarConsulta();

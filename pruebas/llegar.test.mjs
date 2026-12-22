@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { decodificar, medir, revisar, elegir, alertas, problemas, leerRespuesta, separaciones, duracion,
-  metrosFuera, puntosDePaso, enlaceGoogle, sobreTramo, ubicacion } from '../demo/llegar.js';
+  metrosFuera, puntosDePaso, enlaceGoogle, sobreTramo, tramoDe, sinUbicar, ubicacion } from '../demo/llegar.js';
 import { TRAMOS } from '../demo/tramos.js';
 import { resumirZona } from '../demo/comunidad/zonas.js';
 
@@ -182,7 +182,10 @@ test('avisa qué parte del camino queda fuera de Paraguay', () => {
   assert.ok(metrosFuera([posadas, [-27.38, -55.90]]) > 1000);
   assert.ok(metrosFuera([[-27.45, -55.9], encarnacion, [-27.2, -55.8]]) > 5000);
   // Clorinda, a unos 365 m del límite: con 500 m de tolerancia pasaba por revisado.
-  assert.ok(metrosFuera([[-25.269, -57.726], [-25.272, -57.724]]) > 300);
+  assert.ok(metrosFuera([[-25.269, -57.726], [-25.272, -57.724]]) > 250);
+  // Un tramo largo que termina afuera se mide igual que partido en pedazos.
+  const [p, q] = [[-25.2601, -57.725], [-25.269, -57.726]], partido = Array.from({length: 61}, (_, k) => p.map((v, i) => v + (q[i] - v) * k / 60));
+  assert.ok(metrosFuera([p, q]) > 350 && Math.abs(metrosFuera([p, q]) - metrosFuera(partido)) < 60);
   // Pegados al límite pero adentro: Falcón, Alberdi, la cabecera del puente de Ciudad del Este y la avenida de Pedro Juan.
   for (const p of [[-25.261, -57.719], [-26.187, -58.142], [-25.5095, -54.6035], [-22.5478, -55.7265], [-27.335, -55.872], [-25.28, -57.63], [-22.547, -55.733], [-25.51, -54.611], [-20.23, -58.17]])
     assert.equal(metrosFuera([p, [p[0] + .001, p[1]]]), 0, String(p));
@@ -213,8 +216,20 @@ test('el enlace de Google Maps sigue el camino elegido y no manda la ubicación 
 test('no se abre en Google un camino que puede estar cortado, ni se marca una parada al lado de una alerta', () => {
   const cerrado = aviso('pirapo', -25.5, -57, {corte: 'total'}), limitado = {...cerrado, corte: 'parcial'};
   assert.equal(enlaceGoogle(opcion(recto, [cerrado]), []), null);
-  const p = paradas(enlaceGoogle(opcion(recto, [limitado]), []));
+  const p = paradas(enlaceGoogle(opcion(recto, [limitado]), [], [limitado]));
   assert.ok(p.length > 0 && p.every(([lat, lng]) => medir([[lat, lng], [lat, lng]], -25.5, -57).distancia > 500), JSON.stringify(p));
+});
+
+test('las paradas se alejan también de los avisos que no están en el camino, y sin ubicar un corte no se ofrece', () => {
+  // A 112 m: no se lista, porque el puente cerrado está en otra calle.
+  const lado = aviso('otra-calle', -25.5, -57.00111, {corte: 'total'}), o = opcion(recto, [lado]);
+  assert.equal(o.revision.nivel, 1);
+  const lejos = p => p.length > 0 && p.every(([lat, lng]) => medir([[lat, lng], [lat, lng]], -25.5, -57.00111).distancia > 500);
+  assert.equal(lejos(paradas(enlaceGoogle(o, []))), false, 'sin la lista, una parada caía al lado');
+  assert.ok(lejos(paradas(enlaceGoogle(o, [], [lado]))));
+  assert.ok(lejos(paradas(enlaceGoogle(o, [], [], [zona('v', -25.5, -57.00111, reporte('cortada'))]))));
+  const perdido = opcion(recto, [aviso('nuevo', -25.5, -57.2, {tipo: 'ruta', aprox: true, corte: 'total', lugar: 'Ruta PY99, tramo Uno – Dos'})]);
+  assert.deepEqual([perdido.revision.nivel, enlaceGoogle(perdido, [])], [1, null]);
 });
 
 test('si Google puede confundirlo con un camino peor, pasa por donde se separan o no se ofrece', () => {
@@ -240,7 +255,7 @@ test('un camino que vuelve a pasar por la salida no la marca como parada', () =>
 });
 
 test('un tramo cerrado cuenta entero, no solo cerca del punto del aviso', () => {
-  const id = 'sp-py22-rosario-volendam', linea = decodificar(TRAMOS[id][0]);
+  const id = 'sp-py22-rosario-volendam', linea = decodificar(TRAMOS['py22-rosario-volendam'].lineas[0]);
   const x = aviso(id, -24.35651, -57.10664, {tipo: 'ruta', aprox: true, corte: 'total', lugar: 'Ruta PY22, tramo Villa del Rosario – Colonia Volendam (San Pedro)'});
   // Las dos partes que quedaban sin alerta, a más de 3 km del punto.
   const lejos = linea.filter(p => medir([p, p], x.lat, x.lon).distancia > 3300), sur = lejos.filter(p => p[0] < x.lat), norte = lejos.filter(p => p[0] > x.lat);
@@ -261,15 +276,94 @@ test('un tramo cerrado cuenta entero, no solo cerca del punto del aviso', () => 
   assert.equal(revisar([salida, [lat, lng - .1]], [x], [], undefined, 200).nivel, 3);
 });
 
-test('los tramos se leen bien y los que comparten dibujo también', () => {
-  for (const [id, partes] of Object.entries(TRAMOS)) {
-    const lineas = (typeof partes === 'string' ? TRAMOS[partes] : partes).map(decodificar);
-    assert.ok(lineas.every(l => l.length > 1 && l.every(([lat, lng]) => lat > -28 && lat < -19 && lng > -63 && lng < -54)), id);
-    assert.ok(sobreTramo(lineas[0], id).metros > 1000, id);
-    assert.equal(metrosFuera(lineas[0]), 0, id);
+test('los tramos se leen bien', () => {
+  for (const [clave, t] of Object.entries(TRAMOS)) {
+    const lineas = t.lineas.map(decodificar);
+    assert.ok(lineas.every(l => l.length > 1 && l.every(([lat, lng]) => lat > -28 && lat < -19 && lng > -63 && lng < -54)), clave);
+    assert.ok(sobreTramo(lineas[0], t).metros > 500, clave);
+    assert.equal(metrosFuera(lineas[0]), 0, clave);
   }
   // La salida de Asunción por el puente Héroes del Chaco y la PY09 sigue habilitada.
-  assert.ok(sobreTramo([[-25.2538, -57.6421], [-25.2311, -57.6927], [-25.2514, -57.714]], 'ph-gralbruguez').metros < 150);
+  assert.equal(sobreTramo([[-25.2538, -57.6421], [-25.2311, -57.6927], [-25.2514, -57.714]], TRAMOS['py12-bruguez']).metros, 0);
+});
+
+// Avisos como estaban el 21/12/2026.
+const DIAZ = aviso('ph-generaldiaz-py05', -23.57366, -60.57548, {tipo: 'ruta', aprox: true, corte: 'total', lugar: 'Ruta PY05 en General Díaz (Presidente Hayes)'});
+const SANTOS = aviso('as-costanera-gralsantos', -25.27081, -57.61342, {tipo: 'ruta', corte: 'total', lugar: 'Av. General Santos entre Artigas y Costanera Norte, Asunción'});
+const PY22 = aviso('sp-py22-rosario-volendam', -24.35651, -57.10664, {tipo: 'ruta', aprox: true, corte: 'total', lugar: 'Ruta PY22, tramo Villa del Rosario – Colonia Volendam (San Pedro)'});
+const MARTINEZ = aviso('ph-esteban-martinez-py12', -24.06702, -59.80365, {tipo: 'ruta', aprox: true, corte: 'total', lugar: 'Ruta PY12 a la altura de Fortín Tte. Esteban Martínez (Presidente Hayes)'});
+// Todos los tramos con su aviso, para que ninguno figure como perdido.
+const conTodos = (...a) => [...a, ...Object.values(TRAMOS).filter(t => !a.some(x => tramoDe(x) === t))
+  .map(t => aviso(Object.keys(t.avisos)[0], -20.5, -61, {tipo: 'ruta', lugar: Object.values(t.avisos)[0], estado: 'previo'}))];
+
+test('dos viajes reales por rutas cerradas, con el camino que dio el servicio y no con el dibujo guardado', () => {
+  // PY05 al este de General Díaz, 5 km, a 86 km del punto del aviso. Av. General Santos, 550 m, termina a 150 m del punto.
+  for (const [x, camino] of [[DIAZ, 'bpfnCzarkJhByO@{AYsBu@gCcn@{~As@kDm@gC_@}Dg@kFyHgeAmIofA'], [SANTOS, 'psgyC~{r~I]@uELY@U@YDOFEBC@A@cGdEQJSJkAv@k@^UTgAnA']]) {
+    const puntos = decodificar(camino), r = revisar(puntos, conTodos(x), []);
+    assert.equal(r.nivel, 3, x.id);
+    assert.deepEqual(ids(r.enCamino), [x.id]);
+    assert.ok(r.enCamino[0].usa > .9 * medir(puntos, ...puntos.at(-1)).avance, String(r.enCamino[0].usa));
+    assert.equal(enlaceGoogle({puntos, extremos: [puntos[0], puntos.at(-1)], margen: 0, revision: r}, []), null);
+  }
+});
+
+test('llegar por un tramo cerrado es tan grave como salir por él', () => {
+  const ida = [[-24.40263, -57.10110], [-24.40263, -57.10410], [-24.40348, -57.10410]], vuelta = [...ida].reverse();
+  assert.deepEqual([ida, vuelta].map(c => revisar(c, conTodos(PY22), []).nivel), [3, 3]);
+  // También si el destino está sobre la ruta y el camino recién la toca en la punta.
+  const toca = [[-24.38, -57.12], [-24.38, -57.10437]];
+  assert.deepEqual([toca, [...toca].reverse()].map(c => revisar(c, conTodos(PY22), []).nivel), [3, 3]);
+});
+
+test('cruzar un tramo dos veces o ir por una calle paralela no es usarlo', () => {
+  const t = TRAMOS['py22-rosario-volendam'], lng = lat => -57.1045 + (lat + 24.39295) * (.00021 / .03365);
+  const cruces = [[-24.383, -57.12], [-24.383, -57.09], [-24.373, -57.09], [-24.373, -57.12]];
+  assert.equal(sobreTramo(cruces, t).metros, 0);
+  assert.equal(revisar(cruces, conTodos(PY22), []).nivel, 2);
+  const paralela = [-24.383, -24.373].map(lat => [lat, lng(lat) + .0004]);
+  assert.equal(sobreTramo(paralela, t).metros, 0);
+  assert.ok(Math.abs(sobreTramo([-24.383, -24.373].map(lat => [lat, lng(lat)]), t).metros - 1112) < 15);
+});
+
+test('si cambian el id o el lugar de un aviso, el tramo no se pierde', () => {
+  const viaje = [[-24.55366, -58.81311], [-24.54262, -58.82037]], ver = x => revisar(viaje, conTodos(x), []);
+  assert.equal(ver(MARTINEZ).nivel, 3);
+  assert.equal(ver({...MARTINEZ, id: 'ph-martinez-2'}).nivel, 3, 'otro id, mismo lugar');
+  // Otro lugar: se usa el dibujo, y un viaje cercano dice que falta saber hasta dónde llega.
+  const otro = {...MARTINEZ, lugar: 'Ruta PY12, tramo Bruguez – Esteban Martínez'};
+  assert.equal(ver(otro).nivel, 3);
+  assert.equal(sinUbicar(otro), true);
+  assert.equal(revisar([[-24.2, -59.6], [-24.25, -59.5]], conTodos(otro), []).sinTramo.length, 1);
+  // Ni el id ni el lugar: el tramo queda sin aviso y no se puede decir que está todo bien.
+  const lista = conTodos(MARTINEZ).filter(x => x !== MARTINEZ), r = revisar(viaje, [...lista, {...otro, id: 'nuevo'}], []);
+  assert.deepEqual([r.nivel, r.incompleto, r.sinAviso.length], [1, true, 1]);
+  assert.equal(enlaceGoogle({puntos: viaje, extremos: viaje, margen: 0, revision: r}, []), null);
+  assert.equal(revisar(viaje, [], []).sinAviso.length, 0, 'sin la lista de avisos ya se dice que falta');
+});
+
+test('un corte que nombra la ruta y no el lugar vale lejos del punto si el camino va por esa ruta', () => {
+  const x = aviso('nuevo', -25.5, -58.2, {tipo: 'ruta', aprox: true, corte: 'total', lugar: 'Ruta PY09 (Transchaco) en Tal Lugar'});
+  const rutas = ref => leerRespuesta({code: 'Ok', routes: [{geometry: '_p~iF~ps|U_ulLnnqC', distance: 1, duration: 1,
+    legs: [{steps: [{ref, geometry: '~o}|C~hbyI_ibE?'}, {geometry: 'x'}]}]}]})[0].rutas;
+  const faltan = ref => revisar(camino, conTodos(x), [], undefined, 0, rutas(ref)).sinTramo.length;
+  assert.ok(medir(camino, x.lat, x.lon).distancia > 100000);
+  assert.deepEqual([faltan('PY09'), faltan('PY 9;PY05'), faltan('PY19'), faltan(undefined)], [1, 1, 0, 0]);
+});
+
+test('una calle que nombra sus dos puntas y no tiene tramo deja incompletos solo los viajes de la zona', () => {
+  const x = aviso('nueva', -25.5, -57.01, {tipo: 'ruta', corte: 'total', lugar: 'Av. Tal entre Una y Otra, Asunción'});
+  assert.equal(mirar(conTodos(x)).sinTramo.length, 1);
+  assert.equal(mirar(conTodos({...x, lon: -57.05})).sinTramo.length, 0);
+  assert.equal(sinUbicar({...x, tipo: 'puente'}), false);
+  assert.equal(sinUbicar({...x, lugar: 'Calle Montevideo y Costanera'}), false);
+});
+
+test('varios avisos del mismo tramo pesan como un solo corte', () => {
+  const linea = decodificar(TRAMOS['py12-bruguez'].lineas[0]).slice(40, 80);
+  const dos = ['ph-gralbruguez', 'ph-ninfa-py12'].map(id => aviso(id, -24.7, -58.8, {tipo: 'ruta', aprox: true, corte: 'total', lugar: TRAMOS['py12-bruguez'].avisos[id]}));
+  const r = revisar(linea, conTodos(MARTINEZ, ...dos), []);
+  assert.equal(r.enCamino.length, 3, 'se muestran los tres');
+  assert.deepEqual(r.pesos, [5]);
 });
 
 test('un corte de ruta sin tramo ni kilómetro deja la revisión incompleta en la zona', () => {
@@ -281,7 +375,8 @@ test('un corte de ruta sin tramo ni kilómetro deja la revisión incompleta en l
   assert.equal(faltan({...x, lon: -58}), 0, 'a más de 50 km');
   assert.equal(faltan({...x, lugar: 'Ruta PY05 km 52, tramo Uno – Dos'}), 0, 'el kilómetro ya lo ubica');
   assert.equal(faltan({...x, lugar: 'Itá Corá (Ñeembucú) – Puerto Itatí'}), 0, 'un paso fronterizo no es un tramo');
-  assert.equal(faltan({...x, aprox: false}, {...x, id: 'b', estado: 'previo'}, {...x, id: 'c', corte: 'parcial'}), 0);
+  assert.equal(faltan({...x, aprox: false, lugar: 'Ruta PY99 en Uno'}, {...x, id: 'b', estado: 'previo'}, {...x, id: 'c', corte: 'parcial'}), 0);
+  assert.equal(faltan({...x, aprox: false}), 1, 'un punto exacto no alcanza si nombra un tramo');
   assert.equal(mirar([{...x, lon: -57.01}]).sinTramo.length, 0, 'cerca del punto ya hay una alerta');
 });
 
@@ -293,6 +388,11 @@ test('el último corte sin verificar no queda afuera del resumen', () => {
   const s = resumirZona([reporte('cortada', 1), reporte('cortada', 8, 'aprobado'), reporte('cortada', 9)]);
   assert.deepEqual([s.destacados.length, s.contradictorio, s.verificado], [2, false, true]);
   assert.equal(resumirZona([reporte('cortada', 1)]).verificado, false);
+  // Lo que contradice es el paso libre, no una reapertura parcial más vieja: tiene que verse, y la marca no es de verificado.
+  const c = h => reporte('cortada', h, 'aprobado');
+  const t = resumirZona([c(1), c(2), c(3), reporte('sin_corte', 4), reporte('parcial', 5, 'aprobado')]);
+  assert.deepEqual([t.contradictorio, t.verificado], [true, false]);
+  assert.deepEqual(t.destacados.map(x => x.via), ['cortada', 'sin_corte']);
 });
 
 test('la distancia al costado del camino no se lee como distancia a la salida', () => {

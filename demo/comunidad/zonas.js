@@ -42,10 +42,10 @@ export function resumirZona(reportes) {
   const peorNuevo = actuales.find(r => gravedad(r) === gravedad(principal));
   const leves = actuales.filter(r => gravedad(r) < gravedad(principal));
   // Un revisor confirmó algo menos grave después del último reporte grave.
-  const mejoro = leves.some(r => verificado(r) && fecha(r) > fecha(peorNuevo));
-  const contradictorio = mejoro || leves.some(r => r.via === 'sin_corte');
+  const mejora = leves.find(r => verificado(r) && fecha(r) > fecha(peorNuevo)), mejoro = !!mejora;
+  const libres = leves.filter(r => r.via === 'sin_corte'), contradictorio = mejoro || libres.length > 0;
   // Lo que no puede faltar: el último reporte, el último grave, el grave verificado y el que lo contradice.
-  const contrario = contradictorio && (leves.find(verificado) || leves.find(r => r.via === 'sin_corte'));
+  const contrario = mejora || libres.find(verificado) || libres[0];
   const destacados = actuales.filter(r => [actuales[0], peorNuevo, principal, contrario].includes(r));
   return {peor: Object.hasOwn(vias, principal.via) ? principal.via : 'desconocido', principal, contradictorio, mejoro, destacados,
     verificado: contradictorio ? destacados.every(verificado) : verificado(principal), reportes: [...destacados, ...actuales.filter(r => !destacados.includes(r))]};

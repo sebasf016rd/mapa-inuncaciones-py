@@ -234,6 +234,10 @@ footer{display:none}
   .con-estado #zona,.con-estado #map .leaflet-top{display:none}
   .con-estado #map .leaflet-control-attribution{max-width:calc(50vw - 36px)}
 }
+/* En un celular chico los créditos taparían el globo. Vuelven al cerrarlo. */
+@media(max-width:599px) and (max-height:700px){
+  .con-globo #map .leaflet-control-attribution{display:none}
+}
 @media(max-width:599px) and (max-height:620px){
   #map:has(.vecinales){--arriba:76px}
   .con-globo #zona,.con-globo #yo,.con-globo .leyenda{display:none}
