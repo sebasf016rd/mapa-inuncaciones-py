@@ -1507,6 +1507,40 @@
      "fecha": "2026-12-21"
     }
    ]
+  },
+  {
+   "id": "ne-paso-puertoita",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Puerto Itá cerrado",
+   "lugar": "Puerto Itá (Ñeembucú) – Puerto Itatí (Corrientes, Argentina)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: clausurado temporalmente por afectaciones del lado argentino.",
+   "falta": "Puerto Itá no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "co-puesto-migraciones",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Puesto de control migratorio de Concepción cerrado",
+   "lugar": "Puesto terrestre intrafrontera, Concepción",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: cerrado temporalmente por el avance del agua. No es un cruce fronterizo.",
+   "falta": "el comunicado no da la dirección del puesto",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ]
   }
  ]
 }

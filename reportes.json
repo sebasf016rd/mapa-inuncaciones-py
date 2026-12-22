@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T23:13:01-03:00",
+ "actualizado": "2026-12-21T23:15:21-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -396,23 +396,29 @@
   },
   {
    "id": "ne-pilar",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "titulo": "Paso Pilar – Puerto Colonia Cano cerrado",
    "lugar": "Puerto de Pilar (Ñeembucú)",
    "lat": -26.8678,
    "lon": -58.31978,
    "aprox": false,
-   "fecha": "2026-12-16",
-   "detalle": "Cierre total del cruce por colapso de un puente de acceso del lado argentino. Balsa Villa Florida suspendida. Río a 7,27 m en Pilar. 18/12: pasa a previo por vencimiento (más de 48 h sin reporte nuevo); no se informó la reapertura.",
+   "fecha": "2026-12-21",
+   "detalle": "Cierre total del cruce por colapso de un puente de acceso del lado argentino. Balsa Villa Florida suspendida. Río a 7,27 m en Pilar. 18/12: pasa a previo por vencimiento (más de 48 h sin reporte nuevo); no se informó la reapertura. 21/12 Migraciones: Pilar – Puerto Cano / Puerto Bermejo sigue clausurado por afectaciones del lado argentino. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "Prensa Libre Formosa",
      "url": "https://www.prensalibreformosa.com/41617-la-crecida-del-rio-paraguay-obligo-al-cierre-total-del-paso-fronterizo-entre-puerto-colonia-cano-y-pilar",
      "fecha": "2026-12-16"
+    },
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
     }
    ],
-   "ubicacion": "Puerto de Pilar (OSM)"
+   "ubicacion": "Puerto de Pilar (OSM)",
+   "corte": "total"
   },
   {
    "id": "it-py06-hgi",
@@ -1452,7 +1458,7 @@
    "aprox": false,
    "ubicacion": "cruce del Puente Internacional San Ignacio de Loyola con el río Pilcomayo (Overture 2026-12-16)",
    "fecha": "2026-12-21",
-   "detalle": "20/12: Migraciones cerró temporalmente el cruce porque la crecida del río Pilcomayo inundó el puesto de control del lado paraguayo (agua hasta las rodillas). El tránsito hacia Argentina se desvía por el puente San Roque González (Encarnación–Posadas). Primer reporte: 20/12. 21/12 ABC: sigue clausurado; el tránsito va por Encarnación – Posadas.",
+   "detalle": "20/12: Migraciones cerró temporalmente el cruce porque la crecida del río Pilcomayo inundó el puesto de control del lado paraguayo (agua hasta las rodillas). El tránsito hacia Argentina se desvía por el puente San Roque González (Encarnación–Posadas). Primer reporte: 20/12. 21/12 ABC: sigue clausurado; el tránsito va por Encarnación – Posadas. 21/12 Migraciones: puesto de Falcón cerrado por el agua en la zona primaria; el transporte internacional va por Encarnación – Posadas.",
    "corte": "total",
    "fuentes": [
     {
@@ -1468,6 +1474,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/21/estos-son-los-pasos-fronterizos-habilitados-con-argentina/",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
     }
    ]
@@ -1717,7 +1728,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
    "fecha": "2026-12-20",
-   "detalle": "20/12 ABC: toda la ciudad está tomada por el agua y solo un barrio sigue en pie; casi todos sus 6.000 habitantes fueron evacuados. Se circula en canoa. Primer reporte: 15/12.",
+   "detalle": "20/12 ABC: toda la ciudad está tomada por el agua y solo un barrio sigue en pie; casi todos sus 6.000 habitantes fueron evacuados. Se circula en canoa. Primer reporte: 15/12. 21/12 Migraciones: el paso Nanawa – Clorinda opera, con los caminos de acceso inundados.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1728,6 +1739,11 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/18/nanawa-casi-totalmente-bajo-el-agua-sus-habitantes-evacuan-en-canoas-ante-la-crecida-de-los-rios/",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
     }
    ]
   },
@@ -1760,7 +1776,7 @@
    "id": "ne-alberdi",
    "estado": "vigente",
    "tipo": "barrio",
-   "titulo": "Alberdi inundada y cruce a Formosa cerrado",
+   "titulo": "Alberdi: 80 % de la ciudad inundada",
    "lugar": "Alberdi (Ñeembucú)",
    "lat": -26.18541,
    "lon": -58.14249,
@@ -1797,7 +1813,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota no precisa el lugar de la rotura",
    "fecha": "2026-12-20",
-   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo.",
+   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1807,6 +1823,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/21/rio-paraguay-llega-a-910-metros-y-cierran-el-cruce-fronterizo-alberdi-formosa/",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
     }
    ]
@@ -1945,6 +1966,263 @@
      "fecha": "2026-12-10"
     }
    ]
+  },
+  {
+   "id": "as-paso-itaenramada",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Itá Enramada cerrado: sin balsa ni lancha",
+   "lugar": "Puerto Itá Enramada (Asunción) – Puerto Pilcomayo (Formosa, Argentina)",
+   "lat": -25.3613,
+   "lon": -57.647,
+   "aprox": false,
+   "ubicacion": "embarcadero del lado paraguayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "ap-paso-franco",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Presidente Franco (Tres Fronteras) cerrado: sin balsa ni lancha",
+   "lugar": "Puerto Presidente Franco (Alto Paraná) – Puerto Iguazú / Foz de Iguazú (Argentina / Brasil)",
+   "lat": -25.5918,
+   "lon": -54.596,
+   "aprox": false,
+   "ubicacion": "embarcadero del lado paraguayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "it-paso-bellavista",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Bella Vista Sur cerrado: sin balsa ni lancha",
+   "lugar": "Puerto Bella Vista Sur (Itapúa) – Corpus Christi (Misiones, Argentina)",
+   "lat": -27.1009,
+   "lon": -55.5178,
+   "aprox": false,
+   "ubicacion": "embarcadero del lado paraguayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "it-paso-triunfo",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Puerto Triunfo cerrado: sin balsa ni lancha",
+   "lugar": "Puerto Triunfo (Itapúa) – Puerto Rico (Misiones, Argentina)",
+   "lat": -26.7879,
+   "lon": -55.0271,
+   "aprox": false,
+   "ubicacion": "embarcadero del lado paraguayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "it-paso-capitanmeza",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Capitán Meza cerrado: sin balsa ni lancha",
+   "lugar": "Puerto Capitán Meza (Itapúa) – Jardín América (Misiones, Argentina)",
+   "lat": -26.9394,
+   "lon": -55.2377,
+   "aprox": false,
+   "ubicacion": "embarcadero del lado paraguayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "it-paso-campichuelo",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Campichuelo cerrado: sin balsa ni lancha",
+   "lugar": "Campichuelo (Itapúa) – Candelaria (Misiones, Argentina)",
+   "lat": -27.4413,
+   "lon": -55.7537,
+   "aprox": false,
+   "ubicacion": "embarcadero del lado paraguayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "it-paso-mayorotano",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Mayor Otaño cerrado: sin balsa ni lancha",
+   "lugar": "Puerto Mayor Otaño (Itapúa) – Puerto Eldorado (Misiones, Argentina)",
+   "lat": -26.4036,
+   "lon": -54.6989,
+   "aprox": false,
+   "ubicacion": "embarcadero del lado paraguayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "it-paso-apeaime",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Apé Aimé cerrado: sin balsa ni lancha",
+   "lugar": "Puerto Apé Aimé (Itapúa) – Puerto Montecarlo (Misiones, Argentina)",
+   "lat": -26.5604,
+   "lon": -54.8106,
+   "aprox": false,
+   "ubicacion": "embarcadero del lado paraguayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "it-paso-7deagosto",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso 7 de Agosto cerrado: sin balsa ni lancha",
+   "lugar": "Puerto 7 de Agosto (Itapúa) – Puerto Piray (Misiones, Argentina)",
+   "lat": -26.4707,
+   "lon": -54.7335,
+   "aprox": false,
+   "ubicacion": "embarcadero del lado paraguayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "ne-paso-itacora",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Itá Corá cerrado: sin balsa ni lancha",
+   "lugar": "Itá Corá (Ñeembucú) – Puerto Itatí (Corrientes, Argentina)",
+   "lat": -27.23425,
+   "lon": -58.21309,
+   "aprox": true,
+   "ubicacion": "localidad Itá Corá (OSM); el embarcadero no está mapeado",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "ph-paso-bruguez",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso General Bruguez – General Belgrano cerrado",
+   "lugar": "General Bruguez (Presidente Hayes) – General Belgrano (Formosa, Argentina)",
+   "lat": -24.74819,
+   "lon": -58.83303,
+   "aprox": false,
+   "ubicacion": "cabecera paraguaya del puente fronterizo sobre el Pilcomayo (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: clausurado temporalmente por cierres o afectaciones del lado argentino.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "ne-paso-alberdi",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso Alberdi – Formosa cerrado: sin cruce por el río",
+   "lugar": "Puerto de Alberdi (Ñeembucú) – Puerto Formosa (Argentina)",
+   "lat": -26.1826,
+   "lon": -58.138,
+   "aprox": false,
+   "ubicacion": "Pontón de Alberdi (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Migraciones: clausurado temporalmente. 21/12 ABC: la Prefectura argentina suspendió el cruce fluvial; el pontón de control quedó sin electricidad ni agua potable, con el río a 9,10 m.",
+   "fuentes": [
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/21/rio-paraguay-llega-a-910-metros-y-cierran-el-cruce-fronterizo-alberdi-formosa/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
   }
  ]
 }
