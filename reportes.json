@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-21T21:43:49-03:00",
+ "actualizado": "2026-12-21T23:13:01-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -294,7 +294,7 @@
    "lon": -57.65287,
    "aprox": false,
    "fecha": "2026-12-21",
-   "detalle": "Río a 7,10 m en Asunción (16-dic) y subiendo; más de 7.000 familias evacuadas en la capital. Proyección 7,72 m al 28-dic. 18/12: el río llegó a 7,70 m en Asunción y sigue subiendo; más de 10.000 familias evacuadas en la capital (Bañado Sur entre las zonas afectadas). Primer reporte: 16/12. 19/12 La Nación: calles y viviendas del Bañado Sur siguen bajo agua. 21/12 La Nación: el Bañado Sur está totalmente anegado. El río llegó a 8,50 m en Asunción (ÚH).",
+   "detalle": "Río a 7,10 m en Asunción (16-dic) y subiendo; más de 7.000 familias evacuadas en la capital. Proyección 7,72 m al 28-dic. 18/12: el río llegó a 7,70 m en Asunción y sigue subiendo; más de 10.000 familias evacuadas en la capital (Bañado Sur entre las zonas afectadas). Primer reporte: 16/12. 19/12 La Nación: calles y viviendas del Bañado Sur siguen bajo agua. 21/12 La Nación: el Bañado Sur está totalmente anegado. El río llegó a 8,50 m en Asunción (ÚH). Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -325,6 +325,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/asuncion-crecida-del-rio-paraguay-alcanza-8-50-metros-y-desplaza-a-11-300-familias",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "La Nación (DMH)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/21/rio-paraguay-supera-umbrales-de-desastre-y-proyecta-subas-criticas-hasta-el-28-de-diciembre/",
+     "fecha": "2026-12-21"
     }
    ],
    "ubicacion": "dentro del límite del barrio Tacumbú (OSM)"
@@ -339,7 +344,7 @@
    "lon": -57.62217,
    "aprox": false,
    "fecha": "2026-12-21",
-   "detalle": "Zona ribereña afectada por la crecida del río Paraguay. 18/12: pasa a previo por falta de una nota nueva que nombre el barrio (más de 48 h); el río sigue subiendo en Asunción (7,70 m). 21/12 La Nación: la Chacarita está anegada. El río llegó a 8,50 m en Asunción (ÚH). Vuelve a vigente.",
+   "detalle": "Zona ribereña afectada por la crecida del río Paraguay. 18/12: pasa a previo por falta de una nota nueva que nombre el barrio (más de 48 h); el río sigue subiendo en Asunción (7,70 m). 21/12 La Nación: la Chacarita está anegada. El río llegó a 8,50 m en Asunción (ÚH). Vuelve a vigente. Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -354,6 +359,11 @@
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/21/el-puerto-de-asuncion-comenzo-a-inundarse-y-ya-empezaron-las-evacuaciones/",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "La Nación (DMH)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/21/rio-paraguay-supera-umbrales-de-desastre-y-proyecta-subas-criticas-hasta-el-28-de-diciembre/",
      "fecha": "2026-12-21"
     }
    ],
@@ -1352,7 +1362,7 @@
   },
   {
    "id": "ce-limpio-piquetecue",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Barrio Piquete Cué inundado por el río Paraguay",
    "lugar": "Barrio Piquete Cué, Limpio (Central)",
@@ -1360,8 +1370,8 @@
    "lon": -57.48354,
    "aprox": true,
    "ubicacion": "dentro del límite del barrio Piquete Cué (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
-   "fecha": "2026-12-18",
-   "detalle": "17/12 ABC: más de 250 familias desplazadas en Limpio por la crecida del río Paraguay. 18/12 HOY: Piquete Cué bajo agua; unas 250 familias afectadas, refugiadas en escuelas (Escuela 311 Obreros Unidos, Colegio Faniel) y en el polideportivo de la plaza San Blas; el puesto de IPS de la zona también evacuó. 20/12: sin reportes nuevos en 48 h; pasa a previo.",
+   "fecha": "2026-12-21",
+   "detalle": "17/12 ABC: más de 250 familias desplazadas en Limpio por la crecida del río Paraguay. 18/12 HOY: Piquete Cué bajo agua; unas 250 familias afectadas, refugiadas en escuelas (Escuela 311 Obreros Unidos, Colegio Faniel) y en el polideportivo de la plaza San Blas; el puesto de IPS de la zona también evacuó. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 Telefuturo: el agua inunda la zona de Piquete Cué y bloquea accesos, incluido el del puesto del IPS. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1372,6 +1382,11 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/18/piquete-cue-bajo-agua-familias-se-refugian-en-las-escuelas",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Telefuturo",
+     "url": "https://www.telefuturo.com.py/crecida-del-rio-paraguay-inunda-barrios-y-mantiene-en-alerta-a-piquete-cue",
+     "fecha": "2026-12-21"
     }
    ]
   },
@@ -1411,13 +1426,18 @@
    "lon": -57.88839,
    "aprox": true,
    "ubicacion": "dentro del polígono de la Isla Margarita (Overture 2026-12-16, verificado con shapely); punto interior",
-   "fecha": "2026-12-20",
-   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir.",
+   "fecha": "2026-12-21",
+   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir. 21/12 DMH: el río llegó a 7,37 m, nivel de desastre.",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/20/crecida-del-rio-golpea-a-carmelo-peralta-mas-de-300-familias-desplazadas/",
      "fecha": "2026-12-20"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/21/rio-en-asuncion-llega-a-850-metros-y-ya-son-siete-las-ciudades-en-situacion-de-desastre",
+     "fecha": "2026-12-21"
     }
    ]
   },
@@ -1623,6 +1643,306 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/21/concepcion-catastrofe-hidrologica-sigue-generando-desplazados/",
      "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-puertopinasco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Puerto Pinasco: 95 % del casco urbano bajo agua",
+   "lugar": "Puerto Pinasco (Presidente Hayes)",
+   "lat": -22.64558,
+   "lon": -57.84112,
+   "aprox": true,
+   "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH (intendente): el muro de contención dejó de cumplir su función y el agua entra a la ciudad. Unas 500 familias del casco urbano están afectadas y faltaría evacuar a unas 200; 4.500 familias del distrito siguen aisladas. Refugios en Itacuá; se coordinan evacuaciones a Itapucumí, Cerro Lorito y Puerto Max.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-pinasco-sancarlos",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "San Carlos (Puerto Pinasco) prácticamente bajo agua",
+   "lugar": "San Carlos, distrito de Puerto Pinasco (Presidente Hayes)",
+   "lat": -22.83487,
+   "lon": -57.86934,
+   "aprox": true,
+   "ubicacion": "localidad San Carlos (OSM), dentro del distrito de Pinasco",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: comunidad prácticamente bajo agua por la crecida del río Paraguay.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-pinasco-huguachini",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Huguachiní prácticamente bajo agua",
+   "lugar": "Huguachiní, distrito de Puerto Pinasco (Presidente Hayes)",
+   "lat": -22.84195,
+   "lon": -57.83804,
+   "aprox": true,
+   "ubicacion": "localidad Hugua Chini (OSM), dentro del distrito de Pinasco",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: comunidad prácticamente bajo agua por la crecida del río Paraguay.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-nanawa-casco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Nanawa casi totalmente bajo agua",
+   "lugar": "Nanawa (Presidente Hayes)",
+   "lat": -25.28033,
+   "lon": -57.70296,
+   "aprox": true,
+   "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC: toda la ciudad está tomada por el agua y solo un barrio sigue en pie; casi todos sus 6.000 habitantes fueron evacuados. Se circula en canoa. Primer reporte: 15/12.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/inundaciones-por-el-nino-desplazan-a-casi-toda-la-poblacion-de-nanawa/",
+     "fecha": "2026-12-20"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/18/nanawa-casi-totalmente-bajo-el-agua-sus-habitantes-evacuan-en-canoas-ante-la-crecida-de-los-rios/",
+     "fecha": "2026-12-18"
+    }
+   ]
+  },
+  {
+   "id": "ap-carmeloperalta-ciudad",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Carmelo Peralta: 70 % del casco urbano inundado",
+   "lugar": "Carmelo Peralta (Alto Paraguay)",
+   "lat": -21.68114,
+   "lon": -57.90626,
+   "aprox": true,
+   "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
+   "fecha": "2026-12-21",
+   "detalle": "20/12 ABC: 65 % del casco urbano bajo agua y más de 150 familias desplazadas. 21/12 ABC: ya es el 70 %.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/20/crecida-del-rio-golpea-a-carmelo-peralta-mas-de-300-familias-desplazadas/",
+     "fecha": "2026-12-20"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/21/puerto-casado-a-pesar-de-la-escasa-ayuda-estatal-sobreviviremos-resalta-intendente/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ne-alberdi",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Alberdi inundada y cruce a Formosa cerrado",
+   "lugar": "Alberdi (Ñeembucú)",
+   "lat": -26.18541,
+   "lon": -58.14249,
+   "aprox": true,
+   "ubicacion": "punto en el casco urbano (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/19/video-lluvias-anegan-el-80-de-la-ciudad-de-alberdi-y-comerciantes-intentan-salvar-sus-mercaderias/",
+     "fecha": "2026-12-19"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/21/rio-paraguay-llega-a-910-metros-y-cierran-el-cruce-fronterizo-alberdi-formosa/",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "La Nación (DMH)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/21/rio-paraguay-supera-umbrales-de-desastre-y-proyecta-subas-criticas-hasta-el-28-de-diciembre/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ne-pasodepatria",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Paso de Patria: el Paraná rompió el muro y entra a la ciudad",
+   "lugar": "Paso de Patria (Ñeembucú)",
+   "lat": -27.24275,
+   "lon": -58.5417,
+   "aprox": true,
+   "ubicacion": "punto en el casco urbano (OSM); la nota no precisa el lugar de la rotura",
+   "fecha": "2026-12-20",
+   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/20/el-rio-parana-rompio-el-muro-de-contencion-en-paso-de-patria-y-el-agua-avanza-hacia-zona-urbana/",
+     "fecha": "2026-12-20"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/21/rio-paraguay-llega-a-910-metros-y-cierran-el-cruce-fronterizo-alberdi-formosa/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "sp-antequera-ciudad",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Puerto Antequera: el agua llegó al casco urbano",
+   "lugar": "Puerto Antequera (San Pedro)",
+   "lat": -24.0857,
+   "lon": -57.20026,
+   "aprox": true,
+   "ubicacion": "punto en el casco urbano (OSM); la nota no precisa las calles",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ABC: río a 8,57 m; el agua llegó a la zona urbana y amenaza con cubrir casi toda la ciudad. Comisaría y unidad de salud comprometidas; planta de agua potable inundada.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/21/puerto-antequera-el-rio-paraguay-alcanzo-857-m-y-la-ciudad-se-rinde-ante-la-naturaleza/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "co-centro-pdtefranco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Centro de Concepción inundado: calle Presidente Franco",
+   "lugar": "Calle Presidente Franco, Concepción",
+   "lat": -23.40772,
+   "lon": -57.44654,
+   "aprox": true,
+   "ubicacion": "punto sobre la calle Presidente Franco (OSM); la nota no precisa la cuadra",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 Telefuturo: la calle comercial Presidente Franco está anegada; cerraron comercios y oficinas públicas. El río superó el muro de contención (9 m): 9,30 m según la DMH. También hay agua en calles al norte y al sur (ABC). Pronóstico DMH: 9,79 m al 28/12.",
+   "fuentes": [
+    {
+     "medio": "Telefuturo",
+     "url": "https://www.telefuturo.com.py/concepcion-bajo-agua-el-rio-paraguay-alcanza-los-9-30-metros",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Radio Monumental",
+     "url": "https://www.monumental.com.py/noticias/nacionales/alarmante-situacion-en-concepcion-tras-la-crecida-del-rio-paraguay",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/21/concepcion-catastrofe-hidrologica-sigue-generando-desplazados/",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "La Nación (DMH)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/21/rio-paraguay-supera-umbrales-de-desastre-y-proyecta-subas-criticas-hasta-el-28-de-diciembre/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ap-cde-remansito",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Remansito: 35 familias afectadas por el Paraná",
+   "lugar": "Barrio Remansito, Ciudad del Este",
+   "lat": -25.54607,
+   "lon": -54.60025,
+   "aprox": false,
+   "ubicacion": "dentro del límite del barrio Remansito (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ABC: unas 35 familias afectadas por la crecida del río Paraná.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/este/2026/12/21/crecida-del-parana-35-familias-de-ciudad-del-este-sobreviven-con-asistencia-a-cuentagotas/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ap-franco-sanjuan",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio San Juan: 17 familias dejaron sus casas",
+   "lugar": "Barrio San Juan, Presidente Franco (Alto Paraná)",
+   "lat": -25.55358,
+   "lon": -54.60554,
+   "aprox": false,
+   "ubicacion": "dentro del límite del barrio San Juan (OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ABC: 17 familias dejaron sus viviendas por la crecida del río Paraná.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/este/2026/12/21/crecida-del-parana-35-familias-de-ciudad-del-este-sobreviven-con-asistencia-a-cuentagotas/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "as-santaana",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Barrio Santa Ana: más de 1.000 familias desplazadas",
+   "lugar": "Barrio Santa Ana, Asunción",
+   "lat": -25.31539,
+   "lon": -57.65848,
+   "aprox": false,
+   "ubicacion": "dentro del límite del barrio Santa Ana (OSM)",
+   "fecha": "2026-12-17",
+   "detalle": "17/12 NPY: muchas viviendas completamente inundadas por la crecida del río Paraguay. 21/12: sin nota nueva que nombre el barrio en 48 h; queda como previo, aunque el río sigue subiendo.",
+   "fuentes": [
+    {
+     "medio": "NPY",
+     "url": "https://www.npy.com.py/noticias/nacionales/entre-el-agua-y-la-incertidumbre-mas-de-1-000-familias-abandonan-sus-hogares-en-el-barrio-santa-ana",
+     "fecha": "2026-12-17"
+    }
+   ]
+  },
+  {
+   "id": "ph-vh-remansito",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Remansito: familias aisladas por el río Paraguay",
+   "lugar": "Remansito, Villa Hayes (Presidente Hayes)",
+   "lat": -25.15868,
+   "lon": -57.55554,
+   "aprox": false,
+   "ubicacion": "dentro del límite de Remansito (OSM)",
+   "fecha": "2026-12-10",
+   "detalle": "10/12 ABC: varias familias solo podían entrar o salir en canoa. 21/12: sin reportes nuevos en 48 h; queda como previo.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/10/crecida-del-rio-paraguay-deja-aisladas-a-familias-en-remansito/",
+     "fecha": "2026-12-10"
     }
    ]
   }

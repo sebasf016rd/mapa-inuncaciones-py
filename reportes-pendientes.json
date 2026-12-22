@@ -108,7 +108,7 @@
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
    "fecha": "2026-12-21",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado.",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco).",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -277,7 +277,7 @@
    "aprox": true,
    "ubicacion": "",
    "fecha": "2026-12-15",
-   "detalle": "Cerca del 80 % del casco urbano bajo el agua; los habitantes debieron abandonar sus viviendas. Puerto Pinasco aislado por tierra. 18/12: sin reportes nuevos en 48 h, pasa a previo.",
+   "detalle": "Cerca del 80 % del casco urbano bajo el agua; los habitantes debieron abandonar sus viviendas. Puerto Pinasco aislado por tierra. 18/12: sin reportes nuevos en 48 h, pasa a previo. 21/12: publicado en el mapa (ph-nanawa-casco).",
    "fuentes": [
     {
      "medio": "Perfil (NEA)",
@@ -1041,7 +1041,7 @@
    "titulo": "Casco urbano de Carmelo Peralta inundado (65 %)",
    "lugar": "Carmelo Peralta (Alto Paraguay)",
    "fecha": "2026-12-20",
-   "detalle": "20/12 ABC: el agua cubre ~65 % del casco urbano, donde viven más de 2.500 personas.",
+   "detalle": "20/12 ABC: el agua cubre ~65 % del casco urbano, donde viven más de 2.500 personas. 21/12: publicado en el mapa (ap-carmeloperalta-ciudad).",
    "falta": "la nota no nombra barrios (no se puede poner en el centro de la ciudad)",
    "fuentes": [
     {
@@ -1334,6 +1334,176 @@
     {
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/21/villeta-bajo-agua-mas-de-500-familias-afectadas-con-la-crecida-del-rio-paraguay",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-pinasco-sancarlosromeo",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "San Carlos Romeo prácticamente bajo agua",
+   "lugar": "San Carlos Romeo, distrito de Puerto Pinasco (Presidente Hayes)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: prácticamente bajo agua.",
+   "falta": "no figura en Overture; la nota también escribe San Carlos Borromeo",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-pinasco-karajavuelta",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Karaja Vuelta prácticamente bajo agua",
+   "lugar": "Karaja Vuelta, distrito de Puerto Pinasco (Presidente Hayes)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: prácticamente bajo agua.",
+   "falta": "Overture tiene Caraya Vuelta (-23.19238, -57.64394), pero cae en el distrito de Villa Hayes; confirmar si es la misma",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-pinasco-km3ramal",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Kilómetro 3 Ramal sin acceso terrestre",
+   "lugar": "Kilómetro 3 Ramal, distrito de Puerto Pinasco (Presidente Hayes)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: solo se llega por embarcación o avión.",
+   "falta": "no figura en Overture en el distrito de Pinasco",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-pinasco-25recta",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "25 Recta sin acceso terrestre",
+   "lugar": "25 Recta, distrito de Puerto Pinasco (Presidente Hayes)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: solo se llega por embarcación o avión.",
+   "falta": "no figura en Overture en el distrito de Pinasco",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-pinasco-tuparenda",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Tuparendá sin acceso terrestre",
+   "lugar": "Tuparendá, distrito de Puerto Pinasco (Presidente Hayes)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: solo se llega por embarcación o avión.",
+   "falta": "no figura en Overture en el distrito de Pinasco",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ph-pinasco-colonia6y2",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Colonia 6 y 2 sin acceso terrestre",
+   "lugar": "Colonia 6 y 2, distrito de Puerto Pinasco (Presidente Hayes)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: solo se llega por embarcación o avión.",
+   "falta": "no figura en Overture en el distrito de Pinasco",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ap-casado-riachomosquito",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Riacho Mosquito evacuada",
+   "lugar": "Comunidad maskoy Riacho Mosquito, Puerto Casado (Alto Paraguay)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay.",
+   "falta": "no figura en Overture en Puerto Casado",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/21/puerto-casado-a-pesar-de-la-escasa-ayuda-estatal-sobreviviremos-resalta-intendente/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ap-casado-boqueronkue",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Boquerón Kué evacuada",
+   "lugar": "Comunidad maskoy Boquerón Kué, Puerto Casado (Alto Paraguay)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay.",
+   "falta": "no figura en Overture en Puerto Casado",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/21/puerto-casado-a-pesar-de-la-escasa-ayuda-estatal-sobreviviremos-resalta-intendente/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ne-cerrito",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Cerrito: 507 familias evacuadas",
+   "lugar": "Cerrito (Ñeembucú)",
+   "fecha": "2026-12-20",
+   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12).",
+   "falta": "la nota no nombra barrios ni dice que el casco urbano esté inundado",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/21/rio-paraguay-llega-a-910-metros-y-cierran-el-cruce-fronterizo-alberdi-formosa/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ce-luque-nuevaesperanza",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Asentamiento Nueva Esperanza bajo agua",
+   "lugar": "Asentamiento Nueva Esperanza, barrio Tarumandy, Luque (Central)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 La Nación: el asentamiento quedó bajo agua tras las lluvias del 18 y 19/12; familias evacuadas.",
+   "falta": "Overture no tiene el asentamiento; solo el barrio Tarumandy",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/21/luque-una-mujer-intento-rescatar-algunas-pertenencias-de-su-casa-inundada-y-murio-electrocutada/",
      "fecha": "2026-12-21"
     }
    ]
