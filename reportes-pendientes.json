@@ -289,12 +289,12 @@
   },
   {
    "id": "mi-sjb-py01-km196",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Ruta PY01 cerrada en el km 196: el agua sobrepasó el puente",
    "lugar": "Ruta PY01 km 196, San Juan Bautista (Misiones)",
    "fecha": "2026-12-18",
-   "detalle": "Viernes 18/12 por la tarde/noche: cierre de la circulación en la PY01 km 196; 'una importante cantidad de agua sobrepasó el puente'. Sin aviso de reapertura.",
+   "detalle": "Viernes 18/12 por la tarde/noche: cierre de la circulación en la PY01 km 196; 'una importante cantidad de agua sobrepasó el puente'. Sin aviso de reapertura. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "la nota no nombra el arroyo; Overture no muestra cauces cruzando la PY01 en la zona (cruce exacto sin verificar)",
    "fuentes": [
     {
@@ -306,12 +306,12 @@
   },
   {
    "id": "mi-sjb-tresfronteras",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Tres Fronteras inundado",
    "lugar": "Barrio Tres Fronteras, San Juan Bautista (Misiones)",
    "fecha": "2026-12-18",
-   "detalle": "Desborde del desagüe pluvial por las lluvias del 18/12; entre los barrios más afectados.",
+   "detalle": "Desborde del desagüe pluvial por las lluvias del 18/12; entre los barrios más afectados. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -323,12 +323,12 @@
   },
   {
    "id": "mi-sjb-virgendelourdes",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Virgen de Lourdes inundado",
    "lugar": "Barrio Virgen de Lourdes, San Juan Bautista (Misiones)",
    "fecha": "2026-12-18",
-   "detalle": "Desborde del desagüe pluvial por las lluvias del 18/12; entre los barrios más afectados.",
+   "detalle": "Desborde del desagüe pluvial por las lluvias del 18/12; entre los barrios más afectados. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -340,12 +340,12 @@
   },
   {
    "id": "mi-vflorida-mangaita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Manga Ita inundado por el Tebicuary",
    "lugar": "Barrio Manga Ita, Villa Florida (Misiones)",
    "fecha": "2026-12-17",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -357,12 +357,12 @@
   },
   {
    "id": "mi-vflorida-mangayvyra",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Manga Yvyra inundado por el Tebicuary",
    "lugar": "Barrio Manga Yvyra, Villa Florida (Misiones)",
    "fecha": "2026-12-17",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -374,12 +374,12 @@
   },
   {
    "id": "mi-vflorida-sanfrancisco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San Francisco inundado por el Tebicuary",
    "lugar": "Barrio San Francisco, Villa Florida (Misiones)",
    "fecha": "2026-12-17",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -391,12 +391,12 @@
   },
   {
    "id": "mi-vflorida-sanisidro",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San Isidro inundado por el Tebicuary",
    "lugar": "Barrio San Isidro, Villa Florida (Misiones)",
    "fecha": "2026-12-17",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -408,12 +408,12 @@
   },
   {
    "id": "sp-kokuere",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente San Pablo de Kokueré – San Pedro de Ycuamandyyú arrastrado",
    "lugar": "Entre San Pablo de Kokueré y San Pedro de Ycuamandyyú (San Pedro)",
    "fecha": "2026-12-19",
-   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado.",
+   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "la nota no nombra el cauce ni el camino; cruce exacto sin verificar",
    "fuentes": [
     {
@@ -654,13 +654,13 @@
   },
   {
    "id": "cg-yukyry-d040",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "total",
    "titulo": "Puente sobre el arroyo Yukyry (D040 km 14) desmoronado",
    "lugar": "Ruta D040, Raúl A. Oviedo – J. Eulogio Estigarribia (Caaguazú)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total en ambos sentidos desde el 11/12 por desmoronamiento de la cabecera; desvío por Nueva Toledo y Vaquería hasta la PY02 (ABC). 18/12 MOPC (Radiocomunicaciones, 10:00).",
+   "detalle": "Corte total en ambos sentidos desde el 11/12 por desmoronamiento de la cabecera; desvío por Nueva Toledo y Vaquería hasta la PY02 (ABC). 18/12 MOPC (Radiocomunicaciones, 10:00). 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "OSM no tiene la D040 rotulada ni el arroyo Yukyry en esa zona",
    "fuentes": [
     {
@@ -858,13 +858,13 @@
   },
   {
    "id": "ph-pozocolorado-concepcion",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "precaución",
    "titulo": "Tramo Pozo Colorado – Concepción con máquinas en la pista",
    "lugar": "Ruta PY05, Pozo Colorado – Concepción",
    "fecha": "2026-12-18",
-   "detalle": "Habilitado con precaución por máquinas en la pista; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Habilitado con precaución por máquinas en la pista; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "la nota no dice en qué km están las máquinas",
    "fuentes": [
     {
@@ -876,13 +876,13 @@
   },
   {
    "id": "ap-ramales",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Ramales no pavimentados de Alto Paraguay cerrados",
    "lugar": "Alto Paraguay",
    "fecha": "2026-12-18",
-   "detalle": "Corte total por lluvia en los ramales no pavimentados del departamento. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas.",
+   "detalle": "Corte total por lluvia en los ramales no pavimentados del departamento. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "no nombra cada ramal",
    "fuentes": [
     {
@@ -963,12 +963,12 @@
   },
   {
    "id": "ce-sanantonio-tresfronteras",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente Tres Fronteras clausurado",
    "lugar": "Límite Ñemby – San Antonio, barrio Mbokayaty (Ñemby)",
    "fecha": "2026-12-19",
-   "detalle": "19/12: clausurado por las municipalidades tras el temporal.",
+   "detalle": "19/12: clausurado por las municipalidades tras el temporal. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "no se sabe qué cauce cruza ni la calle; Overture no tiene el barrio Mbokayaty",
    "fuentes": [
     {
@@ -985,12 +985,12 @@
   },
   {
    "id": "ce-nemby-canadita-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente del barrio Cañadita clausurado",
    "lugar": "Barrio Cañadita, zona La Paraguaya, Ñemby",
    "fecha": "2026-12-19",
-   "detalle": "19/12: clausurado tras el temporal.",
+   "detalle": "19/12: clausurado tras el temporal. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "la nota no nombra el arroyo ni la calle del puente",
    "fuentes": [
     {
@@ -1002,12 +1002,12 @@
   },
   {
    "id": "ce-sanlorenzo-nupora",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Zona Ñuporã: 42 familias afectadas por el arroyo San Lorenzo",
    "lugar": "Zona Ñuporã, San Lorenzo (Central)",
    "fecha": "2026-12-19",
-   "detalle": "19/12: el arroyo San Lorenzo se desbordó y arrastró el muro de contención; 42 familias afectadas, 12 evacuadas.",
+   "detalle": "19/12: el arroyo San Lorenzo se desbordó y arrastró el muro de contención; 42 familias afectadas, 12 evacuadas. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "Ñuporã no figura como barrio en Overture; falta su límite",
    "fuentes": [
     {
@@ -1019,12 +1019,12 @@
   },
   {
    "id": "ce-sanlorenzo-santamaria",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Santa María con viviendas en riesgo",
    "lugar": "Barrio Santa María, San Lorenzo (Central)",
    "fecha": "2026-12-19",
-   "detalle": "19/12: viviendas en riesgo por el desborde del arroyo San Lorenzo.",
+   "detalle": "19/12: viviendas en riesgo por el desborde del arroyo San Lorenzo. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "Overture solo tiene un barrio Santa María en Asunción (homónimo); falta el de San Lorenzo",
    "fuentes": [
     {
@@ -1541,6 +1541,78 @@
      "fecha": "2026-12-21"
     }
    ]
+  },
+  {
+   "id": "ne-py04-montuoso-corte",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Corte anunciado de la Ruta PY04 en el sector Montuoso",
+   "lugar": "Ruta PY04, tramo Pilar – San Ignacio (Ñeembucú)",
+   "aprox": true,
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: el MOPC anunció un corte de la ruta para bajar el agua que rodea Pilar; también se restaurará el desagüe hacia el arroyo Montuoso.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/mopc-anuncia-cortes-en-rutas-de-neembucu-para-aliviar-la-crecida-del-rio-paraguay-en-pilar",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "falta": "la nota no da el km ni confirma que el corte ya se haya hecho"
+  },
+  {
+   "id": "ne-medina-corte",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Corte anunciado del camino a Costa Medina",
+   "lugar": "Camino a Costa Medina, Pilar (Ñeembucú)",
+   "aprox": true,
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: el MOPC anunció que abrirá un paso de agua entre la compañía, el canal de derivación y la circunvalación.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/mopc-anuncia-cortes-en-rutas-de-neembucu-para-aliviar-la-crecida-del-rio-paraguay-en-pilar",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "falta": "la nota no da el punto exacto ni confirma que el corte ya se haya hecho"
+  },
+  {
+   "id": "ne-tacuaras-corte",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Intervención prevista en el camino a Tacuaras",
+   "lugar": "Camino a Tacuaras, Pilar (Ñeembucú)",
+   "aprox": true,
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH: es uno de los tres puntos de la propuesta técnica para bajar el agua que rodea Pilar.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/mopc-anuncia-cortes-en-rutas-de-neembucu-para-aliviar-la-crecida-del-rio-paraguay-en-pilar",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "falta": "la nota no da el punto exacto ni confirma que la obra ya se haya hecho"
+  },
+  {
+   "id": "sp-villadelrosario",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Villa del Rosario: más de 1.300 familias evacuadas",
+   "lugar": "Villa del Rosario (San Pedro)",
+   "aprox": true,
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ABC: más de 1.300 familias (unas 6.000 personas) dejaron sus casas por el desborde del río Paraguay, según el intendente.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/21/familias-de-villa-del-rosario-abandonan-sus-casas-por-el-desborde-del-rio-paraguay/",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "falta": "la nota no nombra barrios ni dice que el casco urbano esté inundado"
   }
  ]
 }
