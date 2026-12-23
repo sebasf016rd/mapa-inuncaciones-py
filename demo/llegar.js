@@ -682,7 +682,7 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
   function encuadrar() {
     const o = opciones[elegida];
     if (!o) return;
-    const m = map.getContainer().getBoundingClientRect(), panel = !matchMedia('(min-width:900px),(min-width:560px) and (max-height:520px)').matches;
+    const m = map.getContainer().getBoundingClientRect(), panel = !matchMedia('(min-width:900px),(min-width:480px) and (max-height:520px)').matches;
     const tapan = selector => [...document.querySelectorAll(selector)].map(e => e.getBoundingClientRect())
       .filter(r => r.width && r.right > m.left && r.left < m.right && r.bottom > m.top && r.top < m.bottom);
     let arriba = 0, abajo = 0, derecha = 0;

@@ -136,6 +136,8 @@ async function mostrarFoto(id, ver) {
   ver.replaceWith(enlace);
 }
 
+const tieneVersion = r => Number.isInteger(r.version_revision) && r.version_revision >= 0;
+
 function tarjeta(r) {
   const li = crear('li'), titulo = crear('h2'), punto = centro(r), creado = Date.parse(r.creado);
   li.id = 'r-' + r.id;
@@ -161,19 +163,21 @@ function tarjeta(r) {
   const acciones = crear('div', '', 'acciones');
   for (const revision of ['aprobado', 'rechazado', 'pendiente']) {
     if (revision === r.revision) continue;
-    const b = boton(ESTADOS[revision].accion, revision, () => marcar(r.id, revision, acciones));
-    b.disabled = enCurso.has(r.id);
+    const b = boton(ESTADOS[revision].accion, revision, () => marcar(r, revision, acciones));
+    b.disabled = enCurso.has(r.id) || !tieneVersion(r);
     acciones.append(b);
   }
   li.append(enlaces, acciones);
   return li;
 }
 
-async function marcar(id, revision, acciones) {
+async function marcar(reporte, revision, acciones) {
+  if (!tieneVersion(reporte) || enCurso.has(reporte.id)) return;
+  const {id, version_revision: version_esperada} = reporte;
   const esta = sesion, curso = enCurso;
   curso.add(id);
   for (const b of acciones.children) b.disabled = true;
-  const error = await conSesion('/rest/v1/rpc/revisar_reporte', { id, revision }).then(() => null, e => e);
+  const error = await conSesion('/rest/v1/rpc/revisar_reporte', { id, revision, version_esperada }).then(() => null, e => e);
   if (esta !== sesion) {
     // La escritura pudo terminar después de volver a entrar. Solo se consulta con la sesión actual.
     if (sesion) { cambios++; await cargar(); }
@@ -187,10 +191,16 @@ async function marcar(id, revision, acciones) {
   curso.delete(id);
   if (esta !== sesion) return;
   const r = reportes.find(r => r.id === id);
-  if (!leida) avisar('No se pudo confirmar la decisión. Tocá Actualizar antes de volver a decidir.', true);
-  else if (!r) avisar('El reporte ya no está en la lista.');
+  const conflicto = error?.message === 'revision_desactualizada';
+  const estado = r?.revision === 'aprobado' ? 'verificado' : r?.revision;
+  if (!leida || (r && !tieneVersion(r))) {
+    if (r?.version_revision === version_esperada) r.version_revision = null;
+    const motivo = conflicto ? 'El reporte cambió. No se guardó tu decisión.' : 'No se pudo confirmar la decisión.';
+    avisar(motivo + ' Tocá Actualizar antes de volver a decidir.', true);
+  } else if (!r) avisar('El reporte ya no está en la lista.');
+  else if (conflicto) avisar(`El reporte ${r.numero} cambió. No se guardó tu decisión. Ahora figura como ${estado}.`, true);
   else if (r.revision === revision) avisar(`El reporte ${r.numero} ${ESTADOS[revision].hecho}.`);
-  else avisar(`La decisión no coincide con la lista actual. El reporte ${r.numero} figura como ${r.revision === 'aprobado' ? 'verificado' : r.revision}.`, true);
+  else avisar(`La decisión no coincide con la lista actual. El reporte ${r.numero} figura como ${estado}.`, true);
   dibujar();
 }
 
@@ -249,7 +259,8 @@ async function cargar() {
   reportes = datos.map((r, i) => ({ ...r, numero: i + 1 }));
   $('acceso').hidden = true;
   $('revision').hidden = false;
-  avisar('');
+  if (reportes.some(r => !tieneVersion(r))) avisar('Falta la versión de algunos reportes. Tocá Actualizar antes de decidir.', true);
+  else avisar('');
   dibujar();
   if (primera) { mapa.invalidateSize(); encuadrar(); }
   return true;

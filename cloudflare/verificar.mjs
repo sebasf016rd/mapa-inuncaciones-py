@@ -22,12 +22,12 @@ if (new URL(origen).origin === permitido) {
   assert.equal((await bandeja.json()).code, '42501', 'Supabase debe denegar la lectura de los mensajes');
   // Sin una sesión de revisor no se leen los textos ni se cambia el estado de un reporte.
   for (const [funcion, datos] of [['reportes_para_revisar', { canal: 'demo' }],
-    ['revisar_reporte', { id: crypto.randomUUID(), revision: 'aprobado' }]]) {
+    ['revisar_reporte', { id: crypto.randomUUID(), revision: 'aprobado', version_esperada: 0 }]]) {
     const r = await fetch(supabaseURL + '/rest/v1/rpc/' + funcion, {
       method: 'POST', headers: { apikey: clavePublica, 'Content-Type': 'application/json' },
       body: JSON.stringify(datos), redirect: 'error', signal: AbortSignal.timeout(15000)
     });
-    assert.equal((await r.json()).code, '42501', 'Revisá la migración revisar_reportes: ' + funcion);
+    assert.equal((await r.json()).code, '42501', 'Revisá las migraciones revisar_reportes y version_revision: ' + funcion);
   }
 }
 async function preflight(dominio, ruta = '/api/reportes') {

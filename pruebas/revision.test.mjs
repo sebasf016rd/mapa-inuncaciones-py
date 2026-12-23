@@ -5,7 +5,7 @@ import { cualquiera, pendiente, ponerDocumento, unMomento } from './dom-falso.mj
 
 const HORA = 3600000;
 const reporte = (id, extra) => ({id, fila: -20240, columna: -43200, incidente: 'camino', via: 'cortada', origen: 'gps', creado: new Date().toISOString(),
-  descripcion: 'texto de ' + id, foto: false, revision: 'pendiente', ...extra});
+  descripcion: 'texto de ' + id, foto: false, revision: 'pendiente', version_revision: 0, ...extra});
 const ficha = n => ({access_token: 'llave ' + n, refresh_token: 'renovar ' + n, expires_in: 3600});
 let pedidos, guardado, mapa, capa, veces = 0;
 
@@ -119,19 +119,54 @@ test('al llegar una decisión manda la lista del servidor, aunque se haya perdid
   }
 });
 
+test('un conflicto avisa aunque coincidan las decisiones, sin reintentar con la versión nueva', async () => {
+  const {$, actualizar, pantalla, pedir, tarjeta} = await abrir();
+  await (await actualizar()).contestar([reporte('a', {version_revision: 4})]);
+  botones(tarjeta(0))[0].onclick();
+  const guardar = await pedir('revisar_reporte');
+  assert.deepEqual(guardar.datos, {id: 'a', revision: 'aprobado', version_esperada: 4});
+  await guardar.contestar({message: 'revision_desactualizada'}, 409);
+  await (await pedir('reportes_para_revisar')).contestar([reporte('a', {revision: 'aprobado', version_revision: 5})]);
+  assert.match(pantalla().estado, /No se guardó tu decisión.*verificado/);
+  assert.equal(pedidos.filter(p => p.ruta.endsWith('revisar_reporte')).length, 1);
+  $('filtros').children[1].onclick();
+  botones(tarjeta(0))[0].onclick();
+  assert.deepEqual((await pedir('revisar_reporte')).datos, {id: 'a', revision: 'rechazado', version_esperada: 5});
+});
+
+test('si falla la lectura tras el conflicto, sólo se vuelve a decidir con una lista nueva', async () => {
+  const {actualizar, pantalla, pedir, tarjeta} = await abrir();
+  await (await actualizar()).contestar([reporte('a'), reporte('b')]);
+  botones(tarjeta(0))[0].onclick();
+  await (await pedir('revisar_reporte')).contestar({message: 'revision_desactualizada'}, 409);
+  await (await pedir('reportes_para_revisar')).contestar({}, 503);
+  assert.match(pantalla().estado, /Actualizar/);
+  assert.ok(botones(tarjeta(0)).every(b => b.disabled));
+  assert.ok(botones(tarjeta(1)).every(b => !b.disabled));
+  await (await actualizar()).contestar([reporte('a', {version_revision: 2})]);
+  assert.ok(botones(tarjeta(0)).every(b => !b.disabled));
+});
+
+test('una lista sin versión no puede enviar decisiones sin control de concurrencia', async () => {
+  const {actualizar, pantalla, tarjeta} = await abrir();
+  await (await actualizar()).contestar([reporte('a', {version_revision: undefined})]);
+  assert.ok(botones(tarjeta(0)).every(b => b.disabled));
+  assert.match(pantalla().estado, /Actualizar/);
+});
+
 test('mientras se guarda una decisión no se puede tomar otra sobre el mismo reporte', async () => {
   const {$, actualizar, pantalla, pedir, tarjeta} = await abrir();
   await (await actualizar()).contestar([reporte('a'), reporte('b')]);
   botones(tarjeta(0))[0].onclick();
   const primera = await pedir('revisar_reporte');
-  assert.deepEqual(primera.datos, {id: 'a', revision: 'aprobado'});
+  assert.deepEqual(primera.datos, {id: 'a', revision: 'aprobado', version_esperada: 0});
   // La base ya la guardó pero la respuesta tarda. Se actualiza la lista: hay un reporte nuevo y los números cambian.
   await (await actualizar()).contestar([reporte('n'), reporte('a', {revision: 'aprobado'}), reporte('b')]);
   $('filtros').children[1].onclick();
   assert.match(pantalla().lista, /texto de a/);
   assert.deepEqual(botones(tarjeta(0)).map(b => b.disabled), [true, true]);
   await primera.contestar({});
-  await (await pedir('reportes_para_revisar')).contestar([reporte('n'), reporte('a', {revision: 'aprobado'}), reporte('b')]);
+  await (await pedir('reportes_para_revisar')).contestar([reporte('n'), reporte('a', {revision: 'aprobado', version_revision: 1}), reporte('b')]);
   assert.equal(pantalla().estado, 'El reporte 2 quedó verificado.');
   assert.deepEqual(botones(tarjeta(0)).map(b => b.disabled), [false, false]);
   // Ahora sí se puede cambiar, y lo que se ve es lo último que se guardó. Los otros reportes nunca se frenaron.
@@ -139,7 +174,7 @@ test('mientras se guarda una decisión no se puede tomar otra sobre el mismo rep
   $('filtros').children[0].onclick();
   assert.deepEqual([...botones(tarjeta(0)), ...botones(tarjeta(1))].map(b => b.disabled), [false, false, false, false]);
   const segunda = await pedir('revisar_reporte');
-  assert.deepEqual(segunda.datos, {id: 'a', revision: 'rechazado'});
+  assert.deepEqual(segunda.datos, {id: 'a', revision: 'rechazado', version_esperada: 1});
   await segunda.contestar({});
   await (await pedir('reportes_para_revisar')).contestar([reporte('n'), reporte('a', {revision: 'rechazado'}), reporte('b')]);
   assert.deepEqual([pantalla().estado, pantalla().filtros], ['El reporte 2 quedó rechazado y sale del mapa.', 'Pendientes2Verificados0Rechazados1']);

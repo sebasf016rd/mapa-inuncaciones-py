@@ -63,6 +63,37 @@ async page => {
   comprobar(await page.locator('head meta[name="google-adsense-account"]').getAttribute('content') ===
     'ca-pub-7832295076323576', 'Falta la verificación de AdSense');
   comprobar(await page.locator('#avisoDemo, #anuncio, .adsbygoogle, .publicidad').count() === 0, 'Quedó publicidad');
+  // A 540 × 365 «Mi ubicación» se superponía al botón para alejar el mapa.
+  const original = page.viewportSize();
+  for (const [width, height] of [[480, 320], [540, 365], [559, 320], [560, 320]]) {
+    await page.setViewportSize({width, height});
+    for (const selector of ['#yo', '#zona', '#map .leaflet-control-zoom-in', '#map .leaflet-control-zoom-out',
+      '#map .leaflet-control-attribution a:last-child']) {
+      await page.locator(selector).click({trial: true});
+    }
+    // El hover de un clic de prueba abre Capas y oculta el propio botón.
+    comprobar(await page.locator('#map .leaflet-control-layers-toggle').evaluate(e => {
+      const r = e.getBoundingClientRect();
+      return e.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    }), 'Capas quedó tapado a ' + width + ' px');
+    comprobar(await page.evaluate(() => {
+      const mapa = document.querySelector('#map').getBoundingClientRect();
+      const panel = document.querySelector('#inundaciones').getBoundingClientRect();
+      return panel.right <= mapa.left && mapa.right <= innerWidth;
+    }), 'El panel tapa el mapa a ' + width + ' px');
+  }
+  await page.setViewportSize({width: 540, height: 365});
+  const control = await page.locator('#map .leaflet-control-layers-toggle').boundingBox();
+  await page.mouse.move(control.x + control.width / 2, control.y + control.height / 2);
+  const capas = page.locator('#map .leaflet-control-layers-expanded');
+  await capas.waitFor();
+  await capas.locator('input').last().click({trial: true});
+  comprobar(await capas.evaluate(e => e.getBoundingClientRect().bottom <=
+    document.querySelector('#map .leaflet-control-attribution').getBoundingClientRect().top),
+    'Capas tapa los créditos');
+  await page.mouse.move(1, 1);
+  await page.locator('#map .leaflet-control-zoom-out').waitFor();
+  await page.setViewportSize(original);
   await page.locator('#yo').click();
   await page.locator('#omitirGPS').click();
   comprobar(await page.evaluate(() => window.lecturasGPS === 0), 'Se leyó el GPS sin permiso en el mapa');

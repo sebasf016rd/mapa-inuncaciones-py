@@ -437,7 +437,11 @@ export function abrir(centro) {
     punto = e.latlng;
     dibujar();
   });
-  mapa.on('resize', () => { if (periodo) limitar(); });
+  mapa.on('resize', ({target}) => {
+    if (target !== mapa || !periodo) return;
+    limitar();
+    if (punto) ubicarLectura();
+  });
   mapa.on('zoomstart', () => { conZoom = true; });
   mapa.on('zoomend', () => { conZoom = false; });
   mapa.on('movestart', () => {

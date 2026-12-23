@@ -28,11 +28,14 @@ begin
     assert not has_column_privilege(rol, 'public.reportes_vecinales', 'id', 'SELECT');
     assert not has_column_privilege(rol, 'public.reportes_vecinales', 'revisado_por', 'SELECT, INSERT');
     assert not has_column_privilege(rol, 'public.reportes_vecinales', 'revisado', 'SELECT, INSERT');
+    assert not has_column_privilege(rol, 'public.reportes_vecinales', 'version_revision', 'SELECT, INSERT');
   end loop;
   assert not has_function_privilege('anon', 'public.reportes_para_revisar(text)', 'EXECUTE');
-  assert not has_function_privilege('anon', 'public.revisar_reporte(uuid, text)', 'EXECUTE');
+  assert to_regprocedure('public.revisar_reporte(uuid, text)') is null;
+  assert not has_function_privilege('anon', 'public.revisar_reporte(uuid, text, integer)', 'EXECUTE');
   assert not has_function_privilege('anon', 'privado_reportes.leer_para_revisar(text)', 'EXECUTE');
-  assert not has_function_privilege('anon', 'privado_reportes.marcar_revision(uuid, text)', 'EXECUTE');
+  assert to_regprocedure('privado_reportes.marcar_revision(uuid, text)') is null;
+  assert not has_function_privilege('anon', 'privado_reportes.marcar_revision(uuid, text, integer)', 'EXECUTE');
 end;
 $$;
 
@@ -46,8 +49,8 @@ begin
   foreach orden in array array[
     $q$select * from public.reportes_para_revisar('produccion')$q$,
     $q$select * from privado_reportes.leer_para_revisar('produccion')$q$,
-    $q$select public.revisar_reporte('00000000-0000-4000-8000-0000000000a1', 'aprobado')$q$,
-    $q$select privado_reportes.marcar_revision('00000000-0000-4000-8000-0000000000a1', 'aprobado')$q$,
+    $q$select public.revisar_reporte('00000000-0000-4000-8000-0000000000a1', 'aprobado', 0)$q$,
+    $q$select privado_reportes.marcar_revision('00000000-0000-4000-8000-0000000000a1', 'aprobado', 0)$q$,
     $q$insert into privado_reportes.revisores values ('00000000-0000-4000-8000-000000000096')$q$,
     $q$update public.reportes_vecinales set revision = 'aprobado'$q$
   ] loop
@@ -94,28 +97,53 @@ begin
   assert (select count(*) from storage.objects) = 2 and not exists (select 1 from storage.objects where bucket_id = 'otro');
 
   -- Verificar lo mantiene en el mapa público. Rechazar lo quita de ahí, pero no de la revisión.
-  perform public.revisar_reporte(r.id, 'aprobado');
+  assert r.version_revision = 0;
+  perform public.revisar_reporte(r.id, 'aprobado', r.version_revision);
   assert (select verificados from public.zonas_vecinales where canal = 'produccion') = 1;
-  perform public.revisar_reporte(r.id, 'rechazado');
+  -- Otra pestaña vio la versión 0. No puede cambiar la decisión sin volver a leer.
+  begin
+    perform public.revisar_reporte(r.id, 'rechazado', r.version_revision);
+    raise exception 'Pisó la decisión de otra pestaña';
+  exception when sqlstate 'PT409' then assert sqlerrm = 'revision_desactualizada';
+  end;
+  assert (select revision = 'aprobado' and version_revision = 1 from public.reportes_para_revisar('produccion'));
+  perform public.revisar_reporte(r.id, 'rechazado', 1);
   assert not exists (select 1 from public.zonas_vecinales where canal = 'produccion');
   assert (select revision from public.reportes_para_revisar('produccion')) = 'rechazado';
-  perform public.revisar_reporte(r.id, 'pendiente');
+  perform public.revisar_reporte(r.id, 'pendiente', 2);
   assert (select verificados from public.zonas_vecinales where canal = 'produccion') = 0;
+  -- Otra vez pendiente, pero la primera lista ya no vale.
+  begin
+    perform public.revisar_reporte(r.id, 'aprobado', 0);
+    raise exception 'Aceptó una versión anterior con el mismo estado';
+  exception when sqlstate 'PT409' then null;
+  end;
+  begin
+    perform public.revisar_reporte(r.id, 'aprobado', null);
+    raise exception 'Aceptó una decisión sin versión';
+  exception when sqlstate 'PT409' then null;
+  end;
+  begin
+    perform public.revisar_reporte(r.id, 'aprobado');
+    raise exception 'Una pestaña antigua pudo escribir sin versión';
+  exception when sqlstate 'PT409' then null;
+  end;
+  assert (select version_revision = 3 from public.reportes_para_revisar('produccion'));
 
   begin
-    perform public.revisar_reporte(r.id, 'otro');
+    perform public.revisar_reporte(r.id, 'otro', 3);
     raise exception 'Aceptó un estado desconocido';
   exception when check_violation then null;
   end;
   begin
     -- Ya pasaron 48 horas.
-    perform public.revisar_reporte('00000000-0000-4000-8000-0000000000a2', 'aprobado');
+    perform public.revisar_reporte('00000000-0000-4000-8000-0000000000a2', 'aprobado', 0);
     raise exception 'Aceptó un reporte vencido';
   exception when raise_exception then
     if sqlerrm <> 'reporte_inexistente' then raise; end if;
   end;
   begin
-    perform public.revisar_reporte('00000000-0000-4000-8000-0000000000ff', 'aprobado');
+    perform public.revisar_reporte('00000000-0000-4000-8000-0000000000ff', 'aprobado', 0);
     raise exception 'Aceptó un reporte inexistente';
   exception when raise_exception then
     if sqlerrm <> 'reporte_inexistente' then raise; end if;

@@ -129,7 +129,9 @@ de las últimas 48 horas con su texto y su foto. Cada reporte se puede verificar
 rechazar o volver a pendiente. Un reporte rechazado sale del mapa público.
 Después de cada decisión se vuelve a consultar la lista, incluso si se perdió
 la respuesta. Si no se pudo confirmar, tocá Actualizar antes de volver a decidir.
-Dos revisores aún pueden cambiar el mismo reporte. Vale la última escritura en la base.
+Si dos revisores vieron la misma versión, la base solo guarda la primera decisión.
+El segundo ve un aviso y el estado actual. Para corregirlo, debe abrir la lista
+correspondiente y decidir de nuevo. Volver a pendiente también cambia la versión.
 Ninguna página pública la enlaza y la demo no la incluye. Escribí la contraseña únicamente
 en `mapainundacionespy.org`.
 
@@ -137,7 +139,10 @@ Para usarla hacen falta una cuenta y el permiso de revisor. Ese permiso no inclu
 los mensajes de Contacto ni el panel de Supabase.
 
 1. Aplicá [revisar_reportes](../supabase/migrations/20261219171006_revisar_reportes.sql)
-   antes de publicar el código. `verificar.mjs` falla si falta la migración.
+   y después [version_revision](../supabase/migrations/20261223230203_version_revision.sql)
+   antes de publicar el código. Aplicá cada migración en una sola transacción y omití las que
+   ya figuren en el historial. Las pestañas antiguas no pueden guardar decisiones sin versión.
+   Recargá la página de revisión después de publicar. `verificar.mjs` comprueba la nueva firma.
 2. En **Authentication**, **Users**, elegí **Add user** y **Create new user**. Escribí el
    correo, una contraseña larga que no se use en otro sitio y dejá marcado **Auto Confirm User**.
    Si el panel avisa que el correo ya existe, no sigas: cualquiera puede registrar un correo ajeno.

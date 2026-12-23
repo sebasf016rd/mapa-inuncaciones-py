@@ -177,7 +177,7 @@ footer{display:none}
   #niveles-mapa>b{display:none}
   #map .leaflet-control-attribution{max-width:130px}
 }
-@media(min-width:900px),(min-width:560px) and (max-height:520px){
+@media(min-width:900px),(min-width:480px) and (max-height:520px){
   body{grid-template:"aviso aviso" auto "marca cuerpo" auto "tabs cuerpo" auto "panel cuerpo" minmax(0,1fr) "extra cuerpo" auto "pie cuerpo" auto / 400px minmax(0,1fr)}
   .marca{grid-area:marca;padding:18px 20px 8px}
   body>section{grid-area:panel}
@@ -208,8 +208,9 @@ footer{display:none}
   #avisos .nota:not(.credito){display:none}
   footer{grid-area:pie;display:block;padding:12px 20px;border-top:1px solid var(--line);font-size:13px;color:var(--gris)}
 }
-@media(min-width:560px) and (max-height:520px){
-  body{grid-template-columns:320px minmax(0,1fr)}
+@media(min-width:480px) and (max-height:520px){
+  /* Reservá hasta 240 px al mapa sin achicar demasiado el panel de controles. */
+  body{grid-template-columns:clamp(288px,100vw - 240px,320px) minmax(0,1fr)}
   .marca,footer{display:none}
   .pestanas{padding-inline:6px}
   .pestanas a{font-size:12px;min-height:48px}
@@ -222,6 +223,16 @@ footer{display:none}
   .vista-cabecera{position:static}
   #map .leaflet-control-attribution{max-width:150px;min-width:0}
 }
+@media(min-width:480px) and (max-width:559px) and (max-height:520px){
+  #inundaciones{padding-inline:8px;gap:8px}
+  #yo{padding-inline:4px}
+  #zona{padding-left:8px}
+  #ayuda{order:6}
+  .leyenda{padding:6px 9px;font-size:12px}
+  .leyenda p{text-wrap:balance}
+  #niveles-mapa{display:grid;grid-template-columns:auto 1fr 1fr;column-gap:8px}
+  #niveles-mapa>b{grid-row:span 2}
+}
 /* Los créditos que no entran al lado de la leyenda van encima de ella, a lo ancho (acomodar, en index.html).
    Con Capas abierta, la lista llega hasta ahí y queda por encima. */
 .creditos-encima #map .leaflet-top{z-index:1001}
@@ -229,29 +240,33 @@ footer{display:none}
 .creditos-encima #map .leaflet-control-attribution{max-width:calc(100% - 16px)}
 /* En el mapa más chico van al lado de los botones de zoom: a lo ancho quedarían debajo. */
 @media(max-width:599px){.creditos-encima #map .leaflet-control-attribution{max-width:calc(100% - 68px)}}
-/* En un celular bajo y acostado, la lista de Capas llega hasta la leyenda. */
-@media(min-width:560px) and (max-height:360px){
-  body:has(.leaflet-control-layers-expanded) :is(.leyenda,.leaflet-control-zoom){visibility:hidden}
+/* Al desplegar Capas en horizontal, dejá libres la última opción y los créditos. */
+@media(min-width:480px) and (max-height:460px),(min-width:480px) and (max-width:559px) and (max-height:520px){
+  body:has(#map .leaflet-control-layers-expanded) :is(.leyenda,#map .leaflet-control-zoom){visibility:hidden}
+  #map:has(.leaflet-control-layers-expanded) .leaflet-bottom.leaflet-left{bottom:0;right:0}
+  #map:has(.leaflet-control-layers-expanded) .leaflet-control-attribution{max-width:calc(100% - 16px)}
+  #map .leaflet-control-layers-expanded{padding:5px 6px}
+  #map .leaflet-control-layers label{line-height:34px}
 }
-@media(max-width:899px) and (min-height:521px),(max-width:559px){
+@media(max-width:899px) and (min-height:521px),(max-width:479px){
   .marca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #map:has(.pop,.vecinales){--arriba:130px}
   body:has(#map :is(.pop,.vecinales)) :is(#yo,.leyenda){display:none}
   .con-estado .leyenda,.con-estado #yo,.con-globo #map .leaflet-top{display:none}
   body:has(.leaflet-control-layers-expanded) #zona{visibility:hidden}
 }
-@media(max-width:559px){
+@media(max-width:479px),(max-width:559px) and (min-height:521px){
   /* La ficha deja poco mapa: solo quedan el buscador y el punto. */
   .con-estado #zona,.con-estado #map .leaflet-top{display:none}
   .con-estado #map .leaflet-control-attribution{max-width:calc(50vw - 36px)}
-}
-/* En un celular chico los créditos taparían el globo. Vuelven al cerrarlo. */
-@media(max-width:559px) and (max-height:700px){
-  .con-globo #map .leaflet-control-attribution{display:none}
-}
-@media(max-width:559px) and (max-height:620px){
-  #map:has(.pop,.vecinales){--arriba:76px}
-  .con-globo #zona,.con-globo #yo,.con-globo .leyenda{display:none}
+  /* En un celular chico los créditos taparían el globo. Vuelven al cerrarlo. */
+  @media(max-height:700px){
+    .con-globo #map .leaflet-control-attribution{display:none}
+  }
+  @media(max-height:620px){
+    #map:has(.pop,.vecinales){--arriba:76px}
+    .con-globo #zona,.con-globo #yo,.con-globo .leyenda{display:none}
+  }
 }
 /* Al mover o acercar el mapa se despeja lo que lo tapa (despejar.js). Quedan los botones de zoom. */
 @media(max-width:899px),(max-height:520px){
@@ -259,7 +274,7 @@ footer{display:none}
   .leyenda,#map .leaflet-control-layers,#map .leaflet-control-attribution,#flujo,#escala{transition:opacity .18s}
   .moviendo :is(.leyenda,#flujo,#escala),.moviendo #map :is(.leaflet-control-layers,.leaflet-control-attribution){opacity:0;pointer-events:none}
 }
-@media(max-width:899px) and (min-height:521px),(max-width:559px){
+@media(max-width:899px) and (min-height:521px),(max-width:479px){
   #busca,#zona,#yo,#crecidas{transition:opacity .18s}
   #estado{transition:transform .2s}
   .moviendo #inundaciones :is(#busca,#zona,#yo,#crecidas){opacity:0;pointer-events:none}
