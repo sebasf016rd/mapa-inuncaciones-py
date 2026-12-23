@@ -251,20 +251,25 @@
   },
   {
    "id": "ap-cde",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Evacuación por crecida del Paraná",
    "lugar": "Barrios San Agustín y San Rafael, Ciudad del Este",
    "aprox": true,
-   "fecha": "2026-12-15",
-   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo.",
+   "fecha": "2026-12-21",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): barrio San Rafael inundado; 76 familias en el puesto San Rafael. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/15/itaipu-preve-evacuacion-de-familias-desde-hoy-ante-crecida-del-parana"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/23/inundaciones-afectan-ya-a-cerca-de-42-mil-familias-en-todo-el-pais/",
+     "fecha": "2026-12-23"
     }
    ],
-   "falta": "barrio San Rafael sin ubicar (San Agustín ya publicado)"
+   "falta": "barrio San Rafael de Ciudad del Este sin ubicar: el San Rafael de Overture está en Presidente Franco (homónimo); San Agustín ya está publicado"
   },
   {
    "id": "ph-nanawa",
@@ -923,7 +928,7 @@
    "titulo": "Choré, San Pablo, General Aquino y Colonia Liberación clausurados (empalme del Eje Norte)",
    "lugar": "San Pedro",
    "fecha": "2026-12-21",
-   "detalle": "Puntos clausurados en la planilla de rutas; son consecuencia de los puentes del Mbói y del Jejuí, ya cargados como avisos. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 21/12 MOPC (informe de las 13:00): siguen clausurados.",
+   "detalle": "Puntos clausurados en la planilla de rutas; son consecuencia de los puentes del Mbói y del Jejuí, ya cargados como avisos. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 21/12 MOPC (informe de las 13:00): siguen clausurados. 22 y 23/12 MOPC: restablecidos los pasos del Mbói (Liberación – Choré) y del Jejuí en la PY08 (Liberación – Gral. Resquín); San Pablo sigue cortado por la PY22.",
    "falta": "puntos ya cubiertos por los avisos de los puentes del Mbói y del Jejuí",
    "fuentes": [
     {
@@ -935,6 +940,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-restablece-el-paso-vehicular-sobre-el-rio-jejui-en-la-ruta-py08/",
+     "fecha": "2026-12-23"
     }
    ]
   },
@@ -1665,6 +1675,125 @@
     }
    ],
    "falta": "el MOPC no nombra cada puente ni su km"
+  },
+  {
+   "id": "co-sanjoseolero",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio San José Olero: piden evacuación preventiva",
+   "lugar": "Concepción",
+   "fecha": "2026-12-22",
+   "detalle": "22/12 COE: San José Olero está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/23/coe-pide-evacuar-tres-zonas-de-concepcion-ante-crecida-record-del-rio-paraguay-a-964-m/",
+     "fecha": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "co-calaverita",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Calaverita: piden evacuación preventiva",
+   "lugar": "Concepción",
+   "fecha": "2026-12-22",
+   "detalle": "22/12 COE: Calaverita está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/23/coe-pide-evacuar-tres-zonas-de-concepcion-ante-crecida-record-del-rio-paraguay-a-964-m/",
+     "fecha": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "co-sanroque",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio San Roque: piden evacuación preventiva",
+   "lugar": "Concepción",
+   "fecha": "2026-12-22",
+   "detalle": "22/12 COE: parte de San Roque está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/23/coe-pide-evacuar-tres-zonas-de-concepcion-ante-crecida-record-del-rio-paraguay-a-964-m/",
+     "fecha": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "co-sanantonio",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio San Antonio: piden evacuación preventiva",
+   "lugar": "Concepción",
+   "fecha": "2026-12-22",
+   "detalle": "22/12 COE: San Antonio está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/23/coe-pide-evacuar-tres-zonas-de-concepcion-ante-crecida-record-del-rio-paraguay-a-964-m/",
+     "fecha": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "co-fatima",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Fátima: piden evacuación preventiva",
+   "lugar": "Concepción",
+   "fecha": "2026-12-22",
+   "detalle": "22/12 COE: Fátima está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/23/coe-pide-evacuar-tres-zonas-de-concepcion-ante-crecida-record-del-rio-paraguay-a-964-m/",
+     "fecha": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "ne-pasodepatria-gdiaz",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Camino Paso de Patria – General Díaz inutilizable",
+   "lugar": "Ñeembucú",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH (21:43): cortado por el desborde del Paranamí. Salida posible: camino a Humaitá.",
+   "falta": "Overture no tiene el cauce Paranamí; falta el cruce exacto",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/paso-de-patria-en-alerta-roja-por-crecida-de-los-rios-parana-y-paraguay",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "ne-paso-pasodepatria",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Paso fronterizo Paso de Patria – Paso de la Patria suspendido",
+   "lugar": "Paso de Patria (Ñeembucú)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 ÚH (21:43): suspendido por el desborde del Paraná.",
+   "falta": "Overture no tiene el embarcadero de Paso de Patria",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/paso-de-patria-en-alerta-roja-por-crecida-de-los-rios-parana-y-paraguay",
+     "fecha": "2026-12-21"
+    }
+   ]
   }
  ]
 }
