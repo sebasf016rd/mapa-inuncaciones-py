@@ -110,9 +110,10 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
   limita los pedidos de cada dirección (en la red celular la comparten muchos
   teléfonos): si no se pueden leer, la página espera cada vez más antes de insistir,
   hasta 5 minutos. Si pasan más de 12 minutos sin una lectura exitosa, lo avisa.
-  Conviene adelantar `actualizado` en cada edición. Una descarga atrasada no
-  reemplaza a otra posterior. Con la misma fecha, para pasar de vigente a previo
-  o rebajar un corte total, se espera otra lectura que confirme el cambio.
+  Conviene adelantar `actualizado` en cada edición. Vale la fecha válida más
+  reciente. A igual fecha, una respuesta atrasada solo puede agregar o agravar
+  cortes. Para dar por habilitado el paso o rebajar un corte, se espera otra
+  lectura que confirme el cambio.
 - La lista y la versión salen de lo que se publica. Al publicar otra versión, la
   página abre con la copia anterior, baja la nueva completa y se recarga sola si
   nadie la tocó todavía. Si ya la están usando, cambia la próxima vez que la abren.

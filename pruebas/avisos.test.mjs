@@ -103,20 +103,52 @@ test('con el reloj del teléfono atrasado vale la hora del servidor', () => {
   assert.equal(horaServidor(), reloj);
 });
 
-test('una respuesta inicial tardía no reemplaza un cierre con la misma fecha', () => {
-  const recibir = new Function('horaServidor', `
-    let avisosLeidos, avisosFecha = 0, turnoAceptado = 0;
-    function aplicarAvisos(R) { avisosLeidos = R; avisosFecha = Date.parse(R.actualizado); }
+// Se prueba hasta la preparación de las marcas, sin Leaflet. Tanto la descarga inicial como las relecturas
+// pasan por recibirAvisos y por la misma selección de copias que usa el mapa.
+function lecturas() {
+  const elegir = funcion('aplicarAvisos').split('  const igual =')[0];
+  return new Function('horaServidor', 'unaPorAviso', `
+    let avisosLeidos, avisosFecha = 0, turnoAceptado = 0, avisosMalos = 0, reportes = [], porConfirmar = new Set();
     ${funcion('recibirAvisos')}
-    return (R, turno) => { recibirAvisos(R, turno); return avisosLeidos; };
-  `)(() => AHORA);
-  const actual = {actualizado: new Date(AHORA).toISOString(), reportes: [COPIAS.total]};
-  const vieja = {...actual, reportes: [COPIAS.previo]};
-  assert.equal(recibir(actual, 2), actual);
-  assert.equal(recibir(vieja, 1), actual);
-  assert.equal(recibir({...vieja, actualizado: new Date(AHORA - MINUTO).toISOString()}, 3), actual);
-  const corregida = {...actual, reportes: [COPIAS.otroLugar]};
-  assert.equal(recibir(corregida, 4), corregida);
+    ${elegir}
+      reportes = lista; avisosFecha = Date.parse(R.actualizado); avisosLeidos = true;
+      avisosMalos = malos; porConfirmar = pendientes;
+    }
+    return (turno, recibidos, fecha) => {
+      recibirAvisos({actualizado: new Date(fecha).toISOString(), reportes: recibidos}, turno);
+      return {lista: reportes.map(x => [x.id, x.estado, x.corte, x.lon]), duda: avisosMalos > 0};
+    };
+  `)(() => AHORA, unaPorAviso);
+}
+
+test('manda la fecha válida más reciente aunque su descarga se haya pedido antes', () => {
+  const {total, previo} = COPIAS;
+  for (const [primera, segunda] of [[1, 2], [2, 1]]) {
+    const recibir = lecturas();
+    recibir(primera, [previo], AHORA - MINUTO);
+    assert.equal(recibir(segunda, [total], AHORA).lista[0][1], 'vigente');
+    assert.equal(recibir(3, [previo], AHORA - MINUTO).lista[0][1], 'vigente');
+    assert.equal(recibir(4, [previo], AHORA + HORA).lista[0][1], 'vigente');
+    assert.equal(recibir(5, [previo], AHORA + MINUTO).lista[0][1], 'previo');
+  }
+});
+
+test('si empatan las fechas, se conservan los cortes más graves de ambas listas hasta otra lectura', () => {
+  const {total, parcial, previo, otroLugar} = COPIAS, b = aviso({id:'b'}), c = aviso({id:'c'});
+  for (const menor of [parcial, previo]) for (const [antes, despues] of [[menor, total], [total, menor]]) {
+    const recibir = lecturas();
+    recibir(2, [antes, b], AHORA);
+    const {lista, duda} = recibir(1, [despues, c], AHORA);
+    assert.deepEqual(lista.map(x => x.slice(0, 3)), ['a','b','c'].map(id => [id,'vigente','total']));
+    assert.equal(duda, true);
+    assert.equal(recibir(3, [menor, b, c], AHORA).lista[0][1], 'vigente');
+    const confirmada = recibir(4, [menor, b, c], AHORA);
+    assert.deepEqual(confirmada.lista[0].slice(1, 3), [menor.estado, menor.corte]);
+    assert.equal(confirmada.duda, false);
+  }
+  const recibir = lecturas();
+  recibir(2, [otroLugar], AHORA);
+  assert.equal(recibir(1, [total], AHORA).lista[0][3], otroLugar.lon);
 });
 
 // La lista con la página abierta. El reloj, la red y los textos son inventados; el resto es el código de la página.

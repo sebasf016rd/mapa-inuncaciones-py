@@ -852,12 +852,11 @@ const horaServidor = () => Math.max(Date.now(), inicioServidor + performance.now
 // Todas las lecturas pasan por acá. Una copia más vieja que la actual, o con fecha futura, puede no tener un corte nuevo:
 // no la reemplaza. La primera se muestra igual. Los cinco minutos son por los relojes mal puestos.
 function recibirAvisos(R, turno) {
-  // La fecha editorial puede repetirse. La descarga inicial también compite con las de «¿Puedo llegar?».
-  if (turno < turnoAceptado) return false;
   const fecha = Date.parse(R.actualizado) || 0, tope = horaServidor() + 5 * 60000;
   if (avisosLeidos && (fecha > tope || (fecha < avisosFecha && avisosFecha <= tope))) return false;
-  aplicarAvisos(R);
-  turnoAceptado = turno;
+  // La primera descarga puede venir de una copia de GitHub más reciente. El turno solo desempata fechas iguales.
+  aplicarAvisos(R, turno < turnoAceptado && fecha === avisosFecha);
+  turnoAceptado = Math.max(turnoAceptado, turno);
   return true;
 }
 // Cuánto pasó desde una lectura. Si corrigieron el reloj del teléfono hacia atrás, la resta da de menos: también se mira el
@@ -969,19 +968,31 @@ const sinAvisos = estado => (duda ? `No vemos avisos ${estado}s, pero la lista p
 
 let porConfirmar = new Set();
 // Se puede llamar otra vez con una lista más nueva: los avisos que no cambiaron conservan su marca y su globo.
-function aplicarAvisos(R) {
+function aplicarAvisos(R, tardia) {
   // La lista nunca está vacía: los avisos resueltos pasan a previos.
   if (!R.reportes.length) throw new Error('Sin avisos');
   const anteriores = new Map(reportes.map(x => [x.id, x]));
   let {lista, malos} = unaPorAviso(R.reportes, anteriores);
-  // Con la misma fecha, dos copias de GitHub pueden discrepar sobre si ya se habilitó el paso.
-  // Para rebajar un corte esperamos una segunda lectura igual o una edición con fecha nueva.
+  // Dos copias con la misma fecha pueden discrepar. Una respuesta atrasada puede aportar cortes,
+  // pero nunca quitar los que ya vimos, reemplazar su texto a igual gravedad ni confirmar una reapertura.
   const pendientes = new Set();
-  if ((Date.parse(R.actualizado) || 0) === avisosFecha) {
+  const gravedad = x => x?.estado !== 'vigente' ? 0 : x.corte === 'total' ? 3
+    : ['parcial', 'precaución'].includes(x.corte) ? 1 : 2;
+  if (tardia) {
+    const union = new Map(anteriores);
+    malos += avisosMalos;
+    for (const x of lista) {
+      const antes = anteriores.get(x.id);
+      if (antes === x) continue;
+      if (antes || gravedad(x)) malos++;
+      if (gravedad(x) > gravedad(antes)) union.set(x.id, x);
+    }
+    lista = [...union.values()];
+  } else if ((Date.parse(R.actualizado) || 0) === avisosFecha) {
+    // Para rebajar un corte esperamos una segunda lectura igual o una edición con fecha nueva.
     lista = lista.map(x => {
       const antes = anteriores.get(x.id);
-      if (antes?.estado !== 'vigente' || (x.estado === 'vigente' && (antes.corte !== 'total' || x.corte === 'total'))
-          || porConfirmar.has(x.firma)) return x;
+      if (gravedad(x) >= gravedad(antes) || porConfirmar.has(x.firma)) return x;
       pendientes.add(x.firma);
       malos++;
       return antes;
@@ -1030,7 +1041,7 @@ function aplicarAvisos(R) {
   });
   // Recién acá se da por leída la lista: si un aviso está mal armado, queda la anterior y se avisa.
   if (!igual) reportes = lista;
-  avisosLeidos = {reloj: Date.now(), contador: performance.now()};
+  if (!tardia) avisosLeidos = {reloj: Date.now(), contador: performance.now()};
   avisosFecha = Date.parse(R.actualizado) || 0;
   avisosMalos = malos;
   porConfirmar = pendientes;
