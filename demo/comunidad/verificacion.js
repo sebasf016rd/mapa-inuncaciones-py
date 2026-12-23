@@ -29,8 +29,23 @@ function nuevoUUID() {
   return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
-// El ID viaja en cData y en el envío. Siteverify debe devolver el mismo ID.
-export function crearVerificacion(cambiar, action = accion) {
+// Qué ID lleva cada mensaje. Uno que ya se intentó enviar conserva el suyo: si había llegado y se perdió la respuesta, la base
+// no lo guarda dos veces. Con cualquier cambio es otro mensaje y lleva otro ID.
+export function crearIds(nuevo = nuevoUUID) {
+  const enviados = new Map();
+  let libre = nuevo();
+  return {
+    de: contenido => enviados.get(contenido) ?? libre,
+    enviar(contenido) {
+      if (enviados.has(contenido)) return;
+      enviados.set(contenido, libre);
+      libre = nuevo();
+    }
+  };
+}
+
+// El ID viaja en cData y en el envío. Siteverify debe devolver el mismo ID. Si no se dice cuál, cada verificación usa uno nuevo.
+export function crearVerificacion(cambiar, action = accion, pedirId = nuevoUUID) {
   const caja = document.getElementById('desafio');
   const estado = document.getElementById('verificacion');
   const reintentar = document.getElementById('reintentarVerificacion');
@@ -60,7 +75,7 @@ export function crearVerificacion(cambiar, action = accion) {
     try {
       const api = await cargarTurnstile();
       if (actual !== intento) return;
-      const id = nuevoUUID();
+      const id = pedirId();
       const ancho = caja.clientWidth;
       widget = api.render(caja, {
         sitekey: claveSitio, action, cData: id, language: 'es',

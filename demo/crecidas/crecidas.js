@@ -203,6 +203,8 @@ function parar() {
   repintar(); mostrar();
   $('icono').setAttribute('d', 'M8 5v14l11-7z'); $('play').setAttribute('aria-label', 'Reproducir');
 }
+// Se habilitan al final, con los niveles ya cargados.
+$('play').disabled = $('tiempo').disabled = true;
 $('play').addEventListener('click', () => reproduciendo ? parar() : reproducir());
 $('tiempo').addEventListener('input', e => { const valor = +e.target.value; parar(); pos = valor; repintar(); mostrar(); });
 // Con el teclado se pasa de a un día o escenario: el paso de la barra es mucho más chico, para poder arrastrarla.
@@ -218,8 +220,11 @@ $('tiempo').addEventListener('change', e => { pos = Math.round(+e.target.value);
 
 // Consulta de un punto: decodifica el píxel de la tesela de máxima resolución.
 const ZN = 12;
+let turnoConsulta = 0;
 async function consultar(punto, lugar = '', globo) {
   if (!IDX) return;
+  const turno = ++turnoConsulta;
+  map.closePopup();
   // Se consulta siempre un día o escenario entero, el mismo que queda dibujado.
   if (reproduciendo || !Number.isInteger(pos)) parar();
   const consultado = pos;
@@ -243,10 +248,11 @@ async function consultar(punto, lugar = '', globo) {
       }
     } catch { txt = 'No se pudo leer el punto.'; }
   }
-  if (pos !== consultado) return;  // Mientras se leía cambió el escenario.
+  if (turno !== turnoConsulta || pos !== consultado) return;  // Mientras se leía se consultó otro punto o cambió el escenario.
   L.popup(globo).setLatLng(punto).setContent(txt + '<br><small>' + lugar + NIV.escenarios[consultado].etiqueta + '</small>').openOn(map);
 }
-map.on('click', ev => { avisar(''); consultar(ev.latlng); });
+// Tocar el mapa también deja sin efecto una ubicación que se estaba buscando: si no, llegaría después y taparía este punto.
+map.on('click', ev => { ++turnoGPS; avisar(''); consultar(ev.latlng); });
 
 // Mi ubicación, como en el mapa principal: se avisa antes de pedir el permiso y el punto se redondea
 // a una zona de unos 140 m. Ahí quedan la marca y la consulta.
@@ -308,9 +314,10 @@ const Ubicacion = L.Control.extend({
   }
 });
 
-Promise.all([fetch('teselas/indice.json').then(r => r.json()), fetch('niveles.json').then(r => r.json())]).then(([i, n]) => {
-  IDX = i; NIV = n;
+const leer = ruta => fetch(ruta).then(r => { if (!r.ok) throw new Error('Error ' + r.status); return r.json(); });
+Promise.all([leer('teselas/indice.json'), leer('niveles.json')]).then(([i, n]) => {
   decodificarNiveles(n);
+  IDX = i; NIV = n;
   const t = $('tiempo'); t.max = n.escenarios.length - 1;
   $('ejeIni').textContent = n.escenarios[0].etiqueta;
   const s = n.escenarios.findIndex(e => e.tipo !== 'serie');
@@ -323,4 +330,5 @@ Promise.all([fetch('teselas/indice.json').then(r => r.json()), fetch('niveles.js
   // El botón aparece con los datos: sin ellos no hay profundidad que estimar.
   new Ubicacion().addTo(map);
   mostrar();
-}).catch(() => { $('tipo').textContent = 'No se pudieron cargar los datos de la simulación.'; });
+  $('play').disabled = $('tiempo').disabled = false;
+}).catch(() => { $('tipo').textContent = 'No se pudieron cargar los datos de la simulación. Recargá la página.'; });

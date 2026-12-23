@@ -24,7 +24,7 @@ async page => {
     }
     if (url.startsWith('https://challenges.cloudflare.com/turnstile/v0/api.js')) {
       return ruta.fulfill({contentType: 'text/javascript', body:
-        'window.turnstile = {render(el, o) { setTimeout(() => o.callback(o.action + ":" + o.cData), 0); return "widget"; }, remove() {}};'});
+        'let n = 0; window.turnstile = {render(el, o) { setTimeout(() => o.callback(o.action + ":" + o.cData + ":" + ++n), 0); return "widget"; }, remove() {}};'});
     }
     if (url.includes('/rest/v1/reportes_vecinales?') && req.method() === 'GET') {
       consultas.push(url);
@@ -99,7 +99,7 @@ async page => {
   await page.locator('#resultado').waitFor();
   comprobar(envios.length === 2 && envios[0].id !== envios[1].id, 'El reintento necesita otra verificación');
   const datos = envios[1];
-  comprobar(datos.respuesta === 'reportar:' + datos.id, 'Verificación de reporte incorrecta');
+  comprobar(datos.respuesta.startsWith('reportar:' + datos.id + ':'), 'Verificación de reporte incorrecta');
   comprobar(datos.fila === -21854 && datos.columna === -41914 && datos.via === 'parcial', 'Zona o estado incorrectos');
   comprobar(!/27\.318|55\.885/.test(JSON.stringify(datos)), 'Se enviaron coordenadas exactas');
 
@@ -127,8 +127,10 @@ async page => {
   comprobar(await mensaje.inputValue() === 'Corrección de prueba', 'Se perdió el mensaje al fallar');
   await enviar.click();
   await page.getByRole('heading', {name: 'Recibimos tu mensaje'}).waitFor();
-  comprobar(mensajes.length === 2 && mensajes[0].id !== mensajes[1].id, 'Se reutilizó la verificación de contacto');
-  comprobar(mensajes.every(m => m.respuesta === 'contacto:' + m.id && m.correo === 'prueba@example.org' &&
+  // El mismo mensaje conserva su ID, para que la base no lo guarde dos veces. La verificación sirve para un solo envío.
+  comprobar(mensajes.length === 2 && mensajes[0].id === mensajes[1].id, 'El reintento cambió el ID del mensaje');
+  comprobar(mensajes[0].respuesta !== mensajes[1].respuesta, 'Se reutilizó la verificación de contacto');
+  comprobar(mensajes.every(m => m.respuesta.startsWith('contacto:' + m.id + ':') && m.correo === 'prueba@example.org' &&
     m.motivo === 'correccion' && m.mensaje === 'Corrección de prueba'), 'Mensaje o verificación incorrectos');
   comprobar(page.url() === sitio + '/contacto/', 'El envío modificó la dirección');
   comprobar(!errores.length, errores.join(', '));

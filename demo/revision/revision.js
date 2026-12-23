@@ -11,49 +11,67 @@ const ESTADOS = {
 const hora = new Intl.DateTimeFormat('es-PY', { timeZone: 'America/Asuncion', weekday: 'short', day: 'numeric', month: 'short',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 const fotos = new Map(); // ID del reporte → dirección local de la foto ya bajada.
-let sesion = null, renovando = null, reportes = [], filtro = 'pendiente', cambios = 0, mapa, capa;
+const PAIS = [[-25.3, -57.5], 7];
+let sesion = null, reportes = [], filtro = 'pendiente', cambios = 0, mapa, capa;
+// Las listas se numeran al pedirlas: una que llega tarde no reemplaza a otra que se pidió después.
+let pedidas = 0, mostrada = 0;
 
 // La sesión dura lo que dura la pestaña. El mapa público comparte la dirección del sitio: por eso se abre en
 // otra pestaña, donde sus scripts no pueden leerla.
 try { sesion = JSON.parse(sessionStorage.getItem(SESION)); } catch {}
 
-function guardarSesion(datos) {
-  sesion = datos && { token: datos.access_token, renovar: datos.refresh_token, vence: Date.now() + datos.expires_in * 1000 };
+// Mientras dura un ingreso, `sesion` es siempre el mismo objeto, también al renovarla. Así cada pedido sabe, cuando llega la
+// respuesta, si todavía es de este ingreso o si ya se salió.
+function guardarSesion(nueva) {
+  sesion = nueva;
   try {
-    if (sesion) sessionStorage.setItem(SESION, JSON.stringify(sesion));
+    if (sesion) sessionStorage.setItem(SESION, JSON.stringify(sesion, ['token', 'renovar', 'vence']));
     else sessionStorage.removeItem(SESION);
   } catch {}
 }
 
-async function pedir(ruta, { token, datos } = {}) {
+async function pedir(ruta, { token, datos, keepalive } = {}) {
   const headers = { apikey: clavePublica };
   if (token) headers.Authorization = 'Bearer ' + token;
   if (datos) headers['Content-Type'] = 'application/json';
-  const res = await fetch(supabaseURL + ruta, { method: datos ? 'POST' : 'GET', headers, cache: 'no-store',
+  const res = await fetch(supabaseURL + ruta, { method: datos ? 'POST' : 'GET', headers, cache: 'no-store', keepalive,
     body: datos && JSON.stringify(datos), signal: AbortSignal.timeout(30000) });
   if (res.ok) return res;
   const { message } = await res.json().catch(() => ({}));
   throw Object.assign(new Error(message || 'Error ' + res.status), { estado: res.status });
 }
 
-const entrar = (tipo, datos) => pedir('/auth/v1/token?grant_type=' + tipo, { datos }).then(r => r.json()).then(guardarSesion);
+const pedirSesion = (tipo, datos) => pedir('/auth/v1/token?grant_type=' + tipo, { datos }).then(r => r.json())
+  .then(r => ({ token: r.access_token, renovar: r.refresh_token, vence: Date.now() + r.expires_in * 1000 }));
 
-async function conSesion(ruta, datos) {
-  if (!sesion) throw Object.assign(new Error('sin_sesion'), { estado: 401 });
-  if (sesion.vence < Date.now() + 60000) {
+// `alSalir`: el pedido que cierra la sesión sigue aunque ya se haya salido o se cierre la pestaña.
+async function conSesion(ruta, datos, alSalir = false) {
+  const esta = sesion, sinSesion = () => Object.assign(new Error('sin_sesion'), { estado: 401 });
+  if (!esta) throw sinSesion();
+  if (esta.vence < Date.now() + 60000) {
     // Supabase cambia la clave de renovación en cada uso: los pedidos simultáneos comparten la misma.
-    await (renovando ??= entrar('refresh_token', { refresh_token: sesion.renovar }).finally(() => { renovando = null; }))
+    await (esta.renovando ??= pedirSesion('refresh_token', { refresh_token: esta.renovar }).then(nueva => {
+      Object.assign(esta, nueva);
+      if (esta === sesion) guardarSesion(esta); // Si ya se salió, no se guarda de nuevo.
+    }).finally(() => { esta.renovando = null; }))
       .catch(e => { throw e.estado >= 400 && e.estado < 429 ? Object.assign(e, { estado: 401 }) : e; });
+    if (esta !== sesion && !alSalir) throw sinSesion();
   }
-  return pedir(ruta, { token: sesion.token, datos });
+  return pedir(ruta, { token: esta.token, datos, keepalive: alSalir });
 }
 
+// No queda nada de la sesión a la vista: tampoco las marcas, los contadores ni la zona que se miraba.
 function salir(mensaje = '') {
   guardarSesion(null);
   for (const url of fotos.values()) URL.revokeObjectURL(url);
   fotos.clear();
   reportes = [];
+  filtro = 'pendiente';
   $('lista').replaceChildren();
+  $('filtros').replaceChildren();
+  avisar('');
+  capa?.clearLayers();
+  mapa?.setView(...PAIS, { animate: false });
   $('revision').hidden = true;
   $('acceso').hidden = false;
   $('error').textContent = mensaje;
@@ -88,17 +106,18 @@ function boton(texto, clase, accion) {
 
 // Se baja al tocar el botón: una foto que cuelgue el navegador no vuelve a abrirse sola.
 async function mostrarFoto(id, ver) {
+  const esta = sesion;
   ver.disabled = true;
   ver.textContent = 'Cargando la foto…';
   try {
     if (!fotos.has(id)) {
       const foto = await (await conSesion(`/storage/v1/object/authenticated/fotos-vecinales/${id}.jpg`)).blob();
-      if (!sesion) return;
+      if (esta !== sesion) return;
       // La subió un desconocido: se abre siempre como imagen, nunca como página.
       fotos.set(id, URL.createObjectURL(new Blob([foto], { type: 'image/jpeg' })));
     }
   } catch (error) {
-    if (cerroSesion(error)) return;
+    if (esta !== sesion || cerroSesion(error)) return;
     ver.disabled = false;
     ver.textContent = 'No se pudo cargar la foto. Reintentar';
     return;
@@ -143,15 +162,17 @@ function tarjeta(r) {
 }
 
 async function marcar(r, revision, acciones) {
+  const esta = sesion;
   for (const b of acciones.children) b.disabled = true;
   try {
     await conSesion('/rest/v1/rpc/revisar_reporte', { id: r.id, revision });
   } catch (error) {
-    if (cerroSesion(error)) return;
+    if (esta !== sesion || cerroSesion(error)) return;
     for (const b of acciones.children) b.disabled = false;
     return avisar(error.message === 'reporte_inexistente' ? `El reporte ${r.numero} ya salió del mapa. Tocá Actualizar.`
       : `No se pudo guardar el reporte ${r.numero}. Revisá tu conexión y probá de nuevo.`, true);
   }
+  if (esta !== sesion) return;
   cambios++;
   // Actualizar pudo reemplazar la lista mientras se guardaba.
   for (const otro of reportes) if (otro.id === r.id) otro.revision = revision;
@@ -171,7 +192,7 @@ function dibujar() {
   if (!visibles.length) $('lista').append(crear('li', 'No hay reportes en esta lista.'));
 
   if (!mapa) {
-    mapa = L.map('mapa', { attributionControl: false, maxZoom: 19 }).setView([-25.3, -57.5], 7);
+    mapa = L.map('mapa', { attributionControl: false, maxZoom: 19 }).setView(...PAIS);
     L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap').addTo(mapa);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(mapa);
     capa = L.featureGroup().addTo(mapa);
@@ -196,18 +217,20 @@ function encuadrar() {
 }
 
 async function cargar() {
-  const antes = cambios;
+  const esta = sesion, turno = ++pedidas, antes = cambios;
   let datos;
   try {
     datos = await (await conSesion('/rest/v1/rpc/reportes_para_revisar', { canal })).json();
   } catch (error) {
-    if (cerroSesion(error)) return;
+    // Ya se salió, o hay una lista pedida después: vale lo que pase con esa.
+    if (esta !== sesion || turno !== pedidas || cerroSesion(error)) return;
     $('acceso').hidden = true;
     $('revision').hidden = false;
     return avisar('No se pudieron cargar los reportes. Revisá tu conexión y tocá Actualizar.', true);
   }
-  if (!sesion) return;
+  if (esta !== sesion || turno < mostrada) return;
   if (antes !== cambios) return cargar(); // La respuesta es anterior a un cambio recién guardado.
+  mostrada = turno;
   const primera = !mapa || $('revision').hidden;
   reportes = datos.map((r, i) => ({ ...r, numero: i + 1 }));
   $('acceso').hidden = true;
@@ -222,7 +245,7 @@ $('entrar').onsubmit = async evento => {
   $('campos').disabled = true;
   $('error').textContent = '';
   try {
-    await entrar('password', { email: $('correo').value.trim(), password: $('clave').value });
+    guardarSesion(await pedirSesion('password', { email: $('correo').value.trim(), password: $('clave').value }));
     $('clave').value = '';
     await cargar();
   } catch (error) {
@@ -232,11 +255,10 @@ $('entrar').onsubmit = async evento => {
   }
   $('campos').disabled = false;
 };
-$('salir').onclick = async () => {
-  $('salir').disabled = true;
-  await conSesion('/auth/v1/logout?scope=local', {}).catch(() => {}); // También la cierra en Supabase.
-  $('salir').disabled = false;
+$('salir').onclick = () => {
+  conSesion('/auth/v1/logout?scope=local', {}, true).catch(() => {}); // También la cierra en Supabase, sin hacer esperar.
   salir();
+  $('entrar').reset();
 };
 $('actualizar').onclick = cargar;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && sesion) cargar(); });

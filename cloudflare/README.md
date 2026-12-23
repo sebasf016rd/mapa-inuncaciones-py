@@ -106,8 +106,13 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
 - La lista y la versión salen de lo que se publica. Al publicar otra versión, la
   página abre con la copia anterior, baja la nueva completa y se recarga sola si
   nadie la tocó todavía. Si ya la están usando, cambia la próxima vez que la abren.
-- Si falta un archivo de la lista, el navegador se queda con la versión anterior.
-  `verificar.mjs` pide todos los archivos de la lista después de publicar.
+- Cada archivo se compara con su hash antes de guardarlo. Si falta alguno o llega
+  uno de otra versión, no se guarda ninguno: el navegador sigue con la versión
+  anterior y prueba otra vez en la próxima visita. `verificar.mjs` hace la misma
+  comparación con todos los archivos de la lista después de publicar.
+- Algunos antivirus agregan un script a las páginas en el camino, y su hash ya no
+  coincide. Por eso `preparar.py` escribe la versión al final de cada página
+  (`<!-- mapa-… -->`), y con esa marca también se acepta. Los demás archivos no.
 - Para apagarlo, reemplazá el contenido de `cloudflare/sw.js` por el siguiente,
   quitá el registro en `preparar.py` y publicá. Cada navegador borra su copia la
   próxima vez que abre el sitio.

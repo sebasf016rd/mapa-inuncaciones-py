@@ -70,3 +70,14 @@ test('un aviso igual conserva su marca, y solo las copias distintas se cuentan c
   assert.equal(ver(['total'], 'total').lista[0].marca, 'la del mapa');
   assert.deepEqual([ver(['total'], 'total').malos, ver(['total', 'total']).malos, ver(['total', 'parcial']).malos, ver(['rota', 'total'], 'total').malos], [0, 0, 1, 1]);
 });
+
+test('se dice por qué puede faltar un aviso, y nada si la lista está completa y al día', () => {
+  const [codigo] = pagina.match(/^function dudaAvisos\([\s\S]*?\n}\n/m), dudaAvisos = new Function(codigo + 'return dudaAvisos;')();
+  const ahora = Date.parse('2026-12-23T12:00:00Z'), hora = 3600000, ver = (horas, malos = 0) => dudaAvisos(horas === null ? 0 : ahora - horas * hora, malos, ahora);
+  for (const horas of [0, 24, 48, -.08]) assert.equal(ver(horas), '', String(horas));
+  assert.equal(ver(48.01), 'La lista no se actualiza desde hace más de 48 h: puede faltar alguno.');
+  assert.equal(ver(-.1), 'La fecha de la lista no es válida: puede faltar alguno.');
+  assert.equal(ver(null), 'No sabemos de cuándo es la lista: puede faltar alguno.');
+  assert.equal(ver(1, 2), 'Algunos avisos no se pudieron leer: puede faltar alguno.');
+  assert.equal(ver(72, 1), 'Algunos avisos no se pudieron leer y la lista no se actualiza desde hace más de 48 h: puede faltar alguno.');
+});

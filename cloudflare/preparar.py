@@ -197,6 +197,13 @@ def guardar_aplicacion(sitio, publicados, base):
         # Una carpeta se guarda con su dirección real: /contacto/index.html redirige a /contacto/.
         rutas["/" + ruta.removesuffix("index.html")] = hashlib.sha256((sitio / ruta).read_bytes()).hexdigest()
     version = hashlib.sha256(json.dumps(rutas, sort_keys=True).encode()).hexdigest()[:12]
+    # Cada página lleva al final la marca de su versión. Con ella sw.js la reconoce aunque en el camino le agreguen un script.
+    for ruta in rutas:
+        if ruta.endswith("/"):
+            pagina = sitio / ruta[1:] / "index.html"
+            contenido = pagina.read_bytes() + f"<!-- mapa-{version} -->\n".encode()
+            pagina.write_bytes(contenido)
+            rutas[ruta] = hashlib.sha256(contenido).hexdigest()
     texto = (CARPETA / "sw.js").read_text(encoding="utf-8")
     if (texto.count("'__VERSION__'") != 1 or texto.count("__ARCHIVOS__") != 1
             or texto.count("__HASHES__") != 1):

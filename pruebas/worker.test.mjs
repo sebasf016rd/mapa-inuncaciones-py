@@ -424,3 +424,50 @@ test('reenvía CF-Connecting-IP a Siteverify, respeta LIMITE_IP y exige cuerpo v
   assert.deepEqual(await bloqueado.json(), { message: 'limite_horario' });
   assert.equal(red.mock.callCount(), llamadasPrevias);
 });
+
+// La base rechaza un ID repetido con este error: el mensaje anterior se había guardado.
+const repetido = () => Response.json({code: '23505', details: null, hint: null, message: 'duplicate key value violates unique constraint "mensajes_contacto_pkey"'}, {status: 409});
+
+test('reintentar un contacto que se había guardado lo da por recibido y avisa una sola vez', async t => {
+  const guardados = new Map();
+  t.after(() => { delete globalThis.caches; });
+  globalThis.caches = {default: {
+    match: async clave => guardados.get(clave), put: async (clave, r) => { guardados.set(clave, r); }
+  }};
+  let base;
+  t.mock.method(globalThis, 'fetch', async url => String(url).includes('siteverify') ? Response.json({...verificado, hostname: new URL(principal).hostname}) : base());
+  const {claves, ctx, tareas, send} = avisos(t);
+  const mandar = async () => { const {status} = await contactar(envio, principal, 'POST', claves, {}, ctx); await Promise.all(tareas); return [status, send.mock.callCount()]; };
+  // Se guardó, pero la respuesta de la base no llegó al Worker: todavía no se avisó a nadie.
+  base = () => { throw new Error('se cortó'); };
+  assert.deepEqual(await mandar(), [503, 0]);
+  base = repetido;
+  assert.deepEqual(await mandar(), [201, 1]);
+  assert.deepEqual(await mandar(), [201, 1]);
+  assert.match(guardados.get(`${principal}/api/contacto/${envio.id}`).headers.get('Cache-Control'), /max-age=86400/);
+  // Se guardó y se avisó, y lo que se perdió fue la respuesta al navegador.
+  guardados.clear();
+  base = () => new Response(null, {status: 201});
+  assert.deepEqual(await mandar(), [201, 2]);
+  base = repetido;
+  assert.deepEqual(await mandar(), [201, 2]);
+  // Sin la caché, o si falla, es mejor avisar dos veces que ninguna.
+  globalThis.caches.default = {match: async () => { throw new Error('caché'); }, put: async () => { throw new Error('caché'); }};
+  assert.deepEqual(await mandar(), [201, 3]);
+  delete globalThis.caches;
+  assert.deepEqual(await mandar(), [201, 4]);
+});
+
+test('un ID repetido solo se da por recibido en contacto', async t => {
+  let base;
+  t.mock.method(globalThis, 'fetch', async url => String(url).includes('siteverify')
+    ? Response.json(base.reporte ? exito : verificado) : base.respuesta());
+  base = {reporte: true, respuesta: repetido};
+  const r = await pedir();
+  assert.deepEqual([r.status, await r.json()], [502, {message: 'envio_fallido'}]);
+  // Otro conflicto, o el mismo código con otro estado, no son un mensaje guardado.
+  for (const respuesta of [() => Response.json({code: '23503'}, {status: 409}), () => Response.json({code: '23505'}, {status: 400}), () => new Response('', {status: 409})]) {
+    base = {respuesta};
+    assert.equal((await contactar()).status, 502);
+  }
+});

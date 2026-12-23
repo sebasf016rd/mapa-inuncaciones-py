@@ -533,12 +533,16 @@ let consultado = null, pasarPunto = false, lugarReporte = null;
 // Lugar que ocupan los controles. Los globos leen estos márgenes cada vez que se abren.
 const margenArriba = [12, 130], margenAbajo = [12, 90];
 const margenes = {autoPanPaddingTopLeft: margenArriba, autoPanPaddingBottomRight: margenAbajo};
+const leyenda = document.querySelector('.leyenda');
 let ultimoTapado = -1, ultimoTamanoMapa = '';
 function acomodar() {
   principal.inert = vista === 'pronostico' || (vista !== 'mapa' && !dosColumnas.matches);
+  // Al lado del panel, los créditos van a la izquierda de la leyenda. Si ahí no entran, van encima de ella y a lo ancho.
+  const encima = dosColumnas.matches && leyenda.offsetWidth > 0 && principal.clientWidth - leyenda.offsetWidth < 190;
+  document.body.classList.toggle('creditos-encima', encima);
   // Alto tapado por la ficha o la leyenda. Ubica el crédito y el botón de ubicación.
-  const tapado = dosColumnas.matches ? 0
-    : $('estado').offsetHeight || document.querySelector('.leyenda').offsetHeight + 12;
+  const tapado = dosColumnas.matches ? (encima ? leyenda.offsetHeight + 12 : 0)
+    : $('estado').offsetHeight || leyenda.offsetHeight + 12;
   if (tapado !== ultimoTapado) {
     ultimoTapado = tapado;
     document.body.style.setProperty('--tapado', tapado + 'px');
@@ -577,6 +581,7 @@ async function cambiarVista() {
   mostrarMarcas();
   if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
   if (anterior === 'luz' && vista !== anterior) electricidad?.cerrar();
+  if (vista === 'avisos') revisarAvisos();
   if (punto) {
     const lat = +punto[1], lng = +punto[2];
     if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) ubicar(lat, lng, 'Punto compartido');
@@ -813,7 +818,7 @@ for (const [k, nombre] of [['bajo','Bajo'],['medio','Medio'],['alto','Alto'],['a
   $('niveles-mapa').append(item);
 }
 const medidas = new ResizeObserver(acomodar);
-for (const e of [principal, $('estado'), document.querySelector('.leyenda')]) medidas.observe(e);
+for (const e of [principal, $('estado'), leyenda]) medidas.observe(e);
 dosColumnas.addEventListener('change', acomodar);
 
 // Avisos de medios: rutas o puentes cortados y barrios inundados. Rojo = vigente, amarillo = previo.
@@ -901,6 +906,31 @@ function unaPorAviso(recibidos, anteriores) {
   return {lista: [...porId.values()].map(v => v.nuevo), malos};
 }
 
+// Por qué puede faltar un aviso, o '' si la lista está completa y al día. También se prueba en pruebas/avisos.test.mjs.
+function dudaAvisos(fecha, malos, ahora) {
+  const dudas = [];
+  if (malos) dudas.push('algunos avisos no se pudieron leer');
+  if (!fecha) dudas.push('no sabemos de cuándo es la lista');
+  else if (fecha > ahora + 5 * 60000) dudas.push('la fecha de la lista no es válida');
+  else if (ahora - fecha > 48 * 3600000) dudas.push('la lista no se actualiza desde hace más de 48 h');
+  const texto = dudas.join(' y ');
+  return texto && texto[0].toUpperCase() + texto.slice(1) + ': puede faltar alguno.';
+}
+// La lista también se pone vieja con la página abierta: se revisa al abrir Avisos y al volver a la pestaña.
+let duda = '';
+function revisarAvisos() {
+  if (!avisosLeidos) return;
+  duda = dudaAvisos(avisosFecha, avisosMalos, Date.now() + atrasoReloj());
+  const texto = 'Según medios.' + (avisosFecha ? ' Actualizado el ' + new Date(avisosFecha).toLocaleString('es-PY',
+    {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '') + (duda && ' ' + duda);
+  if ($('actRep').textContent !== texto) $('actRep').textContent = texto;
+  const vacio = $('listaAvisos').querySelector('.vacio');
+  if (vacio) vacio.textContent = sinAvisos(filtro);
+}
+// Con dudas no se afirma que no hay avisos. Sin vigentes se dice dónde están los anteriores.
+const sinAvisos = estado => (duda ? `No vemos avisos ${estado}s, pero la lista puede estar incompleta.` : `No hay avisos ${estado}s.`) +
+  (estado === 'vigente' ? ' Los anteriores están en Previos.' : '');
+
 // Se puede llamar otra vez con una lista más nueva: los avisos que no cambiaron conservan su marca y su globo.
 function aplicarAvisos(R) {
   // La lista nunca está vacía: los avisos resueltos pasan a previos.
@@ -951,9 +981,7 @@ function aplicarAvisos(R) {
       $('numAvisos').hidden = !n;
     }
   }
-  $('actRep').textContent = 'Según medios.' + (R.actualizado ? ' Actualizado el ' + new Date(R.actualizado).toLocaleString('es-PY',
-    {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '') +
-    (malos ? ' Algunos avisos no se pudieron leer: puede faltar alguno.' : '');
+  revisarAvisos();
   if (filtro !== 'vecinal' && !igual) listar(filtro);
   if (!igual) actualizarCerca();
   /* solo-demo */
@@ -978,11 +1006,10 @@ function listar(estado) {
     li.firstChild.onclick = () => verAviso(x);
     return li;
   }));
-  // Sin avisos recientes, la lista de vigentes queda vacía: se dice dónde están los anteriores.
   if (reportes.length && !lista.length) {
     const li = document.createElement('li');
     li.className = 'vacio';
-    li.textContent = estado === 'vigente' ? 'No hay avisos vigentes. Los anteriores están en Previos.' : 'No hay avisos previos.';
+    li.textContent = sinAvisos(estado);
     $('listaAvisos').append(li);
   }
   /* solo-demo */
@@ -1060,6 +1087,8 @@ map.on('popupopen', () => { document.body.classList.add('con-globo'); if (!dosCo
 map.on('popupclose', () => document.body.classList.remove('con-globo'));
 
 let marca, consultaActual = 0;
+// Pide otra vez el pronóstico de la ficha abierta, si el que muestra empezaba en otra hora.
+let renovarTiempo = () => {}, relojTiempo;
 const crearMarca = punto => L.marker(punto, {interactive:false, keyboard:false, zIndexOffset:2000, icon: L.divIcon({className:'punto', iconSize:[40,50], iconAnchor:[20,48],
   html:'<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48S37 29 37 18A17 17 0 0 0 3 18c0 11 17 30 17 30Z"/><circle cx="20" cy="18" r="6" style="fill:#fff"/></svg>'})});
 // En Reportar se ve el lugar del reporte. En las otras vistas, el punto consultado.
@@ -1075,10 +1104,16 @@ function mostrarMarcas() {
 // Tipo: 'toque' en el mapa, 'gps' o 'lugar' (búsqueda o enlace).
 // Al tocar el mapa, la vista queda quieta. Los otros sí llevan el mapa hasta el punto.
 async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
-  const turno = ++consultaActual, quieto = tipo === 'toque';
+  const turno = ++consultaActual, quieto = tipo === 'toque', lugar = `<p class="lugar">${esc(etiqueta)}</p>`;
   map.closePopup();
+  // La ficha anterior se saca ya, con sus botones: si no, mientras se consulta este punto, Compartir mandaría el otro.
+  mostrar(lugar + '<p>Consultando el riesgo de este punto…</p>');
   if (!IDX) {
-    try { await indice; } catch { return mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.'); }
+    try { await indice; }
+    catch {
+      if (turno === consultaActual) mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.');
+      return;
+    }
     if (turno !== consultaActual) return;
   }
   const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
@@ -1088,7 +1123,7 @@ async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
   pasarPunto = quieto;
   mostrarMarcas();
   const ficha = (titulo, texto, nivel) => {
-    mostrar(`<p class="lugar">${esc(etiqueta)}</p><h2>${titulo}</h2>` + (nivel ? '<ul class="escala">' + ['bajo','medio','alto'].map(k =>
+    mostrar(lugar + `<h2>${titulo}</h2>` + (nivel ? '<ul class="escala">' + ['bajo','medio','alto'].map(k =>
       `<li style="--nivel:${CFG.clases[k].color}"${k === nivel ? ' class="actual" aria-current="true"' : ''}>${k[0].toUpperCase() + k.slice(1)}</li>`).join('') + '</ul>' : '') + `<p>${texto}</p>`);
     completar(lat, lng, turno, quieto);
   };
@@ -1096,7 +1131,7 @@ async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
   let k;
   try { k = await respuesta; }
   catch {
-    if (turno === consultaActual) mostrar('No se pudo consultar el riesgo. Probá de nuevo.');
+    if (turno === consultaActual) mostrar(lugar + '<p>No se pudo consultar el riesgo. Probá de nuevo.</p>');
     return;
   }
   if (turno !== consultaActual) return;
@@ -1110,8 +1145,8 @@ function completar(lat, lng, turno, quieto) {
   const vigente = () => turno === consultaActual;
   $('estadoMas').hidden = false;
   const [tituloTiempo, detalleTiempo] = $('tiempoCerca').querySelectorAll('b,small');
-  tituloTiempo.textContent = 'Pronóstico de 24 h';
-  detalleTiempo.textContent = 'Lluvia, viento, sol y temperatura';
+  const ponerTiempo = (titulo, detalle) => { tituloTiempo.textContent = titulo; detalleTiempo.textContent = detalle; };
+  ponerTiempo('Pronóstico de 24 h', 'Lluvia, viento, sol y temperatura');
   $('avisoCerca').hidden = true;
   actualizarCerca = () => {
     if (!vigente()) return;
@@ -1127,11 +1162,28 @@ function completar(lat, lng, turno, quieto) {
   };
   actualizarCerca();  // Si los avisos todavía no llegaron, aplicarAvisos la vuelve a llamar.
   // La grilla completa pesa ~388 kB comprimida y se reutiliza en Pronóstico: no se baja con ahorro de datos.
-  if (!ahorrarDatos) import('./pronostico.js').then(m => m.resumen(lat, lng)).then(p => {
-    if (!p || !vigente()) return;
-    tituloTiempo.textContent = p.mm < .05 ? 'Sin lluvia prevista en 24 h' : `${numero.format(p.mm)} mm de lluvia en 24 h`;
-    detalleTiempo.textContent = `Entre ${Math.round(p.min)} y ${Math.round(p.max)} °C`;
-  }).catch(() => {});
+  // Las 24 h empiezan en la hora en curso: con la ficha abierta se piden de nuevo cuando cambia y al volver a la pestaña.
+  let horaMostrada, horaPedida, pedidos = 0;
+  renovarTiempo = async alVolver => {
+    clearTimeout(relojTiempo);
+    if (ahorrarDatos || document.hidden || !vigente()) return;
+    const hora = Math.floor(Date.now() / 3600000) * 3600000;
+    // Se mira cada minuto: si el equipo estuvo suspendido, un solo plazo hasta la hora siguiente llegaría tarde.
+    relojTiempo = setTimeout(renovarTiempo, Math.min(60000, hora + 3600500 - Date.now()));
+    // Si no se pudo, se prueba otra vez recién en la hora siguiente o al volver.
+    if (hora === horaMostrada || (hora === horaPedida && !alVolver)) return;
+    const pedido = ++pedidos;
+    horaPedida = hora;
+    if (horaMostrada) ponerTiempo('Pronóstico de 24 h', 'Actualizando…');
+    horaMostrada = undefined;
+    const p = await import('./pronostico.js').then(m => m.resumen(lat, lng)).catch(() => null);
+    if (pedido !== pedidos || !vigente()) return;
+    if (!p) return ponerTiempo('Pronóstico de 24 h', 'No disponible en este momento');
+    horaMostrada = p.inicio;
+    ponerTiempo(p.mm < .05 ? 'Sin lluvia prevista en 24 h' : `${numero.format(p.mm)} mm de lluvia en 24 h`,
+      `Entre ${Math.round(p.min)} y ${Math.round(p.max)} °C`);
+  };
+  renovarTiempo();
   comunidad.then(c => { if (vigente()) c?.contar(lat, lng, $('estadoTxt')); });
   const textoCompartir = $('compartir').querySelector('span');
   textoCompartir.textContent = 'Compartir';
@@ -1139,8 +1191,8 @@ function completar(lat, lng, turno, quieto) {
     const url = location.href.split('#')[0] + `#punto=${lat.toFixed(5)},${lng.toFixed(5)}`;
     try {
       if (navigator.share) await navigator.share({title:'Mapa de inundaciones', url});
-      else { await navigator.clipboard.writeText(url); textoCompartir.textContent = 'Enlace copiado'; }
-    } catch (e) { if (e.name !== 'AbortError') textoCompartir.textContent = 'No se pudo compartir'; }
+      else { await navigator.clipboard.writeText(url); if (vigente()) textoCompartir.textContent = 'Enlace copiado'; }
+    } catch (e) { if (e.name !== 'AbortError' && vigente()) textoCompartir.textContent = 'No se pudo compartir'; }
   };
   acomodar();
   if (dosColumnas.matches) return;
@@ -1173,7 +1225,7 @@ $('cerrar').onclick = cerrarEstado;
 
 // Buscador (Nominatim / OpenStreetMap)
 const res = $('res');
-let busquedaActual = null, buscandoTexto = '', proximaBusqueda = 0;
+let busquedaActual = null, buscado = '', proximaBusqueda = 0;
 // Nominatim acepta una consulta por segundo, sumando todos los buscadores de la página. Salen en fila: el segundo se cuenta
 // desde que salió la anterior, y la que ya se canceló no ocupa lugar.
 let filaBusqueda = Promise.resolve();
@@ -1192,13 +1244,21 @@ function mensajeBusqueda(texto) {
   res.replaceChildren(li);
   res.hidden = false;
 }
+// Los resultados son de `buscado`. Con otro texto en el buscador ya no valen, ni los que se ven ni los que están por llegar.
+function cerrarBusqueda() {
+  busquedaActual?.abort();
+  busquedaActual = null;
+  buscado = '';
+  res.hidden = true;
+}
+$('q').addEventListener('input', () => { if ($('q').value.trim() !== buscado) cerrarBusqueda(); });
 $('busca').addEventListener('submit', async e => {
   e.preventDefault();
   const q = $('q').value.trim(); if(!q) return;
-  if (q === buscandoTexto) return;  // Ya se está buscando lo mismo.
+  if (busquedaActual && q === buscado) return;  // Ya se está buscando lo mismo.
   busquedaActual?.abort();
   const control = busquedaActual = new AbortController();
-  buscandoTexto = q;
+  buscado = q;
   mensajeBusqueda('Buscando…');
   let limite;
   try{
@@ -1226,11 +1286,11 @@ $('busca').addEventListener('submit', async e => {
     if (control === busquedaActual) mensajeBusqueda('El buscador no respondió. Intentá de nuevo o tocá el mapa.');
   }finally{
     clearTimeout(limite);
-    if (control === busquedaActual) buscandoTexto = '';
+    if (control === busquedaActual) busquedaActual = null;
   }
 });
-document.addEventListener('click', e => { if(!e.target.closest('#busca')) res.hidden = true; });
-$('busca').addEventListener('keydown', e => { if (e.key === 'Escape') res.hidden = true; });
+document.addEventListener('click', e => { if(!e.target.closest('#busca')) cerrarBusqueda(); });
+$('busca').addEventListener('keydown', e => { if (e.key === 'Escape') cerrarBusqueda(); });
 
 // El permiso previo del navegador no sustituye el aviso sobre el uso de esta lectura.
 function confirmarGPS(uso) {
@@ -1299,6 +1359,14 @@ const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos])
 
 addEventListener('hashchange', cambiarVista);
 cambiarVista();
+// Al volver a la página se revisa si lo que quedó abierto ya es viejo.
+const alVolver = () => {
+  if (document.hidden) return;
+  renovarTiempo(true);
+  revisarAvisos();
+};
+document.addEventListener('visibilitychange', alVolver);
+addEventListener('pageshow', e => { if (e.persisted) alVolver(); });
 // El código del pronóstico se pide con la página ya cargada, para que la pestaña abra sin esperarlo.
 if (!ahorrarDatos) addEventListener('load', () => setTimeout(() => import('./pronostico.js').catch(() => {}), 1500));
 }

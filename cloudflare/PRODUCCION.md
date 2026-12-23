@@ -70,7 +70,8 @@ las teselas, los avisos de medios y el pronóstico.
 
 ```sh
 node cloudflare/verificar.mjs --produccion
-node --test pruebas/worker.test.mjs pruebas/agrupar.test.mjs pruebas/pronostico.test.mjs
+node --test pruebas/worker.test.mjs pruebas/agrupar.test.mjs pruebas/pronostico.test.mjs pruebas/sw.test.mjs pruebas/contacto.test.mjs pruebas/revision.test.mjs
+python -m unittest pruebas.test_preparar
 ```
 
 Para probar el formulario sin enviar datos a terceros, usá Playwright CLI
@@ -187,6 +188,10 @@ guardes las direcciones en Git ni en la configuración de la demo.
 Si falla el correo, el mensaje sigue disponible en la bandeja. El Worker
 no reenvía el aviso automáticamente.
 
+Si alguien envía otra vez el mismo mensaje porque no vio la confirmación, el
+formulario repite el ID y la base no lo guarda de nuevo. El aviso tampoco se
+repite, salvo que el segundo envío entre por otro centro de datos de Cloudflare.
+
 ## Configurar el formulario de contacto
 
 Antes de publicar el formulario por primera vez, aplicá la
@@ -194,6 +199,8 @@ Antes de publicar el formulario por primera vez, aplicá la
 después de `separar_canales`. El formulario usa las
 claves existentes del Worker y una acción distinta de Turnstile (`contacto`).
 Cada cuenta puede enviar hasta tres mensajes por hora en cada canal.
+La base revisa ese límite antes que el ID. Al reintentar el tercero responde
+`limite_horario` aunque ya lo tenga, y el formulario avisa que pudo haber llegado.
 Los visitantes no pueden leer la bandeja. La [prueba de permisos](../pruebas/contacto.sql)
 usa la misma base descartable que la prueba de separación.
 

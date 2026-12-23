@@ -12,16 +12,35 @@ const sha256 = async respuesta => Array.from(
   new Uint8Array(await crypto.subtle.digest('SHA-256', await respuesta.arrayBuffer())),
   b => b.toString(16).padStart(2, '0')).join('');
 
+// Un archivo es de esta versión si coincide su hash. A una página le pueden agregar un script en el camino, como hacen algunos
+// antivirus: ahí alcanza con la marca que le pone preparar.py al final. Si no, esas personas se quedarían siempre con la versión vieja.
+const esDeEstaVersion = async (ruta, r) => await sha256(r.clone()) === HASHES[ruta] ||
+  (ruta.endsWith('/') && (await r.clone().text()).includes(`<!-- ${CACHE} -->`));
+
+// Una copia vieja de un solo archivo rompería la página en cada visita. Se pide otra vez, sin cachés, y si sigue sin ser de esta
+// versión no se instala nada: queda la anterior hasta el próximo intento.
+async function bajar(ruta) {
+  for (const cache of [inmutable(ruta) ? 'default' : 'no-cache', 'reload']) {
+    const r = await fetch(ruta, {cache});
+    if (!r.ok || r.redirected) break;
+    if (await esDeEstaVersion(ruta, r)) return r;
+  }
+  throw new Error('No se pudo guardar ' + ruta);
+}
+
 // Se guarda todo o nada: una copia a medias mezclaría archivos de dos versiones.
 // En actualizaciones, los archivos con el mismo hash se copian de la caché anterior sin volver a bajarlos.
 self.addEventListener('install', e => e.waitUntil((async () => {
-  let prevCache = null, prevHashes = {};
+  // Si solo cambió este archivo, la caché es la misma que usa la versión activa: se revisa y, si algo falla, no se borra.
+  const enUso = await caches.has(CACHE);
+  let prevCache = null, prevHashes = {}, propia = false;
   try {
-    const claves = (await caches.keys()).filter(c => c.startsWith('mapa-') && c !== CACHE);
-    for (let i = claves.length - 1; i >= 0; i--) {
-      const c = await caches.open(claves[i]);
+    // Primero la propia. Después las otras, de la más nueva a la más vieja.
+    const claves = (await caches.keys()).filter(c => c.startsWith('mapa-') && c !== CACHE).reverse();
+    for (const clave of enUso ? [CACHE, ...claves] : claves) {
+      const c = await caches.open(clave);
       const meta = await c.match(REGISTRO);
-      if (meta) { prevCache = c; prevHashes = await meta.json(); break; }
+      if (meta) { prevCache = c; prevHashes = await meta.json(); propia = clave === CACHE; break; }
     }
   } catch {}
   const cache = await caches.open(CACHE);
@@ -30,15 +49,13 @@ self.addEventListener('install', e => e.waitUntil((async () => {
       if (prevCache && prevHashes[ruta] === HASHES[ruta]) {
         const existente = await prevCache.match(ruta, {ignoreVary: true});
         // Se comprueba el contenido, no solo el registro: una copia alterada no debe pasar de versión en versión.
-        if (existente && await sha256(existente.clone()) === HASHES[ruta]) { await cache.put(ruta, existente); return; }
+        if (existente && await sha256(existente.clone()) === HASHES[ruta]) return propia ? undefined : cache.put(ruta, existente);
       }
-      const r = await fetch(ruta, {cache: inmutable(ruta) ? 'default' : 'no-cache'});
-      if (!r.ok || r.redirected) throw new Error('No se pudo guardar ' + ruta);
-      await cache.put(ruta, r);
+      await cache.put(ruta, await bajar(ruta));
     }));
     await cache.put(REGISTRO, new Response(JSON.stringify(HASHES), {headers: {'Content-Type': 'application/json'}}));
   } catch (error) {
-    await caches.delete(CACHE);
+    if (!enUso) await caches.delete(CACHE);
     throw error;
   }
 })()));

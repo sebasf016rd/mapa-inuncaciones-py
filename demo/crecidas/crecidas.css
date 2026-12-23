@@ -16,6 +16,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-l
 .estado{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
 .play{flex:none;width:52px;height:52px;border-radius:50%;border:0;background:var(--verde);color:#fff;display:grid;place-items:center;cursor:pointer}
 .play svg{fill:#fff;stroke:none;width:26px;height:26px}
+.play:disabled{opacity:.45;cursor:default}
 .play:focus-visible,input:focus-visible,.ubicacion button:focus-visible,#permisoGPS :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 .titulos{display:grid;flex:1;min-width:0}
 .titulos small{color:var(--gris);font-size:13px}

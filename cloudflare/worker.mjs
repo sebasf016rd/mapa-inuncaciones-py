@@ -20,7 +20,7 @@ const rutas = new Map([
   }],
   ['/api/contacto', {
     accion: 'contacto', tabla: 'mensajes_contacto', preparar: prepararContacto, invalido: 'contacto_invalido',
-    limites: ['limite_horario']
+    limites: ['limite_horario'], repetible: true
   }]
 ]);
 
@@ -152,6 +152,7 @@ export default {
     const registro = ruta.preparar(datos);
     if (!registro) return error(400, ruta.invalido);
     const { id, respuesta } = datos;
+    let repetido = false;
     if (typeof respuesta !== 'string' || !respuesta || respuesta.length > 2048)
       return error(403, 'verificacion_invalida');
     const ip = request.headers.get('CF-Connecting-IP')?.trim();
@@ -188,9 +189,11 @@ export default {
         body: JSON.stringify(registro)
       });
       if (!guardado.ok) {
-        const {message} = await guardado.json().catch(() => ({}));
+        const {code, message} = await guardado.json().catch(() => ({}));
         if (ruta.limites.includes(message)) return error(429, message);
-        return error(guardado.status === 401 ? 401 : 502, 'envio_fallido');
+        // El ID ya está en la base: el mensaje había llegado y se perdió la respuesta. Reintentarlo no guarda otro.
+        repetido = Boolean(ruta.repetible) && guardado.status === 409 && code === '23505';
+        if (!repetido) return error(guardado.status === 401 ? 401 : 502, 'envio_fallido');
       }
     } catch {
       if (ruta.evento) console.error({ evento: ruta.evento });
@@ -199,8 +202,15 @@ export default {
 
     if (canal === 'produccion' && ruta.accion === 'contacto') {
       try {
-        const aviso = avisarContacto(env, registro);
-        if (aviso) ctx.waitUntil(aviso);
+        // Al reintentar se avisa solo si la vez anterior no se llegó a avisar. La marca queda en la caché del centro de datos: si
+        // el reintento entra por otro, el aviso puede llegar dos veces.
+        const cache = globalThis.caches?.default, marca = new URL('/api/contacto/' + id, request.url).href;
+        const avisado = repetido && await cache?.match(marca).catch(() => null);
+        const aviso = !avisado && avisarContacto(env, registro);
+        if (aviso) {
+          const anotar = cache?.put(marca, new Response('avisado', {headers: {'Cache-Control': 'max-age=86400'}}));
+          ctx.waitUntil(Promise.all([aviso, anotar?.catch(() => {})]));
+        }
       } catch {
         falloAviso();
       }

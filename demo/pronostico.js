@@ -330,14 +330,16 @@ function renovar(forzarRed = false) {
   return descarga = actual;
 }
 
-// Lluvia total y temperaturas extremas de las próximas 24 h, o null sin datos vigentes.
+// Lluvia total y temperaturas extremas de las próximas 24 h, o null sin datos vigentes. `inicio`: la hora en que empiezan.
 export async function resumen(lat, lng) {
   await renovar().todas;
+  // Si cambió la hora mientras se descargaba, se piden una vez las 24 h nuevas.
+  if (!vigente()) await renovar().todas;
   if (!vigente()) return null;
   const horas = grilla.horas.map(h => muestra(grilla, h, lat, lng));
   if (!horas[0]) return null;
   const t = horas.map(h => h.t);
-  return {mm:horas.reduce((s,h) => s + h.mm, 0), min:Math.min(...t), max:Math.max(...t)};
+  return {inicio:grilla.inicio, mm:horas.reduce((s,h) => s + h.mm, 0), min:Math.min(...t), max:Math.max(...t)};
 }
 
 function mostrar() {

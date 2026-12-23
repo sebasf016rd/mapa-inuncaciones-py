@@ -396,6 +396,7 @@ export function revisarOpcion(o, avisos, vecinales) {
 export const utiles = opciones => opciones.filter(o => o === opciones[0] || o.revision.nivel < 3 || o.segundos <= opciones[0].segundos * 1.5 + 1200);
 
 // Qué falta para poder decir que no hay alertas conocidas. `avisosEdad` y `vecinalesEdad`: hace cuánto se leyeron.
+// La pestaña Avisos usa los mismos límites para la fecha de la lista: dudaAvisos, en index.html.
 export function problemas(f, ahora) {
   // `atraso`: cuánto atrasa, por lo menos, el reloj del teléfono frente al del servidor.
   const lista = [], hora = ahora + (f.atraso || 0);

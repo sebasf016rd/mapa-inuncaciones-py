@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { HORA, color, escalas, mismaRejilla, muestra, validar, validarHora, ventana } from '../demo/campo.js';
+import { cualquiera } from './dom-falso.mjs';
 
 const h = {
   t: [200, 220, 240, 260], mm: [0, 0, 10, 30],
@@ -65,4 +66,27 @@ test('el color de cada marca coincide con la leyenda, incluso en escalas no line
     assert.equal(color(escala,1200),255);
     escala.valores.forEach((n,i) => assert.equal(color(escala,n),Math.round(255*i/(escala.colores.length-1))));
   }
+});
+
+test('el resumen de la ficha dice desde qué hora vale y no se queda con las 24 horas anteriores', async t => {
+  Object.assign(globalThis, {document: cualquiera(), matchMedia: cualquiera(), window: {}, location: {hostname: 'mapainundacionespy.org', href: 'https://mapainundacionespy.org/'}});
+  const {resumen} = await import('../demo/pronostico.js');
+  const primera = 100, seca = {...h, mm: [0, 0, 0, 0]}, lluvia = {...h, mm: [180, 180, 180, 180]};
+  let ahora = (primera + 1) * HORA - 45000, alPedir = () => {};
+  t.mock.method(Date, 'now', () => ahora);
+  t.mock.method(globalThis, 'fetch', async url => {
+    const hora = Number(url.match(/gfs\/(\d+)\.json$/)?.[1]);
+    alPedir();
+    // Llueve en una sola hora: la que sigue a las primeras 24.
+    const r = hora ? Response.json({...g, horas: undefined, hora, ...(hora === primera + 24 ? lluvia : seca)}) : new Response('', {status: 404});
+    return Object.defineProperty(r, 'url', {value: url});
+  });
+  const ver = async () => { const r = await resumen(-26.1, -55.9); return r && [r.inicio / HORA, Math.round(r.mm)]; };
+  assert.deepEqual(await ver(), [primera, 0]);
+  ahora += 90000;
+  assert.deepEqual(await ver(), [primera + 1, 18]);
+  // Cambia la hora mientras se descarga: se piden también las 24 h nuevas.
+  ahora += HORA;
+  alPedir = () => { ahora = Math.max(ahora, (primera + 3) * HORA); };
+  assert.deepEqual(await ver(), [primera + 3, 18]);
 });

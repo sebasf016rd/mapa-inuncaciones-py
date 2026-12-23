@@ -172,7 +172,8 @@ const servicio = await pedir(base + '/sw.js');
 assert.match(servicio.headers.get('content-type'), /javascript/);
 assert.doesNotMatch(servicio.headers.get('cache-control') || '', /immutable|max-age=[1-9]/);
 const guardado = await servicio.text();
-assert.match(guardado, /const VERSION = '[0-9a-f]{12}';/);
+const [, versionGuardada] = guardado.match(/const VERSION = '([0-9a-f]{12})';/);
+const hashes = JSON.parse(guardado.match(/const HASHES = (\{[^}]*\});/)[1]);
 const guardados = JSON.parse(guardado.match(/const ARCHIVOS = (\[[^\]]*\]);/)[1]);
 assert.ok(!guardados.includes('/ads.txt'));
 for (const ruta of ['/acerca/', '/privacidad/', '/informacion.css']) assert.ok(guardados.includes(base + ruta));
@@ -181,8 +182,13 @@ for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/tes
 }
 assert.ok(guardados.includes('/vendor/leaflet-1.9.4/leaflet.min.js'));
 assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/calles\/|\/api\/|\/revision\//.test(ruta)), 'sw.js no debe guardar datos, teselas sueltas, calles ni la revisión');
+// sw.js solo instala archivos iguales a los publicados. Si algo los cambia en el camino, nadie recibiría esta versión.
 await Promise.all(guardados.map(async ruta => {
-  assert.equal((await pedir(ruta)).redirected, false, ruta);
+  const r = await pedir(ruta);
+  assert.equal(r.redirected, false, ruta);
+  const contenido = Buffer.from(await r.arrayBuffer());
+  const igual = createHash('sha256').update(contenido).digest('hex') === hashes[ruta];
+  assert.ok(igual || (ruta.endsWith('/') && contenido.includes(`<!-- mapa-${versionGuardada} -->`)), 'No es el archivo publicado: ' + ruta);
 }));
 assert.match(html, /\.register\('sw\.js'\)/);
 for (const ruta of ['/vendor/leaflet-1.9.4/leaflet.min.js', base + '/fuentes/barlow-400.woff2']) {

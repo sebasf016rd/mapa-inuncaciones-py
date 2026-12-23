@@ -222,6 +222,11 @@ footer{display:none}
   .vista-cabecera{position:static}
   #map .leaflet-control-attribution{max-width:150px;min-width:0}
 }
+/* Los créditos que no entran al lado de la leyenda van encima de ella, a lo ancho (acomodar, en index.html).
+   Con Capas abierta, la lista llega hasta ahí y queda por encima. */
+.creditos-encima #map .leaflet-top{z-index:1001}
+.creditos-encima #map .leaflet-bottom.leaflet-left{right:0}
+.creditos-encima #map .leaflet-control-attribution{max-width:calc(100% - 16px)}
 @media(max-width:899px) and (min-height:521px),(max-width:599px){
   .marca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   #map:has(.vecinales){--arriba:130px}
