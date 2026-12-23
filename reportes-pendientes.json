@@ -1036,12 +1036,12 @@
   },
   {
    "id": "ap-carmeloperalta-casco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Casco urbano de Carmelo Peralta inundado (65 %)",
    "lugar": "Carmelo Peralta (Alto Paraguay)",
    "fecha": "2026-12-20",
-   "detalle": "20/12 ABC: el agua cubre ~65 % del casco urbano, donde viven más de 2.500 personas. 21/12: publicado en el mapa (ap-carmeloperalta-ciudad).",
+   "detalle": "20/12 ABC: el agua cubre ~65 % del casco urbano, donde viven más de 2.500 personas. 21/12: publicado en el mapa (ap-carmeloperalta-ciudad). 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "la nota no nombra barrios (no se puede poner en el centro de la ciudad)",
    "fuentes": [
     {
@@ -1053,12 +1053,12 @@
   },
   {
    "id": "ap-puertosastre",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Parte baja de Puerto Sastre inundada",
    "lugar": "Puerto Sastre, Carmelo Peralta (Alto Paraguay)",
    "fecha": "2026-12-20",
-   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue.",
+   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "la nota no nombra el barrio ni el sector exacto",
    "fuentes": [
     {
@@ -1070,12 +1070,12 @@
   },
   {
    "id": "ce-luque-tarumandymi",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Comunidad Tarumandymi en emergencia por la crecida del lago Ypacaraí",
    "lugar": "Comunidad indígena Tarumandymi, Luque (Central)",
    "fecha": "2026-12-20",
-   "detalle": "20/12 ÚH: 80 de 97 familias afectadas; el agua se acumula en una depresión; familias refugiadas en la escuela; el Opy quedó bajo agua.",
+   "detalle": "20/12 ÚH: 80 de 97 familias afectadas; el agua se acumula en una depresión; familias refugiadas en la escuela; el Opy quedó bajo agua. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "Overture solo tiene el barrio Tarumandy y Tarumandy del Río Salado, no el límite de la comunidad Tarumandymi",
    "fuentes": [
     {
@@ -1091,25 +1091,30 @@
    "tipo": "ruta",
    "titulo": "Caminos a Panchito López bajo agua",
    "lugar": "Panchito López, Yabebyry (Misiones)",
-   "fecha": "2026-12-20",
-   "detalle": "20/12 ABC: caminos prácticamente intransitables y cubiertos de agua; la ayuda entra solo en tractor. El arroyo de la zona y el Paraná superaron marcas históricas.",
+   "fecha": "2026-12-21",
+   "detalle": "20/12 ABC: caminos prácticamente intransitables y cubiertos de agua; la ayuda entra solo en tractor. El arroyo de la zona y el Paraná superaron marcas históricas. 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso.",
    "falta": "la nota no nombra el camino ni el arroyo; Overture solo tiene un punto de Panchito López",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/20/caminos-bajo-agua-obligan-a-usar-tractores-para-asistir-a-damnificados-en-yabebyry/",
      "fecha": "2026-12-20"
+    },
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
+     "fecha": "2026-12-21"
     }
    ]
   },
   {
    "id": "mi-yabebyry-baules",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Zona de Baúles afectada por la crecida",
    "lugar": "Baúles, Yabebyry (Misiones)",
    "fecha": "2026-12-20",
-   "detalle": "20/12 ABC: zona afectada por el desborde del arroyo y la crecida del Paraná.",
+   "detalle": "20/12 ABC: zona afectada por el desborde del arroyo y la crecida del Paraná. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
    "falta": "Baúles no figura en Overture",
    "fuentes": [
     {
@@ -1242,14 +1247,19 @@
    "tipo": "barrio",
    "titulo": "San Jerónimo alcanzado por el agua",
    "lugar": "San Jerónimo, Asunción",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo.",
+   "fecha": "2026-12-22",
+   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo. 22/12 ÚH: el agua entró al Centro Comunal de San Jerónimo, que era refugio de unas 80 personas; calle Agustín Barboza inundada; unas 120 familias evacuadas de la zona baja.",
    "falta": "Overture no tiene el límite de San Jerónimo",
    "fuentes": [
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/21/el-puerto-de-asuncion-comenzo-a-inundarse-y-ya-empezaron-las-evacuaciones/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/el-nino-acorrala-a-damnificados-refugios-en-asuncion-cerca-de-hundirse-por-crecida-del-rio",
+     "fecha": "2026-12-22"
     }
    ]
   },
@@ -1276,14 +1286,19 @@
    "tipo": "barrio",
    "titulo": "Cateura anegada",
    "lugar": "Cateura, Asunción",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 La Nación: Cateura figura entre las zonas anegadas.",
+   "fecha": "2026-12-22",
+   "detalle": "21/12 La Nación: Cateura figura entre las zonas anegadas. 22/12 ÚH: la crecida dificulta el ingreso de los camiones recolectores al vertedero.",
    "falta": "Overture no tiene el límite de Cateura",
    "fuentes": [
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/21/el-puerto-de-asuncion-comenzo-a-inundarse-y-ya-empezaron-las-evacuaciones/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/nadie-nos-esta-apoyando-el-drama-de-las-familias-de-falcon-que-evacuan-por-cuenta-propia",
+     "fecha": "2026-12-22"
     }
    ]
   },
@@ -1327,14 +1342,19 @@
    "tipo": "barrio",
    "titulo": "Villeta inundada: más de 500 familias asistidas",
    "lugar": "Villeta (Central)",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias.",
+   "fecha": "2026-12-22",
+   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta.",
    "falta": "la nota no nombra barrios ni calles",
    "fuentes": [
     {
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/21/villeta-bajo-agua-mas-de-500-familias-afectadas-con-la-crecida-del-rio-paraguay",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/22/crecida-del-rio-paraguay-pone-en-riesgo-el-suministro-de-agua-potable-en-concepcio",
+     "fecha": "2026-12-22"
     }
    ]
   },
@@ -1480,13 +1500,18 @@
    "tipo": "barrio",
    "titulo": "Cerrito: 507 familias evacuadas",
    "lugar": "Cerrito (Ñeembucú)",
-   "fecha": "2026-12-20",
-   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12).",
+   "fecha": "2026-12-21",
+   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12). 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso.",
    "falta": "la nota no nombra barrios ni dice que el casco urbano esté inundado",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/21/rio-paraguay-llega-a-910-metros-y-cierran-el-cruce-fronterizo-alberdi-formosa/",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Migraciones",
+     "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
     }
    ]
@@ -1549,16 +1574,21 @@
    "titulo": "Corte anunciado de la Ruta PY04 en el sector Montuoso",
    "lugar": "Ruta PY04, tramo Pilar – San Ignacio (Ñeembucú)",
    "aprox": true,
-   "fecha": "2026-12-21",
-   "detalle": "21/12 ÚH: el MOPC anunció un corte de la ruta para bajar el agua que rodea Pilar; también se restaurará el desagüe hacia el arroyo Montuoso.",
+   "fecha": "2026-12-22",
+   "detalle": "21/12 ÚH: el MOPC anunció un corte de la ruta para bajar el agua que rodea Pilar; también se restaurará el desagüe hacia el arroyo Montuoso. 22/12 ABC: el 21/12 a la tarde empezaron los trabajos: cortes de terraplén y canales en dos puntos de la PY04, en Costa Medina e Isla Hú.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/mopc-anuncia-cortes-en-rutas-de-neembucu-para-aliviar-la-crecida-del-rio-paraguay-en-pilar",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/22/tras-reclamos-de-pobladores-abriran-canales-para-aliviar-inundaciones-en-pilar/",
+     "fecha": "2026-12-22"
     }
    ],
-   "falta": "la nota no da el km ni confirma que el corte ya se haya hecho"
+   "falta": "la nota no da el km de los dos puntos ni dice si se corta el tránsito"
   },
   {
    "id": "ne-medina-corte",
@@ -1567,16 +1597,21 @@
    "titulo": "Corte anunciado del camino a Costa Medina",
    "lugar": "Camino a Costa Medina, Pilar (Ñeembucú)",
    "aprox": true,
-   "fecha": "2026-12-21",
-   "detalle": "21/12 ÚH: el MOPC anunció que abrirá un paso de agua entre la compañía, el canal de derivación y la circunvalación.",
+   "fecha": "2026-12-22",
+   "detalle": "21/12 ÚH: el MOPC anunció que abrirá un paso de agua entre la compañía, el canal de derivación y la circunvalación. 22/12 ABC: los trabajos empezaron el 21/12 a la tarde.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/mopc-anuncia-cortes-en-rutas-de-neembucu-para-aliviar-la-crecida-del-rio-paraguay-en-pilar",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/22/tras-reclamos-de-pobladores-abriran-canales-para-aliviar-inundaciones-en-pilar/",
+     "fecha": "2026-12-22"
     }
    ],
-   "falta": "la nota no da el punto exacto ni confirma que el corte ya se haya hecho"
+   "falta": "la nota no da el punto exacto ni dice si se corta el tránsito"
   },
   {
    "id": "ne-tacuaras-corte",
@@ -1613,6 +1648,23 @@
     }
    ],
    "falta": "la nota no nombra barrios ni dice que el casco urbano esté inundado"
+  },
+  {
+   "id": "nac-mopc-precaucion-py03-d005-py11",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puentes con tránsito precautorio en la PY03, la D005 y la PY11",
+   "lugar": "PY03 (Santaní – Salto del Guairá), D005 (General Resquín – Ko'ẽ Porã) y PY11 (Santa Rosa del Aguaray – Capitán Bado)",
+   "fecha": "2026-12-22",
+   "detalle": "22/12 MOPC: pasar con precaución, según una primera inspección de daños; siguen las evaluaciones.",
+   "fuentes": [
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-prepara-la-habilitacion-de-tres-conexiones-viales-afectadas-por-el-temporal/",
+     "fecha": "2026-12-22"
+    }
+   ],
+   "falta": "el MOPC no nombra cada puente ni su km"
   }
  ]
 }

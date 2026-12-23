@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-22T09:41:01-03:00",
+ "actualizado": "2026-12-22T21:44:58-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -29,7 +29,7 @@
   },
   {
    "id": "sp-mboi",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente sobre el arroyo Mbói colapsado",
    "lugar": "Ruta D032, entre Liberación y Choré (San Pedro)",
@@ -37,7 +37,7 @@
    "lon": -56.50483,
    "aprox": false,
    "fecha": "2026-12-21",
-   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: sigue cerrado al tránsito. 20/12 ABC: sigue colapsado el puente del ramal Choré – Liberación. 21/12 ABC: sigue colapsado; se construye al costado un paso alternativo con tubos en el cauce. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe.",
+   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: sigue cerrado al tránsito. 20/12 ABC: sigue colapsado el puente del ramal Choré – Liberación. 21/12 ABC: sigue colapsado; se construye al costado un paso alternativo con tubos en el cauce. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 22/12 MOPC: habilitado el paso auxiliar con alcantarillas celulares; se restableció la conexión Liberación – Choré. ABC: pasan todo tipo de vehículos, con precaución. La reconstrucción del puente queda para más adelante. Pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -87,6 +87,16 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/habilitado-el-paso-auxiliar-sobre-el-arroyo-mboi-en-la-ruta-d032-liberacion-chore/",
+     "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/22/habilitan-puente-alternativo-en-chore-y-queda-pendiente-el-de-general-resquin/",
+     "fecha": "2026-12-22"
     }
    ],
    "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)",
@@ -101,8 +111,8 @@
    "lat": -24.10108,
    "lon": -56.44629,
    "aprox": false,
-   "fecha": "2026-12-21",
-   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní. 15/12 MOPC: la estructura no colapsó; erosión y socavación de los terraplenes en ambas cabeceras del aliviadero norte; TOCSA recompone los accesos según baje el río. 16/12 MOPC: 2.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: recuperación del terraplén de acceso prácticamente concluida; lancha gratuita para cruzar. 19/12 MOPC: siguen las obras en los terraplenes de ambas cabeceras (falta piedra grande); buscan rehabilitar antes de Navidad. 20/12 ÚH y ABC: ocho días sin paso; ya rellenaron las cabeceras y los dos aliviaderos; en la cabecera de Gral. Resquín faltan 40–50 cargas de material, después las máquinas pasan a Liberación (TOCSA y MOPC). Habilitación provisoria posible en 2–3 días (obreros hablan del 21/12 de noche), sin confirmar. Se cruza en lanchas. 21/12 ABC: siguen las obras en los tres aliviaderos (dos del lado Liberación y el mayor del lado Gral. Resquín); empresas privadas, MOPC y vecinos rellenan las cabeceras; ya escasean alimentos y combustible en Gral. Resquín. Sigue cortado. 21/12 La Nación (MOPC): el puente no tiene daño estructural; más de 25 camiones llevan piedra desde Pirayú, Coronel Oviedo y Santa Fe para rehacer los terraplenes. Meta: habilitarlo antes de Navidad, según el clima.",
+   "fecha": "2026-12-22",
+   "detalle": "Colapsó la losa de aproximación. Hacia el norte: PY03 y empalme con PY22 en Santaní. 15/12 MOPC: la estructura no colapsó; erosión y socavación de los terraplenes en ambas cabeceras del aliviadero norte; TOCSA recompone los accesos según baje el río. 16/12 MOPC: 2.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: recuperación del terraplén de acceso prácticamente concluida; lancha gratuita para cruzar. 19/12 MOPC: siguen las obras en los terraplenes de ambas cabeceras (falta piedra grande); buscan rehabilitar antes de Navidad. 20/12 ÚH y ABC: ocho días sin paso; ya rellenaron las cabeceras y los dos aliviaderos; en la cabecera de Gral. Resquín faltan 40–50 cargas de material, después las máquinas pasan a Liberación (TOCSA y MOPC). Habilitación provisoria posible en 2–3 días (obreros hablan del 21/12 de noche), sin confirmar. Se cruza en lanchas. 21/12 ABC: siguen las obras en los tres aliviaderos (dos del lado Liberación y el mayor del lado Gral. Resquín); empresas privadas, MOPC y vecinos rellenan las cabeceras; ya escasean alimentos y combustible en Gral. Resquín. Sigue cortado. 21/12 La Nación (MOPC): el puente no tiene daño estructural; más de 25 camiones llevan piedra desde Pirayú, Coronel Oviedo y Santa Fe para rehacer los terraplenes. Meta: habilitarlo antes de Navidad, según el clima. 22/12 MOPC: cabeceras aseguradas; falta la base granular en los accesos al aliviadero y la carpeta asfáltica. 22/12 ABC: sigue cerrado; se espera habilitarlo el 23/12 cerca del mediodía, y el MOPC debe aprobar el paso de camiones.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -152,6 +162,16 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2026/12/21/mopc-acelera-obras-para-recuperar-el-paso-en-la-ruta-py08-antes-de-navidad/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-prepara-la-habilitacion-de-tres-conexiones-viales-afectadas-por-el-temporal/",
+     "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/22/habilitan-puente-alternativo-en-chore-y-queda-pendiente-el-de-general-resquin/",
+     "fecha": "2026-12-22"
     }
    ],
    "ubicacion": "cruce PY08 – río Jejuí Guazú (OSM)"
@@ -165,8 +185,8 @@
    "lat": -24.07998,
    "lon": -56.0842,
    "aprox": true,
-   "fecha": "2026-12-21",
-   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado.",
+   "fecha": "2026-12-22",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado. 22/12 MOPC: clausura total por riesgo de colapso; hacen estudios para un puente nuevo.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -211,6 +231,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/21/familias-de-san-pedro-podrian-pasar-la-navidad-mas-triste-de-la-historia/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-prepara-la-habilitacion-de-tres-conexiones-viales-afectadas-por-el-temporal/",
+     "fecha": "2026-12-22"
     }
    ],
    "ubicacion": "cruce del camino Pancholo–Maracaná con el río Jejuí (OSM; verificar)"
@@ -225,7 +250,7 @@
    "lon": -57.57195,
    "aprox": false,
    "fecha": "2026-12-19",
-   "detalle": "Clausura preventiva por riesgo de derrumbe tras el temporal y la crecida. Hay desvíos. 16/12 MOPC: comenzó la restauración. 17/12 MOPC: siguen las obras (refuerzo de un estribo con placas premoldeadas; falta el repavimentado para rehabilitar el paso). Desvío: livianos entran por Av. Central y salen por calle Río Jejuí; pesados por PY01 (ex Acceso Sur). (Primer reporte: 15/12.) 18/12 MOPC: puente rehabilitado; tránsito restablecido la noche del 17/12, antes del plazo previsto. 19/12 Municipalidad: CLAUSURADO DE NUEVO tras las lluvias, a un día de su rehabilitación. Desvío: Las Garzas, Río Jejuí, Av. De Los Eucaliptos y Av. Central; pesados prohibidos en el puente de Las Garzas. 19/12 22:15 ABC: el MOPC rehabilitó nuevamente el tránsito tras trabajos de emergencia y descartó daños estructurales; queda habilitado bajo observación (asfaltado definitivo el miércoles 23/12). Pasa a previo.",
+   "detalle": "Clausura preventiva por riesgo de derrumbe tras el temporal y la crecida. Hay desvíos. 16/12 MOPC: comenzó la restauración. 17/12 MOPC: siguen las obras (refuerzo de un estribo con placas premoldeadas; falta el repavimentado para rehabilitar el paso). Desvío: livianos entran por Av. Central y salen por calle Río Jejuí; pesados por PY01 (ex Acceso Sur). (Primer reporte: 15/12.) 18/12 MOPC: puente rehabilitado; tránsito restablecido la noche del 17/12, antes del plazo previsto. 19/12 Municipalidad: CLAUSURADO DE NUEVO tras las lluvias, a un día de su rehabilitación. Desvío: Las Garzas, Río Jejuí, Av. De Los Eucaliptos y Av. Central; pesados prohibidos en el puente de Las Garzas. 19/12 22:15 ABC: el MOPC rehabilitó nuevamente el tránsito tras trabajos de emergencia y descartó daños estructurales; queda habilitado bajo observación (asfaltado definitivo el miércoles 23/12). Pasa a previo. 22/12 MOPC: totalmente habilitado y en condiciones seguras, con monitoreo de los accesos.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -260,6 +285,11 @@
      "medio": "ABC Color",
      "url": "https://abc.com.py/nacionales/2026/12/19/mopc-reabre-el-transito-en-el-puente-de-la-avenida-san-antonio-y-descarta-danos-estructurales",
      "fecha": "2026-12-19"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-prepara-la-habilitacion-de-tres-conexiones-viales-afectadas-por-el-temporal/",
+     "fecha": "2026-12-22"
     }
    ],
    "ubicacion": "cruce Avenida San Antonio – arroyo Guasu (OSM)",
@@ -293,8 +323,8 @@
    "lat": -25.29962,
    "lon": -57.65287,
    "aprox": false,
-   "fecha": "2026-12-21",
-   "detalle": "Río a 7,10 m en Asunción (16-dic) y subiendo; más de 7.000 familias evacuadas en la capital. Proyección 7,72 m al 28-dic. 18/12: el río llegó a 7,70 m en Asunción y sigue subiendo; más de 10.000 familias evacuadas en la capital (Bañado Sur entre las zonas afectadas). Primer reporte: 16/12. 19/12 La Nación: calles y viviendas del Bañado Sur siguen bajo agua. 21/12 La Nación: el Bañado Sur está totalmente anegado. El río llegó a 8,50 m en Asunción (ÚH). Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12.",
+   "fecha": "2026-12-22",
+   "detalle": "Río a 7,10 m en Asunción (16-dic) y subiendo; más de 7.000 familias evacuadas en la capital. Proyección 7,72 m al 28-dic. 18/12: el río llegó a 7,70 m en Asunción y sigue subiendo; más de 10.000 familias evacuadas en la capital (Bañado Sur entre las zonas afectadas). Primer reporte: 16/12. 19/12 La Nación: calles y viviendas del Bañado Sur siguen bajo agua. 21/12 La Nación: el Bañado Sur está totalmente anegado. El río llegó a 8,50 m en Asunción (ÚH). Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12. 22/12 ÚH: el agua ya cubrió la planta baja de viviendas en Tacumbú y quedan familias que no quieren salir. Río a 8,68 m en Asunción.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -330,6 +360,11 @@
      "medio": "La Nación (DMH)",
      "url": "https://www.lanacion.com.py/pais/2026/12/21/rio-paraguay-supera-umbrales-de-desastre-y-proyecta-subas-criticas-hasta-el-28-de-diciembre/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/crecida-ya-inundo-un-piso-y-familia-resiste-si-sube-mas-el-agua-hoy-ya-vamos-a-subir-al-techo",
+     "fecha": "2026-12-22"
     }
    ],
    "ubicacion": "dentro del límite del barrio Tacumbú (OSM)"
@@ -603,8 +638,8 @@
    "lon": -56.86331,
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
-   "fecha": "2026-12-21",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha.",
+   "fecha": "2026-12-22",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -670,6 +705,11 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2026/12/21/mopc-acelera-obras-para-recuperar-el-paso-en-la-ruta-py08-antes-de-navidad/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-prepara-la-habilitacion-de-tres-conexiones-viales-afectadas-por-el-temporal/",
+     "fecha": "2026-12-22"
     }
    ],
    "corte": "total"
@@ -794,8 +834,8 @@
    "lon": -57.43617,
    "aprox": false,
    "ubicacion": "cruce PY22 – arroyo Tagatiyá (Overture 2026-12-16)",
-   "fecha": "2026-12-21",
-   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado.",
+   "fecha": "2026-12-22",
+   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado. 22/12 MOPC: sigue restringido; trabajan en un desvío paralelo con alcantarillas para un paso provisorio.",
    "fuentes": [
     {
      "medio": "MOPC",
@@ -816,6 +856,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/mopc-prepara-la-habilitacion-de-tres-conexiones-viales-afectadas-por-el-temporal/",
+     "fecha": "2026-12-22"
     }
    ],
    "corte": "total"
@@ -1035,15 +1080,15 @@
    "id": "am-nea-py05",
    "estado": "vigente",
    "tipo": "puente",
-   "corte": "total",
-   "titulo": "Puente sobre el arroyo Ñe'a (PY05) cortado",
+   "corte": "parcial",
+   "titulo": "Puente sobre el arroyo Ñe'a (PY05): paso provisorio en un solo carril",
    "lugar": "Ruta PY05, tramo Yby Yaú – Pedro Juan Caballero (Amambay)",
    "lat": -22.73406,
    "lon": -56.29319,
    "aprox": false,
    "ubicacion": "cruce indicado por Sebastián (22°44'02.6\"S 56°17'35.5\"W), sobre el puente de la PY05 (OSM)",
-   "fecha": "2026-12-21",
-   "detalle": "Corte total: el puente sobre el arroyo Ñe'a corta el tránsito entre Yby Yaú y Pedro Juan Caballero. 19/12: reporte en video (Instagram), cargado por Sebastián. 19/12 MOPC: clausura total por hundimiento de la losa (cruce Bella Vista); Amambay queda aislado por la PY05. 20/12 La Nación: el puente quedó partido a la mitad, con fuerte corriente por la abertura; la Gobernación de Amambay pide evitar viajes y confirma que el departamento sigue aislado. 21/12 ABC: MOPC y Gobernación preparan un paso provisorio con base de piedra y 20 tubos de hormigón; estaría listo en unas 48 horas. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe.",
+   "fecha": "2026-12-22",
+   "detalle": "Corte total: el puente sobre el arroyo Ñe'a corta el tránsito entre Yby Yaú y Pedro Juan Caballero. 19/12: reporte en video (Instagram), cargado por Sebastián. 19/12 MOPC: clausura total por hundimiento de la losa (cruce Bella Vista); Amambay queda aislado por la PY05. 20/12 La Nación: el puente quedó partido a la mitad, con fuerte corriente por la abertura; la Gobernación de Amambay pide evitar viajes y confirma que el departamento sigue aislado. 21/12 ABC: MOPC y Gobernación preparan un paso provisorio con base de piedra y 20 tubos de hormigón; estaría listo en unas 48 horas. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 22/12 MOPC: se restableció el paso con alcantarillas provisorias, en un solo carril y con tránsito alternado en ambos sentidos; circular con precaución. Sigue un camino auxiliar paralelo y después la reparación definitiva.",
    "fuentes": [
     {
      "medio": "Instagram (video)",
@@ -1074,6 +1119,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/restablecida-la-conectividad-entre-cruce-bella-vista-yby-yau-sobre-la-ruta-py05/",
+     "fecha": "2026-12-22"
     }
    ]
   },
@@ -1376,8 +1426,8 @@
    "lon": -57.48354,
    "aprox": true,
    "ubicacion": "dentro del límite del barrio Piquete Cué (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
-   "fecha": "2026-12-21",
-   "detalle": "17/12 ABC: más de 250 familias desplazadas en Limpio por la crecida del río Paraguay. 18/12 HOY: Piquete Cué bajo agua; unas 250 familias afectadas, refugiadas en escuelas (Escuela 311 Obreros Unidos, Colegio Faniel) y en el polideportivo de la plaza San Blas; el puesto de IPS de la zona también evacuó. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 Telefuturo: el agua inunda la zona de Piquete Cué y bloquea accesos, incluido el del puesto del IPS. Vuelve a vigente.",
+   "fecha": "2026-12-22",
+   "detalle": "17/12 ABC: más de 250 familias desplazadas en Limpio por la crecida del río Paraguay. 18/12 HOY: Piquete Cué bajo agua; unas 250 familias afectadas, refugiadas en escuelas (Escuela 311 Obreros Unidos, Colegio Faniel) y en el polideportivo de la plaza San Blas; el puesto de IPS de la zona también evacuó. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 Telefuturo: el agua inunda la zona de Piquete Cué y bloquea accesos, incluido el del puesto del IPS. Vuelve a vigente. 22/12 Monumental: más de 350 familias evacuadas de Piquete Cué; faltan agua potable y atención en los refugios.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1393,12 +1443,17 @@
      "medio": "Telefuturo",
      "url": "https://www.telefuturo.com.py/crecida-del-rio-paraguay-inunda-barrios-y-mantiene-en-alerta-a-piquete-cue",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Radio Monumental",
+     "url": "https://www.monumental.com.py/noticias/nacionales/alerta-sanitaria-en-refugios-de-limpio-por-la-falta-de-agua-potable-para-ninos-y-enfermos",
+     "fecha": "2026-12-22"
     }
    ]
   },
   {
    "id": "am-aquidaban-py05-km52",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Desborde del río Aquidabán cortó la Ruta PY05 (km 52)",
@@ -1408,7 +1463,7 @@
    "aprox": true,
    "ubicacion": "punto de la PY05 más cercano al río Aquidabán (174 m, Overture 2026-12-16), a ~50 km en línea recta de Pedro Juan Caballero, coherente con el km 52; la nota no da el cruce exacto",
    "fecha": "2026-12-20",
-   "detalle": "20/12 La Nación: tránsito interrumpido hasta nuevo aviso en el km 52 de la PY05 por agua sobre la calzada tras el desborde del Aquidabán; la Patrulla Caminera indica desvíos. Se suma al corte del puente del arroyo Ñe'a en la misma ruta.",
+   "detalle": "20/12 La Nación: tránsito interrumpido hasta nuevo aviso en el km 52 de la PY05 por agua sobre la calzada tras el desborde del Aquidabán; la Patrulla Caminera indica desvíos. Se suma al corte del puente del arroyo Ñe'a en la misma ruta. 22/12: sin reportes nuevos del corte en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -1458,7 +1513,7 @@
    "aprox": false,
    "ubicacion": "cruce del Puente Internacional San Ignacio de Loyola con el río Pilcomayo (Overture 2026-12-16)",
    "fecha": "2026-12-22",
-   "detalle": "20/12: Migraciones cerró temporalmente el cruce porque la crecida del río Pilcomayo inundó el puesto de control del lado paraguayo (agua hasta las rodillas). El tránsito hacia Argentina se desvía por el puente San Roque González (Encarnación–Posadas). Primer reporte: 20/12. 21/12 ABC: sigue clausurado; el tránsito va por Encarnación – Posadas. 21/12 Migraciones: puesto de Falcón cerrado por el agua en la zona primaria; el transporte internacional va por Encarnación – Posadas. 22/12 La Nación (Migraciones): sigue totalmente clausurado; el desvío es Encarnación – Posadas.",
+   "detalle": "20/12: Migraciones cerró temporalmente el cruce porque la crecida del río Pilcomayo inundó el puesto de control del lado paraguayo (agua hasta las rodillas). El tránsito hacia Argentina se desvía por el puente San Roque González (Encarnación–Posadas). Primer reporte: 20/12. 21/12 ABC: sigue clausurado; el tránsito va por Encarnación – Posadas. 21/12 Migraciones: puesto de Falcón cerrado por el agua en la zona primaria; el transporte internacional va por Encarnación – Posadas. 22/12 La Nación (Migraciones): sigue totalmente clausurado; el desvío es Encarnación – Posadas. 22/12 ÚH: sigue cerrado para vehículos y peatones; unos 100 camiones varados. Pilcomayo a 3,19 m.",
    "corte": "total",
    "fuentes": [
     {
@@ -1484,6 +1539,16 @@
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/negocios_edicion_impresa/2026/12/22/cierre-de-pasos-fronterizos-afecta-en-especial-al-turismo/",
+     "fecha": "2026-12-22"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/odisea-de-camioneros-en-falcon-unos-100-moviles-se-hallan-varados-desde-hace-dias-por-la-crecida",
+     "fecha": "2026-12-22"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/nadie-nos-esta-apoyando-el-drama-de-las-familias-de-falcon-que-evacuan-por-cuenta-propia",
      "fecha": "2026-12-22"
     }
    ]
@@ -1596,8 +1661,8 @@
    "lon": -57.6429,
    "aprox": true,
    "ubicacion": "punto sobre la avenida Stella Maris (OSM); la nota no precisa la cuadra",
-   "fecha": "2026-12-21",
-   "detalle": "20/12 ÚH: ya estaba cerrada desde días antes por el avance del agua. 21/12 La Nación: el agua llegó a la calle y cubre los muelles del Puerto de Asunción; hay restricciones de acceso a oficinas públicas.",
+   "fecha": "2026-12-22",
+   "detalle": "20/12 ÚH: ya estaba cerrada desde días antes por el avance del agua. 21/12 La Nación: el agua llegó a la calle y cubre los muelles del Puerto de Asunción; hay restricciones de acceso a oficinas públicas. 22/12 ÚH: sigue bloqueada por el agua.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1613,6 +1678,11 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/21/costanera-de-asuncion-cierran-dos-accesos-por-la-crecida-del-rio-paraguay/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/el-nino-acorrala-a-damnificados-refugios-en-asuncion-cerca-de-hundirse-por-crecida-del-rio",
+     "fecha": "2026-12-22"
     }
    ]
   },
@@ -1747,7 +1817,7 @@
    "lon": -57.70296,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
-   "fecha": "2026-12-20",
+   "fecha": "2026-12-21",
    "detalle": "20/12 ABC: toda la ciudad está tomada por el agua y solo un barrio sigue en pie; casi todos sus 6.000 habitantes fueron evacuados. Se circula en canoa. Primer reporte: 15/12. 21/12 Migraciones: el paso Nanawa – Clorinda opera, con los caminos de acceso inundados.",
    "fuentes": [
     {
@@ -1837,7 +1907,7 @@
    "lon": -58.5417,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota no precisa el lugar de la rotura",
-   "fecha": "2026-12-20",
+   "fecha": "2026-12-21",
    "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados.",
    "fuentes": [
     {
@@ -1867,13 +1937,18 @@
    "lon": -57.20026,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota no precisa las calles",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 ABC: río a 8,57 m; el agua llegó a la zona urbana y amenaza con cubrir casi toda la ciudad. Comisaría y unidad de salud comprometidas; planta de agua potable inundada.",
+   "fecha": "2026-12-22",
+   "detalle": "21/12 ABC: río a 8,57 m; el agua llegó a la zona urbana y amenaza con cubrir casi toda la ciudad. Comisaría y unidad de salud comprometidas; planta de agua potable inundada. 22/12 ABC: siguen casas y árboles bajo agua en partes de Puerto Antequera.",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/21/puerto-antequera-el-rio-paraguay-alcanzo-857-m-y-la-ciudad-se-rinde-ante-la-naturaleza/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/22/crecida-del-rio-paraguay-cuales-son-las-zonas-que-estan-en-nivel-de-desastre-este-martes/",
+     "fecha": "2026-12-22"
     }
    ]
   },
@@ -2274,6 +2349,47 @@
     }
    ],
    "corte": "total"
+  },
+  {
+   "id": "am-aquidabannigui-py05-km35",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "parcial",
+   "titulo": "Puente sobre el Aquidabán Nigüí (PY05 km 35): hundimiento, un solo carril",
+   "lugar": "Ruta PY05, cerca de la entrada a la colonia Lorito Picada, Cerro Corá (Amambay)",
+   "lat": -22.66098,
+   "lon": -56.02817,
+   "aprox": true,
+   "ubicacion": "puente de la PY05 a unos 35 km de Pedro Juan Caballero (Overture/OSM); el arroyo figura sin nombre en el mapa",
+   "fecha": "2026-12-22",
+   "detalle": "22/12 ABC (21:16): se hundió parte de la calzada y la estructura está deteriorada; tránsito limitado a un solo carril. El intendente de Cerro Corá pidió al MOPC una verificación urgente y evaluar la clausura total. Circular con extrema precaución.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/22/cerro-cora-nueva-alerta-por-peligroso-hundimiento-en-un-puente-de-la-ruta-py05/",
+     "fecha": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "cn-salto-atracadero",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Salto del Guairá: atracadero de la balsa inundado",
+   "lugar": "Atracadero de la balsa a Guaíra (Brasil), Salto del Guairá (Canindeyú)",
+   "lat": -24.0648976,
+   "lon": -54.2973593,
+   "aprox": false,
+   "ubicacion": "terminal de balsa Salto del Guairá (Overture/OSM)",
+   "fecha": "2026-12-21",
+   "detalle": "21/12 La Nación: el río Paraná inundó el sector del atracadero de la balsa y viviendas de la ribera. La nota no dice si la balsa opera.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/21/el-rio-parana-alcanza-niveles-historicos-en-saltos-del-guaira-y-amenaza-a-paso-de-la-patria/",
+     "fecha": "2026-12-21"
+    }
+   ]
   }
  ]
 }
