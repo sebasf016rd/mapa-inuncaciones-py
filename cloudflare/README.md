@@ -66,7 +66,8 @@ comprimido) y cada `x_y.json`, las demás calles de un cuadro de 25 km. Un viaje
 La demo los publica con un día de caché, y `sw.js` no los guarda. Todavía no están en el sitio principal.
 
 Una calle o un portón privado sirve para salir de ahí o para llegar, nunca para pasar. Los vados y lo que es solo para 4x4 se
-evitan si hay otro camino. Si no hay, el resultado dice dónde están y la revisión queda incompleta.
+evitan si el otro camino tarda hasta dos horas más, o hasta 15 minutos si el vado tiene pavimento. Si el camino elegido igual
+pasa por uno, el resultado dice dónde está y la revisión queda incompleta.
 
 Si no hay cómo salir o llegar por la calle más cercana (un portón cerrado o una unión que falta en el mapa), el camino usa
 otra, muestra con una línea punteada lo que falta y la revisión queda incompleta. Se avisa desde 10 m de diferencia, o desde
@@ -77,9 +78,11 @@ Los tramos cerrados que nombran los avisos están en [`tramos.js`](../demo/tramo
 como una calle que quedó de un solo sentido. Cuando cambien los avisos, corré `node herramientas/tramos.mjs --revisar` para
 saber qué hay que volver a dibujar.
 
-Lo de `CAMBIOS` vale mientras el aviso termine como cuando se leyó. Si después se le agrega otra cosa que no sea que sigue
-cerrado, la página ya no lo da por seguro, para ninguno de los dos lados. `--revisar` lo dice: si lo nuevo no cambia nada, se
-confirma con `node herramientas/tramos.mjs costanera-rio-ypane --confirmar`; si cambia, se corrige en la herramienta.
+Lo de `CAMBIOS` vale mientras el aviso diga lo mismo que cuando se leyó. Lo único que se le puede agregar es, al final y con su
+fecha, que sigue cerrado («23/12 ABC: el acceso sigue cerrado.»), con la altura del río o sin ella. Con cualquier otro cambio,
+también antes en el texto, la página ya no lo da por seguro para ninguno de los dos lados. `--revisar` muestra qué cambió: si no
+afecta el sentido de la calle, se confirma con `node herramientas/tramos.mjs costanera-rio-ypane --confirmar`; si lo afecta, se
+corrige en la herramienta.
 
 Antes de dar el enlace a Google Maps se calcula, con nuestras calles, el camino que saldría con esos mismos puntos. Si tiene
 alertas más graves que el elegido, o un vado, una parte para 4x4, una balsa o una parte privada por donde el elegido no pasa,
@@ -102,17 +105,29 @@ fuentes, el índice y el mosaico. Desde la segunda visita abre con esa copia, si
 esperar a la red, y también sin conexión. GitHub Pages no lo usa.
 
 - Los avisos, los reportes vecinales, el pronóstico y las teselas sueltas no se
-  guardan. Se piden siempre a la red.
+  guardan. Se piden siempre a la red. Con la página abierta y a la vista, los avisos
+  y los reportes se vuelven a leer cada 5 minutos. Los avisos salen de GitHub, que
+  limita los pedidos de cada dirección (en la red celular la comparten muchos
+  teléfonos): si no se pueden leer, la página espera cada vez más antes de insistir,
+  hasta 5 minutos.
 - La lista y la versión salen de lo que se publica. Al publicar otra versión, la
   página abre con la copia anterior, baja la nueva completa y se recarga sola si
   nadie la tocó todavía. Si ya la están usando, cambia la próxima vez que la abren.
 - Cada archivo se compara con su hash antes de guardarlo. Si falta alguno o llega
   uno de otra versión, no se guarda ninguno: el navegador sigue con la versión
-  anterior y prueba otra vez en la próxima visita. `verificar.mjs` hace la misma
-  comparación con todos los archivos de la lista después de publicar.
+  anterior y prueba otra vez en la próxima visita. Después de publicar,
+  `verificar.mjs` compara todos los archivos de la lista. Lo único que acepta de más
+  es el script de visitas que Cloudflare agrega a las páginas.
 - Algunos antivirus agregan un script a las páginas en el camino, y su hash ya no
-  coincide. Por eso `preparar.py` escribe la versión al final de cada página
-  (`<!-- mapa-… -->`), y con esa marca también se acepta. Los demás archivos no.
+  coincide. Por eso `preparar.py` escribe la versión y la dirección al final de cada
+  página (`<!-- mapa-… /contacto/ -->`), y con esa marca también se acepta. La marca
+  evita mezclar versiones o páginas, pero no detecta otros cambios. Los demás
+  archivos tienen que ser idénticos.
+- Si algo en el camino cambia siempre uno de esos archivos, no se puede guardar
+  ninguna versión nueva. Con tres intentos fallidos así, y más de un día después del
+  primero, el navegador deja de usar la copia: la próxima visita viene de la red y
+  vuelve a intentar. Mientras tanto no abre sin conexión. Los intentos sin conexión,
+  o con el servidor caído, no cuentan.
 - Para apagarlo, reemplazá el contenido de `cloudflare/sw.js` por el siguiente,
   quitá el registro en `preparar.py` y publicá. Cada navegador borra su copia la
   próxima vez que abre el sitio.

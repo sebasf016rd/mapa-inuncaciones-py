@@ -32,7 +32,7 @@ class GuardarAplicacionTest(unittest.TestCase):
             guardados = {f"/{inicio}": f"{inicio}index.html", f"/{inicio}contacto/": f"{inicio}contacto/index.html", f"/{inicio}app.js": f"{inicio}app.js"}
             self.assertEqual(hashes, {ruta: hashlib.sha256(escritos[archivo]).hexdigest() for ruta, archivo in guardados.items()})
             for archivo, contenido in escritos.items():
-                marca = f"<!-- mapa-{version} -->\n" if archivo.endswith("index.html") and "revision" not in archivo else ""
+                marca = f"<!-- mapa-{version} /{archivo.removesuffix('index.html')} -->\n" if archivo.endswith("index.html") and "revision" not in archivo else ""
                 self.assertEqual(contenido.decode(), textos[archivo] + marca)
 
     def test_la_version_cambia_con_cualquier_archivo_y_se_repite_si_no_cambia_nada(self):

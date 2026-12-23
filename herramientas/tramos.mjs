@@ -23,8 +23,8 @@
 // Si algo no cierra (coordenadas al revés, un punto lejos de la ruta, otra ruta), se detiene y demo/tramos.js queda como estaba.
 //
 // `CAMBIOS`, más abajo, es para lo que un aviso cuenta además de su propio corte: una calle que quedó de una sola mano o las
-// entradas que se cerraron. Se dibuja igual, por su nombre. De cada aviso se guarda lo que dice desde esa frase hasta el final: si
-// después se le agrega algo que no sea que sigue cerrado, «¿Puedo llegar?» deja de darlo por seguro hasta que alguien lo lea. Si no
+// entradas que se cerraron. Se dibuja igual, por su nombre. De cada aviso se guarda todo lo que dice: si después se corrige algo o se
+// le agrega otra cosa que no sea que sigue cerrado, «¿Puedo llegar?» deja de darlo por seguro hasta que alguien lo lea. Si no
 // cambia nada, se confirma con «--confirmar»; si cambia, se corrige acá. «--revisar» dice cuáles están así, cuáles ya son previos y
 // si hay otro aviso que cuenta un cambio de mano y no tiene el suyo.
 import { readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -72,11 +72,17 @@ const CAMBIOS = {
   'costanera-chacarita': {...COSTANERA, titulo: 'De la Costanera al centro solo se entra por Av. Colón', lugar: 'Bajadas de la Costanera a la Chacarita, Asunción',
     vias: [784557605, 459231195, 784557603, 594360878, 383661639]}
 };
-// Qué hay que hacer con un aviso que ya no termina como cuando se dibujó.
+// Qué hay que hacer con un aviso que ya no dice lo mismo que cuando se dibujó.
 function pendiente(clave, {id, detalle}) {
-  const {dice} = CAMBIOS[clave], i = detalle.lastIndexOf(dice);
-  return `${clave}: ${id} ${i < 0 ? `ya no dice «${dice}». Leelo y corregí CAMBIOS`
-    : `ahora termina diciendo «${detalle.slice(i + dice.length).trim()}». Leelo: si no cambia nada, node herramientas/tramos.mjs ${clave} --confirmar`}`;
+  const {dice} = CAMBIOS[clave], antes = cambiosGuardados[clave]?.avisos[id] || '';
+  if (!detalle.includes(dice)) return `${clave}: ${id} ya no dice «${dice}». Leelo y corregí CAMBIOS`;
+  // De lo que cambió se muestran las palabras distintas.
+  const a = antes.split(/\s+/), b = detalle.split(/\s+/), parte = l => l.slice(i, l.length - j).join(' ');
+  let i = 0, j = 0;
+  while (i < a.length && a[i] === b[i]) i++;
+  while (j < Math.min(a.length, b.length) - i && a.at(-1 - j) === b.at(-1 - j)) j++;
+  return `${clave}: ${id} ${i === a.length ? `ahora agrega «${parte(b)}»` : `cambió lo que decía: antes «${parte(a)}», ahora «${parte(b)}»`}. ` +
+    `Leelo: si no cambia nada, node herramientas/tramos.mjs ${clave} --confirmar`;
 }
 const CAMBIA = /sentido único|mano única|una sola mano|contramano|cambi\S* (de|el) (mano|sentido)|solo de (salida|entrada)|solo se (entra|sale)/i;
 
@@ -234,10 +240,10 @@ function revisado(clave, x) {
   console.log(`REVISAR ${clave}: cambió el lugar de ${x.id}\n  antes: ${antes}\n  ahora: ${ahora}\n  Si los puntos siguen valiendo: node herramientas/tramos.mjs ${clave} --confirmar`);
   return antes;
 }
-// Lo mismo para CAMBIOS, con lo que dice el aviso desde la frase que lo cuenta.
+// Lo mismo para CAMBIOS, con todo lo que dice el aviso.
 function leido(clave, id) {
-  const x = porId.get(id), guardado = cambiosGuardados[clave], antes = guardado?.avisos[id], i = x ? x.detalle.lastIndexOf(CAMBIOS[clave].dice) : -1;
-  if (i >= 0 && (!antes || confirmar || loDice(guardado, x))) return x.detalle.slice(i);
+  const x = porId.get(id), guardado = cambiosGuardados[clave], antes = guardado?.avisos[id];
+  if (x?.detalle.includes(CAMBIOS[clave].dice) && (!antes || confirmar || loDice(guardado, x))) return x.detalle;
   if (!x || !antes) throw new Error(x ? pendiente(clave, x) : `${clave}: no existe el aviso ${id}`);
   console.log('REVISAR ' + pendiente(clave, x));
   return antes;
@@ -271,7 +277,7 @@ const destino = new URL('demo/tramos.js', RAIZ), nuevo = new URL('demo/tramos.js
 writeFileSync(nuevo, `// Tramos cerrados que nombran los avisos. Lo escribe herramientas/tramos.mjs: no se edita a mano.
 // Polilíneas codificadas (precisión 5). © OpenStreetMap contributors, ODbL; caminos de OSRM · FOSSGIS.
 export const TRAMOS = ${JSON.stringify(salida, null, 2)};
-// Lo que un aviso cuenta además de su corte, y cómo terminaba cada aviso cuando se leyó. Con \`sentido\`, solo está cerrado ir en el
+// Lo que un aviso cuenta además de su corte, y qué decía cada aviso cuando se leyó. Con \`sentido\`, solo está cerrado ir en el
 // orden del dibujo.
 export const CAMBIOS = ${JSON.stringify(cambios, null, 2)};
 `);

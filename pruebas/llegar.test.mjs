@@ -113,15 +113,15 @@ test('revisa el tramo entre la calle más cercana y el destino pedido', () => {
 });
 
 test('sin fuentes completas y al día no se puede decir que no hay alertas', () => {
-  const bien = {avisos: [], avisosEdad: 60000, avisosFecha: AHORA - HORA, avisosFallo: false, avisosMalos: 0,
+  // Lo que dice `avisosDuda` se prueba en avisos.test.mjs.
+  const bien = {avisos: [], avisosEdad: 60000, avisosFecha: AHORA - HORA, avisosFallo: false, avisosDuda: '',
     vecinales: [], vecinalesLeidos: AHORA - 60000, vecinalesEdad: 60000, vecinalesFallo: false, vecinalesCompletos: true};
-  assert.deepEqual(problemas(bien, AHORA), []);
-  for (const falla of [{avisos: null}, {avisosFallo: true}, {avisosFecha: 0}, {avisosFecha: AHORA - 49 * HORA}, {avisosFecha: AHORA + HORA / 2}, {avisosEdad: HORA}, {avisosEdad: Infinity}, {avisosMalos: 1}, {vecinalesCompletos: undefined}, {vecinales: [{titulo: 'de otra versión'}]},
+  assert.deepEqual(problemas(bien), []);
+  for (const falla of [{avisos: null}, {avisosFallo: true}, {avisosEdad: HORA}, {avisosEdad: Infinity}, {avisosDuda: 'no sabemos de cuándo es la lista'}, {vecinalesCompletos: undefined}, {vecinales: [{titulo: 'de otra versión'}]},
     {vecinalesLeidos: 0}, {vecinalesFallo: true}, {vecinalesEdad: HORA}, {vecinalesEdad: Infinity}])
-    assert.equal(problemas({...bien, ...falla}, AHORA).length, 1, JSON.stringify(falla));
-  // Un reloj atrasado no hace parecer del futuro un aviso nuevo, ni nuevo uno viejo.
-  assert.deepEqual(problemas({...bien, avisosFecha: AHORA + HORA / 2, atraso: HORA}, AHORA), []);
-  assert.equal(problemas({...bien, avisosFecha: AHORA - 47 * HORA, atraso: 2 * HORA}, AHORA).length, 1);
+    assert.equal(problemas({...bien, ...falla}).length, 1, JSON.stringify(falla));
+  assert.deepEqual(problemas({...bien, avisosDuda: 'la lista no se actualiza desde hace más de 48 h'}),
+    ['Avisos de medios: la lista no se actualiza desde hace más de 48 h. Puede faltar alguno.']);
 });
 
 test('mide lo que falta entre el camino y los puntos pedidos, y arma la duración', () => {
@@ -676,8 +676,8 @@ const hasta = n => Array.from({length: n}, (_, i) => i + 1), CRUCES = new Map([[
   [SALE, [...hasta(14), 17, 18, 19, 20]], [PALMA, hasta(6)]]);
 const alReves = camino => { const c = [...camino].reverse(); CRUCES.set(c, CRUCES.get(camino).map(i => camino.length - 1 - i).reverse()); return c; };
 const revisarCuadras = (camino, avisos) => revisar(camino, avisos, [], undefined, 0, [], new Map(), CRUCES.get(camino));
-const DICE = CAMBIOS['costanera-rio-ypane'].avisos[SANTOS.id], SANTOS_DICE = {...SANTOS, detalle: '22/12 ABC: el acceso sigue cerrado. ' + DICE};
-const MONTEVIDEO = aviso('as-costanera-montevideo', -25.27707, -57.63863, {tipo: 'ruta', corte: 'total', lugar: 'Calle Montevideo y Costanera José Asunción Flores, Asunción', detalle: '21/12: bloqueada. ' + DICE});
+const {[SANTOS.id]: DICE, 'as-costanera-montevideo': DICE_MONTEVIDEO} = CAMBIOS['costanera-rio-ypane'].avisos, SANTOS_DICE = {...SANTOS, detalle: DICE};
+const MONTEVIDEO = aviso('as-costanera-montevideo', -25.27707, -57.63863, {tipo: 'ruta', corte: 'total', lugar: 'Calle Montevideo y Costanera José Asunción Flores, Asunción', detalle: DICE_MONTEVIDEO});
 
 test('una calle que quedó de una sola mano es un corte solo para quien va en el otro sentido', () => {
   const con = (gral, monte) => conTodos({...SANTOS_DICE, estado: gral}, {...MONTEVIDEO, estado: monte}), hoy = con('vigente', 'vigente');
@@ -711,17 +711,53 @@ test('una calle que quedó de una sola mano es un corte solo para quien va en el
   assert.equal(comparar(minutos(COLON, 321), minutos(ENTRA, 131)), 'El camino habitual tiene un posible corte. Este lo evita y tarda 3 min más.');
 });
 
-test('un cambio de mano vale mientras el aviso termine como cuando se leyó', () => {
-  const c = CAMBIOS['costanera-rio-ypane'], {id} = SANTOS, dice = (...partes) => loDice(c, {id, detalle: partes.join(' ')}), otra = '23/12: la calle Río Ypané vuelve a tener doble mano.';
-  // Después solo puede decir que sigue cerrado, como se viene escribiendo.
-  for (const mas of [[], ['23/12 ABC: el acceso sigue cerrado.'], ['23/12 ABC (8:40): el acceso sigue inhabilitado por inundación.', '24/12 MOPC: sigue totalmente cerrado por la crecida del río Paraguay.'], [otra, '24/12: ' + DICE]])
-    assert.equal(dice('21/12: bloqueada.', DICE, ...mas), true, mas.join(' '));
-  for (const mas of [[otra], ['23/12 ABC: el acceso sigue cerrado.', otra], ['23/12 ABC: el acceso sigue cerrado, pero por Río Ypané ya se entra.'], ['Desde el 23/12, solo de entrada.']])
-    assert.equal(dice('21/12: bloqueada.', DICE, ...mas), false, mas.join(' '));
-  assert.deepEqual([loDice(c, {id, detalle: otra}), loDice(c, {id, detalle: ''}), loDice(c, {id}), loDice(c, {id: 'otro', detalle: DICE})], [false, false, false, false]);
+test('un cambio de mano vale mientras el aviso diga lo mismo que cuando se leyó', () => {
+  const c = CAMBIOS['costanera-rio-ypane'], {id} = SANTOS, dice = detalle => loDice(c, {id, detalle}), otra = '23/12: la calle Río Ypané vuelve a tener doble mano.', cerrado = ': el acceso sigue cerrado.';
+  // Después solo puede decir que sigue cerrado, como se viene escribiendo: la fecha, una fuente conocida y eso.
+  const fuentes = ['23/12', '23/12 ABC', '23/12 ABC Color (8:40)', '23/12 ÚH y ABC', '23/12 Última Hora', '23/12 MOPC (informe de las 13:00)', '23/12 La Nación (Migraciones)', '23/12 ÚH (intendente)', '23/12 Municipalidad (Radiocomunicaciones, 10:00)'];
+  for (const mas of ['', ...fuentes.map(f => ' ' + f + cerrado), ' 23/12 ABC: el acceso sigue inhabilitado por inundación. 24/12 MOPC: sigue totalmente cerrado por la crecida del río Paraguay.',
+    ' 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00).', ' 24/12 ABC: el acceso sigue cerrado; el río llegó a 9 m en Asunción.']) assert.equal(dice(DICE + mas), true, mas);
+  // Cualquier otra cosa puede ser la noticia de que cambió, también si está entre la fecha y los dos puntos.
+  for (const mas of [otra, 'Desde el 23/12, solo de entrada.', `23/12 ABC${cerrado} ${otra}`, '23/12 ABC: el acceso sigue cerrado, pero por Río Ypané ya se entra.', `23/12 ABC (Río Ypané vuelve a tener doble mano)${cerrado}`,
+    `23/12 Río Ypané ya abierta${cerrado}`, `23/12 ABC (reabre 13:00)${cerrado}`, `23/12 ABC y Ypané abre${cerrado}`,
+    '23/12 ÚH: sigue entre los tramos cerrados; la calle Río Ypané también.', '23/12 ÚH: sigue entre los tramos cerrados; el río llegó a la calle Colón.', '23/12 ÚH: sigue entre los tramos cerrados de noche.',
+    '23/12 ÚH: el río llegó a 8,82 m en Asunción (07:00).', '23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00) y cortó Colón.']) assert.equal(dice(DICE + ' ' + mas), false, mas);
+  // Y si alguien corrige lo que ya decía, antes o después de la frase que cuenta el cambio.
+  for (const texto of [`${otra} ${DICE}`, DICE.replace('acceso cerrado', 'acceso abierto'), DICE.replace('solo de salida', 'solo de entrada'), otra, '', undefined, DICE.slice(0, -1)]) assert.equal(dice(texto), false, texto);
+  assert.equal(loDice(c, {id: 'otro', detalle: DICE}), false);
   // Lo que se le agregó y alguien ya leyó no cambia nada. Lo que venga después, sí.
-  const leido = {avisos: {[id]: DICE + ' 23/12 ABC: el río bajó 5 cm.'}}, texto = '21/12: bloqueada. ' + leido.avisos[id];
-  assert.deepEqual(['', ' 24/12 ABC: el acceso sigue cerrado.', ' 24/12 ABC: el río subió 5 cm.'].map(mas => loDice(leido, {id, detalle: texto + mas})), [true, true, false]);
+  const leido = {avisos: {[id]: DICE + ' 23/12 ABC: el río bajó 5 cm.'}};
+  assert.deepEqual(['', ' 24/12 ABC: el acceso sigue cerrado.', ' 24/12 ABC: el río subió 5 cm.'].map(mas => loDice(leido, {id, detalle: leido.avisos[id] + mas})), [true, true, false]);
+});
+
+test('salir o llegar por la mitad de una cuadra cerrada también es usarla', () => {
+  // Las bajadas a la Chacarita se tocan entre ellas: cerca de esas esquinas, la línea más cercana cambia de un punto al otro.
+  const {titulo, lineas} = CAMBIOS['costanera-chacarita'], hoy = conTodos(SANTOS_DICE, MONTEVIDEO), largo = l => separaciones(l, [l.at(-1), l.at(-1)])[0];
+  const hasta = ([a, b], parte) => [a, [a[0] + (b[0] - a[0]) * parte, a[1] + (b[1] - a[1]) * parte]];
+  for (const l of lineas.map(decodificar).flatMap(l => [l, [...l].reverse()])) for (const metros of [6, 10, 15, 23.4, 40, largo(l) / 2, largo(l) * .9, largo(l)]) if (metros <= largo(l)) {
+    const sale = hasta(l, metros / largo(l)), llega = [...hasta([...l].reverse(), metros / largo(l))].reverse();
+    for (const camino of [sale, llega]) {
+      const {nivel, enCamino} = revisar(camino, hoy, []), {usa} = enCamino.find(a => a.x.titulo === titulo) || {};
+      assert.ok(nivel === 3 && usa > .8 * metros && usa < metros + 1, `${metros.toFixed(1)} m de ${largo(l).toFixed(1)}: nivel ${nivel}, usa ${usa}`);
+    }
+  }
+  // Cruzar la esquina, o doblar en ella, no lo es.
+  const [a] = decodificar(lineas[0]), cruza = [[a[0] + .0004, a[1] + .0004], a, [a[0] + .0008, a[1]]];
+  assert.deepEqual(revisar(cruza, hoy, [], undefined, 0, [], new Map(), [1]).enCamino.filter(x => x.cambio), []);
+});
+
+test('si un aviso no dice que su ubicación es exacta, vale como aproximada', () => {
+  // A unos 440 m del camino. Con la ubicación exacta no toca al viaje; sin el dato, el corte puede estar en él.
+  const x = aprox => aviso('sin-dato', -25.5, -57.0044, {corte: 'total', aprox}), {aprox: _, ...falta} = x();
+  for (const a of [falta, ...[undefined, null, 0, '', 'false', true].map(x)]) {
+    const r = mirar([a]), {firmes, quizas} = paraRodear([...conTodos().map(t => ({...t, estado: 'previo'})), a], []);
+    assert.deepEqual([r.nivel, ids(r.cerca), firmes.puntos, quizas], [3, ['sin-dato'], [], [[-25.5, -57.0044, 3000]]], String(a.aprox));
+  }
+  assert.deepEqual([mirar([x(false)]).nivel, mirar([x(false)]).cerca], [1, []]);
+  // Tampoco se dice que otro camino evita el corte, ni se da por ubicada una ruta de la que solo se sabe el número.
+  const o = avisos => ({segundos: 600, revision: mirar(avisos)});
+  assert.match(comparar(o([]), o([{...falta, lugar: 'Puente Tal'}])), /no sabemos si evita el corte\.$/);
+  assert.deepEqual([undefined, false].map(aprox => sinUbicar({...x(aprox), tipo: 'ruta', lugar: 'Ruta PY99 en Tal'})), [true, false]);
 });
 
 test('si a un aviso le agregaron otra cosa, no se sabe para qué lado está cerrada la calle', () => {

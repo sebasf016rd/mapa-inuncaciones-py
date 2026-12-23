@@ -54,10 +54,10 @@ test('entre dos copias igual de graves vale la que tiene todos sus datos y bien 
 });
 
 test('lo que tiene que ser texto y no lo es queda vacío, y el aviso se cuenta como mal cargado', () => {
-  // Con `aprox` mal escrito no se sabe si el lugar es exacto: se toma como aproximado. Que falte un dato no es un error.
+  // Si `aprox` falta o está mal escrito no se sabe si el lugar es exacto: se toma como aproximado. Que falte otro dato no es un error.
   const solo = extra => { const {lista: [x], malos} = unaPorAviso([aviso(extra)], new Map()); return [x.aprox, x.fuentes, malos]; };
-  assert.deepEqual([solo({}), solo({aprox: 'false'}), solo({fuentes: 'ABC'}), solo({aprox: undefined, fuentes: undefined, lugar: null})],
-    [[false, ['ABC'], 0], [true, ['ABC'], 1], [false, [], 1], [undefined, undefined, 0]]);
+  assert.deepEqual([solo({}), solo({aprox: 'false'}), solo({aprox: null}), solo({aprox: undefined}), solo({fuentes: 'ABC'}), solo({fuentes: undefined, lugar: null})],
+    [[false, ['ABC'], 0], [true, ['ABC'], 1], [true, ['ABC'], 1], [true, ['ABC'], 1], [false, [], 1], [false, undefined, 0]]);
   const roto = {...COPIAS.total, lugar: ['Lugar'], detalle: 3, fecha: {}, corte: ['total'], tipo: null}, {lista: [x], malos} = unaPorAviso([roto], new Map());
   assert.deepEqual([x.lugar, x.detalle, x.fecha, x.corte, x.tipo, x.titulo, x.estado, malos], ['', '', '', '', null, 'Aviso', 'vigente', 1]);
   // Otra vez igual: sigue siendo el mismo aviso, y sigue mal cargado.
@@ -71,13 +71,158 @@ test('un aviso igual conserva su marca, y solo las copias distintas se cuentan c
   assert.deepEqual([ver(['total'], 'total').malos, ver(['total', 'total']).malos, ver(['total', 'parcial']).malos, ver(['rota', 'total'], 'total').malos], [0, 0, 1, 1]);
 });
 
+const funcion = nombre => pagina.match(new RegExp(`^function ${nombre}\\([\\s\\S]*?\\n}\\n`, 'm'))[0];
+const AHORA = Date.parse('2026-12-23T12:00:00Z'), MINUTO = 60000, HORA = 60 * MINUTO;
+
 test('se dice por qué puede faltar un aviso, y nada si la lista está completa y al día', () => {
-  const [codigo] = pagina.match(/^function dudaAvisos\([\s\S]*?\n}\n/m), dudaAvisos = new Function(codigo + 'return dudaAvisos;')();
-  const ahora = Date.parse('2026-12-23T12:00:00Z'), hora = 3600000, ver = (horas, malos = 0) => dudaAvisos(horas === null ? 0 : ahora - horas * hora, malos, ahora);
+  const dudaAvisos = new Function(funcion('dudaAvisos') + 'return dudaAvisos;')();
+  const ver = (horas, malos = 0, sinLeer) => dudaAvisos(horas === null ? 0 : AHORA - horas * HORA, malos, AHORA, sinLeer);
   for (const horas of [0, 24, 48, -.08]) assert.equal(ver(horas), '', String(horas));
-  assert.equal(ver(48.01), 'La lista no se actualiza desde hace más de 48 h: puede faltar alguno.');
-  assert.equal(ver(-.1), 'La fecha de la lista no es válida: puede faltar alguno.');
-  assert.equal(ver(null), 'No sabemos de cuándo es la lista: puede faltar alguno.');
-  assert.equal(ver(1, 2), 'Algunos avisos no se pudieron leer: puede faltar alguno.');
-  assert.equal(ver(72, 1), 'Algunos avisos no se pudieron leer y la lista no se actualiza desde hace más de 48 h: puede faltar alguno.');
+  assert.equal(ver(48.01), 'la lista no se actualiza desde hace más de 48 h');
+  assert.equal(ver(-.1), 'la fecha de la lista no es válida');
+  assert.equal(ver(null), 'no sabemos de cuándo es la lista');
+  assert.equal(ver(1, 2), 'algunos avisos no se pudieron leer');
+  assert.equal(ver(1, 0, true), 'no pudimos volver a leer la lista');
+  assert.equal(ver(72, 1), 'algunos avisos no se pudieron leer y la lista no se actualiza desde hace más de 48 h');
+  assert.equal(ver(72, 1, true), 'algunos avisos no se pudieron leer, no pudimos volver a leer la lista y la lista no se actualiza desde hace más de 48 h');
+});
+
+test('con el reloj del teléfono atrasado vale la hora del servidor', () => {
+  let reloj = AHORA - 2 * HORA;
+  const {leerAvisos, horaServidor} = new Function('Date', 'performance', 'let inicioServidor = -Infinity;' + funcion('leerAvisos') +
+    pagina.match(/^const horaServidor = .*\n/m)[0] + 'return {leerAvisos, horaServidor};')(class extends Date { static now() { return reloj; } }, {now: () => 5000});
+  const leer = cabeceras => leerAvisos({ok: true, headers: new Headers(cabeceras), json() {}});
+  assert.equal(horaServidor(), reloj);
+  leer({expires: new Date(AHORA).toUTCString(), 'cache-control': 'max-age=300'});
+  assert.equal(horaServidor(), AHORA - 5 * MINUTO);
+  leer({date: new Date(AHORA).toUTCString()});
+  assert.equal(horaServidor(), AHORA);
+  leer({date: new Date(AHORA - HORA).toUTCString()});
+  assert.equal(horaServidor(), AHORA, 'una copia guardada no lo atrasa');
+  reloj = AHORA + MINUTO;
+  assert.equal(horaServidor(), reloj);
+});
+
+// La lista con la página abierta. El reloj, la red y los textos son inventados; el resto es el código de la página.
+function abrirLista() {
+  const textos = {actRep: {textContent: 'Cargando los avisos…'}, vacio: {textContent: ''}}, pedidos = [], documento = {hidden: false};
+  let reloj = AHORA, contador = 1000;
+  const codigo = ['hace', 'releerAvisos', 'dudaAvisos', 'revisarAvisos', 'mirarAvisos'].map(funcion).join('') +
+    [/^const sinAvisos = [\s\S]*?;\n/m, /^let avisosFallas = .*\n/m, /^addEventListener\('online', .*\n/m, /^avisos\.catch\([\s\S]*?\n}\);\n/m].map(r => pagina.match(r)[0]).join('');
+  const lista = new Function('Date', 'performance', 'fetch', 'document', '$', `
+    let avisosLeidos = null, avisosFecha = 0, avisosMalos = 0, relectura = null, duda = '', filtro = 'vigente', fallar, conectar;
+    const avisos = {catch(f) { fallar = f; }}, addEventListener = (_, f) => { conectar = f; };
+    const window = {}, urlAvisos = 'reportes.json', AbortSignal = {}, horaServidor = () => Date.now(), leerAvisos = r => r;
+    function recibirAvisos(fecha) {
+      avisosLeidos = {reloj: Date.now(), contador: performance.now()};
+      avisosFecha = fecha;
+      revisarAvisos();
+      return true;
+    }
+    ${codigo}
+    return {mirarAvisos, recibirAvisos, fallar, conectar};`)(
+    class extends Date { static now() { return reloj; } }, {now: () => contador}, () => new Promise((si, no) => pedidos.push({si, no})), documento,
+    id => id === 'listaAvisos' ? {querySelector: () => textos.vacio} : textos[id]);
+  return {
+    ...lista, pedidos, documento,
+    // Pasa el tiempo de a un minuto, como el reloj de la página, y la red contesta con `respuesta`: una fecha, o nada si no hay conexión.
+    async pasar(minutos, respuesta) {
+      for (let i = 0; i < minutos; i++) {
+        reloj += MINUTO;
+        contador += MINUTO;
+        const antes = pedidos.length;
+        lista.mirarAvisos();
+        for (const p of pedidos.slice(antes)) respuesta ? p.si(respuesta) : p.no(new TypeError('sin conexión'));
+        await new Promise(setImmediate);
+      }
+    },
+    // En qué minutos se pide la lista, si nunca contesta.
+    async minutos(cuantos) {
+      const cuales = [];
+      for (let i = 1; i <= cuantos; i++) {
+        const antes = pedidos.length;
+        await this.pasar(1);
+        if (pedidos.length > antes) cuales.push(i);
+      }
+      return cuales;
+    },
+    get dice() { return [textos.actRep.textContent, textos.vacio.textContent]; }
+  };
+}
+const FIGURAN = 'No figuran avisos vigentes en esta lista. Los anteriores están en Previos.';
+const FALTAN = 'No vemos avisos vigentes, pero la lista puede estar incompleta. Los anteriores están en Previos.';
+
+test('con la página abierta, el texto cambia solo cuando la lista cumple 48 h', async () => {
+  const l = abrirLista(), fecha = AHORA - 48 * HORA + 90000;
+  l.recibirAvisos(fecha);
+  assert.deepEqual(l.dice, ['Según medios. Actualizado el 21/12, 09:01.', FIGURAN]);
+  await l.pasar(1, fecha);
+  assert.equal(l.dice[1], FIGURAN);
+  await l.pasar(1, fecha);
+  assert.deepEqual(l.dice, ['Según medios. Actualizado el 21/12, 09:01. La lista no se actualiza desde hace más de 48 h: puede faltar alguno.', FALTAN]);
+  // Llega una lista nueva: se dice otra vez lo que hay.
+  await l.pasar(5, AHORA);
+  assert.deepEqual(l.dice, ['Según medios. Actualizado el 23/12, 09:00.', FIGURAN]);
+});
+
+test('la lista se vuelve a leer cada 5 minutos con la página a la vista, y se avisa si hace rato que no se puede', async () => {
+  const l = abrirLista();
+  l.recibirAvisos(AHORA);
+  await l.pasar(4, AHORA);
+  assert.equal(l.pedidos.length, 0);
+  await l.pasar(1, AHORA);
+  assert.equal(l.pedidos.length, 1);
+  // Escondida no se pide nada. Al volver, sí.
+  l.documento.hidden = true;
+  await l.pasar(60, AHORA);
+  assert.equal(l.pedidos.length, 1);
+  l.documento.hidden = false;
+  await l.pasar(1, AHORA);
+  assert.equal(l.pedidos.length, 2);
+  // Un corte breve de la conexión no se menciona.
+  await l.pasar(12);
+  assert.equal(l.dice[1], FIGURAN);
+  await l.pasar(1);
+  assert.deepEqual(l.dice, ['Según medios. Actualizado el 23/12, 09:00. No pudimos volver a leer la lista: puede faltar alguno.', FALTAN]);
+  await l.pasar(2, AHORA);
+  assert.deepEqual(l.dice, ['Según medios. Actualizado el 23/12, 09:00.', FIGURAN]);
+});
+
+test('si no se puede leer se insiste cada vez menos, y enseguida si alguien vuelve o se recupera la conexión', async () => {
+  // GitHub limita los pedidos de cada dirección. Si todas las páginas abiertas pidieran cada minuto, el bloqueo no se levantaría.
+  const l = abrirLista();
+  l.recibirAvisos(AHORA);
+  assert.deepEqual(await l.minutos(31), [5, 6, 8, 11, 15, 20, 25, 30]);
+  // Alguien vuelve a la pestaña: se pide ya, salvo que se haya pedido hace menos de un minuto.
+  const pide = () => { const antes = l.pedidos.length; l.mirarAvisos(true); return l.pedidos.length - antes; };
+  assert.equal(pide(), 1);
+  l.pedidos.at(-1).no(new TypeError('sin conexión'));
+  await new Promise(setImmediate);
+  assert.equal(pide(), 0);
+  assert.deepEqual(await l.minutos(5), [5]);
+  // Vuelve la conexión: se prueba en el minuto siguiente. Sin fallas no cambia nada.
+  l.conectar();
+  await l.pasar(1, AHORA);
+  assert.equal(l.dice[1], FIGURAN);
+  l.conectar();
+  assert.equal(pide(), 0);
+  assert.deepEqual(await l.minutos(6), [5, 6]);
+});
+
+test('si la primera lectura falla se sigue intentando, y mientras está en camino no se pide dos veces', async () => {
+  const l = abrirLista();
+  l.mirarAvisos();
+  assert.equal(l.pedidos.length, 0);
+  l.fallar();
+  assert.equal(l.dice[0], 'No se pudieron cargar los avisos. Revisá tu conexión: seguimos intentando.');
+  assert.deepEqual(await l.minutos(5), [1, 3]);
+  await l.pasar(1, AHORA);
+  assert.deepEqual(l.dice, ['Según medios. Actualizado el 23/12, 09:00.', FIGURAN]);
+  // Si la primera no contesta nunca, al minuto se pide de nuevo.
+  const otra = abrirLista();
+  await otra.pasar(1, AHORA);
+  assert.deepEqual([otra.pedidos.length, otra.dice[1]], [1, FIGURAN]);
+  // Y si falla después de eso, vale la que ya se leyó.
+  otra.fallar();
+  assert.deepEqual([await otra.minutos(5), otra.dice[1]], [[5], FIGURAN]);
 });

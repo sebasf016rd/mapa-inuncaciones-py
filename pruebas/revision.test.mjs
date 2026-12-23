@@ -20,22 +20,23 @@ globalThis.fetch = (url, {headers, body}) => {
 
 async function abrir(vence = HORA) {
   [pedidos, guardado] = [[], JSON.stringify({token: 'llave 1', renovar: 'renovar 1', vence: Date.now() + vence})];
-  const $ = ponerDocumento();
+  const $ = ponerDocumento('revision/index.html');
   capa = {marcas: [], addTo() { return this; }, clearLayers() { this.marcas = []; }, getLayers() { return this.marcas; }, getBounds() {}};
   mapa = {setView(centro, zoom) { this.vista = [...centro, zoom].join(); return this; }, fitBounds() { this.vista = 'los reportes'; }, invalidateSize() {}};
   globalThis.L = {...cualquiera(), map: () => mapa, control: cualquiera(), tileLayer: cualquiera(), featureGroup: () => capa, divIcon: () => ({}),
     marker: () => ({on() { return this; }, addTo(c) { c.marcas.push(this); }})};
   await import('../demo/revision/revision.js?' + ++veces);
-  $('revision').hidden = true;
+  $('correo').value = 'ana@example.org';
   // En la demo la página no entra sola: «Actualizar» pide la lista igual que al abrirla.
   const pedir = async parte => { await unMomento(); return pedidos.findLast(p => p.ruta.includes(parte)); };
   const actualizar = () => { $('actualizar').onclick(); return pedir('reportes_para_revisar'); };
   const pantalla = () => ({ingreso: !$('acceso').hidden, panel: !$('revision').hidden, filtros: $('filtros').textContent, lista: $('lista').textContent,
-    estado: $('estado').textContent, error: $('error').textContent, marcas: capa.marcas.length});
+    estado: $('estado').textContent, error: $('error').textContent, correo: $('correo').value, marcas: capa.marcas.length});
   const tarjeta = i => $('lista').children[i];
   return {$, pedir, actualizar, pantalla, tarjeta};
 }
-const SALIDA = {ingreso: true, panel: false, filtros: '', lista: '', estado: '', error: '', marcas: 0};
+const SALIDA = {ingreso: true, panel: false, filtros: '', lista: '', estado: '', error: '', correo: '', marcas: 0};
+const botones = tarjeta => tarjeta.children.at(-1).children;
 
 test('vale la última lista pedida, aunque una anterior llegue después', async () => {
   const {actualizar, pantalla} = await abrir();
@@ -67,7 +68,7 @@ test('al salir no queda nada a la vista y lo que llega tarde no cambia la pantal
     const tarde = await actualizar();
     $('salir').onclick();
     // La pantalla no espera a que Supabase conteste.
-    assert.deepEqual([pantalla(), guardado, mapa.vista, $('entrar').vaciado], [SALIDA, null, '-25.3,-57.5,7', true]);
+    assert.deepEqual([pantalla(), guardado, mapa.vista], [SALIDA, null, '-25.3,-57.5,7']);
     assert.equal((await pedir('/logout')).llave, 'llave 1');
     await tarde.contestar(datos, estado);
     assert.deepEqual([pantalla(), guardado], [SALIDA, null], String(estado));
@@ -87,6 +88,75 @@ test('una decisión o una foto que terminan después de salir no cambian la pant
     await bajada.contestar({}, estado);
     assert.deepEqual([pantalla(), guardado], [SALIDA, null], String(estado));
   }
+});
+
+test('si la sesión vence o la cuenta no tiene permiso, tampoco queda nada y se dice por qué', async () => {
+  for (const [datos, estado, error] of [[{message: 'JWT expired'}, 401, 'La sesión venció. Entrá de nuevo.'],
+    [{message: 'sin_permiso'}, 400, 'Esta cuenta no tiene permiso para revisar reportes.']]) {
+    const {actualizar, pantalla} = await abrir();
+    await (await actualizar()).contestar([reporte('a')]);
+    assert.equal(pantalla().correo, 'ana@example.org');
+    await (await actualizar()).contestar(datos, estado);
+    assert.deepEqual([pantalla(), guardado], [{...SALIDA, error}, null]);
+  }
+});
+
+test('mientras se guarda una decisión no se puede tomar otra sobre el mismo reporte', async () => {
+  const {$, actualizar, pantalla, pedir, tarjeta} = await abrir();
+  await (await actualizar()).contestar([reporte('a'), reporte('b')]);
+  botones(tarjeta(0))[0].onclick();
+  const primera = await pedir('revisar_reporte');
+  assert.deepEqual(primera.datos, {id: 'a', revision: 'aprobado'});
+  // La base ya la guardó pero la respuesta tarda. Se actualiza la lista: hay un reporte nuevo y los números cambian.
+  await (await actualizar()).contestar([reporte('n'), reporte('a', {revision: 'aprobado'}), reporte('b')]);
+  $('filtros').children[1].onclick();
+  assert.match(pantalla().lista, /texto de a/);
+  assert.deepEqual(botones(tarjeta(0)).map(b => b.disabled), [true, true]);
+  await primera.contestar({});
+  assert.equal(pantalla().estado, 'El reporte 2 quedó verificado.');
+  assert.deepEqual(botones(tarjeta(0)).map(b => b.disabled), [false, false]);
+  // Ahora sí se puede cambiar, y lo que se ve es lo último que se guardó. Los otros reportes nunca se frenaron.
+  botones(tarjeta(0))[0].onclick();
+  $('filtros').children[0].onclick();
+  assert.deepEqual([...botones(tarjeta(0)), ...botones(tarjeta(1))].map(b => b.disabled), [false, false, false, false]);
+  const segunda = await pedir('revisar_reporte');
+  assert.deepEqual(segunda.datos, {id: 'a', revision: 'rechazado'});
+  await segunda.contestar({});
+  assert.deepEqual([pantalla().estado, pantalla().filtros], ['El reporte 2 quedó rechazado y sale del mapa.', 'Pendientes2Verificados0Rechazados1']);
+});
+
+test('si una decisión no se guarda, se puede volver a intentar en la lista que se ve', async () => {
+  const {actualizar, pantalla, pedir, tarjeta} = await abrir();
+  await (await actualizar()).contestar([reporte('a')]);
+  botones(tarjeta(0))[0].onclick();
+  const falla = await pedir('revisar_reporte');
+  await (await actualizar()).contestar([reporte('n'), reporte('a')]);
+  assert.deepEqual([...botones(tarjeta(0)), ...botones(tarjeta(1))].map(b => b.disabled), [false, false, true, true]);
+  await falla.contestar({message: 'x'}, 503);
+  assert.equal(pantalla().estado, 'No se pudo guardar el reporte 2. Revisá tu conexión y probá de nuevo.');
+  assert.deepEqual(botones(tarjeta(1)).map(b => b.disabled), [false, false]);
+  // Si mientras tanto el reporte salió de la lista, no se le pone el número de otro.
+  botones(tarjeta(1))[0].onclick();
+  const otra = await pedir('revisar_reporte');
+  await (await actualizar()).contestar([reporte('n'), reporte('m')]);
+  await otra.contestar({});
+  assert.equal(pantalla().estado, 'El reporte que ya no está en la lista quedó verificado.');
+});
+
+test('una decisión sin confirmar no frena al reporte en la sesión siguiente', async () => {
+  const {$, actualizar, pantalla, pedir, tarjeta} = await abrir();
+  await (await actualizar()).contestar([reporte('a')]);
+  botones(tarjeta(0))[0].onclick();
+  const vieja = await pedir('revisar_reporte');
+  $('salir').onclick();
+  $('entrar').onsubmit({preventDefault() {}});
+  await (await pedir('grant_type=password')).contestar(ficha(2));
+  await (await pedir('reportes_para_revisar')).contestar([reporte('a')]);
+  assert.deepEqual(botones(tarjeta(0)).map(b => b.disabled), [false, false]);
+  botones(tarjeta(0))[1].onclick();
+  const bien = pantalla();
+  await vieja.contestar({});
+  assert.deepEqual([pantalla(), botones(tarjeta(0)).map(b => b.disabled)], [bien, [true, true]]);
 });
 
 test('lo pedido en una sesión no aparece en la siguiente', async () => {

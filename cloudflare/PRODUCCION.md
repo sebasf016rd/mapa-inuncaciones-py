@@ -188,9 +188,12 @@ guardes las direcciones en Git ni en la configuración de la demo.
 Si falla el correo, el mensaje sigue disponible en la bandeja. El Worker
 no reenvía el aviso automáticamente.
 
-Si alguien envía otra vez el mismo mensaje porque no vio la confirmación, el
-formulario repite el ID y la base no lo guarda de nuevo. El aviso tampoco se
-repite, salvo que el segundo envío entre por otro centro de datos de Cloudflare.
+Si alguien envía otra vez el mismo mensaje porque no vio la confirmación, la base
+no lo guarda de nuevo: el formulario repite el ID mientras la página siga abierta,
+y el Worker arma con él y con el texto el que se guarda. Si recarga la página y lo
+escribe otra vez, es un mensaje nuevo. El aviso se manda solo a quien no lo recibió.
+Puede llegar dos veces si el segundo envío entra por otro centro de datos de
+Cloudflare, o mientras el primer aviso todavía se está enviando.
 
 ## Configurar el formulario de contacto
 

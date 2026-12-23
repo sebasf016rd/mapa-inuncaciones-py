@@ -22,7 +22,7 @@ const {crearIds} = await import('../demo/comunidad/verificacion.js');
 
 async function abrir(...lasRespuestas) {
   [desafios, envios, respuestas] = [[], [], lasRespuestas];
-  const $ = ponerDocumento();
+  const $ = ponerDocumento('contacto/index.html');
   $('motivo').value = 'consulta';
   await import('../demo/contacto/contacto.js?' + ++veces);
   const listo = async () => { await unMomento(); await unMomento(); };

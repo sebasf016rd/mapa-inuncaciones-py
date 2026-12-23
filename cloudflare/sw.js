@@ -13,19 +13,36 @@ const sha256 = async respuesta => Array.from(
   b => b.toString(16).padStart(2, '0')).join('');
 
 // Un archivo es de esta versión si coincide su hash. A una página le pueden agregar un script en el camino, como hacen algunos
-// antivirus: ahí alcanza con la marca que le pone preparar.py al final. Si no, esas personas se quedarían siempre con la versión vieja.
+// antivirus: ahí alcanza con la marca que le pone preparar.py al final, que dice qué versión es y qué página. No protege de otros
+// cambios: solo evita guardar una página de otra versión, o una en el lugar de otra.
 const esDeEstaVersion = async (ruta, r) => await sha256(r.clone()) === HASHES[ruta] ||
-  (ruta.endsWith('/') && (await r.clone().text()).includes(`<!-- ${CACHE} -->`));
+  (ruta.endsWith('/') && (await r.clone().text()).includes(`<!-- ${CACHE} ${ruta} -->`));
 
 // Una copia vieja de un solo archivo rompería la página en cada visita. Se pide otra vez, sin cachés, y si sigue sin ser de esta
 // versión no se instala nada: queda la anterior hasta el próximo intento.
 async function bajar(ruta) {
+  let otro = false;
   for (const cache of [inmutable(ruta) ? 'default' : 'no-cache', 'reload']) {
     const r = await fetch(ruta, {cache});
-    if (!r.ok || r.redirected) break;
+    otro = r.ok && !r.redirected;
+    if (!otro) break;
     if (await esDeEstaVersion(ruta, r)) return r;
   }
-  throw new Error('No se pudo guardar ' + ruta);
+  throw Object.assign(new Error('No se pudo guardar ' + ruta), {otro});
+}
+
+// Un antivirus o el filtro de una red pueden cambiar siempre el mismo archivo. Ahí no se podría guardar ninguna versión nueva, y esa
+// persona vería la vieja para siempre. Si la instalación falla así varias veces y desde hace más de un día, se deja de usar la copia:
+// la próxima visita viene de la red, y vuelve a intentar. Estar sin conexión, o con el servidor caído, no cuenta. La cuenta se borra al
+// activar una versión, como las otras cachés.
+const FALLAS = 'mapa-fallas', CUENTA = '/__fallas__.json', VECES = 3, UN_DIA = 24 * 3600000;
+async function contarFalla() {
+  const cache = await caches.open(FALLAS), antes = await cache.match(CUENTA), ahora = Date.now();
+  const {veces, desde} = antes ? await antes.json() : {veces: 0, desde: ahora};
+  const cuenta = {veces: veces + 1, desde: Math.min(desde, ahora)};
+  await cache.put(CUENTA, new Response(JSON.stringify(cuenta), {headers: {'Content-Type': 'application/json'}}));
+  // No se espera: el navegador lo hace recién cuando termina esta instalación.
+  if (cuenta.veces >= VECES && ahora - cuenta.desde >= UN_DIA) self.registration.unregister().catch(() => {});
 }
 
 // Se guarda todo o nada: una copia a medias mezclaría archivos de dos versiones.
@@ -56,6 +73,7 @@ self.addEventListener('install', e => e.waitUntil((async () => {
     await cache.put(REGISTRO, new Response(JSON.stringify(HASHES), {headers: {'Content-Type': 'application/json'}}));
   } catch (error) {
     if (!enUso) await caches.delete(CACHE);
+    if (error.otro) await contarFalla().catch(() => {});
     throw error;
   }
 })()));

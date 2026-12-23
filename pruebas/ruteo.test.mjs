@@ -125,6 +125,10 @@ test('evita los vados y lo que es solo para 4x4 si no se tarda mucho más, y dic
   // Cada uno se reconoce, se vaya para el lado que se vaya: cruzar uno no es cruzar el otro.
   const {peligros: [a, b, ...mas]} = ir(dos, [0, 0], [3, 0]), por = (...puntas) => ir(dos, ...puntas).peligros;
   assert.deepEqual([por([0, 0], [1.5, 0]), por([1.5, 0], [.5, 0]), por([3, 0], [1.5, 0]), mas, a === b], [[a], [a], [b], [], false]);
+  // Tampoco si son dos calles del mismo largo que terminan en la misma esquina.
+  const par = red([[[-1, 1], [0, 0]], {acceso: PRIVADA}], [[[-1, -1], [0, 0]], {acceso: PRIVADA}]);
+  const [arriba, abajo] = [[-1, 1], [-1, -1]].map(fin => ir(par, [0, 0], fin).peligros);
+  assert.deepEqual([arriba.length, abajo.length, arriba[0] === abajo[0], ir(par, [-1, 1], [0, 0]).peligros], [1, 1, false, arriba]);
 });
 
 test('una calle solo para quienes van ahí no se usa para pasar, y una huella solo donde se pide', () => {

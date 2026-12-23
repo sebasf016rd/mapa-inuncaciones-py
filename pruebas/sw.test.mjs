@@ -10,7 +10,7 @@ const sha256 = texto => createHash('sha256').update(texto).digest('hex');
 
 // Lo que arma preparar.py: los archivos, cada página con su marca, y sw.js con la lista y los hashes.
 function publicar(version, textos, comentario = '') {
-  const archivos = Object.fromEntries(Object.entries(textos).map(([ruta, t]) => [ruta, ruta.endsWith('/') ? `${t}<!-- mapa-${version} -->\n` : t]));
+  const archivos = Object.fromEntries(Object.entries(textos).map(([ruta, t]) => [ruta, ruta.endsWith('/') ? `${t}<!-- mapa-${version} ${ruta} -->\n` : t]));
   const hashes = Object.fromEntries(Object.entries(archivos).map(([ruta, t]) => [ruta, sha256(t)]));
   return {archivos, codigo: fuente.replace('__VERSION__', version).replace('__ARCHIVOS__', JSON.stringify(Object.keys(archivos)))
     .replace('__HASHES__', JSON.stringify(hashes)) + comentario};
@@ -27,7 +27,7 @@ function navegador() {
     };
   };
   const caches = {open: async n => abrirCache(n), has: async n => guardadas.has(n), keys: async () => [...guardadas.keys()], delete: async n => guardadas.delete(n)};
-  let activo = null, red = () => { throw new TypeError('sin conexión'); };
+  let activo = null, dejar = false, reloj = Date.parse('2026-12-23T12:00:00Z'), red = () => { throw new TypeError('sin conexión'); };
   const avisar = async (eventos, tipo, datos = {}) => {
     let espera;
     eventos[tipo]({...datos, waitUntil: p => { espera = p; }, respondWith: p => { espera = p; }});
@@ -36,14 +36,23 @@ function navegador() {
   return {
     guardadas, pedidos,
     conectar(nueva) { red = nueva; },
-    // Como el navegador: la versión nueva reemplaza a la activa solo si se instala entera.
+    pasar(horas) { reloj += horas * 3600000; },
+    get activa() { return !!activo; },
+    // Las cachés con una versión: sin la que lleva la cuenta de los intentos fallidos.
+    get versiones() { return [...guardadas.keys()].filter(c => c !== 'mapa-fallas'); },
+    // Como el navegador: la versión nueva reemplaza a la activa solo si se instala entera, y darse de baja espera a que termine.
     async actualizar({codigo}) {
       const eventos = {};
       vm.runInNewContext(codigo, {
-        self: {addEventListener: (tipo, f) => { eventos[tipo] = f; }}, location: {origin: 'https://mapa.test'}, caches, crypto: webcrypto, Response, URL,
+        self: {addEventListener: (tipo, f) => { eventos[tipo] = f; }, registration: {unregister: async () => dejar = true}},
+        location: {origin: 'https://mapa.test'}, Date: {now: () => reloj}, caches, crypto: webcrypto, Response, URL,
         fetch: async (ruta, opciones) => { pedidos.push([ruta, opciones?.cache]); return red(ruta, opciones?.cache); }
       });
-      try { await avisar(eventos, 'install'); } catch { return false; }
+      try { await avisar(eventos, 'install'); } catch {
+        if (dejar) activo = null;
+        dejar = false;
+        return false;
+      }
       await avisar(eventos, 'activate');
       activo = eventos;
       return true;
@@ -78,7 +87,7 @@ test('una versión mezclada no se instala y la anterior sigue abriendo sin conex
   // Se pidió dos veces, la segunda sin cachés.
   assert.deepEqual(n.pedidos.filter(([ruta]) => ruta === '/zonas.js').map(([, cache]) => cache), ['no-cache', 'reload']);
   n.conectar(sinRed);
-  assert.deepEqual([...n.guardadas.keys()], ['mapa-uno']);
+  assert.deepEqual(n.versiones, ['mapa-uno']);
   assert.deepEqual([await n.abrir('/'), await n.abrir('/zonas.js')], [V1.archivos['/'], 'zonas 1']);
   // El intento siguiente, ya con los archivos correctos, la instala.
   n.conectar(servir(V2));
@@ -92,7 +101,7 @@ test('la primera vez tampoco se guarda una mezcla, y una copia vieja que aparece
   const n = navegador();
   n.conectar(servir(V2, {'/zonas.js': 'zonas 1'}));
   assert.equal(await n.actualizar(V2), false);
-  assert.equal(n.guardadas.size, 0);
+  assert.deepEqual(n.versiones, []);
   n.conectar(servir(V2, {'/zonas.js': cache => cache === 'reload' ? 'zonas 2' : 'zonas 1'}));
   assert.equal(await n.actualizar(V2), true);
   assert.equal(await n.abrir('/zonas.js'), 'zonas 2');
@@ -143,9 +152,61 @@ test('un script agregado en el camino no deja a nadie con la versión vieja', as
   assert.equal(await n.actualizar(V2), true);
   assert.match(await n.abrir('/'), /portada 2/);
   // La página de otra versión, con o sin ese script, no se acepta. Y en un archivo que no es una página no se tolera ningún cambio.
-  for (const cambios of [{'/': V1.archivos['/']}, {'/': agregar(V1)}, {'/zonas.js': 'zonas 2 /* <!-- mapa-dos --> */'}]) {
+  for (const cambios of [{'/': V1.archivos['/']}, {'/': agregar(V1)}, {'/zonas.js': 'zonas 2 /* <!-- mapa-dos /zonas.js --> */'}]) {
     n = await conV1();
     n.conectar(servir(V2, cambios));
     assert.equal(await n.actualizar(V2), false, JSON.stringify(cambios));
   }
+});
+
+test('una página de esta misma versión no se guarda en el lugar de otra', async () => {
+  const V = publicar('tres', {'/': 'portada 3', '/acerca/': 'acerca 3', '/contacto/': 'contacto 3'}), acerca = V.archivos['/acerca/'];
+  for (const otra of [acerca, acerca.replace('acerca', '<script src="https://antivirus.test/"></script>acerca'), V.archivos['/']]) {
+    const n = await conV1();
+    n.conectar(servir(V, {'/contacto/': otra}));
+    assert.equal(await n.actualizar(V), false, otra);
+    n.conectar(servir(V));
+    assert.equal(await n.actualizar(V), true);
+    assert.equal(await n.abrir('/contacto/'), V.archivos['/contacto/']);
+  }
+});
+
+test('si algo cambia siempre el mismo archivo en el camino, después de un día se deja de usar la copia vieja', async () => {
+  const cambiado = servir(V2, {'/zonas.js': 'zonas 2 /* un filtro */'});
+  const n = await conV1();
+  n.conectar(cambiado);
+  // Muchos intentos el mismo día no alcanzan: puede ser una publicación que todavía no llegó a todos lados.
+  for (let i = 0; i < 5; i++) {
+    assert.equal(await n.actualizar(V2), false);
+    assert.equal(n.activa, true, String(i));
+    n.pasar(4);
+  }
+  n.pasar(4);
+  assert.equal(await n.actualizar(V2), false);
+  assert.equal(n.activa, false);
+  // Si deja de pasar, se instala y la cuenta empieza de nuevo.
+  n.conectar(servir(V2));
+  assert.equal(await n.actualizar(V2), true);
+  assert.deepEqual([...n.guardadas.keys()], ['mapa-dos']);
+  const V3 = publicar('tres', {'/': 'portada 3', '/zonas.js': 'zonas 3'});
+  n.conectar(servir(V3, {'/zonas.js': 'zonas 3 /* un filtro */'}));
+  assert.equal(await n.actualizar(V3), false);
+  assert.equal(n.activa, true);
+});
+
+test('dos intentos separados por días, o sin conexión, no alcanzan para dejar la copia', async () => {
+  const n = await conV1();
+  n.conectar(servir(V2, {'/zonas.js': 'zonas 1'}));
+  assert.equal(await n.actualizar(V2), false);
+  n.pasar(100);
+  assert.equal(await n.actualizar(V2), false);
+  assert.equal(n.activa, true);
+  for (const red of [sinRed, servir(V2, {'/zonas.js': caida}), servir(V2, {'/': caida, '/zonas.js': caida})]) for (let i = 0; i < 4; i++) {
+    n.conectar(red);
+    n.pasar(30);
+    assert.equal(await n.actualizar(V2), false);
+    assert.equal(n.activa, true);
+  }
+  n.conectar(sinRed);
+  assert.equal(await n.abrir('/'), V1.archivos['/']);
 });

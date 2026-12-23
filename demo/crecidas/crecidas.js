@@ -281,6 +281,9 @@ async function miUbicacion() {
   if (!navigator.geolocation) return avisar('Tu navegador no permite obtener la ubicación.');
   if (!await confirmarGPS()) return;
   const turno = ++turnoGPS;
+  // El punto que se había tocado ya no vale, tampoco si todavía se estaba leyendo.
+  ++turnoConsulta;
+  map.closePopup();
   avisar('Buscando tu ubicación…');
   navigator.geolocation.getCurrentPosition(p => {
     if (turno !== turnoGPS) return;

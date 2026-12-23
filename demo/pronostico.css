@@ -91,7 +91,7 @@
   #niveles {width:157px}
 }
 /* En el celular el panel es bajo para dejarle más lugar al mapa. */
-@media(max-width:599px) {
+@media(max-width:559px) {
   .tiempo-panel {padding:10px 12px 4px}
   .tiempo-capas {margin:5px 0 7px;padding:2px}
   .tiempo-capas button {min-height:44px;padding:2px;line-height:1.2}
@@ -107,7 +107,7 @@
   .tiempo-nota {font-size:10px}
 }
 /* Con panel lateral, el mapa del tiempo reemplaza al de riesgo y los datos van en el panel. */
-@media(min-width:900px),(min-width:600px) and (max-height:520px) {
+@media(min-width:900px),(min-width:560px) and (max-height:520px) {
   #pronostico:not([hidden]) {display:contents}
   .tiempo-vista {grid-area:cuerpo;z-index:2}
   .tiempo-panel {grid-area:panel;margin:0;border-radius:0;box-shadow:none;overflow:auto}

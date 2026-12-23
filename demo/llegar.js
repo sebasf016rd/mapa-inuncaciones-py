@@ -7,16 +7,18 @@ import { LIMITE } from './limite.js';
 import { CAMBIOS, TRAMOS } from './tramos.js';
 
 // La página pide esta misma versión. Se cambia cuando cambia lo que se pasan entre las dos.
-export const VERSION = 7;
+export const VERSION = 8;
 
 // Un aviso de ruta o puente con ubicación exacta queda a pocos metros de la ruta dibujada. Los aproximados
 // pueden estar lejos del corte real y los barrios ocupan una zona: esos se muestran como «cerca».
 const EN_CAMINO = 100, CERCA_APROX = 3000, CERCA_BARRIO = 1000, CERCA_VECINAL = 200;
+// Exacta es solo la ubicación que lo dice: si al aviso le falta el dato, un corte de la zona puede no estar en su punto.
+const aproximado = x => x.aprox !== false;
 // El dibujo de un corte puede decir que llega a menos: `radio`, en tramos.js.
 const radioDe = x => tramoDe(x)?.radio || EN_CAMINO;
 // Una calle o avenida cortada importa a pocas cuadras. En una ruta, el punto aproximado puede estar a kilómetros del corte.
 const CALLE = /^(calle|av\.|avda|avenida)/i;
-const CERCA_CALLE = 500, esCalle = x => x.aprox && x.tipo !== 'barrio' && CALLE.test(x.lugar || '');
+const CERCA_CALLE = 500, esCalle = x => aproximado(x) && x.tipo !== 'barrio' && CALLE.test(x.lugar || '');
 // Un aviso de un tramo entero se compara con la ruta dibujada en tramos.js. Se usa si se avanza `USA_TRAMO` metros seguidos
 // sobre él: cruzarlo, tocar una punta o pasar por una calle de al lado no es usarlo.
 const SOBRE_TRAMO = 15, USA_TRAMO = 75, CERCA_TRAMO = 500, EN_PUNTA = 40;
@@ -49,7 +51,7 @@ export function sinUbicar(x) {
   // Con un kilómetro alcanza: lo que sigue («km 52, tramo A – B») dice en qué parte de la ruta queda ese punto.
   if (KM.test(lugar)) return false;
   // Una ruta con número y ubicación aproximada puede estar cortada en cualquier parte. Un punto exacto solo es un tramo si lo dice.
-  return /\b(tramo|entre)\b|\bdesde\b.*\bhasta\b/i.test(lugar) || DE_A.test(lugar) || (!!x.aprox && (numeros(lugar).length > 0 || /^(ruta|camino)\b/i.test(lugar)));
+  return /\b(tramo|entre)\b|\bdesde\b.*\bhasta\b/i.test(lugar) || DE_A.test(lugar) || (aproximado(x) && (numeros(lugar).length > 0 || /^(ruta|camino)\b/i.test(lugar)));
 }
 // Un kilómetro dice dónde es el corte. Dos («entre km 10 y km 35», «km 10 al 35»), o «desde el km 10», dicen que ocupa una
 // parte de la ruta. Una fecha o una hora después del kilómetro no son otro kilómetro.
@@ -61,7 +63,7 @@ const porKm = texto => DOS_KM.test(texto) || /\b(desde|hasta)\s+(el\s+)?k(m|il[o
 export const numeros = texto => [...String(texto || '').matchAll(/\b(PY|D)[\s.-]*0*(\d+)|\bruta\s+(?:(nacional|departamental)\s+)?(?:n(?:úmero|ro\.?|[°º.])\s*)?0*(\d{1,3})\b/gi)]
   .map(([, letra, n, clase, solo]) => letra ? letra.toUpperCase() + n : (/^d/i.test(clase) ? 'D' : 'PY') + solo);
 // Desde esta separación entre el punto pedido y la calle, el tramo que falta se avisa y se revisa aparte.
-const SIN_REVISAR = 100, DOS_DIAS = 48 * 3600000;
+const SIN_REVISAR = 100;
 // Desde la calle más cercana no se pudo salir o llegar si la que se usa está más lejos que ella por más de esto: metros, o la
 // décima parte de la distancia cuando no hay calles cerca. Si la más cercana no está unida al resto alcanza con un metro: el
 // destino puede estar justo detrás de un portón.
@@ -112,7 +114,8 @@ export function medir(camino, lat, lng) {
 }
 
 // Líneas partidas en trozos cortos y repartidas en una grilla, para encontrar rápido las cercanas. Devuelve una función que
-// da los metros hasta la línea y en qué metro de ella cae. A más de unos 500 m no busca: da infinito.
+// da los metros hasta la más cercana y, en `cada`, hasta cada una de las que hay cerca y en qué metro de ella cae. A más de unos
+// 500 m no busca: da infinito.
 const PASO_GRILLA = .01, LEJOS = {d: Infinity};
 function enGrilla(lineas) {
   const grilla = new Map();
@@ -133,12 +136,14 @@ function enGrilla(lineas) {
     }
   });
   return (lat, lng) => {
-    let mejor = LEJOS;
-    for (const t of grilla.get(Math.floor(lat / PASO_GRILLA) + '/' + Math.floor(lng / PASO_GRILLA)) || []) {
-      const m = medir(t.puntas, lat, lng);
-      if (m.distancia < mejor.d) mejor = {d: m.distancia, metro: t.metro + m.avance, n: t.n};
+    const cada = [];
+    let cerca = Infinity;
+    for (const {puntas, metro, n} of grilla.get(Math.floor(lat / PASO_GRILLA) + '/' + Math.floor(lng / PASO_GRILLA)) || []) {
+      const {distancia: d, avance} = medir(puntas, lat, lng);
+      if (!(cada[n]?.d <= d)) cada[n] = {d, metro: metro + avance};
+      if (d < cerca) cerca = d;
     }
-    return mejor;
+    return {d: cerca, cada};
   };
 }
 const dibujados = new Map();
@@ -154,15 +159,23 @@ function hastaTramo(t) {
   return dibujados.get(t);
 }
 // Junta las partes de un camino que van a menos de `limite` metros del tramo, con lo que cada una avanza a lo largo de él. Con
-// `sentido` solo cuenta avanzar en el orden del dibujo.
+// `sentido` solo cuenta avanzar en el orden del dibujo. Entre un punto y el siguiente vale lo que avanza por una misma línea: en
+// la esquina donde se tocan dos, la más cercana puede ser otra en cada punto.
 function partesCerca(limite, sentido) {
   const partes = [];
   let parte = null, antes = null;
   return {partes, pasar(p, aca) {
     if (p.d > limite) { parte = antes = null; return; }
     if (!parte) partes.push(parte = {metros: 0, desde: aca});
-    else if (antes.n === p.n) parte.metros += Math.min(sentido ? Math.max(0, p.metro - antes.metro) : Math.abs(p.metro - antes.metro), aca - antes.aca);
-    antes = {metro: p.metro, n: p.n, aca};
+    else {
+      let avance = 0;
+      p.cada.forEach(({d, metro}, n) => {
+        const previo = antes.cada[n];
+        if (d <= limite && previo?.d <= limite) avance = Math.max(avance, sentido ? metro - previo.metro : Math.abs(metro - previo.metro));
+      });
+      parte.metros += Math.min(avance, aca - antes.aca);
+    }
+    antes = {cada: p.cada, aca};
   }};
 }
 // Cuántos metros de un camino van por el tramo, dónde lo toca por primera vez y a qué distancia pasa. Se cuenta lo que se
@@ -218,12 +231,16 @@ function porLaCalle(camino, cruces, c) {
 const dibujado = (x, t) => t && !sinUbicar(x) && hastaTramo(t)(x.lat, x.lon).d <= EN_CAMINO;
 
 // Un cambio de mano no tiene un dato propio en el aviso: se cuenta en el texto, y a los textos se les agrega al final. Vale
-// mientras el aviso termine con lo que se leyó al dibujarlo o, después de eso, solo diga que sigue cerrado («23/12 ABC: el acceso
-// sigue cerrado.»).
-const SIGUE = /^(\s*\d{1,2}\/\d{1,2}( \p{L}+){0,4}( \([^)]*\))?: (el acceso |la calle )?sigue (totalmente )?(cerrad|clausurad|inhabilitad|bloquead)[oa]( por (la )?(inundación|crecida)( del río( Paraguay)?)?)?\.)*\s*$/iu;
+// mientras el aviso diga lo mismo que cuando se lo leyó para dibujarlo y, después de eso, solo que sigue cerrado («23/12 ABC: el
+// acceso sigue cerrado.»), con la altura del río o sin ella. Antes de los dos puntos va la fecha y, si está, una fuente de esta
+// lista: cualquier otra cosa, ahí o corregida más arriba, puede ser la noticia de que cambió.
+const FUENTE = 'ABC( Color)?|ÚH|Última Hora|La Nación|HOY|MOPC|Migraciones|Telefuturo|ANNP|Municipalidad|Monumental|DMH|NPY';
+const SIGUE = new RegExp(`^(\\s*\\d{1,2}/\\d{1,2}( (${FUENTE})( y (${FUENTE}))?)?( \\((${FUENTE}|intendente|(informe de las |Radiocomunicaciones, )?\\d{1,2}:\\d\\d)\\))?: ` +
+  '(el acceso |la calle )?sigue ((totalmente )?(cerrad|clausurad|inhabilitad|bloquead)[oa]|entre los tramos cerrados)( por (la )?(inundación|crecida)( del río( Paraguay)?)?)?' +
+  '(; el río llegó a \\d{1,2}(,\\d{1,2})? m en Asunción( \\(\\d{1,2}:\\d\\d\\))?)?\\.)*\\s*$', 'iu');
 export function loDice(c, {id, detalle}) {
-  const leido = c.avisos[id], texto = String(detalle), i = leido ? texto.lastIndexOf(leido) : -1;
-  return i >= 0 && SIGUE.test(texto.slice(i + leido.length));
+  const leido = c.avisos[id], texto = String(detalle);
+  return !!leido && texto.startsWith(leido) && SIGUE.test(texto.slice(leido.length));
 }
 // Los cambios de mano y las entradas cerradas que valen ahora: mientras siga vigente alguno de los avisos que lo cuentan (`x`).
 // Si no está ninguno no se sabe qué pasó, igual que con un tramo que se quedó sin su aviso. Si alguno dice algo más (`duda`),
@@ -241,7 +258,7 @@ export function paraRodear(avisos, vecinales) {
     if (x.estado !== 'vigente' || x.tipo === 'barrio' || x.corte === 'parcial' || x.corte === 'precaución') continue;
     const t = tramoDe(x);
     if (t) tramos.add(t);
-    if (!x.aprox) puntos.push([x.lat, x.lon, radioDe(x)]);
+    if (!aproximado(x)) puntos.push([x.lat, x.lon, radioDe(x)]);
     else if (!dibujado(x, t)) quizas.push([x.lat, x.lon, esCalle(x) ? CERCA_CALLE : CERCA_APROX]);
   }
   for (const t of Object.values(TRAMOS)) if (!conAviso.has(t)) tramos.add(t);
@@ -300,7 +317,7 @@ export function revisar(camino, avisos, vecinales, extremos = [camino[0], camino
         usa: usa ? tramo.metros : 0, grupo, peso: vigente ? pesar(x, usa, false) : 2});
       continue;
     }
-    const {real, distancia, avance} = ubicar(x.lat, x.lon), exacto = x.tipo !== 'barrio' && !x.aprox, hueco = enHueco(x.lat, x.lon);
+    const {real, distancia, avance} = ubicar(x.lat, x.lon), exacto = x.tipo !== 'barrio' && !aproximado(x), hueco = enHueco(x.lat, x.lon);
     // No saber hasta dónde llega un corte importa igual con su punto al lado que lejos.
     if (sinUbicar(x) && (real <= (CALLE.test(x.lugar) ? CERCA_APROX : SIN_UBICAR) || porRuta(x))) sinTramo.push(x);
     if (tramo?.dudoso && vigente && x.corte !== 'parcial' && x.corte !== 'precaución' && !dudosos.some(d => tramoDe(d) === t)) dudosos.push(x);
@@ -311,7 +328,7 @@ export function revisar(camino, avisos, vecinales, extremos = [camino[0], camino
     }
     const enRuta = exacto && real <= radioDe(x), lejos = !exacto && !hueco && distancia > CERCA_CALLE;
     // Con el tramo dibujado ya se sabe que no va por él: haber pasado a 3 km del punto es una alerta, no un posible corte.
-    const peso = !vigente || (lejos && esCalle(x)) || (x.aprox && !hueco && dibujado(x, t)) ? 2 : pesar(x, enRuta, lejos);
+    const peso = !vigente || (lejos && esCalle(x)) || (aproximado(x) && !hueco && dibujado(x, t)) ? 2 : pesar(x, enRuta, lejos);
     (!vigente ? previos : enRuta ? enCamino : cerca).push({x, avance, metros: real, grupo, peso});
   }
   // Los avisos nunca se borran: un tramo sin ninguno de los suyos quiere decir que les cambiaron el id y el lugar, o que la
@@ -396,17 +413,13 @@ export function revisarOpcion(o, avisos, vecinales) {
 export const utiles = opciones => opciones.filter(o => o === opciones[0] || o.revision.nivel < 3 || o.segundos <= opciones[0].segundos * 1.5 + 1200);
 
 // Qué falta para poder decir que no hay alertas conocidas. `avisosEdad` y `vecinalesEdad`: hace cuánto se leyeron.
-// La pestaña Avisos usa los mismos límites para la fecha de la lista: dudaAvisos, en index.html.
-export function problemas(f, ahora) {
-  // `atraso`: cuánto atrasa, por lo menos, el reloj del teléfono frente al del servidor.
-  const lista = [], hora = ahora + (f.atraso || 0);
+// `avisosDuda` es lo mismo que dice la pestaña Avisos: dudaAvisos, en index.html.
+export function problemas(f) {
+  const lista = [];
   if (!f.avisos) lista.push('No pudimos cargar los avisos de medios.');
   else {
     if (f.avisosFallo || !(f.avisosEdad <= AL_DIA)) lista.push('No pudimos actualizar los avisos de medios. Se usan los últimos que se cargaron.');
-    if (f.avisosMalos) lista.push('Algunos avisos de medios tienen datos mal cargados y pueden faltar.');
-    if (!f.avisosFecha) lista.push('No sabemos de cuándo son los avisos de medios.');
-    else if (f.avisosFecha > hora + 5 * 60000) lista.push('La fecha de los avisos de medios no es válida.');
-    else if (hora - f.avisosFecha > DOS_DIAS) lista.push('Los avisos de medios no se actualizan desde hace más de 48 h.');
+    if (f.avisosDuda) lista.push(`Avisos de medios: ${f.avisosDuda}. Puede faltar alguno.`);
   }
   if (!f.vecinalesLeidos || f.vecinales?.some(z => !z.reportes)) lista.push('No pudimos cargar los reportes vecinales.');
   else {
@@ -499,7 +512,7 @@ export function paradasGoogle(o, otros, avisos = [], vecinales = []) {
   const metros = (p, lat, lng) => medir([p, p], lat, lng).distancia;
   const caja = [0, 1].map(k => puntos.reduce(([a, b], p) => [Math.min(a, p[k]), Math.max(b, p[k])], [Infinity, -Infinity]));
   const alLado = p => p.every((v, k) => v > caja[k][0] - .03 && v < caja[k][1] + .03);
-  const lejosDe = [...avisos.map(x => ({p: [x.lat, x.lon], radio: x.aprox || x.tipo === 'barrio' ? 1500 : 500})),
+  const lejosDe = [...avisos.map(x => ({p: [x.lat, x.lon], radio: aproximado(x) || x.tipo === 'barrio' ? 1500 : 500})),
     ...vecinales.filter(z => z.reportes?.some(v => v.via !== 'sin_corte')).map(({posicion: {lat, lng}}) => ({p: [lat, lng], radio: 500}))].filter(({p}) => alLado(p));
   const cerrados = [...new Set(avisos.map(tramoDe))].filter(Boolean).map(hastaTramo);
   const evitar = (lat, lng) => (margen && metros(salida, lat, lng) < margen + 500) ||
@@ -543,7 +556,7 @@ export function duracion(segundos) {
 // minutos que se leen en los botones.
 export function comparar(o, habitual) {
   const [avisos, vecinos] = [[...habitual.revision.enCamino, ...habitual.revision.cerca], habitual.revision.vecinos].map(l => l.filter(a => a.peso > 2));
-  const ubicado = ({x, cambio, duda}) => cambio ? !duda : x.aprox ? dibujado(x, tramoDe(x)) : !sinUbicar(x);
+  const ubicado = ({x, cambio, duda}) => cambio ? !duda : aproximado(x) ? dibujado(x, tramoDe(x)) : !sinUbicar(x);
   const mas = minutos(o.segundos) - minutos(habitual.segundos), tiempo = mas ? duracion(Math.abs(mas) * 60) + (mas > 0 ? ' más' : ' menos') : 'casi lo mismo';
   if (!avisos.length && vecinos.every(v => v.resumen.principal.revision !== 'aprobado'))
     return `En el camino habitual hay ${vecinos.length > 1 ? 'cortes informados' : 'un corte informado'} por vecinos, sin verificar. Este no pasa por ahí y tarda ${tiempo}.`;
@@ -661,7 +674,7 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
   function encuadrar() {
     const o = opciones[elegida];
     if (!o) return;
-    const m = map.getContainer().getBoundingClientRect(), panel = !matchMedia('(min-width:900px),(min-width:600px) and (max-height:520px)').matches;
+    const m = map.getContainer().getBoundingClientRect(), panel = !matchMedia('(min-width:900px),(min-width:560px) and (max-height:520px)').matches;
     const tapan = selector => [...document.querySelectorAll(selector)].map(e => e.getBoundingClientRect())
       .filter(r => r.width && r.right > m.left && r.left < m.right && r.bottom > m.top && r.top < m.bottom);
     let arriba = 0, abajo = 0, derecha = 0;
@@ -863,7 +876,7 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
 
   // Lo que falta revisar de un camino: lo de las fuentes vale para todos, el resto es de cada uno.
   function faltasDe(o) {
-    const lista = problemas(fuentes(), Date.now());
+    const lista = problemas(fuentes());
     [['la salida', 'salir', 'punto de salida', 'empieza'], ['el destino', 'llegar', 'destino', 'termina']].forEach(([nombre, usarla, punto, queda], i) => {
       const metros = distancia(o.desvios[i]);
       if (o.cortadas[i]) lista.push(`No encontramos cómo ${usarla} por la calle más cercana al ${punto}: puede haber un portón cerrado o faltar una unión en el mapa. El camino ${queda} a ${metros} (línea punteada).`);
@@ -1015,7 +1028,7 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     };
     const deAviso = ({x, avance, metros, usa, cambio}) => fila(iconos[x.tipo] || iconos.aviso, x.estado, x.titulo,
       [x.lugar, [CORTES[x.corte], fecha(x.fecha)].filter(Boolean).join(' · '),
-        ubicacion(avance, metros) + (usa ? `. Tu camino va ${distancia(usa)} ${cambio?.sentido ? 'en el sentido cerrado' : 'por este tramo'}` : x.aprox ? ' · ubicación aproximada' : '')],
+        ubicacion(avance, metros) + (usa ? `. Tu camino va ${distancia(usa)} ${cambio?.sentido ? 'en el sentido cerrado' : 'por este tramo'}` : aproximado(x) ? ' · ubicación aproximada' : '')],
       // Si los avisos se volvieron a leer, se abre el que está ahora en el mapa.
       () => verAviso(fuentes().avisos?.find(a => a.id === x.id) || x));
     const deVecinos = ({x, avance, metros, resumen: r}) => fila(iconos.vecinal, r.peor === 'cortada' ? 'vigente' : 'vecinal',

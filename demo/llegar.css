@@ -51,7 +51,7 @@
 #accesoCamino #abrirLlegar{flex:0 1 auto;line-height:1.15;text-align:left}
 #accesoCamino #abrirLlegar.corte{background:var(--rojo);color:#fff}
 #accesoCamino #abrirLlegar.atencion{background:var(--amarillo);color:var(--ink)}
-@media(min-width:900px),(min-width:600px) and (max-height:520px){
+@media(min-width:900px),(min-width:560px) and (max-height:520px){
   #accesoCamino{position:relative;inset:auto;max-width:none;order:5;grid-column:1/-1}
   #accesoCamino .boton{min-height:46px;box-shadow:none;border:1px solid var(--borde-verde);font-size:15px}
   #accesoCamino #abrirLlegar{flex:1}
@@ -61,28 +61,28 @@
 }
 /* Sobre el mapa se esconde con lo que se abre. En el panel de al lado queda siempre. Se desvanece al mover el mapa, igual
    que el buscador (app.css). */
-@media(max-width:899px) and (min-height:521px),(max-width:599px){
+@media(max-width:899px) and (min-height:521px),(max-width:559px){
   .con-estado #accesoCamino,.con-globo #accesoCamino,body:has(.leaflet-control-layers-expanded) #accesoCamino{display:none}
   #accesoCamino{transition:opacity .18s}
   .moviendo #inundaciones #accesoCamino{opacity:0;pointer-events:none}
 }
 /* Con una ficha o un globo abiertos, el estado del camino dibujado y el botón para quitarlo siguen a la vista, debajo del
    buscador. La ficha y el globo dejan ese lugar libre. */
-@media(max-width:899px) and (min-height:521px),(max-width:599px){
+@media(max-width:899px) and (min-height:521px),(max-width:559px){
   body:has(#quitarCamino:not([hidden])):not(:has(.leaflet-control-layers-expanded)) #accesoCamino{display:flex}
   body:is(.con-estado,.con-globo):has(#quitarCamino:not([hidden])) #zona{display:none}
 }
 /* En un celular bajo, el camino dibujado necesita el lugar del botón de Crecidas. */
-@media(max-width:599px) and (max-height:620px){
+@media(max-width:559px) and (max-height:620px){
   body:has(#quitarCamino:not([hidden])) #crecidas{display:none}
   body:has(#quitarCamino:not([hidden])) #accesoCamino{top:128px}
   /* Los créditos taparían la ficha. Vuelven al cerrarla. */
   body.con-estado:has(#quitarCamino:not([hidden])) #map .leaflet-control-attribution{display:none}
 }
-@media(max-width:899px) and (min-height:521px),(max-width:599px) and (min-height:421px){
+@media(max-width:899px) and (min-height:521px),(max-width:559px) and (min-height:421px){
   body:is(.con-estado,.con-globo):has(#quitarCamino:not([hidden])) #accesoCamino{top:76px}
 }
-@media(max-width:599px) and (max-height:420px){
+@media(max-width:559px) and (max-height:420px){
   body:has(#quitarCamino:not([hidden])) :is(.leyenda,#zona){display:none}
   body:has(#quitarCamino:not([hidden])) #accesoCamino{top:76px}
   /* El teclado también achica la pantalla: el buscador no se saca mientras se escribe. */

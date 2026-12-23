@@ -15,6 +15,9 @@ const PAIS = [[-25.3, -57.5], 7];
 let sesion = null, reportes = [], filtro = 'pendiente', cambios = 0, mapa, capa;
 // Las listas se numeran al pedirlas: una que llega tarde no reemplaza a otra que se pidió después.
 let pedidas = 0, mostrada = 0;
+// ID de los reportes con una decisión sin confirmar. Hasta que contesta el servidor no se les puede poner otra: la respuesta de la
+// primera podría llegar después que la segunda y mostrar lo contrario de lo que quedó guardado.
+let enCurso = new Set();
 
 // La sesión dura lo que dura la pestaña. El mapa público comparte la dirección del sitio: por eso se abre en
 // otra pestaña, donde sus scripts no pueden leerla.
@@ -66,6 +69,7 @@ function salir(mensaje = '') {
   for (const url of fotos.values()) URL.revokeObjectURL(url);
   fotos.clear();
   reportes = [];
+  enCurso = new Set();
   filtro = 'pendiente';
   $('lista').replaceChildren();
   $('filtros').replaceChildren();
@@ -74,6 +78,7 @@ function salir(mensaje = '') {
   mapa?.setView(...PAIS, { animate: false });
   $('revision').hidden = true;
   $('acceso').hidden = false;
+  $('entrar').reset();
   $('error').textContent = mensaje;
 }
 
@@ -155,28 +160,30 @@ function tarjeta(r) {
   }), google);
   const acciones = crear('div', '', 'acciones');
   for (const revision of ['aprobado', 'rechazado', 'pendiente']) {
-    if (revision !== r.revision) acciones.append(boton(ESTADOS[revision].accion, revision, () => marcar(r, revision, acciones)));
+    if (revision === r.revision) continue;
+    const b = boton(ESTADOS[revision].accion, revision, () => marcar(r.id, revision, acciones));
+    b.disabled = enCurso.has(r.id);
+    acciones.append(b);
   }
   li.append(enlaces, acciones);
   return li;
 }
 
-async function marcar(r, revision, acciones) {
-  const esta = sesion;
+async function marcar(id, revision, acciones) {
+  const esta = sesion, curso = enCurso;
+  curso.add(id);
   for (const b of acciones.children) b.disabled = true;
-  try {
-    await conSesion('/rest/v1/rpc/revisar_reporte', { id: r.id, revision });
-  } catch (error) {
-    if (esta !== sesion || cerroSesion(error)) return;
-    for (const b of acciones.children) b.disabled = false;
-    return avisar(error.message === 'reporte_inexistente' ? `El reporte ${r.numero} ya salió del mapa. Tocá Actualizar.`
-      : `No se pudo guardar el reporte ${r.numero}. Revisá tu conexión y probá de nuevo.`, true);
-  }
-  if (esta !== sesion) return;
-  cambios++;
-  // Actualizar pudo reemplazar la lista mientras se guardaba.
-  for (const otro of reportes) if (otro.id === r.id) otro.revision = revision;
-  avisar(`El reporte ${r.numero} ${ESTADOS[revision].hecho}.`);
+  const error = await conSesion('/rest/v1/rpc/revisar_reporte', { id, revision }).then(() => null, e => e);
+  curso.delete(id);
+  if (esta !== sesion || (error && cerroSesion(error))) return;
+  // Actualizar pudo cambiar la lista y sus números mientras se guardaba.
+  const r = reportes.find(r => r.id === id), cual = 'reporte ' + (r?.numero ?? 'que ya no está en la lista');
+  if (!error) {
+    cambios++;
+    if (r) r.revision = revision;
+    avisar(`El ${cual} ${ESTADOS[revision].hecho}.`);
+  } else avisar(error.message === 'reporte_inexistente' ? `El ${cual} ya salió del mapa. Tocá Actualizar.`
+    : `No se pudo guardar el ${cual}. Revisá tu conexión y probá de nuevo.`, true);
   dibujar();
 }
 
@@ -258,7 +265,6 @@ $('entrar').onsubmit = async evento => {
 $('salir').onclick = () => {
   conSesion('/auth/v1/logout?scope=local', {}, true).catch(() => {}); // También la cierra en Supabase, sin hacer esperar.
   salir();
-  $('entrar').reset();
 };
 $('actualizar').onclick = cargar;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && sesion) cargar(); });

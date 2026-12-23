@@ -47,6 +47,15 @@ function prepararContacto({id, correo, motivo, mensaje}) {
   return {id, correo, motivo, mensaje};
 }
 
+// Un UUID que sale siempre igual de los mismos datos.
+async function idDe(...datos) {
+  const resumen = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(JSON.stringify(datos)));
+  const b = new Uint8Array(resumen, 0, 16);
+  b[6] = b[6] & 0x0f | 0x80;  // Versión 8: con contenido propio.
+  b[8] = b[8] & 0x3f | 0x80;
+  return Array.from(b, (n, i) => ([4, 6, 8, 10].includes(i) ? '-' : '') + n.toString(16).padStart(2, '0')).join('');
+}
+
 function falloAviso() {
   console.error({evento: 'fallo_aviso_contacto'});
 }
@@ -56,7 +65,10 @@ function escaparHTML(texto) {
     .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 }
 
-function avisarContacto(env, {correo, motivo, mensaje}) {
+// Con cada aviso que sale queda una marca. Al reintentar un mensaje que ya estaba guardado (`repetido`) se avisa solo a quien no la
+// tiene: si el correo falló, falta. La marca está en la caché del centro de datos. Si el reintento entra por otro, o llega mientras
+// todavía se está mandando el primero, el aviso puede llegar dos veces.
+function avisarContacto(env, {id, correo, motivo, mensaje}, repetido, sitio) {
   if (typeof env.EMAIL?.send !== 'function' || typeof env.CONTACTO_DESTINOS !== 'string') return;
   const destinos = new Set(env.CONTACTO_DESTINOS.split(',').map(c => c.trim())
     .filter(correoValido).map(c => c.toLowerCase()));
@@ -70,12 +82,16 @@ function avisarContacto(env, {correo, motivo, mensaje}) {
     `<strong>Motivo:</strong> ${escaparHTML(etiqueta)}</p>` +
     `<p><strong>Mensaje:</strong><br>${escaparHTML(mensaje).replace(/\r\n?|\n/g, '<br>')}</p>` +
     `<p><a href="${bandeja}">Abrir la bandeja en Supabase</a></p>`;
+  const cache = globalThis.caches?.default;
   return Promise.all([...destinos].map(async to => {
+    const marca = async () => `${sitio}/api/contacto/${await idDe(id, to)}`;  // Sin la dirección a la vista.
     try {
+      if (repetido && await cache?.match(await marca()).catch(() => null)) return;
       await env.EMAIL.send({
         from: {email: 'contacto@avisos.mapainundacionespy.org', name: 'Mapa de inundaciones'},
         to, replyTo: correo, subject, text, html
       });
+      await cache?.put(await marca(), new Response('avisado', {headers: {'Cache-Control': 'max-age=86400'}})).catch(() => {});
     } catch {
       falloAviso();
     }
@@ -152,6 +168,9 @@ export default {
     const registro = ruta.preparar(datos);
     if (!registro) return error(400, ruta.invalido);
     const { id, respuesta } = datos;
+    // El ID que se guarda sale también del contenido. Así, uno que ya está en la base es este mismo mensaje y no otro texto que
+    // llegó con el ID de uno anterior.
+    if (ruta.repetible) registro.id = await idDe(id, canal, registro.correo, registro.motivo, registro.mensaje);
     let repetido = false;
     if (typeof respuesta !== 'string' || !respuesta || respuesta.length > 2048)
       return error(403, 'verificacion_invalida');
@@ -191,7 +210,7 @@ export default {
       if (!guardado.ok) {
         const {code, message} = await guardado.json().catch(() => ({}));
         if (ruta.limites.includes(message)) return error(429, message);
-        // El ID ya está en la base: el mensaje había llegado y se perdió la respuesta. Reintentarlo no guarda otro.
+        // Ya está en la base: el mensaje había llegado y se perdió la respuesta. Reintentarlo no guarda otro.
         repetido = Boolean(ruta.repetible) && guardado.status === 409 && code === '23505';
         if (!repetido) return error(guardado.status === 401 ? 401 : 502, 'envio_fallido');
       }
@@ -202,15 +221,8 @@ export default {
 
     if (canal === 'produccion' && ruta.accion === 'contacto') {
       try {
-        // Al reintentar se avisa solo si la vez anterior no se llegó a avisar. La marca queda en la caché del centro de datos: si
-        // el reintento entra por otro, el aviso puede llegar dos veces.
-        const cache = globalThis.caches?.default, marca = new URL('/api/contacto/' + id, request.url).href;
-        const avisado = repetido && await cache?.match(marca).catch(() => null);
-        const aviso = !avisado && avisarContacto(env, registro);
-        if (aviso) {
-          const anotar = cache?.put(marca, new Response('avisado', {headers: {'Cache-Control': 'max-age=86400'}}));
-          ctx.waitUntil(Promise.all([aviso, anotar?.catch(() => {})]));
-        }
+        const aviso = avisarContacto(env, registro, repetido, new URL(request.url).origin);
+        if (aviso) ctx.waitUntil(aviso);
       } catch {
         falloAviso();
       }

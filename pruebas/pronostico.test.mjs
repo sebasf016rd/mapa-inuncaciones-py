@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { HORA, color, escalas, mismaRejilla, muestra, validar, validarHora, ventana } from '../demo/campo.js';
-import { cualquiera } from './dom-falso.mjs';
+import { cualquiera, pendiente, unMomento } from './dom-falso.mjs';
 
 const h = {
   t: [200, 220, 240, 260], mm: [0, 0, 10, 30],
@@ -89,4 +90,54 @@ test('el resumen de la ficha dice desde qué hora vale y no se queda con las 24 
   ahora += HORA;
   alPedir = () => { ahora = Math.max(ahora, (primera + 3) * HORA); };
   assert.deepEqual(await ver(), [primera + 3, 18]);
+});
+
+test('la ficha abierta renueva el pronóstico cuando cambia la hora y al volver a la pestaña', async () => {
+  // El código está en la ficha de demo/index.html: se prueba ese mismo, con el reloj y el pronóstico inventados.
+  const pagina = readFileSync(new URL('../demo/index.html', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
+  const [codigo] = pagina.match(/^  let horaMostrada[\s\S]*?\n  };\n/m), documento = {hidden: false}, pedidos = [];
+  let ahora = 100 * HORA + 58.5 * 60000, plazo = null, abierta = true, texto;
+  const renovar = new Function('Date', 'setTimeout', 'clearTimeout', 'document', 'vigente', 'traer', 'ponerTiempo', `
+    let renovarTiempo, relojTiempo;
+    const ahorrarDatos = false, lat = -25, lng = -57, numero = {format: n => String(n)};
+    ${codigo.replace("import('./pronostico.js')", 'traer()')}
+    return renovarTiempo;`)({now: () => ahora}, (f, ms) => { plazo = {f, ms}; return 1; }, () => { plazo = null; }, documento, () => abierta,
+    async () => ({resumen: () => { const p = pendiente(); pedidos.push(p); return p; }}), titulo => { texto = titulo; });
+  const contestar = async (i, mm, hora = Math.floor(ahora / HORA)) => { pedidos[i].responder(mm === null ? null : {inicio: hora * HORA, mm, min: 20, max: 30}); await unMomento(); };
+  // Avanza hasta la próxima vez que la ficha mira la hora.
+  const seguir = async () => { ahora += plazo.ms; plazo.f(); await unMomento(); };
+  renovar();
+  await unMomento();
+  await contestar(0, 5);
+  assert.equal(texto, '5 mm de lluvia en 24 h');
+  await seguir();
+  assert.equal(pedidos.length, 1, 'en la misma hora no se pide otra vez');
+  await seguir();
+  assert.deepEqual([pedidos.length, texto], [2, 'Pronóstico de 24 h'], 'el de la hora anterior ya no se muestra');
+  await contestar(1, null);
+  for (let i = 0; i < 5; i++) await seguir();
+  assert.equal(pedidos.length, 2, 'si falla, se espera a la hora siguiente');
+  renovar(true);
+  await unMomento();
+  assert.equal(pedidos.length, 3, 'o a que vuelva a la pestaña');
+  await contestar(2, 7);
+  assert.equal(texto, '7 mm de lluvia en 24 h');
+  // Escondida no pide nada. Si al volver ya cambió la hora, la respuesta que llega tarde no reemplaza a la nueva.
+  documento.hidden = true;
+  await seguir();
+  assert.equal(plazo, null);
+  ahora += HORA;
+  documento.hidden = false;
+  renovar(true);
+  await unMomento();
+  ahora += HORA;
+  renovar(true);
+  await unMomento();
+  await contestar(4, 9);
+  await contestar(3, 1, Math.floor(ahora / HORA) - 1);
+  assert.deepEqual([pedidos.length, texto], [5, '9 mm de lluvia en 24 h']);
+  // Con la ficha cerrada termina.
+  abierta = false;
+  await seguir();
+  assert.equal(plazo, null);
 });

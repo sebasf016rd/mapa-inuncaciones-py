@@ -84,7 +84,7 @@ export const TRAMOS = {
     ]
   }
 };
-// Lo que un aviso cuenta además de su corte, y cómo terminaba cada aviso cuando se leyó. Con `sentido`, solo está cerrado ir en el
+// Lo que un aviso cuenta además de su corte, y qué decía cada aviso cuando se leyó. Con `sentido`, solo está cerrado ir en el
 // orden del dibujo.
 export const CAMBIOS = {
   "costanera-rio-ypane": {
@@ -92,9 +92,9 @@ export const CAMBIOS = {
     "lugar": "Calle Río Ypané, desde la Costanera, Asunción",
     "sentido": true,
     "avisos": {
-      "as-costanera-montevideo": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
-      "as-costanera-gralsantos": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
-      "as-costanera-canadon": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      "as-costanera-montevideo": "21/12: bloqueada, entrada y salida, por el avance del agua del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue inhabilitado por inundación. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00).",
+      "as-costanera-gralsantos": "21/12: acceso cerrado, entrada y salida, por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00).",
+      "as-costanera-canadon": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00)."
     },
     "lineas": [
       "`ugyCpuw~IfRjL"
@@ -104,9 +104,9 @@ export const CAMBIOS = {
     "titulo": "De la Costanera al centro solo se entra por Av. Colón",
     "lugar": "Bajadas de la Costanera a la Chacarita, Asunción",
     "avisos": {
-      "as-costanera-montevideo": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
-      "as-costanera-gralsantos": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
-      "as-costanera-canadon": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      "as-costanera-montevideo": "21/12: bloqueada, entrada y salida, por el avance del agua del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue inhabilitado por inundación. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00).",
+      "as-costanera-gralsantos": "21/12: acceso cerrado, entrada y salida, por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00).",
+      "as-costanera-canadon": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00)."
     },
     "lineas": [
       "~}gyC~ew~IlAi@",

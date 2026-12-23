@@ -28,7 +28,7 @@ const guardada = !!navigator.serviceWorker?.controller;
 // El mapa abre con todo Paraguay a la vista, en la franja que dejan libre los controles.
 // Si al nivel siguiente falta poco, se usa ese y se recorta el norte del Chaco: el sur (Encarnación, Ñeembucú) queda siempre a la vista.
 const PARAGUAY = [[-27.61, -62.65], [-19.29, -54.26]];
-const dosColumnasInicio = matchMedia('(min-width:900px),(min-width:600px) and (max-height:520px)');
+const dosColumnasInicio = matchMedia('(min-width:900px),(min-width:560px) and (max-height:520px)');
 function vistaPais(ancho, alto){
   // Alto libre arriba y abajo: buscador y leyenda en el celular; en pantallas anchas, la leyenda abajo a la derecha, junto a Encarnación.
   const [arriba, abajo] = dosColumnasInicio.matches ? [16, 75] : [125, 150];
@@ -417,7 +417,7 @@ const CFG = {
 const $ = id => document.getElementById(id);
 const principal = document.querySelector('main');
 // Panel lateral en pantallas anchas o apaisadas. La misma condición está en app.css.
-const dosColumnas = matchMedia('(min-width:900px),(min-width:600px) and (max-height:520px)');
+const dosColumnas = matchMedia('(min-width:900px),(min-width:560px) and (max-height:520px)');
 const creditoWeb = 'Web: ' + CFG.web;
 for (const creditos of document.querySelectorAll('.creditos')) {
   creditos.append(`Autores: ${CFG.autorZonas} y ${CFG.web}`, document.createElement('br'), creditoWeb);
@@ -461,7 +461,7 @@ if (conLuz) {
 }
 /* solo-demo */
 // Con ?ejemplo los reportes son inventados: no se usan para revisar un camino real.
-let vecinalesLeidos = null, vecinalesFallo = false, vecinalesCompletos = false, avisosFallo = false, precisionGPS = 0, relectura, camino;
+let vecinalesLeidos = null, vecinalesFallo = false, vecinalesCompletos = false, precisionGPS = 0, camino;
 const conCamino = !new URLSearchParams(location.search).has('ejemplo');
 if (conCamino) {
   VISTAS.llegar = 'llegar';
@@ -471,12 +471,13 @@ if (conCamino) {
 }
 const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
   // El navegador puede tener una copia de otra versión: no se usa a medias.
-  if (m.VERSION !== 7) throw new Error('Otra versión');
+  if (m.VERSION !== 8) throw new Error('Otra versión');
   return m.iniciar({
-    version: 7, adelantar: !ahorrarDatos, map, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
-    fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosEdad: hace(avisosLeidos), avisosFecha, avisosFallo, avisosMalos, atraso: atrasoReloj(),
+    version: 8, adelantar: !ahorrarDatos, map, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
+    fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosEdad: hace(avisosLeidos), avisosFecha, avisosFallo: avisosFallas > 0, avisosDuda: dudaAvisos(avisosFecha, avisosMalos, horaServidor()),
       vecinales, vecinalesLeidos: vecinalesLeidos?.reloj, vecinalesEdad: hace(vecinalesLeidos), vecinalesFallo, vecinalesCompletos}),
-    refrescar: maximo => Promise.all([releerAvisos(maximo), releerVecinales(maximo)])
+    // Sin `maximo` lo pidió alguien al buscar un camino. Con `maximo` es la revisión de cada minuto.
+    refrescar: maximo => Promise.all([maximo ? mirarAvisos() : releerAvisos(), releerVecinales(maximo)])
   });
 }).then(c => {
   // El formulario se habilita acá y no en el módulo: si no se pudo preparar, queda el mensaje de abajo.
@@ -489,20 +490,7 @@ const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
   $('formLlegar').inert = true;
   $('estadoLlegar').textContent = 'No se pudo abrir la búsqueda de caminos. Recargá la página.';
 });
-// Cuánto pasó desde una lectura. Si corrigieron el reloj del teléfono hacia atrás, la resta da de menos: también se mira el
-// contador de la página, que no depende del reloj pero puede frenarse con el teléfono dormido.
-function hace(lectura) {
-  const reloj = lectura ? Date.now() - lectura.reloj : -1;
-  return reloj < 0 ? Infinity : Math.max(reloj, performance.now() - lectura.contador);
-}
 // Antes de revisar un camino se vuelven a leer los avisos y los reportes, con un tiempo límite.
-function releerAvisos(maximo = 60000) {
-  if (!avisosFallo && hace(avisosLeidos) < maximo) return;
-  return relectura ??= fetch(urlAvisos, {cache: 'no-cache', signal: AbortSignal.timeout(10000)}).then(leerAvisos).then(R => {
-    if (!recibirAvisos(R)) throw new Error('Copia vieja');
-    avisosFallo = false;
-  }).catch(() => { avisosFallo = true; }).finally(() => { relectura = null; });
-}
 function releerVecinales(maximo = 60000) {
   if (!vecinalesFallo && hace(vecinalesLeidos) < maximo) return;
   const limite = new Promise(ok => setTimeout(ok, 10000, 'tarde'));
@@ -581,7 +569,7 @@ async function cambiarVista() {
   mostrarMarcas();
   if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
   if (anterior === 'luz' && vista !== anterior) electricidad?.cerrar();
-  if (vista === 'avisos') revisarAvisos();
+  if (vista === 'avisos') mirarAvisos(true);
   if (punto) {
     const lat = +punto[1], lng = +punto[2];
     if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) ubicar(lat, lng, 'Punto compartido');
@@ -836,11 +824,16 @@ const fFecha = f => {
 };
 const estadoAviso = x => x.estado === 'vigente' ? 'vigente' : 'previo';
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
-let avisosLeidos = null, avisosFecha = 0, avisosMalos = 0, inicioServidor = -Infinity;
+let avisosLeidos = null, avisosFecha = 0, avisosMalos = 0, relectura = null, inicioServidor = -Infinity;
+// Cuántas veces seguidas no se pudo leer la lista, y cuándo se pidió por última vez.
+let avisosFallas = 0, avisosPedidos = {reloj: Date.now(), contador: performance.now()};
 let actualizarCerca = () => {};  // Rehace el aviso cercano de la ficha abierta.
 let reportes = [], vecinales = [], vecinalesViejos = false, filtro = 'vigente';
 const filtros = document.querySelectorAll('#avisos [data-estado]');
-for (const b of filtros) b.onclick = () => listar(b.dataset.estado);
+for (const b of filtros) b.onclick = () => {
+  listar(b.dataset.estado);
+  $('avisos').scrollTop = 0;
+};
 // Las capas solo guardan qué se quiere ver. Los marcadores los dibuja agrupar.js, juntos o separados según el zoom.
 const grupos = import('./agrupar.js').then(m => m.iniciar(map, margenArriba, margenAbajo));
 const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAvisos.then(leerAvisos)).then(recibirAvisos);
@@ -854,14 +847,30 @@ function leerAvisos(r) {
   if (hora) inicioServidor = Math.max(inicioServidor, hora - performance.now());
   return r.json();
 }
-const atrasoReloj = () => Math.max(0, inicioServidor + performance.now() - Date.now());
+const horaServidor = () => Math.max(Date.now(), inicioServidor + performance.now());
 // Todas las lecturas pasan por acá. Una copia más vieja que la actual, o con fecha futura, puede no tener un corte nuevo:
 // no la reemplaza. La primera se muestra igual. Los cinco minutos son por los relojes mal puestos.
 function recibirAvisos(R) {
-  const fecha = Date.parse(R.actualizado) || 0, tope = Date.now() + atrasoReloj() + 5 * 60000;
+  const fecha = Date.parse(R.actualizado) || 0, tope = horaServidor() + 5 * 60000;
   if (avisosLeidos && (fecha > tope || (fecha < avisosFecha && avisosFecha <= tope))) return false;
   aplicarAvisos(R);
   return true;
+}
+// Cuánto pasó desde una lectura. Si corrigieron el reloj del teléfono hacia atrás, la resta da de menos: también se mira el
+// contador de la página, que no depende del reloj pero puede frenarse con el teléfono dormido.
+function hace(lectura) {
+  const reloj = lectura ? Date.now() - lectura.reloj : -1;
+  return reloj < 0 ? Infinity : Math.max(reloj, performance.now() - lectura.contador);
+}
+// Vuelve a leer la lista si pasó más de `maximo` o si no se pudo la última vez. Con un tiempo límite, porque se espera a que
+// termine antes de pedirla otra vez.
+function releerAvisos(maximo = 60000) {
+  if (window.REPORTES || (!avisosFallas && hace(avisosLeidos) < maximo)) return;
+  avisosPedidos = {reloj: Date.now(), contador: performance.now()};
+  return relectura ??= fetch(urlAvisos, {cache: 'no-cache', signal: AbortSignal.timeout?.(10000)}).then(leerAvisos).then(R => {
+    if (!recibirAvisos(R)) throw new Error('Copia vieja');
+    avisosFallas = 0;
+  }).catch(() => { avisosFallas++; }).finally(() => { relectura = null; revisarAvisos(); });
 }
 const zonaAvisos = L.latLngBounds(PARAGUAY).pad(.05);
 
@@ -877,11 +886,11 @@ function unaPorAviso(recibidos, anteriores) {
     // Lo que tiene que ser texto y no lo es queda vacío: así no falla lo que lo muestra o lo compara.
     const rotos = ['lugar', 'detalle', 'ubicacion', 'fecha', 'tipo', 'corte'].filter(k => x[k] != null && typeof x[k] !== 'string');
     for (const k of rotos) x[k] = '';
-    // Sin saber si el lugar es exacto, se toma como aproximado: así el corte cuenta también más lejos.
-    if (x.aprox != null && typeof x.aprox !== 'boolean') { rotos.push('aprox'); x.aprox = true; }
+    // Si falta o está mal escrito, no se sabe si el lugar es exacto. Se toma como aproximado: así el corte cuenta también más lejos.
+    if (typeof x.aprox !== 'boolean') { rotos.push('aprox'); x.aprox = true; }
     if (x.fuentes != null && !Array.isArray(x.fuentes)) { rotos.push('fuentes'); x.fuentes = []; }
-    // Que falte un dato no es un error, pero entre dos copias vale más la completa. `corte` falta en muchos.
-    const completo = !rotos.length && ['lugar', 'detalle', 'ubicacion', 'fecha', 'tipo', 'aprox', 'fuentes'].every(k => x[k] != null);
+    // Que falte otro dato no es un error, pero entre dos copias vale más la completa. `corte` falta en muchos.
+    const completo = !rotos.length && ['lugar', 'detalle', 'ubicacion', 'fecha', 'tipo', 'fuentes'].every(k => x[k] != null);
     let nuevo = anterior?.firma === firma ? anterior
       : {...x, firma, clave: 'aviso ' + id + (anterior ? ' ' + Date.now() : ''), marca: null}, peso;
     // Un aviso mal cargado no se lleva a los demás. Si antes estaba bien, queda como estaba.
@@ -907,28 +916,44 @@ function unaPorAviso(recibidos, anteriores) {
 }
 
 // Por qué puede faltar un aviso, o '' si la lista está completa y al día. También se prueba en pruebas/avisos.test.mjs.
-function dudaAvisos(fecha, malos, ahora) {
+function dudaAvisos(fecha, malos, ahora, sinLeer) {
   const dudas = [];
   if (malos) dudas.push('algunos avisos no se pudieron leer');
+  if (sinLeer) dudas.push('no pudimos volver a leer la lista');
   if (!fecha) dudas.push('no sabemos de cuándo es la lista');
   else if (fecha > ahora + 5 * 60000) dudas.push('la fecha de la lista no es válida');
   else if (ahora - fecha > 48 * 3600000) dudas.push('la lista no se actualiza desde hace más de 48 h');
-  const texto = dudas.join(' y ');
-  return texto && texto[0].toUpperCase() + texto.slice(1) + ': puede faltar alguno.';
+  const ultima = dudas.pop() || '';
+  return dudas.length ? dudas.join(', ') + ' y ' + ultima : ultima;
 }
-// La lista también se pone vieja con la página abierta: se revisa al abrir Avisos y al volver a la pestaña.
+// Lo que se dice arriba de la lista. Se lee cada 5 minutos: con más de 12 sin poder, puede haber un aviso nuevo.
 let duda = '';
 function revisarAvisos() {
-  if (!avisosLeidos) return;
-  duda = dudaAvisos(avisosFecha, avisosMalos, Date.now() + atrasoReloj());
-  const texto = 'Según medios.' + (avisosFecha ? ' Actualizado el ' + new Date(avisosFecha).toLocaleString('es-PY',
-    {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '') + (duda && ' ' + duda);
-  if ($('actRep').textContent !== texto) $('actRep').textContent = texto;
+  let texto = '';
+  if (avisosLeidos) {
+    duda = dudaAvisos(avisosFecha, avisosMalos, horaServidor(), avisosFallas && hace(avisosLeidos) > 12 * 60000);
+    texto = 'Según medios.' + (avisosFecha ? ' Actualizado el ' + new Date(avisosFecha).toLocaleString('es-PY',
+      {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '') +
+      (duda && ` ${duda[0].toUpperCase() + duda.slice(1)}: puede faltar alguno.`);
+  } else if (avisosFallas) texto = 'No se pudieron cargar los avisos. Revisá tu conexión: seguimos intentando.';
+  if (texto && $('actRep').textContent !== texto) $('actRep').textContent = texto;
   const vacio = $('listaAvisos').querySelector('.vacio');
   if (vacio) vacio.textContent = sinAvisos(filtro);
 }
-// Con dudas no se afirma que no hay avisos. Sin vigentes se dice dónde están los anteriores.
-const sinAvisos = estado => (duda ? `No vemos avisos ${estado}s, pero la lista puede estar incompleta.` : `No hay avisos ${estado}s.`) +
+// La lista también se pone vieja con la página abierta: se mira cada minuto, y con `alVolver` al abrir Avisos o al volver a la
+// pestaña. Se pide cada 5 minutos. Si falla se prueba al minuto y después cada vez más espaciado: GitHub limita los pedidos de
+// cada dirección, y en la red celular muchos teléfonos comparten una. Los 5 segundos son porque el reloj de la página no es exacto.
+function mirarAvisos(alVolver) {
+  if (document.hidden) return;
+  const minutos = avisosLeidos && !avisosFallas ? 5 : alVolver ? 1 : Math.min(avisosFallas || 1, 5);
+  const lectura = hace(avisosPedidos) > minutos * 60000 - 5000 ? releerAvisos(0) : relectura;
+  revisarAvisos();
+  return lectura;
+}
+setInterval(mirarAvisos, 60000);
+addEventListener('online', () => { avisosFallas &&= 1; });  // Volvió la conexión: se prueba en el próximo minuto.
+// Nunca se afirma que no hay avisos: la lista la carga una persona. Sin vigentes se dice dónde están los anteriores.
+const sinAvisos = estado => (duda ? `No vemos avisos ${estado}s, pero la lista puede estar incompleta.` : `No figuran avisos ${estado}s en esta lista.`) +
   (estado === 'vigente' ? ' Los anteriores están en Previos.' : '');
 
 // Se puede llamar otra vez con una lista más nueva: los avisos que no cambiaron conservan su marca y su globo.
@@ -988,15 +1013,18 @@ function aplicarAvisos(R) {
   camino?.then(c => c?.revisarDeNuevo());
   /* /solo-demo */
 }
-avisos.catch(() => { if (!avisosLeidos) $('actRep').textContent = 'No se pudieron cargar los avisos. Recargá la página.'; });
+avisos.catch(() => {
+  if (!avisosLeidos) avisosFallas++;  // Si tardó tanto que ya se leyó otra vez, no importa.
+  revisarAvisos();
+});
 
 function listar(estado) {
   filtro = estado;
   for (const b of filtros) b.setAttribute('aria-pressed', String(b.dataset.estado === estado));
   $('actRep').hidden = estado === 'vecinal';
   $('actVecinal').hidden = estado !== 'vecinal';
-  $('avisos').scrollTop = 0;
   if (estado === 'vecinal') return listarVecinales();
+  revisarAvisos();
   const lista = reportes.filter(x => estadoAviso(x) === estado);
   $('listaAvisos').replaceChildren(...lista.map(x => {
     const li = document.createElement('li');
@@ -1363,7 +1391,7 @@ cambiarVista();
 const alVolver = () => {
   if (document.hidden) return;
   renovarTiempo(true);
-  revisarAvisos();
+  mirarAvisos(true);
 };
 document.addEventListener('visibilitychange', alVolver);
 addEventListener('pageshow', e => { if (e.persisted) alVolver(); });

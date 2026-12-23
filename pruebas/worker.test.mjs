@@ -104,7 +104,8 @@ for (const [claves, origen, canal] of [
     assert.equal(alta.headers.Authorization, 'Bearer sesion');
     assert.equal(alta.headers['X-Canal-Mapa'], canal);
     assert.equal(alta.headers['X-Verificacion-Mapa'], claves.REPORTES_CLAVE);
-    assert.deepEqual(JSON.parse(alta.body), contacto);
+    const guardado = JSON.parse(alta.body);
+    assert.deepEqual(guardado, {...contacto, id: guardado.id});
   });
 }
 
@@ -201,6 +202,31 @@ test('acepta los tres motivos, un correo de 254 caracteres y mensajes de 1 a 120
   for (const [motivo, mensaje] of [['consulta', 'x'], ['correccion', 'Texto'], ['publicidad', '🌧'.repeat(1200)]]) {
     assert.equal((await contactar({...envio, correo, motivo, mensaje})).status, 201);
   }
+});
+
+test('el ID de un contacto guardado sale también de lo que dice: con otro texto es otro mensaje', async t => {
+  const guardados = [], red = t.mock.method(globalThis, 'fetch', (url, o) => {
+    if (!url.startsWith(supabaseURL)) return Response.json({...verificado, cdata: esperado, hostname: host});
+    guardados.push(JSON.parse(o.body).id);
+    return new Response(null, {status: 201});
+  });
+  let esperado = envio.id, host = verificado.hostname;
+  const mandar = async (cambio = {}, ...resto) => { assert.equal((await contactar({...envio, ...cambio}, ...resto)).status, 201); return guardados.at(-1); };
+  const uno = await mandar();
+  // Un UUID válido, que no es el del formulario. La verificación se sigue comparando con el del formulario.
+  assert.match(uno, /^[a-f0-9]{8}-[a-f0-9]{4}-8[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/);
+  assert.equal(await mandar({mensaje: `  ${envio.mensaje}\n`}), uno, 'los espacios de las puntas no se guardan');
+  const otros = [await mandar({mensaje: 'Otro texto'}), await mandar({correo: 'otra@example.org'}), await mandar({motivo: 'publicidad'})];
+  esperado = 'b5784bb7-7999-41c5-9895-da7da7a5c409';
+  otros.push(await mandar({id: esperado}));
+  esperado = envio.id;
+  host = new URL(principal).hostname;
+  otros.push(await mandar({}, principal, 'POST', produccion));
+  assert.equal(new Set([uno, ...otros]).size, 6);
+  // En un reporte se guarda el ID que llega.
+  red.mock.mockImplementation((url, o) => url.startsWith(supabaseURL) ? (guardados.push(JSON.parse(o.body).id), new Response(null, {status: 201})) : Response.json(exito));
+  assert.equal((await pedir()).status, 201);
+  assert.equal(guardados.at(-1), dato.id);
 });
 
 test('un desafío de contacto exige su propia acción, dominio e ID y no sirve para reportar', async t => {
@@ -308,7 +334,8 @@ test('el aviso conserva todo el texto guardado y escapa el correo y el mensaje e
   const r = await contactar(datos, principal, 'POST', claves, {}, ctx);
   assert.equal(r.status, 201);
   await Promise.all(tareas);
-  assert.deepEqual(JSON.parse(red.mock.calls[1].arguments[1].body), {...contacto, correo, mensaje});
+  const guardado = JSON.parse(red.mock.calls[1].arguments[1].body);
+  assert.deepEqual(guardado, {...contacto, id: guardado.id, correo, mensaje});
   const aviso = send.mock.calls[0].arguments[0];
   assert.equal(aviso.replyTo, correo);
   assert.ok(aviso.text.includes(`Correo: ${correo}\n`));
@@ -428,14 +455,85 @@ test('reenvía CF-Connecting-IP a Siteverify, respeta LIMITE_IP y exige cuerpo v
 // La base rechaza un ID repetido con este error: el mensaje anterior se había guardado.
 const repetido = () => Response.json({code: '23505', details: null, hint: null, message: 'duplicate key value violates unique constraint "mensajes_contacto_pkey"'}, {status: 409});
 
-test('reintentar un contacto que se había guardado lo da por recibido y avisa una sola vez', async t => {
-  const guardados = new Map();
+// Una caché como la de un centro de datos, con las marcas de los avisos que salieron.
+function conCache(t) {
+  const marcas = new Map();
   t.after(() => { delete globalThis.caches; });
-  globalThis.caches = {default: {
-    match: async clave => guardados.get(clave), put: async (clave, r) => { guardados.set(clave, r); }
-  }};
+  globalThis.caches = {default: {match: async clave => marcas.get(clave), put: async (clave, r) => { marcas.set(clave, r); }}};
+  return marcas;
+}
+// Una base que no guarda dos veces el mismo ID. Devuelve lo guardado.
+function conBase(t) {
+  const filas = new Map();
+  t.mock.method(globalThis, 'fetch', async (url, o) => {
+    if (String(url).includes('siteverify')) return Response.json(verificadoEnProduccion);
+    const fila = JSON.parse(o.body);
+    if (filas.has(fila.id)) return repetido();
+    filas.set(fila.id, fila);
+    return new Response(null, {status: 201});
+  });
+  return filas;
+}
+
+test('un aviso que falló no se da por enviado: al reintentar se manda solo a quien le falta', async t => {
+  const marcas = conCache(t), filas = conBase(t), registro = t.mock.method(console, 'error', () => {});
+  let fallan = ['equipo@example.org', 'otra@example.org'];
+  const {claves, ctx, tareas, send} = avisos(t, async ({to}) => { if (fallan.includes(to)) throw new Error('correo'); });
+  claves.CONTACTO_DESTINOS = 'equipo@example.org,otra@example.org';
+  const mandar = async () => {
+    const antes = send.mock.callCount(), {status} = await contactar(envio, principal, 'POST', claves, {}, ctx);
+    await Promise.all(tareas);
+    return [status, send.mock.calls.slice(antes).map(c => c.arguments[0].to), marcas.size];
+  };
+  assert.deepEqual(await mandar(), [201, ['equipo@example.org', 'otra@example.org'], 0]);
+  fallan = ['otra@example.org'];
+  assert.deepEqual(await mandar(), [201, ['equipo@example.org', 'otra@example.org'], 1]);
+  fallan = [];
+  assert.deepEqual(await mandar(), [201, ['otra@example.org'], 2]);
+  assert.deepEqual(await mandar(), [201, [], 2]);
+  assert.deepEqual([filas.size, registro.mock.callCount()], [1, 3]);
+  // Las marcas no dejan ver a quién se le avisó, y vencen.
+  for (const [clave, r] of marcas) {
+    assert.match(clave, /^https:\/\/mapainundacionespy\.org\/api\/contacto\/[a-f0-9-]{36}$/);
+    assert.equal(r.headers.get('Cache-Control'), 'max-age=86400');
+  }
+});
+
+test('la marca de un aviso se pone recién cuando el correo salió', async t => {
+  const marcas = conCache(t), pendiente = Promise.withResolvers();
+  conBase(t);
+  const {claves, ctx, tareas, send} = avisos(t, () => pendiente.promise);
+  const mandar = async () => (await contactar(envio, principal, 'POST', claves, {}, ctx)).status;
+  assert.equal(await mandar(), 201);
+  assert.deepEqual([send.mock.callCount(), marcas.size], [1, 0]);
+  // Si el reintento llega mientras se manda el primero no se sabe si va a salir: se avisa otra vez.
+  assert.equal(await mandar(), 201);
+  while (send.mock.callCount() < 2) await new Promise(setImmediate);
+  assert.equal(marcas.size, 0);
+  pendiente.resolve();
+  await Promise.all(tareas);
+  assert.equal(marcas.size, 1);
+});
+
+test('el mismo ID con otro texto se guarda y se avisa aparte: nunca se confirma algo que no quedó', async t => {
+  const filas = conBase(t), {claves, ctx, tareas, send} = avisos(t);
+  // En el mismo centro de datos, y después en otro que no tiene las marcas.
+  for (const otro of [false, true]) {
+    if (!otro) conCache(t); else globalThis.caches.default = {match: async () => undefined, put: async () => {}};
+    for (const mensaje of ['Primer texto', 'Segundo texto']) {
+      assert.equal((await contactar({...envio, mensaje}, principal, 'POST', claves, {}, ctx)).status, 201);
+      await Promise.all(tareas);
+      assert.ok([...filas.values()].some(f => f.mensaje === mensaje), mensaje);
+      assert.ok(send.mock.calls.at(-1).arguments[0].text.includes(`Mensaje:\n${mensaje}\n`));
+    }
+  }
+  assert.deepEqual([[...filas.values()].map(f => f.mensaje), send.mock.callCount()], [['Primer texto', 'Segundo texto'], 4]);
+});
+
+test('reintentar un contacto que se había guardado lo da por recibido y avisa una sola vez', async t => {
+  const guardados = conCache(t);
   let base;
-  t.mock.method(globalThis, 'fetch', async url => String(url).includes('siteverify') ? Response.json({...verificado, hostname: new URL(principal).hostname}) : base());
+  t.mock.method(globalThis, 'fetch', async url => String(url).includes('siteverify') ? Response.json(verificadoEnProduccion) : base());
   const {claves, ctx, tareas, send} = avisos(t);
   const mandar = async () => { const {status} = await contactar(envio, principal, 'POST', claves, {}, ctx); await Promise.all(tareas); return [status, send.mock.callCount()]; };
   // Se guardó, pero la respuesta de la base no llegó al Worker: todavía no se avisó a nadie.
@@ -444,7 +542,6 @@ test('reintentar un contacto que se había guardado lo da por recibido y avisa u
   base = repetido;
   assert.deepEqual(await mandar(), [201, 1]);
   assert.deepEqual(await mandar(), [201, 1]);
-  assert.match(guardados.get(`${principal}/api/contacto/${envio.id}`).headers.get('Cache-Control'), /max-age=86400/);
   // Se guardó y se avisó, y lo que se perdió fue la respuesta al navegador.
   guardados.clear();
   base = () => new Response(null, {status: 201});

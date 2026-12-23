@@ -183,12 +183,15 @@ for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/tes
 assert.ok(guardados.includes('/vendor/leaflet-1.9.4/leaflet.min.js'));
 assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/calles\/|\/api\/|\/revision\//.test(ruta)), 'sw.js no debe guardar datos, teselas sueltas, calles ni la revisión');
 // sw.js solo instala archivos iguales a los publicados. Si algo los cambia en el camino, nadie recibiría esta versión.
+// Lo único que se acepta de más es el script de visitas que Cloudflare agrega a las páginas.
+const visitas = /<script\b[^>]*\ssrc="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js[^"]*"[^>]*><\/script>\n?/;
 await Promise.all(guardados.map(async ruta => {
   const r = await pedir(ruta);
   assert.equal(r.redirected, false, ruta);
   const contenido = Buffer.from(await r.arrayBuffer());
-  const igual = createHash('sha256').update(contenido).digest('hex') === hashes[ruta];
-  assert.ok(igual || (ruta.endsWith('/') && contenido.includes(`<!-- mapa-${versionGuardada} -->`)), 'No es el archivo publicado: ' + ruta);
+  const igual = c => createHash('sha256').update(c).digest('hex') === hashes[ruta];
+  assert.ok(igual(contenido) || (ruta.endsWith('/') && igual(contenido.toString().replace(visitas, ''))), 'No es el archivo publicado: ' + ruta);
+  if (ruta.endsWith('/')) assert.ok(contenido.includes(`<!-- mapa-${versionGuardada} ${ruta} -->`), 'Falta la marca de la página: ' + ruta);
 }));
 assert.match(html, /\.register\('sw\.js'\)/);
 for (const ruta of ['/vendor/leaflet-1.9.4/leaflet.min.js', base + '/fuentes/barlow-400.woff2']) {

@@ -409,9 +409,10 @@ function describir(red, o, f, sentidos) {
       mojado = !!(cuidado & VADO);
       if (cuidado & CUATRO) cuatro += m;
       if (acceso === PRIVADO) privado = true;
+      // Con las dos puntas: dos calles que terminan en la misma esquina pueden medir lo mismo.
       if (cuidado & (VADO | CUATRO) || acceso === PRIVADO || clase === FERRY) {
-        const medio = (inicio[e] + inicio[e + 1]) >> 1;
-        peligros.push([PX[medio], PY[medio], Math.round(largo[e])].join());
+        const a = inicio[e], b = inicio[e + 1] - 1;
+        peligros.push([a, (a + b) >> 1, b].flatMap(i => [PX[i], PY[i]]).concat(b - a, Math.round(largo[e])).join());
       }
     }
     total += m;
