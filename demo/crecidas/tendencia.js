@@ -1,5 +1,6 @@
-// Tendencia de cada regla: cuánto cambió el río entre las últimas lecturas de niveles.json.
-// Las lecturas se cargan a mano: siempre se dice de qué día son y nunca se presentan como el nivel de ahora.
+// La serie automática cambia sin volver a publicar la simulación.
+const URL_RIOS = 'https://raw.githubusercontent.com/sebasf016rd/mapa-inuncaciones-py/datos-rios/lecturas.json';
+const CLAVE = 'rios-dmh-v1';
 const DIA = 86400000;
 const fmt = (v, d = 2) => v.toLocaleString('es-PY', {minimumFractionDigits: d, maximumFractionDigits: d});
 const corta = f => +f.slice(8) + '/' + +f.slice(5, 7);
@@ -10,6 +11,35 @@ const NOMBRES = {sube: 'Subía', baja: 'Bajaba', estable: 'Estable', repetida: '
 export function lecturas(niveles, id) {
   return niveles.escenarios.filter(e => e.tipo === 'serie' && Number.isFinite(e.reglas?.[id]))
     .map(e => ({fecha: e.id, nivel: e.reglas[id]})).sort((a, b) => a.fecha < b.fecha ? -1 : 1);
+}
+
+// Solo se aceptan las estaciones del visor, sin retroceder respecto de la última copia válida.
+export function actualizarSeries(reglas, datos, ahora, comparar = true) {
+  if (datos?.version !== 1) throw new Error('Formato de lecturas desconocido');
+  return reglas.map(r => {
+    const serie = Object.entries(datos.lecturas[r.id]).sort(([a], [b]) => a.localeCompare(b))
+      .map(([fecha, nivel]) => ({fecha, nivel}));
+    if (serie.length < 2 || serie.length > 30 || (comparar && serie.at(-1).fecha < r.serie.at(-1).fecha))
+      throw new Error('Serie incompleta o anterior');
+    for (const {fecha, nivel} of serie) {
+      if (!/^20\d\d-\d\d-\d\d$/.test(fecha) || !Number.isFinite(Date.parse(fecha)) ||
+          new Date(fecha).toISOString().slice(0, 10) !== fecha || antiguedad(fecha, ahora) < 0 ||
+          !Number.isFinite(nivel) || nivel < -5 || nivel > (r.id === 'cde' ? 50 : 20))
+        throw new Error('Lectura inválida');
+    }
+    return {...r, serie};
+  });
+}
+
+// Cada tramo empieza después de un día sin lectura.
+export function tramos(serie) {
+  const grupos = [];
+  for (const l of serie) {
+    const previo = grupos.at(-1)?.at(-1);
+    if (!previo || Date.parse(l.fecha) - Date.parse(previo.fecha) !== DIA) grupos.push([]);
+    grupos.at(-1).push(l);
+  }
+  return grupos;
 }
 
 // Cambio en centímetros desde la lectura de hace `dias` días exactos, o null si ese día no hay lectura.
@@ -28,8 +58,11 @@ export function tendencia(serie) {
   return cm >= 3 ? 'sube' : cm <= -3 ? 'baja' : 'estable';
 }
 
+const calendario = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Asuncion', year: 'numeric', month: '2-digit', day: '2-digit'
+});
 export function antiguedad(fecha, ahora) {
-  const hoy = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Asuncion', year: 'numeric', month: '2-digit', day: '2-digit'}).format(ahora);
+  const hoy = calendario.format(ahora);
   return Math.round((Date.parse(hoy) - Date.parse(fecha)) / DIA);
 }
 
@@ -45,9 +78,13 @@ const conSigno = cm => (cm > 0 ? '+' : cm < 0 ? '−' : '') + Math.abs(cm) + ' c
 
 function iniciar(niveles) {
   const $ = id => document.getElementById(id);
-  const reglas = niveles.reglas.map(r => ({...r, serie: lecturas(niveles, r.id)})).filter(r => r.serie.length > 1);
+  let reglas = niveles.reglas.map(r => ({...r, serie: lecturas(niveles, r.id)})).filter(r => r.serie.length > 1);
   if (!reglas.length) return;
-  const ultima = reglas.map(r => r.serie.at(-1).fecha).sort().at(-1);
+  let guardadas = false;
+  try {
+    reglas = actualizarSeries(reglas, JSON.parse(localStorage.getItem(CLAVE)), Date.now(), false);
+    guardadas = true;
+  } catch { /* Primera visita, sin almacenamiento o copia inválida. */ }
 
   const selector = $('reglaTendencia');
   for (const rio of new Set(reglas.map(r => r.rio))) {
@@ -56,23 +93,26 @@ function iniciar(niveles) {
     grupo.append(...reglas.filter(r => r.rio === rio).map(r => new Option(r.nombre, r.id)));
     selector.append(grupo);
   }
-  $('listaTendencia').replaceChildren(...reglas.map(r => {
-    const tr = document.createElement('tr'), t = tendencia(r.serie), cm = cambio(r.serie, 1);
-    const nombre = document.createElement('td'), b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = r.nombre;
-    b.onclick = () => { selector.value = r.id; dibujar(); selector.scrollIntoView({block: 'nearest'}); };
-    nombre.append(b);
-    const dia = document.createElement('td'), nivel = document.createElement('td'), delta = document.createElement('td');
-    // Cada regla tiene su propia última lectura: puede ser más vieja que la de las demás.
-    dia.textContent = corta(r.serie.at(-1).fecha);
-    if (r.serie.at(-1).fecha !== ultima) dia.className = 'atrasada';
-    nivel.textContent = fmt(r.serie.at(-1).nivel) + ' m';
-    delta.textContent = t ? FLECHAS[t] + ' ' + (t === 'repetida' ? 'igual' : conSigno(cm)) : '–';
-    delta.className = t || '';
-    tr.append(nombre, dia, nivel, delta);
-    return tr;
-  }));
+  function tabla() {
+    const ultima = reglas.map(r => r.serie.at(-1).fecha).sort().at(-1);
+    $('listaTendencia').replaceChildren(...reglas.map(r => {
+      const tr = document.createElement('tr'), t = tendencia(r.serie), cm = cambio(r.serie, 1);
+      const nombre = document.createElement('td'), b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = r.nombre;
+      b.onclick = () => { selector.value = r.id; dibujar(); selector.scrollIntoView({block: 'nearest'}); };
+      nombre.append(b);
+      const dia = document.createElement('td'), nivel = document.createElement('td'), delta = document.createElement('td');
+      // Cada regla tiene su propia última lectura: puede ser más vieja que la de las demás.
+      dia.textContent = corta(r.serie.at(-1).fecha);
+      if (r.serie.at(-1).fecha !== ultima) dia.className = 'atrasada';
+      nivel.textContent = fmt(r.serie.at(-1).nivel) + ' m';
+      delta.textContent = t ? FLECHAS[t] + ' ' + (t === 'repetida' ? 'igual' : conSigno(cm)) : '–';
+      delta.className = t || '';
+      tr.append(nombre, dia, nivel, delta);
+      return tr;
+    }));
+  }
 
   const ANCHO = 320, ALTO = 132, M = {izq: 38, der: 12, arr: 12, aba: 22};
   // La página puede quedar abierta varios días: la edad se vuelve a calcular.
@@ -107,9 +147,15 @@ function iniciar(niveles) {
     const svg = $('graficoTendencia');
     svg.setAttribute('viewBox', `0 0 ${ANCHO} ${ALTO}`);
     svg.setAttribute('aria-label', `Nivel en ${r.nombre}, en metros: de ${fmt(s[0].nivel)} el ${corta(s[0].fecha)} a ${fmt(fin.nivel)} el ${corta(fin.fecha)}.`);
+    const lineas = tramos(s).map(grupo => {
+      const puntos = grupo.map(l => x(l.fecha).toFixed(1) + ',' + y(l.nivel).toFixed(1));
+      // Un día aislado se dibuja como punto.
+      if (puntos.length === 1) puntos.push(puntos[0]);
+      return `<polyline stroke-linecap="round" points="${puntos.join(' ')}"/>`;
+    }).join('');
     svg.innerHTML = `<g class="guias">${guias}</g>
       <text x="${M.izq}" y="${ALTO - 5}">${corta(s[0].fecha)}</text><text x="${ANCHO - M.der}" y="${ALTO - 5}" text-anchor="end">${corta(fin.fecha)}</text>
-      <polyline points="${s.map(l => x(l.fecha).toFixed(1) + ',' + y(l.nivel).toFixed(1)).join(' ')}"/>
+      ${lineas}
       <line class="cursor" y1="${M.arr}" y2="${ALTO - M.aba}" visibility="hidden"/><circle r="4.5" cx="${x(fin.fecha)}" cy="${y(fin.nivel)}"/>`;
     const cursor = svg.querySelector('.cursor'), punto = svg.querySelector('circle'), lectura = $('lecturaTendencia');
     const marcar = (l, conCursor) => {
@@ -129,7 +175,43 @@ function iniciar(niveles) {
   }
   selector.onchange = dibujar;
   selector.value = reglas.some(r => r.id === 'asuncion') ? 'asuncion' : reglas[0].id;
+  tabla();
   dibujar();
+
+  // Las pestañas abiertas vuelven a consultar sin cambiar la estación ni el escenario elegidos.
+  let consultando = false, proxima = 0;
+  async function actualizar() {
+    if (consultando || document.hidden || Date.now() < proxima) return;
+    consultando = true;
+    const aviso = $('estadoTendencia');
+    const control = new AbortController();
+    const limite = setTimeout(() => control.abort(), 12000);
+    try {
+      const respuesta = await fetch(URL_RIOS, {
+        cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer', signal: control.signal
+      });
+      if (!respuesta.ok) throw new Error('Error ' + respuesta.status);
+      const datos = await respuesta.json();
+      reglas = actualizarSeries(reglas, datos, Date.now(), guardadas);
+      guardadas = true;
+      try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch { /* Sin almacenamiento. */ }
+      aviso.textContent = '';
+      tabla();
+      dibujar();
+      proxima = Date.now() + 30 * 60000;
+    } catch {
+      aviso.textContent = guardadas ? 'Sin actualizar. Se muestran las últimas lecturas guardadas.'
+        : 'Sin actualizar. Se muestran las lecturas históricas de la simulación.';
+      proxima = Date.now() + 5 * 60000;
+    } finally {
+      clearTimeout(limite);
+      consultando = false;
+    }
+  }
+  actualizar();
+  setInterval(actualizar, 60000);
+  document.addEventListener('visibilitychange', actualizar);
+  addEventListener('online', () => { proxima = 0; actualizar(); });
   const caja = $('tendencia');
   caja.hidden = false;
   // Si se esconde el botón de pausa, al abrirla o al girar el celular, la simulación no sigue sola. `parar` es de crecidas.js.

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { lecturas, cambio, tendencia, antiguedad, edad } from '../demo/crecidas/tendencia.js';
+import { lecturas, cambio, tendencia, antiguedad, edad, actualizarSeries, tramos } from '../demo/crecidas/tendencia.js';
 
 const serie = (...niveles) => niveles.map((nivel, i) => ({fecha: '2026-12-' + String(10 + i), nivel}));
 
@@ -18,6 +18,34 @@ test('un día sin lectura no se compara con otro', () => {
   const s = [{fecha: '2026-12-10', nivel: 5}, {fecha: '2026-12-12', nivel: 6}];
   assert.equal(cambio(s, 1), null);
   assert.equal(cambio(s, 2), 100);
+  assert.deepEqual(tramos(s), [[s[0]], [s[1]]]);
+});
+
+test('actualiza por regla, respeta los huecos y no altera el escenario del mapa', () => {
+  const ahora = Date.parse('2026-12-23T16:00:00Z');
+  const reglas = [{id: 'asuncion', serie: serie(5, 6)}, {id: 'cde', serie: serie(30, 30)}];
+  const datos = {version: 1, lecturas: {
+    asuncion: {'2026-12-23': 8.82, '2026-12-22': 8.68},
+    cde: {'2026-12-20': 32.59, '2026-12-22': 33.09}
+  }};
+  const [a, b] = actualizarSeries(reglas, datos, ahora);
+  assert.equal(cambio(a.serie, 1), 14);
+  assert.equal(tramos(a.serie).length, 1);
+  assert.equal(cambio(b.serie, 1), null);
+  assert.equal(b.serie.at(-1).fecha, '2026-12-22');
+  assert.equal(reglas[0].serie.at(-1).nivel, 6);
+  assert.throws(() => actualizarSeries([a], {version: 1, lecturas: {asuncion: {
+    '2026-12-20': 6, '2026-12-21': 7
+  }}}, ahora));
+});
+
+test('rechaza archivos incompletos, fechas imposibles y valores no numéricos', () => {
+  const reglas = [{id: 'pilar', serie: serie(1, 2)}];
+  const leer = pilar => actualizarSeries(reglas, {version: 1, lecturas: {pilar}}, Date.parse('2026-12-23T16:00:00Z'));
+  for (const otra of [{'2026-12-24': 3}, {'2026-11-31': 3}, {'2026-12-22': '3'}, {'2026-12-22': null},
+    {'2026-12-22': 90}, {}]) assert.throws(() => leer({'2026-12-21': 0, ...otra}));
+  assert.throws(() => leer(undefined));
+  assert.equal(leer({'2026-12-21': -1, '2026-12-22': 0})[0].serie.at(-1).nivel, 0);
 });
 
 test('la antigüedad usa el día de Paraguay', () => {

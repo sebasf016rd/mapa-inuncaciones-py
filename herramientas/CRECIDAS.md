@@ -9,6 +9,26 @@ escenario: un solo juego de teselas guarda el terreno, y el navegador calcula
 el agua de cada día con la tabla `niveles.json`. Sumar un día nuevo es sumar
 un escenario a esa tabla, sin regenerar teselas.
 
+## Lecturas automáticas del gráfico de tendencias
+
+El flujo [Lecturas de los ríos](../.github/workflows/rios.yml) consulta la
+[tabla de la DMH](https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php)
+a las 08:17, 12:17 y 18:17 de Paraguay (horarios programados). También se puede
+ejecutar desde Actions. Verifica el código, nombre, fecha y nivel de cada estación.
+La primera vez pide los históricos. Después vuelve a pedirlos si detecta un salto
+entre días. Una estación atrasada conserva su última lectura y fecha.
+
+El flujo publica hasta 30 observaciones por estación en `lecturas.json` de la rama
+`datos-rios`, solo si cambiaron los datos. Si falla la descarga del índice o la
+validación, queda el archivo anterior. Para reproducir una actualización local,
+usá Python 3.13 y `python herramientas/rios.py nuevas.json --anterior lecturas.json`.
+Omití `--anterior lecturas.json` para reconstruir las series desde la fuente.
+
+El gráfico consulta ese archivo al abrir Crecidas y cada 30 minutos con la pestaña
+visible. Si falla, señala que muestra la copia guardada o, a falta de ella, las
+lecturas históricas de los escenarios. Los saltos entre días quedan en blanco.
+El flujo no calcula el área inundada ni las cotas del agua de la simulación.
+
 ## Teselas: `demo/crecidas/teselas/{z}/{x}/{y}.png` (z6–z12) e `indice.json`
 
 PNG RGBA de 256 px en Web Mercator. z12 ≈ 35 m por píxel (la resolución del

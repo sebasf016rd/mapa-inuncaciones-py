@@ -71,10 +71,8 @@ if (produccion) {
   assert.equal((await vendedores.text()).trim(), 'google.com, pub-7832295076323576, DIRECT, f08c47fec0942fa0');
   assert.doesNotMatch(robots, /noindex/i);
   assert.match(html, /id="reportar"/);
-  assert.doesNotMatch(html, /id="llegar"/);
   assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org/i);
-  for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg',
-    '/llegar.js', '/llegar.css', '/limite.js', '/tramos.js', '/ruteo.js', '/ruteo-worker.js', '/calles/indice.json', '/crecidas/tendencia.js', '/crecidas/tendencia.css']) {
+  for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg']) {
     await pedir(ruta, 404);
   }
 } else {
@@ -84,25 +82,23 @@ if (produccion) {
   assert.match(robots, /noindex/);
   assert.match(html, /id="avisoDemo"/);
   assert.match(html, /Publicidad de ejemplo/);
-  assert.match(html, /id="llegar"/);
-  await pedir('/demo/llegar.js');
-  await pedir('/demo/limite.js');
-  await pedir('/demo/tramos.js');
-  await pedir('/demo/ruteo.js');
-  await pedir('/demo/ruteo-worker.js');
-  // Las rutas principales y las calles de Asunción, tal como las pide el navegador.
-  const calles = await (await pedir('/demo/calles/indice.json')).json();
-  assert.ok(Object.keys(calles.archivos).length > 500);
-  // La licencia va con los datos.
-  const licencia = await pedir('/demo/calles/LEEME.txt');
-  assert.match(licencia.headers.get('content-type') || '', /^text\/plain\b/);
-  for (const texto of [calles.licencia, await licencia.text()]) assert.match(texto, /https:\/\/opendatacommons\.org\/licenses\/odbl\/1-0\//);
-  for (const nombre of ['principal', '-231_-102']) {
-    const r = await pedir(`/demo/calles/${nombre}.json?${calles.archivos[nombre]}`);
-    assert.match(r.headers.get('cache-control') || '', /max-age=86400/);
-    assert.ok(createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex').startsWith(calles.archivos[nombre]), nombre);
-  }
-  await pedir('/demo/crecidas/tendencia.js');
+}
+assert.match(html, /id="llegar"/);
+assert.match(html, /href="#llegar"/);
+for (const ruta of ['llegar.js', 'llegar.css', 'limite.js', 'tramos.js', 'ruteo.js', 'ruteo-worker.js']) {
+  await pedir(base + '/' + ruta);
+}
+// Las rutas principales y las calles de Asunción, tal como las pide el navegador.
+const calles = await (await pedir(base + '/calles/indice.json')).json();
+assert.ok(Object.keys(calles.archivos).length > 500);
+// La licencia va con los datos.
+const licencia = await pedir(base + '/calles/LEEME.txt');
+assert.match(licencia.headers.get('content-type') || '', /^text\/plain\b/);
+for (const texto of [calles.licencia, await licencia.text()]) assert.match(texto, /https:\/\/opendatacommons\.org\/licenses\/odbl\/1-0\//);
+for (const nombre of ['principal', '-231_-102']) {
+  const r = await pedir(`${base}/calles/${nombre}.json?${calles.archivos[nombre]}`);
+  assert.match(r.headers.get('cache-control') || '', /max-age=86400/);
+  assert.ok(createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex').startsWith(calles.archivos[nombre]), nombre);
 }
 // Electricidad: la pestaña y las rutas del Worker. Un período inválido se rechaza sin consultar a Mapa de Emergencia,
 // así una caída de esa fuente no detiene una publicación.
@@ -127,6 +123,7 @@ for (const seccion of ['acerca', 'privacidad']) {
   assert.ok(contacto.includes(`href="../${seccion}/"`));
   const info = await (await pedir(base + '/' + seccion + '/')).text();
   assert.match(info, seccion === 'acerca' ? /<h1>Acerca del mapa<\/h1>/ : /<h1>Privacidad<\/h1>/);
+  if (seccion === 'privacidad') assert.match(info, /Abrir en Google Maps/);
   assert.equal(info.includes('noindex'), !produccion);
   assert.doesNotMatch(info, sinAnuncios);
   assert.doesNotMatch(info, /google-adsense-account|ca-pub-/);
@@ -205,7 +202,12 @@ assert.match(html, /href="crecidas\/"/);
 const visor = await (await pedir(base + '/crecidas/')).text();
 assert.match(visor, /id="play"/);
 assert.doesNotMatch(visor, sinAnuncios);
-assert.equal(/id="tendencia"|tendencia\.(js|css)/.test(visor), !produccion, 'La tendencia va solo en la demo');
+assert.match(visor, /id="tendencia"/);
+assert.match(visor, /src="tendencia\.js"/);
+assert.match(visor, /href="tendencia\.css"/);
+assert.match(visor, /connect-src 'self' https:\/\/raw\.githubusercontent\.com/);
+await pedir(base + '/crecidas/tendencia.css');
+assert.match(await (await pedir(base + '/crecidas/tendencia.js')).text(), /datos-rios\/lecturas\.json/);
 const niveles = await (await pedir(base + '/crecidas/niveles.json')).json();
 assert.ok(niveles.escenarios.some(e => e.tipo === 'serie') && niveles.escenarios.some(e => e.tipo === 'escenario'));
 const crecidas = await (await pedir(base + '/crecidas/teselas/indice.json')).json();

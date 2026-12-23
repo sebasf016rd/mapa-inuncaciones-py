@@ -21,9 +21,7 @@ CALLES = "demo/calles/"
 # y z13 (30 m) solo ya pasa de 18.000. demo/index.html las recorta del lote; el índice publicado dice "lote".
 LOTE = 4
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
-             "demo/comunidad/index.html", "demo/llegar.js", "demo/llegar.css", "demo/limite.js",
-             "demo/tramos.js", "demo/ruteo.js", "demo/ruteo-worker.js",
-             "demo/crecidas/tendencia.js", "demo/crecidas/tendencia.css"}
+             "demo/comunidad/index.html"}
 
 # Identificador público del titular. La verificación no necesita el script de Google.
 PUBLICADOR = "pub-7832295076323576"
@@ -232,7 +230,7 @@ def reglas(sitio, produccion):
             filtradas = []
             saltar = False
             for linea in lineas:
-                if linea.startswith(("/demo/teselas/", "/demo/calles/")):
+                if linea.startswith("/demo/teselas/"):
                     saltar = True
                     continue
                 if saltar:
@@ -241,7 +239,7 @@ def reglas(sitio, produccion):
                     saltar = False
                 if linea.lstrip().startswith("X-Robots-Tag:"):
                     continue
-                filtradas.append(linea.replace("/demo/fuentes/", "/fuentes/").replace("/demo/sw.js", "/sw.js"))
+                filtradas.append(linea.replace("/demo/", "/", 1) if linea.startswith("/demo/") else linea)
             lineas = filtradas
         else:
             lineas = [linea.replace("/demo/gfs", "/gfs", 1) for linea in lineas
@@ -253,7 +251,7 @@ def preparar(produccion=False):
     salida = CARPETA / ("dist-produccion" if produccion else "dist")
     archivos = archivos_publicos()
     if produccion:
-        archivos = {ruta for ruta in archivos - SOLO_DEMO if not ruta.startswith(CALLES)}
+        archivos -= SOLO_DEMO
     else:
         # La demo se publica sola con cada cambio en main: no debe pedir la contraseña de un revisor.
         archivos = {ruta for ruta in archivos if not ruta.startswith("demo/revision/")}

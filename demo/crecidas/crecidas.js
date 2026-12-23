@@ -164,7 +164,7 @@ function mostrar() {
   // Un globo abierto habla del escenario anterior. Entre dos escenarios el agua dibujada tampoco es la del globo.
   if (mostrado && (e !== mostrado || !Number.isInteger(pos))) map.closePopup();
   mostrado = e;
-  $('tipo').textContent = e.tipo === 'serie' ? 'Lecturas DMH (simulado)' : 'Escenario hipotético';
+  $('tipo').textContent = e.tipo === 'serie' ? 'Simulación del mapa' : 'Escenario hipotético';
   $('etiqueta').textContent = e.etiqueta;
   $('area').textContent = e.km2 != null ? `Área inundada: ${Math.round(e.km2).toLocaleString('es-PY')} km² fuera del cauce` : '';
   const filas = NIV.reglas.map(r => {

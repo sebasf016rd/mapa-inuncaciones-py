@@ -5,6 +5,12 @@ conserva su portada. Cloudflare administra el dominio personalizado del Worker
 `mapa-inundaciones` por separado. El flujo automático de GitHub solo publica
 la demo. Los comandos de prueba no publican el mapa.
 
+El sitio principal incluye [¿Puedo llegar?](https://mapainundacionespy.org/#llegar)
+y la [tendencia de los ríos](https://mapainundacionespy.org/crecidas/#tendencia).
+El verificador comprueba las calles, la licencia y los recursos del gráfico en ambos sitios.
+Las [lecturas de las reglas](../herramientas/CRECIDAS.md) se publican en la rama
+`datos-rios` sin desplegar el Worker ni tocar la simulación.
+
 ## Verificar AdSense sin mostrar anuncios
 
 Para esta entrega, usá el cambio preparado sobre la versión que corre en

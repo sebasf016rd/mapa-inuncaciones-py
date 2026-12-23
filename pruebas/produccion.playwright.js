@@ -63,6 +63,9 @@ async page => {
   comprobar(await page.locator('head meta[name="google-adsense-account"]').getAttribute('content') ===
     'ca-pub-7832295076323576', 'Falta la verificación de AdSense');
   comprobar(await page.locator('#avisoDemo, #anuncio, .adsbygoogle, .publicidad').count() === 0, 'Quedó publicidad');
+  await page.locator('#abrirLlegar').click();
+  await page.locator('#llegar #formLlegar:not([inert])').waitFor();
+  await page.locator('#llegar .volver-mapa').click();
   // A 540 × 365 «Mi ubicación» se superponía al botón para alejar el mapa.
   const original = page.viewportSize();
   for (const [width, height] of [[480, 320], [540, 365], [559, 320], [560, 320]]) {
@@ -238,5 +241,26 @@ async page => {
   comprobar(!/volver a leer/.test(await page.locator('#actRep').innerText()), 'Sigue el aviso tras recuperar conexión');
   comprobar(!errores.length, errores.join(', '));
   comprobar(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Desborde horizontal');
-  return 'Envío, reintento, privacidad, lista vecinal, mapa, contacto y avisos correctos';
+  // La serie independiente no mueve la fecha ni el área de la simulación.
+  const niveles = await (await contexto.request.get(sitio + '/crecidas/niveles.json')).json();
+  const datosRios = {version: 1, lecturas: Object.fromEntries(niveles.reglas.map(r =>
+    [r.id, {'2026-12-21': 4, '2026-12-22': 4.14}]))};
+  let disponible = true;
+  await page.route('**/datos-rios/lecturas.json', ruta => disponible
+    ? ruta.fulfill({json: datosRios, headers: {'access-control-allow-origin': '*'}}) : ruta.abort());
+  await page.goto(sitio + '/crecidas/#tendencia');
+  await page.locator('#estadoTendencia:empty').waitFor({state: 'attached'});
+  await page.locator('#play:not(:disabled)').waitFor();
+  const escenario = () => page.locator('.titulos').innerText();
+  const escenarioInicial = await escenario();
+  comprobar((await page.locator('#listaTendencia tr').count()) === niveles.reglas.length, 'Faltan estaciones');
+  comprobar((await page.locator('#cambioTendencia').innerText()).includes('+14 cm'), 'Cambio diario incorrecto');
+  await page.locator('#reglaTendencia').selectOption('cde');
+  disponible = false;
+  await page.evaluate(() => dispatchEvent(new Event('online')));
+  await page.locator('#estadoTendencia').filter({hasText: /guardadas/}).waitFor();
+  comprobar(await page.locator('#reglaTendencia').inputValue() === 'cde', 'Cambió la estación');
+  comprobar(await escenario() === escenarioInicial, 'Cambió la simulación');
+  comprobar(!errores.length, errores.join(', '));
+  return 'Envíos, privacidad, mapa, contacto, avisos, caminos y lecturas correctos';
 }

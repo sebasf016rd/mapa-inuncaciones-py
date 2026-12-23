@@ -2,7 +2,7 @@
 <html lang="es-PY">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org https://server.arcgisonline.com; form-action 'none'; base-uri 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crecidas de los ríos · Mapa de inundaciones</title>
 <link rel="preload" href="niveles.json" as="fetch" crossorigin>
@@ -10,9 +10,7 @@
 <link rel="preconnect" href="https://tile.openstreetmap.org">
 <link rel="stylesheet" href="../../vendor/leaflet-1.9.4/leaflet.min.css">
 <link rel="stylesheet" href="crecidas.css">
-<!-- solo-demo -->
 <link rel="stylesheet" href="tendencia.css">
-<!-- /solo-demo -->
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -34,9 +32,10 @@
   <div class="resto">
   <input id="tiempo" type="range" min="0" max="0" step="0.01" value="0" aria-label="Día o escenario">
   <div class="eje"><span id="ejeIni"></span><span id="ejeMed"></span><span id="ejeFin"></span></div>
-<!-- solo-demo -->
   <details id="tendencia" hidden>
     <summary>Tendencia de los ríos</summary>
+    <p class="fuente-rio">Lecturas de la <a href="https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php" target="_blank" rel="noopener noreferrer">DMH</a>. No cambian la simulación del mapa.</p>
+    <p id="estadoTendencia" role="status">Buscando las últimas lecturas…</p>
     <select id="reglaTendencia" aria-label="Elegir una regla"></select>
     <p id="fechaTendencia"></p>
     <div class="valor-tendencia"><strong id="nivelTendencia"></strong><span id="signoTendencia"></span></div>
@@ -45,8 +44,7 @@
     <p id="lecturaTendencia"></p>
     <table><thead><tr><th scope="col">Regla</th><th scope="col">Lectura</th><th scope="col">Nivel</th><th scope="col">En 1 día</th></tr></thead><tbody id="listaTendencia"></tbody></table>
   </details>
-<!-- /solo-demo -->
-  <details class="reglas"><summary>Niveles de las reglas</summary><table><tbody id="tablaReglas"></tbody></table></details>
+  <details class="reglas"><summary>Niveles de la simulación</summary><table><tbody id="tablaReglas"></tbody></table></details>
   <div class="leyenda"><span>Profundidad</span><span>0</span><i class="rampa"></i><span>3+ m</span></div>
   <p class="nota">Simulación estática (DEM Copernicus 30 m, ceros de escala calibrados con SWOT e ICESat-2). Herramienta de apoyo: no reemplaza los avisos de la DMH. Emergencias: <b>911</b>.</p>
   </div>
@@ -63,8 +61,6 @@
 </dialog>
 <script src="../../vendor/leaflet-1.9.4/leaflet.min.js"></script>
 <script src="crecidas.js"></script>
-<!-- solo-demo -->
 <script type="module" src="tendencia.js"></script>
-<!-- /solo-demo -->
 </body>
 </html>

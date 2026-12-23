@@ -2,7 +2,7 @@ import io
 import json
 import unittest
 from contextlib import redirect_stdout
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 from unittest.mock import patch
 from herramientas import rios
@@ -73,6 +73,19 @@ class PruebaRios(unittest.TestCase):
         self.assertEqual(series["pilar"], self.previo["lecturas"]["pilar"])
         self.assertEqual(series["asuncion"]["2026-12-23"], 8.82)
         self.assertEqual(self.previo["lecturas"]["asuncion"]["2026-12-23"], 8.81)
+
+    def test_dia_siguiente_rota_una_vez_sin_pedir_historicos(self):
+        def obtener(ruta):
+            self.assertEqual(ruta, "indexconvencional.php")
+            return fila()
+        self.previo["lecturas"]["asuncion"] = {
+            (HOY - timedelta(days=i)).isoformat(): 1.5 for i in range(1, 31)}
+        series = self.actualizar(obtener)
+        self.assertEqual(len(series["asuncion"]), 30)
+        self.assertEqual(min(series["asuncion"]), (HOY - timedelta(days=29)).isoformat())
+        self.assertEqual(series["asuncion"][HOY.isoformat()], 8.82)
+        self.previo["lecturas"] = series
+        self.assertEqual(self.actualizar(obtener), series)
 
     def test_un_error_no_reinicia_la_serie(self):
         self.previo["lecturas"].pop("pilar")

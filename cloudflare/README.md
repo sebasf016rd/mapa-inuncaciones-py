@@ -63,7 +63,8 @@ y, en caso contrario, la original. Verifica el mosaico y los
 El camino se busca en el navegador, sin un servicio de rutas: [`ruteo.js`](../demo/ruteo.js) corre en otro hilo y usa las
 calles de OpenStreetMap que están en `demo/calles/`. `principal.json` tiene las rutas de todo el país (unos 540 KB
 comprimido) y cada `x_y.json`, las demás calles de un cuadro de 25 km. Un viaje baja solo los cuadros por donde puede ir.
-La demo los publica con un día de caché, y `sw.js` no los guarda. Todavía no están en el sitio principal.
+Los dos sitios los publican con un día de caché, en `/calles/` y `/demo/calles/`. El navegador
+revalida el índice y `sw.js` no guarda las calles.
 
 Una calle o un portón privado sirve para salir de ahí o para llegar, nunca para pasar. Los vados y lo que es solo para 4x4 se
 evitan si el otro camino tarda hasta dos horas más, o hasta 15 minutos si el vado tiene pavimento. Si el camino elegido igual
