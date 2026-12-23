@@ -127,6 +127,9 @@ una tabla de prueba en lugar de Vault. Nunca la ejecutes en el proyecto en uso.
 La página privada <https://mapainundacionespy.org/revision/> muestra los reportes
 de las últimas 48 horas con su texto y su foto. Cada reporte se puede verificar,
 rechazar o volver a pendiente. Un reporte rechazado sale del mapa público.
+Después de cada decisión se vuelve a consultar la lista, incluso si se perdió
+la respuesta. Si no se pudo confirmar, tocá Actualizar antes de volver a decidir.
+Dos revisores aún pueden cambiar el mismo reporte. Vale la última escritura en la base.
 Ninguna página pública la enlaza y la demo no la incluye. Escribí la contraseña únicamente
 en `mapainundacionespy.org`.
 
@@ -193,7 +196,8 @@ no lo guarda de nuevo: el formulario repite el ID mientras la página siga abier
 y el Worker arma con él y con el texto el que se guarda. Si recarga la página y lo
 escribe otra vez, es un mensaje nuevo. El aviso se manda solo a quien no lo recibió.
 Puede llegar dos veces si el segundo envío entra por otro centro de datos de
-Cloudflare, o mientras el primer aviso todavía se está enviando.
+Cloudflare, mientras el primer aviso todavía se está enviando o si la caché
+ya eliminó la marca del envío (dura como máximo 24 horas).
 
 ## Configurar el formulario de contacto
 

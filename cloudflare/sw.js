@@ -41,8 +41,14 @@ async function contarFalla() {
   const {veces, desde} = antes ? await antes.json() : {veces: 0, desde: ahora};
   const cuenta = {veces: veces + 1, desde: Math.min(desde, ahora)};
   await cache.put(CUENTA, new Response(JSON.stringify(cuenta), {headers: {'Content-Type': 'application/json'}}));
+  if (cuenta.veces < VECES || ahora - cuenta.desde < UN_DIA) return;
+  // Otra pestaña puede mantener vivo el registro y recuperarlo al volver a abrir el mapa.
+  // Solo al abandonar la copia se retiran también sus archivos: aun ese registro usará la red.
+  for (const clave of await caches.keys()) {
+    if (clave.startsWith('mapa-') && clave !== FALLAS) await caches.delete(clave);
+  }
   // No se espera: el navegador lo hace recién cuando termina esta instalación.
-  if (cuenta.veces >= VECES && ahora - cuenta.desde >= UN_DIA) self.registration.unregister().catch(() => {});
+  self.registration.unregister().catch(() => {});
 }
 
 // Se guarda todo o nada: una copia a medias mezclaría archivos de dos versiones.

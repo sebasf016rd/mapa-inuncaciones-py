@@ -448,8 +448,9 @@ export function abrir(centro) {
     el('lectura').hidden = true;
   });
   // Los colores cubren toda la grilla y se mueven con el mapa. Las estelas vuelven al soltar.
-  mapa.on('moveend', () => {
-    if (ajustando) return;
+  mapa.on('moveend', ({target}) => {
+    // Leaflet puede terminar un ajuste de tamaño después de cerrar o volver a abrir el pronóstico.
+    if (target !== mapa || ajustando) return;
     if (movido || !mapa.getBounds().contains(punto)) punto = mapa.getCenter();
     movido = conZoom = false;
     if (!periodo) return;

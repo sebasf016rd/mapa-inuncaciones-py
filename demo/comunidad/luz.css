@@ -25,7 +25,7 @@ body[data-vista="reportar"] #panelLuz :is(.contenido-luz,.acciones-mapa-luz,#vac
 .acciones-mapa-luz button{display:grid;place-items:center;width:40px;height:40px;padding:0;background:white;box-shadow:var(--sombra);border:0;border-radius:9px;color:var(--ink)}
 .acciones-mapa-luz button:disabled{opacity:.55;cursor:default}
 .acciones-mapa-luz button:hover{background:var(--suave-fondo)}
-#leyendaLuz,#panelLuz #vacioLuz{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#fffffff5;padding:9px 12px;margin:0;border-radius:10px;box-shadow:var(--sombra);font-size:13px;pointer-events:none}
+#leyendaLuz,#panelLuz #vacioLuz{position:absolute;bottom:var(--pie-luz,24px);left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#fffffff5;padding:9px 12px;margin:0;border-radius:10px;box-shadow:var(--sombra);font-size:13px;pointer-events:none}
 #panelLuz #vacioLuz{font-size:14px;text-align:center;font-weight:600;color:var(--ink)}
 .vista-luz:has(.leaflet-popup) :is(#leyendaLuz,.acciones-mapa-luz,.leaflet-control-zoom){visibility:hidden}
 .colores-luz{display:flex;gap:7px;align-items:center;justify-content:space-between;font-size:12px;min-width:min(260px,100%)}
@@ -123,5 +123,5 @@ body[data-vista="reportar"] #panelLuz :is(.contenido-luz,.acciones-mapa-luz,#vac
   .vista-luz{grid-area:cuerpo;z-index:2;border-left:1px solid var(--line)}
   .contenido-luz{grid-area:panel;z-index:3}
   .acciones-mapa-luz #ampliarLuz{display:none}
-  #leyendaLuz{left:auto;right:14px;bottom:14px;transform:none}
+  #leyendaLuz{left:auto;right:14px;transform:none}
 }

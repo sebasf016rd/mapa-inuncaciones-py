@@ -103,12 +103,28 @@ test('con el reloj del teléfono atrasado vale la hora del servidor', () => {
   assert.equal(horaServidor(), reloj);
 });
 
+test('una respuesta inicial tardía no reemplaza un cierre con la misma fecha', () => {
+  const recibir = new Function('horaServidor', `
+    let avisosLeidos, avisosFecha = 0, turnoAceptado = 0;
+    function aplicarAvisos(R) { avisosLeidos = R; avisosFecha = Date.parse(R.actualizado); }
+    ${funcion('recibirAvisos')}
+    return (R, turno) => { recibirAvisos(R, turno); return avisosLeidos; };
+  `)(() => AHORA);
+  const actual = {actualizado: new Date(AHORA).toISOString(), reportes: [COPIAS.total]};
+  const vieja = {...actual, reportes: [COPIAS.previo]};
+  assert.equal(recibir(actual, 2), actual);
+  assert.equal(recibir(vieja, 1), actual);
+  assert.equal(recibir({...vieja, actualizado: new Date(AHORA - MINUTO).toISOString()}, 3), actual);
+  const corregida = {...actual, reportes: [COPIAS.otroLugar]};
+  assert.equal(recibir(corregida, 4), corregida);
+});
+
 // La lista con la página abierta. El reloj, la red y los textos son inventados; el resto es el código de la página.
 function abrirLista() {
   const textos = {actRep: {textContent: 'Cargando los avisos…'}, vacio: {textContent: ''}}, pedidos = [], documento = {hidden: false};
   let reloj = AHORA, contador = 1000;
   const codigo = ['hace', 'releerAvisos', 'dudaAvisos', 'revisarAvisos', 'mirarAvisos'].map(funcion).join('') +
-    [/^const sinAvisos = [\s\S]*?;\n/m, /^let avisosFallas = .*\n/m, /^addEventListener\('online', .*\n/m, /^avisos\.catch\([\s\S]*?\n}\);\n/m].map(r => pagina.match(r)[0]).join('');
+    [/^const sinAvisos = [\s\S]*?;\n/m, /^let turnoAvisos = .*\n/m, /^let avisosFallas = .*\n/m, /^addEventListener\('online', .*\n/m, /^avisos\.catch\([\s\S]*?\n}\);\n/m].map(r => pagina.match(r)[0]).join('');
   const lista = new Function('Date', 'performance', 'fetch', 'document', '$', `
     let avisosLeidos = null, avisosFecha = 0, avisosMalos = 0, relectura = null, duda = '', filtro = 'vigente', fallar, conectar;
     const avisos = {catch(f) { fallar = f; }}, addEventListener = (_, f) => { conectar = f; };

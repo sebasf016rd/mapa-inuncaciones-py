@@ -676,8 +676,9 @@ const hasta = n => Array.from({length: n}, (_, i) => i + 1), CRUCES = new Map([[
   [SALE, [...hasta(14), 17, 18, 19, 20]], [PALMA, hasta(6)]]);
 const alReves = camino => { const c = [...camino].reverse(); CRUCES.set(c, CRUCES.get(camino).map(i => camino.length - 1 - i).reverse()); return c; };
 const revisarCuadras = (camino, avisos) => revisar(camino, avisos, [], undefined, 0, [], new Map(), CRUCES.get(camino));
-const {[SANTOS.id]: DICE, 'as-costanera-montevideo': DICE_MONTEVIDEO} = CAMBIOS['costanera-rio-ypane'].avisos, SANTOS_DICE = {...SANTOS, detalle: DICE};
-const MONTEVIDEO = aviso('as-costanera-montevideo', -25.27707, -57.63863, {tipo: 'ruta', corte: 'total', lugar: 'Calle Montevideo y Costanera José Asunción Flores, Asunción', detalle: DICE_MONTEVIDEO});
+const textos = CAMBIOS['costanera-rio-ypane'].avisos, DICE = textos[SANTOS.id].detalle;
+const SANTOS_DICE = {...SANTOS, ...textos[SANTOS.id]};
+const MONTEVIDEO = aviso('as-costanera-montevideo', -25.27707, -57.63863, {tipo: 'ruta', corte: 'total', ...textos['as-costanera-montevideo']});
 
 test('una calle que quedó de una sola mano es un corte solo para quien va en el otro sentido', () => {
   const con = (gral, monte) => conTodos({...SANTOS_DICE, estado: gral}, {...MONTEVIDEO, estado: monte}), hoy = con('vigente', 'vigente');
@@ -712,9 +713,14 @@ test('una calle que quedó de una sola mano es un corte solo para quien va en el
 });
 
 test('un cambio de mano vale mientras el aviso diga lo mismo que cuando se leyó', () => {
-  const c = CAMBIOS['costanera-rio-ypane'], {id} = SANTOS, dice = detalle => loDice(c, {id, detalle}), otra = '23/12: la calle Río Ypané vuelve a tener doble mano.', cerrado = ': el acceso sigue cerrado.';
+  const c = CAMBIOS['costanera-rio-ypane'], {id} = SANTOS, dice = detalle => loDice(c, {...SANTOS_DICE, detalle}), otra = '23/12: la calle Río Ypané vuelve a tener doble mano.', cerrado = ': el acceso sigue cerrado.';
+  for (const campo of ['titulo', 'lugar', 'ubicacion']) {
+    assert.equal(loDice(c, {...SANTOS_DICE, [campo]: 'Río Ypané ahora es solo de entrada.'}), false, campo);
+  }
+  for (const fecha of ['00/99 ABC', '31/04 ABC', '30/2 ABC', '23/12', '23/12 ABC (25:60)'])
+    assert.equal(dice(DICE + ' ' + fecha + cerrado), false, fecha);
   // Después solo puede decir que sigue cerrado, como se viene escribiendo: la fecha, una fuente conocida y eso.
-  const fuentes = ['23/12', '23/12 ABC', '23/12 ABC Color (8:40)', '23/12 ÚH y ABC', '23/12 Última Hora', '23/12 MOPC (informe de las 13:00)', '23/12 La Nación (Migraciones)', '23/12 ÚH (intendente)', '23/12 Municipalidad (Radiocomunicaciones, 10:00)'];
+  const fuentes = ['29/02 ABC', '23/12 ABC', '23/12 ABC Color (8:40)', '23/12 ÚH y ABC', '23/12 Última Hora', '23/12 MOPC (informe de las 13:00)', '23/12 La Nación (Migraciones)', '23/12 ÚH (intendente)', '23/12 Municipalidad (Radiocomunicaciones, 10:00)'];
   for (const mas of ['', ...fuentes.map(f => ' ' + f + cerrado), ' 23/12 ABC: el acceso sigue inhabilitado por inundación. 24/12 MOPC: sigue totalmente cerrado por la crecida del río Paraguay.',
     ' 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00).', ' 24/12 ABC: el acceso sigue cerrado; el río llegó a 9 m en Asunción.']) assert.equal(dice(DICE + mas), true, mas);
   // Cualquier otra cosa puede ser la noticia de que cambió, también si está entre la fecha y los dos puntos.
@@ -726,8 +732,8 @@ test('un cambio de mano vale mientras el aviso diga lo mismo que cuando se leyó
   for (const texto of [`${otra} ${DICE}`, DICE.replace('acceso cerrado', 'acceso abierto'), DICE.replace('solo de salida', 'solo de entrada'), otra, '', undefined, DICE.slice(0, -1)]) assert.equal(dice(texto), false, texto);
   assert.equal(loDice(c, {id: 'otro', detalle: DICE}), false);
   // Lo que se le agregó y alguien ya leyó no cambia nada. Lo que venga después, sí.
-  const leido = {avisos: {[id]: DICE + ' 23/12 ABC: el río bajó 5 cm.'}};
-  assert.deepEqual(['', ' 24/12 ABC: el acceso sigue cerrado.', ' 24/12 ABC: el río subió 5 cm.'].map(mas => loDice(leido, {id, detalle: leido.avisos[id] + mas})), [true, true, false]);
+  const leido = {avisos: {[id]: {...textos[id], detalle: DICE + ' 23/12 ABC: el río bajó 5 cm.'}}};
+  assert.deepEqual(['', ' 24/12 ABC: el acceso sigue cerrado.', ' 24/12 ABC: el río subió 5 cm.'].map(mas => loDice(leido, {...SANTOS_DICE, detalle: leido.avisos[id].detalle + mas})), [true, true, false]);
 });
 
 test('salir o llegar por la mitad de una cuadra cerrada también es usarla', () => {

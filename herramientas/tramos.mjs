@@ -73,8 +73,13 @@ const CAMBIOS = {
     vias: [784557605, 459231195, 784557603, 594360878, 383661639]}
 };
 // Qué hay que hacer con un aviso que ya no dice lo mismo que cuando se dibujó.
-function pendiente(clave, {id, detalle}) {
-  const {dice} = CAMBIOS[clave], antes = cambiosGuardados[clave]?.avisos[id] || '';
+function pendiente(clave, aviso) {
+  const {id, detalle} = aviso, {dice} = CAMBIOS[clave], guardado = cambiosGuardados[clave]?.avisos[id];
+  const antes = guardado?.detalle || '';
+  for (const campo of ['titulo', 'lugar', 'ubicacion']) {
+    if (guardado && guardado[campo] !== aviso[campo])
+      return `${clave}: ${id} cambió ${campo}: antes «${guardado[campo]}», ahora «${aviso[campo]}». Leelo: si no cambia nada, node herramientas/tramos.mjs ${clave} --confirmar`;
+  }
   if (!detalle.includes(dice)) return `${clave}: ${id} ya no dice «${dice}». Leelo y corregí CAMBIOS`;
   // De lo que cambió se muestran las palabras distintas.
   const a = antes.split(/\s+/), b = detalle.split(/\s+/), parte = l => l.slice(i, l.length - j).join(' ');
@@ -125,7 +130,7 @@ if (process.argv.includes('--revisar')) {
     if (sinUbicar(x)) decir(`${x.id}: sin tramo, o cambió desde que se dibujó · ${x.lugar}`);
     const t = tramoDe(x), lejos = t ? Math.min(...t.lineas.map(l => medir(decodificar(l), x.lat, x.lon).distancia)) : 0;
     if (lejos > 100) decir(`${x.id}: el dibujo queda a ${Math.round(lejos)} m del punto del aviso · ${x.lugar}`);
-    if (x.estado === 'vigente' && CAMBIA.test(x.detalle) && !Object.values(CAMBIOS).some(c => c.avisos.includes(x.id))) decir(`${x.id}: cuenta un cambio de mano que no está en CAMBIOS`);
+    if (x.estado === 'vigente' && [x.titulo, x.lugar, x.ubicacion, x.detalle].some(t => CAMBIA.test(t)) && !Object.values(CAMBIOS).some(c => c.avisos.includes(x.id))) decir(`${x.id}: cuenta un cambio de mano que no está en CAMBIOS`);
   }
   for (const [clave, c] of Object.entries(CAMBIOS)) {
     const suyos = c.avisos.map(id => porId.get(id)).filter(Boolean), vigentes = suyos.filter(x => x.estado === 'vigente');
@@ -243,7 +248,10 @@ function revisado(clave, x) {
 // Lo mismo para CAMBIOS, con todo lo que dice el aviso.
 function leido(clave, id) {
   const x = porId.get(id), guardado = cambiosGuardados[clave], antes = guardado?.avisos[id];
-  if (x?.detalle.includes(CAMBIOS[clave].dice) && (!antes || confirmar || loDice(guardado, x))) return x.detalle;
+  if (x?.detalle.includes(CAMBIOS[clave].dice) && (!antes || confirmar || loDice(guardado, x))) {
+    const {titulo, lugar, ubicacion, detalle} = x;
+    return {titulo, lugar, ubicacion, detalle};
+  }
   if (!x || !antes) throw new Error(x ? pendiente(clave, x) : `${clave}: no existe el aviso ${id}`);
   console.log('REVISAR ' + pendiente(clave, x));
   return antes;

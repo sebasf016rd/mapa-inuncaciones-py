@@ -92,14 +92,14 @@ main{position:relative;z-index:0;isolation:isolate}
 .grupo b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:var(--ink);font:700 16px/1 var(--texto)}
 .punto svg{width:40px;height:50px;stroke-width:2.5;stroke:#fff;fill:var(--ink)}
 #map .leaflet-popup-content{max-width:calc(100vw - 72px)}
-/* En pantallas bajas, se desplazan los reportes dentro del globo.
+/* En pantallas bajas, se desplazan los avisos y reportes dentro del globo.
    Reservar espacio para los controles, el marcador y los créditos del mapa. */
-#map:has(.vecinales){container-type:size;--arriba:12px}
-#map .leaflet-popup-content:has(.vecinales){max-width:calc(100cqw - 72px);max-height:max(80px,100cqh - var(--arriba) - 136px);overflow:auto}
+#map:has(.pop,.vecinales){container-type:size;--arriba:12px}
+#map .leaflet-popup-content:has(.pop,.vecinales){max-width:calc(100cqw - 72px);max-height:max(64px,100cqh - var(--arriba) - 136px);overflow:auto}
 @container (max-width:550px){
-  #map:has(.vecinales) .leaflet-top{display:none}
+  #map:has(.pop,.vecinales) .leaflet-top{display:none}
 }
-.pop{font:14px/1.4 var(--texto)}
+.pop{overflow-wrap:anywhere;font:14px/1.4 var(--texto)}
 .pop h3{font:700 17px/1.2 var(--titulo);margin:0 0 4px}
 .pop p{margin:6px 0}
 .pop small{font-size:13px}
@@ -235,8 +235,8 @@ footer{display:none}
 }
 @media(max-width:899px) and (min-height:521px),(max-width:559px){
   .marca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  #map:has(.vecinales){--arriba:130px}
-  body:has(#map .vecinales) :is(#yo,.leyenda){display:none}
+  #map:has(.pop,.vecinales){--arriba:130px}
+  body:has(#map :is(.pop,.vecinales)) :is(#yo,.leyenda){display:none}
   .con-estado .leyenda,.con-estado #yo,.con-globo #map .leaflet-top{display:none}
   body:has(.leaflet-control-layers-expanded) #zona{visibility:hidden}
 }
@@ -250,12 +250,12 @@ footer{display:none}
   .con-globo #map .leaflet-control-attribution{display:none}
 }
 @media(max-width:559px) and (max-height:620px){
-  #map:has(.vecinales){--arriba:76px}
+  #map:has(.pop,.vecinales){--arriba:76px}
   .con-globo #zona,.con-globo #yo,.con-globo .leyenda{display:none}
 }
 /* Al mover o acercar el mapa se despeja lo que lo tapa (despejar.js). Quedan los botones de zoom. */
 @media(max-width:899px),(max-height:520px){
-  #map:has(.vecinales) .leaflet-control-attribution{max-width:calc(100cqw - 16px)}
+  #map:has(.pop,.vecinales) .leaflet-control-attribution{max-width:calc(100cqw - 16px)}
   .leyenda,#map .leaflet-control-layers,#map .leaflet-control-attribution,#flujo,#escala{transition:opacity .18s}
   .moviendo :is(.leyenda,#flujo,#escala),.moviendo #map :is(.leaflet-control-layers,.leaflet-control-attribution){opacity:0;pointer-events:none}
 }

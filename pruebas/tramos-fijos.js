@@ -92,9 +92,24 @@ export const CAMBIOS = {
     "lugar": "Calle Río Ypané, desde la Costanera, Asunción",
     "sentido": true,
     "avisos": {
-      "as-costanera-montevideo": "21/12: bloqueada, entrada y salida, por el avance del agua del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue inhabilitado por inundación. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
-      "as-costanera-gralsantos": "21/12: acceso cerrado, entrada y salida, por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
-      "as-costanera-canadon": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      "as-costanera-montevideo": {
+        "titulo": "Calle Montevideo cerrada en el acceso a la Costanera",
+        "lugar": "Calle Montevideo y Costanera José Asunción Flores, Asunción",
+        "ubicacion": "extremo de la calle Montevideo en la Costanera (OSM)",
+        "detalle": "21/12: bloqueada, entrada y salida, por el avance del agua del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue inhabilitado por inundación. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      },
+      "as-costanera-gralsantos": {
+        "titulo": "Av. General Santos cerrada en el acceso a la Costanera",
+        "lugar": "Av. General Santos entre Artigas y Costanera Norte, Asunción",
+        "ubicacion": "cruce Av. General Máximo Santos – Av. Costanera (OSM)",
+        "detalle": "21/12: acceso cerrado, entrada y salida, por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      },
+      "as-costanera-canadon": {
+        "titulo": "Cañadón Chaqueño cerrado: acceso a la Costanera Norte",
+        "lugar": "Calle Cañadón Chaqueño, Asunción",
+        "ubicacion": "extremo de la calle Cañadón Chaqueño del lado de la Costanera Norte (OSM)",
+        "detalle": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      }
     },
     "lineas": [
       "`ugyCpuw~IfRjL"
@@ -104,9 +119,24 @@ export const CAMBIOS = {
     "titulo": "De la Costanera al centro solo se entra por Av. Colón",
     "lugar": "Bajadas de la Costanera a la Chacarita, Asunción",
     "avisos": {
-      "as-costanera-montevideo": "21/12: bloqueada, entrada y salida, por el avance del agua del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue inhabilitado por inundación. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
-      "as-costanera-gralsantos": "21/12: acceso cerrado, entrada y salida, por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
-      "as-costanera-canadon": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      "as-costanera-montevideo": {
+        "titulo": "Calle Montevideo cerrada en el acceso a la Costanera",
+        "lugar": "Calle Montevideo y Costanera José Asunción Flores, Asunción",
+        "ubicacion": "extremo de la calle Montevideo en la Costanera (OSM)",
+        "detalle": "21/12: bloqueada, entrada y salida, por el avance del agua del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue inhabilitado por inundación. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      },
+      "as-costanera-gralsantos": {
+        "titulo": "Av. General Santos cerrada en el acceso a la Costanera",
+        "lugar": "Av. General Santos entre Artigas y Costanera Norte, Asunción",
+        "ubicacion": "cruce Av. General Máximo Santos – Av. Costanera (OSM)",
+        "detalle": "21/12: acceso cerrado, entrada y salida, por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      },
+      "as-costanera-canadon": {
+        "titulo": "Cañadón Chaqueño cerrado: acceso a la Costanera Norte",
+        "lugar": "Calle Cañadón Chaqueño, Asunción",
+        "ubicacion": "extremo de la calle Cañadón Chaqueño del lado de la Costanera Norte (OSM)",
+        "detalle": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+      }
     },
     "lineas": [
       "~}gyC~ew~IlAi@",

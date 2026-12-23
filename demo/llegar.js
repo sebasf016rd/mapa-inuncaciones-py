@@ -232,15 +232,23 @@ const dibujado = (x, t) => t && !sinUbicar(x) && hastaTramo(t)(x.lat, x.lon).d <
 
 // Un cambio de mano no tiene un dato propio en el aviso: se cuenta en el texto, y a los textos se les agrega al final. Vale
 // mientras el aviso diga lo mismo que cuando se lo leyó para dibujarlo y, después de eso, solo que sigue cerrado («23/12 ABC: el
-// acceso sigue cerrado.»), con la altura del río o sin ella. Antes de los dos puntos va la fecha y, si está, una fuente de esta
+// acceso sigue cerrado.»), con la altura del río o sin ella. Antes de los dos puntos va la fecha y una fuente de esta
 // lista: cualquier otra cosa, ahí o corregida más arriba, puede ser la noticia de que cambió.
 const FUENTE = 'ABC( Color)?|ÚH|Última Hora|La Nación|HOY|MOPC|Migraciones|Telefuturo|ANNP|Municipalidad|Monumental|DMH|NPY';
-const SIGUE = new RegExp(`^(\\s*\\d{1,2}/\\d{1,2}( (${FUENTE})( y (${FUENTE}))?)?( \\((${FUENTE}|intendente|(informe de las |Radiocomunicaciones, )?\\d{1,2}:\\d\\d)\\))?: ` +
+const SIGUE = new RegExp(`^(\\s*\\d{1,2}/\\d{1,2} (${FUENTE})( y (${FUENTE}))?( \\((${FUENTE}|intendente|(informe de las |Radiocomunicaciones, )?([01]?\\d|2[0-3]):[0-5]\\d)\\))?: ` +
   '(el acceso |la calle )?sigue ((totalmente )?(cerrad|clausurad|inhabilitad|bloquead)[oa]|entre los tramos cerrados)( por (la )?(inundación|crecida)( del río( Paraguay)?)?)?' +
-  '(; el río llegó a \\d{1,2}(,\\d{1,2})? m en Asunción( \\(\\d{1,2}:\\d\\d\\))?)?\\.)*\\s*$', 'iu');
-export function loDice(c, {id, detalle}) {
-  const leido = c.avisos[id], texto = String(detalle);
-  return !!leido && texto.startsWith(leido) && SIGUE.test(texto.slice(leido.length));
+  '(; el río llegó a \\d{1,2}(,\\d{1,2})? m en Asunción( \\(([01]?\\d|2[0-3]):[0-5]\\d\\))?)?\\.)*\\s*$', 'iu');
+export function loDice(c, aviso) {
+  const leido = c.avisos[aviso.id];
+  if (!leido?.detalle || !['titulo', 'lugar', 'ubicacion'].every(k => aviso[k] === leido[k])) return false;
+  if (!aviso.detalle?.startsWith(leido.detalle)) return false;
+  const agregado = aviso.detalle.slice(leido.detalle.length);
+  if (!SIGUE.test(agregado)) return false;
+  // Sin año, febrero puede tener 29 días.
+  for (const [, dia, mes] of agregado.matchAll(/(\d+)\/(\d+)/g)) {
+    if (!(+dia >= 1 && +dia <= [0,31,29,31,30,31,30,31,31,30,31,30,31][+mes])) return false;
+  }
+  return true;
 }
 // Los cambios de mano y las entradas cerradas que valen ahora: mientras siga vigente alguno de los avisos que lo cuentan (`x`).
 // Si no está ninguno no se sabe qué pasó, igual que con un tramo que se quedó sin su aviso. Si alguno dice algo más (`duda`),

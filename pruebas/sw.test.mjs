@@ -184,6 +184,10 @@ test('si algo cambia siempre el mismo archivo en el camino, después de un día 
   n.pasar(4);
   assert.equal(await n.actualizar(V2), false);
   assert.equal(n.activa, false);
+  // Otra pestaña aún controlada puede reactivar el registro anterior. No debe quedar una portada vieja para servir.
+  assert.deepEqual(n.versiones, []);
+  assert.equal(await n.actualizar(V2), false);
+  assert.deepEqual(n.versiones, []);
   // Si deja de pasar, se instala y la cuenta empieza de nuevo.
   n.conectar(servir(V2));
   assert.equal(await n.actualizar(V2), true);

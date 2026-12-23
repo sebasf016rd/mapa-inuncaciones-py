@@ -237,7 +237,7 @@ export function iniciar(mapaBase, pais, elegirLugar) {
     .fitBounds(pais, {animate: false});
   // El crédito de los reportes queda siempre a la vista en el mapa. El completo está en «Fuentes y criterios».
   const [fuente, licencia] = document.querySelectorAll('.origen-luz a');
-  L.control.attribution({prefix: false, position: 'bottomleft'})
+  const credito = L.control.attribution({prefix: false, position: 'bottomleft'})
     .addAttribution(`Reportes: ${fuente.outerHTML} · ${licencia.outerHTML}`).addTo(map);
   L.tileLayer(mapaBase, {className: 'base', maxZoom: 19,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
@@ -328,7 +328,7 @@ export function iniciar(mapaBase, pais, elegirLugar) {
     // Se le guarda el mayor alto que tuvo: así la misma vista no cambia de un período a otro ni mientras carga.
     const leyenda = $('leyendaLuz');
     if (!leyenda.hidden) altoLeyenda = Math.max(altoLeyenda, leyenda.offsetHeight);
-    const pie = altoLeyenda ? Math.min(altoLeyenda + 34, Math.round(map.getSize().y * .4)) : 30;
+    const pie = altoLeyenda ? Math.min(altoLeyenda + credito.getContainer().offsetHeight + 16, Math.round(map.getSize().y * .4)) : 30;
     // Arriba, una vista sostenida puede llegar casi al borde: los botones quedan a los costados.
     map.fitBounds(limites, {maxZoom: 14, paddingTopLeft: [25, vista ? 8 : 25], paddingBottomRight: [52, pie], animate: false});
     // Este ajuste también avisa `movestart`: la vista sigue sostenida hasta que la mueva otro.
@@ -349,9 +349,11 @@ export function iniciar(mapaBase, pais, elegirLugar) {
   // La vista sostenida se acomoda al tamaño del mapa y al de la leyenda, que aparece con los reportes.
   const tamanos = new ResizeObserver(() => {
     if (panel.hidden) return;
+    panel.style.setProperty('--pie-luz', (credito.getContainer().offsetHeight + 6) + 'px');
     map.invalidateSize({animate: false});
     encuadrar();
   });
+  tamanos.observe(credito.getContainer());
   tamanos.observe($('mapaLuz'));
   tamanos.observe($('leyendaLuz'));
 

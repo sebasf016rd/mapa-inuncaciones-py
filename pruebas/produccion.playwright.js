@@ -133,7 +133,79 @@ async page => {
   comprobar(mensajes.every(m => m.respuesta.startsWith('contacto:' + m.id + ':') && m.correo === 'prueba@example.org' &&
     m.motivo === 'correccion' && m.mensaje === 'Corrección de prueba'), 'Mensaje o verificación incorrectos');
   comprobar(page.url() === sitio + '/contacto/', 'El envío modificó la dirección');
+  // Misma fecha editorial, pero la primera respuesta llega tarde y ya da el paso por habilitado.
+  await page.setViewportSize({width: 568, height: 320});
+  await page.clock.install();
+  await page.addInitScript(() => { AbortSignal.timeout = undefined; });
+  const actualizado = new Date().toISOString(), aviso = i => ({
+    id: 'puente-' + i, titulo: 'Puente ' + i, lugar: 'Acceso al puente', tipo: 'puente', lat: -25.3, lon: -57.5 + i / 100,
+    estado: 'vigente', corte: 'total', aprox: false, detalle: 'Usá el desvío indicado. '.repeat(32), fuentes: []
+  });
+  let soltar, colgar = false, lecturas = 0, lista = Array.from({length: 18}, (_, i) => aviso(i));
+  const inicial = new Promise(ok => { soltar = ok; });
+  await page.route(sitio + '/reportes.json', async ruta => {
+    const n = ++lecturas;
+    if (n === 1) await inicial;
+    if (colgar) return; // El navegador debe cancelar el pedido por tiempo.
+    const reportes = n === 1 ? lista.map(x => ({...x, estado: 'previo'})) : lista;
+    await ruta.fulfill({json: {actualizado, reportes}});
+  });
+  await page.goto(sitio + '/#avisos');
+  await page.clock.fastForward(61000);
+  const filaPuente = page.locator('#listaAvisos .fila').filter({hasText: 'Puente 12'});
+  await filaPuente.waitFor();
+  const descarga = () => page.waitForEvent('requestfinished', r => r.url() === sitio + '/reportes.json');
+  const tardia = descarga();
+  soltar();
+  await tardia;
+  await page.clock.runFor(50);
+  comprobar(await filaPuente.isVisible(), 'La respuesta inicial ocultó el cierre');
+  const posicion = () => filaPuente.evaluate(e => [e === document.activeElement, e.getBoundingClientRect().top]);
+  await filaPuente.evaluate(e => { e.scrollIntoView({block: 'center'}); e.focus(); });
+  const [, antes] = await posicion();
+  lista = [aviso(20), ...lista];
+  await page.clock.fastForward(301000);
+  await page.getByText('Puente 20', {exact: true}).waitFor();
+  const [foco, despues] = await posicion();
+  comprobar(foco && Math.abs(antes - despues) <= 1, 'Se perdió el lugar en la lista');
+  await filaPuente.click();
+  const globo = page.locator('#map .leaflet-popup-content');
+  await globo.waitFor();
+  await page.waitForFunction(() => {
+    const r = sel => document.querySelector(sel).getBoundingClientRect(), mapa = r('#map'), caja = r('.leaflet-popup-content-wrapper');
+    return caja.left >= mapa.left && caja.right <= mapa.right && caja.top >= mapa.top && caja.bottom <= r('#map .leaflet-control-attribution').top;
+  });
+  comprobar(await globo.evaluate(e => e.scrollHeight > e.clientHeight && e.scrollWidth <= e.clientWidth), 'El aviso largo no se puede leer');
+  lista = lista.map(x => x.id === 'puente-12' ? {...x, detalle: 'Desvío actualizado.'} : x);
+  await page.clock.fastForward(301000);
+  await globo.getByText('Desvío actualizado.').waitFor();
+  await page.locator('#map .leaflet-popup-close-button').click();
+  // Una copia con la misma fecha no alcanza para dar por abierto el puente.
+  lista = lista.map(x => x.id === 'puente-12' ? {...x, estado: 'previo'} : x);
+  const avanzar = async ms => {
+    const fin = descarga();
+    await page.clock.fastForward(ms);
+    await fin;
+    await page.clock.runFor(50);
+  };
+  await avanzar(301000);
+  comprobar(await filaPuente.isVisible(), 'Se dio por habilitado sin confirmación');
+  await avanzar(301000);
+  comprobar(!await filaPuente.count(), 'No se reconoció la reapertura confirmada');
+  // Sin AbortSignal.timeout también se libera la lectura y se advierte si ya pasaron doce minutos.
+  colgar = true;
+  const previas = lecturas;
+  for (let i = 0; i < 3; i++) {
+    const cancelada = page.waitForEvent('requestfailed', r => r.url() === sitio + '/reportes.json');
+    await page.clock.fastForward(301000);
+    await page.clock.fastForward(11000);
+    await cancelada;
+  }
+  comprobar(lecturas > previas + 1 && /volver a leer/.test(await page.locator('#actRep').innerText()), 'Relectura bloqueada');
+  colgar = false;
+  await avanzar(301000);
+  comprobar(!/volver a leer/.test(await page.locator('#actRep').innerText()), 'Sigue el aviso tras recuperar conexión');
   comprobar(!errores.length, errores.join(', '));
   comprobar(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Desborde horizontal');
-  return 'Envío, reintento, privacidad, lista vecinal, mapa y contacto correctos';
+  return 'Envío, reintento, privacidad, lista vecinal, mapa, contacto y avisos correctos';
 }

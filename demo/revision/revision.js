@@ -174,16 +174,23 @@ async function marcar(id, revision, acciones) {
   curso.add(id);
   for (const b of acciones.children) b.disabled = true;
   const error = await conSesion('/rest/v1/rpc/revisar_reporte', { id, revision }).then(() => null, e => e);
+  if (esta !== sesion) {
+    // La escritura pudo terminar después de volver a entrar. Solo se consulta con la sesión actual.
+    if (sesion) { cambios++; await cargar(); }
+    return;
+  }
+  if (error && cerroSesion(error)) return;
+  // Una respuesta perdida no dice si se guardó, y otra persona pudo decidir mientras esperábamos.
+  // Se descartan las listas pedidas antes de esta respuesta y se lee el estado real, sin repetir la escritura.
+  cambios++;
+  const leida = await cargar();
   curso.delete(id);
-  if (esta !== sesion || (error && cerroSesion(error))) return;
-  // Actualizar pudo cambiar la lista y sus números mientras se guardaba.
-  const r = reportes.find(r => r.id === id), cual = 'reporte ' + (r?.numero ?? 'que ya no está en la lista');
-  if (!error) {
-    cambios++;
-    if (r) r.revision = revision;
-    avisar(`El ${cual} ${ESTADOS[revision].hecho}.`);
-  } else avisar(error.message === 'reporte_inexistente' ? `El ${cual} ya salió del mapa. Tocá Actualizar.`
-    : `No se pudo guardar el ${cual}. Revisá tu conexión y probá de nuevo.`, true);
+  if (esta !== sesion) return;
+  const r = reportes.find(r => r.id === id);
+  if (!leida) avisar('No se pudo confirmar la decisión. Tocá Actualizar antes de volver a decidir.', true);
+  else if (!r) avisar('El reporte ya no está en la lista.');
+  else if (r.revision === revision) avisar(`El reporte ${r.numero} ${ESTADOS[revision].hecho}.`);
+  else avisar(`La decisión no coincide con la lista actual. El reporte ${r.numero} figura como ${r.revision === 'aprobado' ? 'verificado' : r.revision}.`, true);
   dibujar();
 }
 
@@ -235,8 +242,8 @@ async function cargar() {
     $('revision').hidden = false;
     return avisar('No se pudieron cargar los reportes. Revisá tu conexión y tocá Actualizar.', true);
   }
-  if (esta !== sesion || turno < mostrada) return;
-  if (antes !== cambios) return cargar(); // La respuesta es anterior a un cambio recién guardado.
+  if (esta !== sesion || antes !== cambios) return false;
+  if (turno < mostrada) return true; // Ya se mostró otra lista posterior a la decisión.
   mostrada = turno;
   const primera = !mapa || $('revision').hidden;
   reportes = datos.map((r, i) => ({ ...r, numero: i + 1 }));
@@ -245,6 +252,7 @@ async function cargar() {
   avisar('');
   dibujar();
   if (primera) { mapa.invalidateSize(); encuadrar(); }
+  return true;
 }
 
 $('entrar').onsubmit = async evento => {

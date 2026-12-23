@@ -128,7 +128,13 @@ test('dos calzadas que se tocan en una punta quedan como dos líneas', async () 
 // Cuando la calle vuelva a la normalidad y se saque de CAMBIOS, estas ya no tienen con qué probar.
 const YPANE = CAMBIOS['costanera-rio-ypane'], sinYpane = {skip: !YPANE}, SUYOS = Object.keys(YPANE?.avisos || {});
 // Los avisos de esa calle como cuando se leyeron, con lo que se les agregue después o con otro texto.
-const suyos = (cambio = '') => l => { for (const x of l) if (SUYOS.includes(x.id)) { const leido = YPANE.avisos[x.id]; Object.assign(x, {estado: 'vigente', detalle: leido}, typeof cambio === 'string' ? {detalle: (leido + ' ' + cambio).trim()} : typeof cambio === 'function' ? {detalle: cambio(leido)} : cambio); } };
+const suyos = (cambio = '') => l => {
+  for (const x of l) if (SUYOS.includes(x.id)) {
+    const leido = YPANE.avisos[x.id];
+    Object.assign(x, leido, {estado: 'vigente'}, typeof cambio === 'string' ? {detalle: (leido.detalle + ' ' + cambio).trim()}
+      : typeof cambio === 'function' ? {detalle: cambio(leido.detalle)} : cambio);
+  }
+};
 test('lo que un aviso cuenta además de su corte se dibuja por su nombre, desde la punta por donde no se entra', sinYpane, async () => {
   const r = await correr(suyos(), {}, 'costanera-rio-ypane'), {lineas, ...datos} = r.cambios['costanera-rio-ypane'], {lineas: antes, ...iguales} = CAMBIOS['costanera-rio-ypane'];
   assert.equal(r.error, null);
@@ -141,6 +147,8 @@ test('lo que un aviso cuenta además de su corte se dibuja por su nombre, desde 
 test('--revisar dice cuándo hay que mirar otra vez lo que cuentan los avisos', {...sinYpane, concurrency: true}, async t => {
   await Promise.all([
     ['todo igual', suyos(), null],
+    ['corrección en el título', suyos({titulo: 'Ahora solo se entra'}), /as-costanera-montevideo cambió titulo/],
+    ['corrección en la ubicación', suyos({ubicacion: 'Solo salida'}), /as-costanera-montevideo cambió ubicacion/],
     ['ya son previos', suyos({estado: 'previo'}), /costanera-rio-ypane: sus avisos ya son previos/],
     ['ya no lo dicen', suyos({detalle: 'Hoy: sigue cerrada.'}), /costanera-rio-ypane: as-costanera-montevideo ya no dice «La calle Río Ypané queda en sentido único/],
     // A los avisos se les agrega al final. Que sigue cerrado no cambia nada; otra cosa, puede ser.
@@ -168,14 +176,14 @@ test('lo que se le agrega a un aviso que cuenta un cambio de mano queda pendient
     }),
     t.test('confirmado queda al día, también si es uno solo', async () => {
       const uno = l => { suyos()(l); l.find(x => x.id === SUYOS[0]).detalle += ' ' + otra; }, r = await correr(uno, {}, clave, '--confirmar');
-      assert.deepEqual([r.error, guarda(r)], [null, {...YPANE.avisos, [SUYOS[0]]: `${YPANE.avisos[SUYOS[0]]} ${otra}`}]);
+      assert.deepEqual([r.error, guarda(r)], [null, {...YPANE.avisos, [SUYOS[0]]: {...YPANE.avisos[SUYOS[0]], detalle: `${YPANE.avisos[SUYOS[0]].detalle} ${otra}`}}]);
       assert.doesNotMatch(r.revisar, /costanera-rio-ypane/);
       assert.match(r.revisar, /costanera-chacarita: as-costanera-montevideo ahora agrega/, 'cada dibujo se confirma aparte');
     }),
     t.test('que sigue cerrado se guarda sin preguntar', async () => {
       const r = await correr(suyos('23/12 ABC: el acceso sigue cerrado.'), {}, clave);
       assert.doesNotMatch(r.salida, /REVISAR/);
-      assert.match(guarda(r)[SUYOS[0]], /sigue cerrado\.$/);
+      assert.match(guarda(r)[SUYOS[0]].detalle, /sigue cerrado\.$/);
     }),
     t.test('si ya no lo dice no se puede confirmar', async () => {
       const r = await correr(suyos({detalle: 'Hoy: volvió a la doble mano.'}), {}, clave, '--confirmar');
@@ -200,7 +208,7 @@ test('cada dibujo de CAMBIOS va por cuadras de calles que existen, y se nota sal
     return salida;
   };
   for (const [clave, c] of Object.entries(CAMBIOS)) {
-    const avisos = Object.entries(c.avisos).map(([id, detalle]) => ({id, detalle, estado: 'vigente', tipo: 'ruta', corte: 'total', aprox: false, lugar: '', lat: 0, lon: 0}));
+    const avisos = Object.entries(c.avisos).map(([id, texto]) => ({id, ...texto, estado: 'vigente', tipo: 'ruta', corte: 'total', aprox: false, lat: 0, lon: 0}));
     let parciales = 0;
     const lineas = c.lineas.map(decodificar), nombres = new Set(lineas.flat().map(([lat, lng]) => [lng, lat].map(v => Math.floor(v * 1e5 / cuadro)).join('_')));
     const red = armarRed(['principal', ...[...nombres].filter(n => archivos[n])].map(n => ({datos: leer(n), huellas: true}))), dibujo = lineas.reduce((s, l) => s + metros(l), 0);

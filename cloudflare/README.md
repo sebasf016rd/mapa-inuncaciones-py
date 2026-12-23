@@ -78,11 +78,11 @@ Los tramos cerrados que nombran los avisos están en [`tramos.js`](../demo/tramo
 como una calle que quedó de un solo sentido. Cuando cambien los avisos, corré `node herramientas/tramos.mjs --revisar` para
 saber qué hay que volver a dibujar.
 
-Lo de `CAMBIOS` vale mientras el aviso diga lo mismo que cuando se leyó. Lo único que se le puede agregar es, al final y con su
-fecha, que sigue cerrado («23/12 ABC: el acceso sigue cerrado.»), con la altura del río o sin ella. Con cualquier otro cambio,
-también antes en el texto, la página ya no lo da por seguro para ninguno de los dos lados. `--revisar` muestra qué cambió: si no
-afecta el sentido de la calle, se confirma con `node herramientas/tramos.mjs costanera-rio-ypane --confirmar`; si lo afecta, se
-corrige en la herramienta.
+En `CAMBIOS` se comparan el título, el lugar, la ubicación y el detalle con los que se leyeron al dibujar el corte.
+Al final del detalle se puede agregar que sigue cerrado, con fecha y fuente conocida («23/12 ABC: el acceso sigue cerrado.»),
+con la altura del río o sin ella. Ante otro cambio, la revisión queda incompleta en ambos sentidos. `--revisar` muestra
+qué cambió. Si no afecta el sentido de la calle, se confirma con `node herramientas/tramos.mjs costanera-rio-ypane --confirmar`.
+Si lo afecta, se corrige en la herramienta.
 
 Antes de dar el enlace a Google Maps se calcula, con nuestras calles, el camino que saldría con esos mismos puntos. Si tiene
 alertas más graves que el elegido, o un vado, una parte para 4x4, una balsa o una parte privada por donde el elegido no pasa,
@@ -109,7 +109,10 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
   y los reportes se vuelven a leer cada 5 minutos. Los avisos salen de GitHub, que
   limita los pedidos de cada dirección (en la red celular la comparten muchos
   teléfonos): si no se pueden leer, la página espera cada vez más antes de insistir,
-  hasta 5 minutos.
+  hasta 5 minutos. Si pasan más de 12 minutos sin una lectura exitosa, lo avisa.
+  Conviene adelantar `actualizado` en cada edición. Una descarga atrasada no
+  reemplaza a otra posterior. Con la misma fecha, para pasar de vigente a previo
+  o rebajar un corte total, se espera otra lectura que confirme el cambio.
 - La lista y la versión salen de lo que se publica. Al publicar otra versión, la
   página abre con la copia anterior, baja la nueva completa y se recarga sola si
   nadie la tocó todavía. Si ya la están usando, cambia la próxima vez que la abren.
@@ -125,9 +128,10 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
   archivos tienen que ser idénticos.
 - Si algo en el camino cambia siempre uno de esos archivos, no se puede guardar
   ninguna versión nueva. Con tres intentos fallidos así, y más de un día después del
-  primero, el navegador deja de usar la copia: la próxima visita viene de la red y
-  vuelve a intentar. Mientras tanto no abre sin conexión. Los intentos sin conexión,
-  o con el servidor caído, no cuentan.
+  primero, el navegador descarta los archivos de la copia anterior, incluso si
+  queda otra pestaña abierta. La próxima visita viene de la red y vuelve a intentar.
+  Mientras tanto no abre sin conexión. Los intentos sin conexión o con el servidor
+  caído no cuentan.
 - Para apagarlo, reemplazá el contenido de `cloudflare/sw.js` por el siguiente,
   quitá el registro en `preparar.py` y publicá. Cada navegador borra su copia la
   próxima vez que abre el sitio.
