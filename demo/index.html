@@ -351,7 +351,7 @@ if (!conexionLenta) {
 <!-- solo-demo -->
 <section id="llegar" aria-labelledby="tituloLlegar" hidden>
   <a class="volver-mapa" href="#mapa">← Volver al mapa</a>
-  <h2 id="tituloLlegar">¿Puedo llegar?</h2>
+  <h2 id="tituloLlegar" tabindex="-1">¿Puedo llegar?</h2>
   <p>Buscamos caminos en auto y los comparamos con los avisos y reportes del mapa.</p>
   <form id="formLlegar" autocomplete="off" inert>
     <div class="campo-llegar">
@@ -509,6 +509,18 @@ function releerVecinales(maximo = 60000) {
   return Promise.race([comunidad.then(c => c ? c.actualizar() : 'tarde'), limite])
     .then(r => { if (r === 'tarde') vecinalesFallo = true; });
 }
+// En el celular, el mapa y el panel del camino se tapan uno al otro, y lo que tenía el foco queda escondido. Con teclado o lector
+// de pantalla se volvía al principio de la página: en el mapa sigue en el botón que abre el panel y, al volver, en lo último que se
+// usó del resultado. Nunca en un campo, que abriría el teclado. Si quedó más abajo de lo que se ve, se baja hasta ahí.
+let ultimoFoco;
+function seguirFoco(anterior, foco) {
+  if (anterior === vista || (foco !== document.body && !foco.closest('[hidden],[inert]'))) return;
+  if (anterior === 'llegar') ultimoFoco = foco.closest('#resultadoLlegar') && foco;
+  const nuevo = vista === 'llegar' ? ultimoFoco?.isConnected ? ultimoFoco : $('resultadoLlegar').querySelector('h3') || $('tituloLlegar')
+    : vista === 'mapa' && anterior === 'llegar' ? $('abrirLlegar') : null;
+  nuevo?.focus({preventScroll: true});
+  nuevo?.scrollIntoView({block: 'nearest'});
+}
 // La ficha se cierra al cambiar de vista en el celular: el punto se toma al tocar el enlace.
 $('irPunto').onclick = () => {
   const punto = {...consultado}, nombre = $('estadoTxt').querySelector('.lugar')?.textContent || 'Punto elegido';
@@ -549,6 +561,9 @@ async function cambiarVista() {
   const punto = location.hash.match(/^#punto=(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
   const clave = location.hash.slice(1);
   const anterior = vista;
+  /* solo-demo */
+  const foco = document.activeElement || document.body;
+  /* /solo-demo */
   vista = Object.hasOwn(VISTAS, clave) ? clave : 'mapa';
   if (vista === 'pronostico' || vista === 'reportar') activarEstilosDiferidos();
   limpiarDespejar?.();
@@ -577,6 +592,7 @@ async function cambiarVista() {
     }
   }
   /* solo-demo */
+  seguirFoco(anterior, foco);
   if (vista === 'llegar') abrirCamino();
   if (vista === 'mapa') {
     // Al volver en el celular se mira el camino: la ficha del punto de donde se salió lo taparía.
@@ -845,8 +861,9 @@ function recibirAvisos(R) {
 const zonaAvisos = L.latLngBounds(PARAGUAY).pad(.05);
 
 // Una versión de cada aviso. Si viene repetido y las copias no dicen lo mismo, hasta que se corrija vale la más grave de las
-// que están bien cargadas, y la última si son iguales de graves. Lo que se sabía antes solo le gana a una copia que lo da por
-// previo. Es una función aparte para probarla sin la página: pruebas/avisos.test.mjs.
+// que están bien cargadas. Si son iguales de graves, la que tiene todos sus datos y bien escritos y, si no, la última. Lo que se
+// sabía antes solo le gana a una copia que lo da por previo. Es una función aparte para probarla sin la página:
+// pruebas/avisos.test.mjs.
 function unaPorAviso(recibidos, anteriores) {
   const porId = new Map();
   let malos = 0;
@@ -855,6 +872,11 @@ function unaPorAviso(recibidos, anteriores) {
     // Lo que tiene que ser texto y no lo es queda vacío: así no falla lo que lo muestra o lo compara.
     const rotos = ['lugar', 'detalle', 'ubicacion', 'fecha', 'tipo', 'corte'].filter(k => x[k] != null && typeof x[k] !== 'string');
     for (const k of rotos) x[k] = '';
+    // Sin saber si el lugar es exacto, se toma como aproximado: así el corte cuenta también más lejos.
+    if (x.aprox != null && typeof x.aprox !== 'boolean') { rotos.push('aprox'); x.aprox = true; }
+    if (x.fuentes != null && !Array.isArray(x.fuentes)) { rotos.push('fuentes'); x.fuentes = []; }
+    // Que falte un dato no es un error, pero entre dos copias vale más la completa. `corte` falta en muchos.
+    const completo = !rotos.length && ['lugar', 'detalle', 'ubicacion', 'fecha', 'tipo', 'aprox', 'fuentes'].every(k => x[k] != null);
     let nuevo = anterior?.firma === firma ? anterior
       : {...x, firma, clave: 'aviso ' + id + (anterior ? ' ' + Date.now() : ''), marca: null}, peso;
     // Un aviso mal cargado no se lleva a los demás. Si antes estaba bien, queda como estaba.
@@ -869,7 +891,7 @@ function unaPorAviso(recibidos, anteriores) {
       peso = nuevo.estado === 'vigente' ? 2 : 0;
     } else {
       if (rotos.length) malos++;
-      peso = x.estado === 'previo' ? 1 : 3 + ({total: 2, parcial: 0, 'precaución': 0}[x.corte] ?? 1);
+      peso = (x.estado === 'previo' ? 1 : 3 + ({total: 2, parcial: 0, 'precaución': 0}[x.corte] ?? 1)) - (completo ? 0 : .5);
     }
     if (!nuevo) continue;
     if (otro && otro.nuevo.firma !== nuevo.firma) malos++;

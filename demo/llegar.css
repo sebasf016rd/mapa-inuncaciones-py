@@ -24,8 +24,8 @@
 #resultadoLlegar h3.corte{border-color:var(--rojo)}
 #resultadoLlegar h3.atencion{border-color:var(--amarillo)}
 #resultadoLlegar h4{margin:16px 0 0;font-size:16px}
-#resultadoLlegar h3:focus{outline:none}
-#resultadoLlegar h3:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+#tituloLlegar:focus,#resultadoLlegar h3:focus{outline:none}
+#tituloLlegar:focus-visible,#resultadoLlegar h3:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 #resultadoLlegar>p,.faltas{font-size:15px}
 .faltas{margin:4px 0 8px;padding-left:20px}
 .opciones-camino{display:flex;gap:8px;margin-bottom:10px}

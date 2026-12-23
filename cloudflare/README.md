@@ -9,6 +9,8 @@ El Worker `mapa-inundaciones-demo` sirve la demo en
 <https://demo.mapainundacionespy.org/>. La raíz redirige a `/demo/` y
 conserva `?ejemplo`. No se configura el dominio principal, `www` ni
 `workers.dev`. GitHub Pages sigue funcionando por separado.
+Las visitas por `http://` pasan a `https://` con una regla de la zona en
+Cloudflare, «Redirecciones del mapa», igual que en el sitio principal.
 
 ## Probar y publicar
 
@@ -65,6 +67,23 @@ La demo los publica con un día de caché, y `sw.js` no los guarda. Todavía no 
 
 Una calle o un portón privado sirve para salir de ahí o para llegar, nunca para pasar. Los vados y lo que es solo para 4x4 se
 evitan si hay otro camino. Si no hay, el resultado dice dónde están y la revisión queda incompleta.
+
+Si no hay cómo salir o llegar por la calle más cercana (un portón cerrado o una unión que falta en el mapa), el camino usa
+otra, muestra con una línea punteada lo que falta y la revisión queda incompleta. Se avisa desde 10 m de diferencia, o desde
+1 m si la más cercana no se une con ninguna otra. Un portón que no está en OpenStreetMap no se puede notar.
+
+Los tramos cerrados que nombran los avisos están en [`tramos.js`](../demo/tramos.js), que escribe
+[`herramientas/tramos.mjs`](../herramientas/tramos.mjs). Ahí también está `CAMBIOS`: lo que un aviso cuenta además de su corte,
+como una calle que quedó de un solo sentido. Cuando cambien los avisos, corré `node herramientas/tramos.mjs --revisar` para
+saber qué hay que volver a dibujar.
+
+Lo de `CAMBIOS` vale mientras el aviso termine como cuando se leyó. Si después se le agrega otra cosa que no sea que sigue
+cerrado, la página ya no lo da por seguro, para ninguno de los dos lados. `--revisar` lo dice: si lo nuevo no cambia nada, se
+confirma con `node herramientas/tramos.mjs costanera-rio-ypane --confirmar`; si cambia, se corrige en la herramienta.
+
+Antes de dar el enlace a Google Maps se calcula, con nuestras calles, el camino que saldría con esos mismos puntos. Si tiene
+alertas más graves que el elegido, o un vado, una parte para 4x4, una balsa o una parte privada por donde el elegido no pasa,
+no se ofrece. Es una estimación: Google tiene otras calles y otros tiempos, y puede dar otro camino.
 
 Las calles no se actualizan solas. Para traer las nuevas, seguí los pasos de
 [`herramientas/calles.py`](../herramientas/calles.py). La fecha de los datos se ve al pie de cada resultado.

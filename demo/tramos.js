@@ -60,5 +60,60 @@ export const TRAMOS = {
       "rrgyC`|r~IqH^kL|HwCzDe@pBElA",
       "vxfyCdjs~IqBnB}Bd@"
     ]
+  },
+  "stella-maris": {
+    "titulo": "Av. Stella Maris inundada y cerrada",
+    "avisos": {
+      "as-stellamaris": "Av. Nuestra Señora de Stella Maris, zona del puerto, Asunción"
+    },
+    "lineas": [
+      "nygyCfwx~IYxBTzDC~JkAvHwApQ",
+      "jygyC|`y~I^{E",
+      "vtgyCjiz~InCm["
+    ]
+  },
+  "montevideo": {
+    "titulo": "Calle Montevideo cerrada en el acceso a la Costanera",
+    "radio": 60,
+    "avisos": {
+      "as-costanera-montevideo": "Calle Montevideo y Costanera José Asunción Flores, Asunción"
+    },
+    "lineas": [
+      "t|gyClpx~IyBo@u@TMr@",
+      "zxgyC|nx~IiAgA"
+    ]
+  }
+};
+// Lo que un aviso cuenta además de su corte, y cómo terminaba cada aviso cuando se leyó. Con `sentido`, solo está cerrado ir en el
+// orden del dibujo.
+export const CAMBIOS = {
+  "costanera-rio-ypane": {
+    "titulo": "Calle Río Ypané: por ahora solo se usa para salir del centro",
+    "lugar": "Calle Río Ypané, desde la Costanera, Asunción",
+    "sentido": true,
+    "avisos": {
+      "as-costanera-montevideo": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
+      "as-costanera-gralsantos": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
+      "as-costanera-canadon": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+    },
+    "lineas": [
+      "`ugyCpuw~IfRjL"
+    ]
+  },
+  "costanera-chacarita": {
+    "titulo": "De la Costanera al centro solo se entra por Av. Colón",
+    "lugar": "Bajadas de la Costanera a la Chacarita, Asunción",
+    "avisos": {
+      "as-costanera-montevideo": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
+      "as-costanera-gralsantos": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.",
+      "as-costanera-canadon": "La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón."
+    },
+    "lineas": [
+      "~}gyC~ew~IlAi@",
+      "l`hyCtdw~IgA@",
+      "t|gyCjou~IyAG",
+      "jihyCbeu~IgMgA",
+      "ffgyCn_t~IcAnB"
+    ]
   }
 };

@@ -14,7 +14,7 @@ const SALTO = 300, LEJANIA = 40000;
 // Un camino lento puede tener otro mejor por calles chicas de más lejos. Se leen los cuadros por los que convendría pasar si se
 // pudiera ir a `RINDE` metros por segundo en línea recta: hasta `CUADROS`, los que menos alejan.
 const RINDE = 30 / 3.6, CUADROS = 80;
-const VUELTAS = 3, INTENTOS = 8;
+const VUELTAS = 3;
 const MUY_LEJOS = 30000;  // Metros hasta la calle más cercana.
 const SUELTAS = 300;  // Un grupo de calles sin unión con el resto y con menos cruces que estos es un pedazo suelto.
 const ESPERA_BALSA = 900;
@@ -158,12 +158,12 @@ export function armarRed(partes) {
     copiar(a.compartidos.length, a.m);
   }
   const red = {n, m, X, Y, A, B, fila, filas, inicio, PX, PY, largo, caja, rumbo, grado: new Int32Array(n), desde: new Int32Array(n + 1), salen: null,
-    tiempo: new Float64Array(m), mano: new Uint8Array(m), traba: new Uint8Array(m), zona: new Int32Array(m), vmax: filas.reduce((v, c) => Math.max(v, c[1]), 1) / 3.6,
+    tiempo: new Float64Array(2 * m), mano: new Uint8Array(m), traba: new Uint8Array(m), zona: new Int32Array(m), vmax: filas.reduce((v, c) => Math.max(v, c[1]), 1) / 3.6,
     giros: new Map(), estados: [], grupo: new Int32Array(n), isla: new Uint8Array(n)};
   const {grado, desde, tiempo, mano, traba} = red;
   for (let e = 0; e < m; e++) {
     const c = filas[fila[e]];
-    tiempo[e] = largo[e] / (c[1] * c[2] / 360) + (c[0] === FERRY ? ESPERA_BALSA : 0);
+    tiempo[2 * e] = tiempo[2 * e + 1] = largo[e] / (c[1] * c[2] / 360) + (c[0] === FERRY ? ESPERA_BALSA : 0);
     mano[e] = c[3];
     traba[e] = [c[5] === DESTINO, c[6] & VADO && c[4] !== FIRME, c[6] & VADO && c[4] === FIRME, c[6] & CUATRO].reduce((t, si, i) => t | !!si << i, 0);
     grado[A[e]]++;
@@ -239,21 +239,22 @@ const fueraDeCaja = (red, e, x, y, radio) => {
 
 // Las calles más cercanas a un punto, de menor a mayor distancia. Casi siempre alcanza con la primera; las otras sirven si
 // desde esa no se puede salir. En una esquina van primero las comunes: si no, quien sale de ahí tomaría la privada como atajo.
-// `suelta`: a cuántos metros hay una que no está unida al resto.
+// `suelta`: a cuántos metros hay una que no está unida al resto. `cercana`: a cuántos está la primera, sirva o no.
 export function pegar(red, [lat, lng]) {
   const x = lng * 1e5, y = lat * 1e5;
-  let cerca = [], limite = MUY_LEJOS, suelta = Infinity;
+  let cerca = [], limite = MUY_LEJOS, suelta = Infinity, cercana = Infinity;
   for (let e = 0; e < red.m; e++) {
     if (datos(red, e)[0] === FERRY || fueraDeCaja(red, e, x, y, limite)) continue;
     const p = acercar(red, e, x, y);
     if (p.d > limite) continue;
+    cercana = Math.min(cercana, p.d);
     if (red.isla[red.A[e]]) { suelta = Math.min(suelta, p.d); continue; }
     cerca.push(p);
     limite = Math.min(limite, p.d + 200);
   }
   const orden = ({d, e}) => d + (red.zona[e] >= 0 || red.traba[e] ? 5 : 0);
   cerca = cerca.filter(p => p.d <= limite).sort((a, b) => orden(a) - orden(b) || a.e - b.e);
-  return {cerca: cerca.slice(0, 6), suelta};
+  return {cerca: cerca.slice(0, 6), suelta, cercana};
 }
 
 // Demora de un giro de `a` grados, en segundos. A la izquierda cuesta más que a la derecha.
@@ -267,29 +268,31 @@ function demora(red, d, f) {
   return DEMORAS[Math.round(a - 360 * Math.round(a / 360)) + 180];
 }
 
-// El camino de menor costo entre dos puntos pegados a la red. `cortes` es lo que da marcarCortes y `recargo`, los tramos que
+// El recorrido de menor costo entre dos puntos pegados a la red. `cortes` es lo que da marcarCortes y `recargo`, los tramos que
 // conviene no repetir. `ciego` no mira vados ni 4x4, como otra aplicación. Se busca de tramo en tramo y no de cruce en cruce,
-// para respetar los giros prohibidos.
-export function camino(red, o, f, {cortes = null, recargo = null, ciego = false} = {}) {
+// para respetar los giros prohibidos. Da los tramos en orden, cada uno con su sentido, o qué tramos se alcanzan si no se llega.
+function recorrer(red, o, f, {cortes = null, recargo = null, ciego = false} = {}) {
   const {X, Y, A, B, largo, desde, salen, giros, estados, mano, traba, zona} = red, dobles = 2 * red.m, total = dobles + estados.length;
   const costo = new Float64Array(total).fill(Infinity), por = new Int32Array(total).fill(-1), hechos = new Uint8Array(total), sentido = new Int32Array(estados.length);
   const zonaSalida = zona[o.e], zonaLlegada = zona[f.e], miradas = ciego ? 1 : 15;
   const tiempo = cortes?.size || recargo?.size ? red.tiempo.slice() : red.tiempo;
-  for (const e of recargo || []) tiempo[e] *= 1.5;
-  // Lo que suman los cortes que se tocan al ir por una parte de un tramo. `a` y `b`: metros desde la punta A.
-  const castigo = (e, a, b) => {
+  for (const e of recargo || []) for (const lado of [0, 1]) tiempo[2 * e + lado] *= 1.5;
+  // Lo que suman los cortes que se tocan al ir por una parte de un tramo. `a` y `b`: metros desde la punta A. `lado`: 0 si se
+  // va de A a B y 1 si se vuelve.
+  const castigo = (e, a, b, lado) => {
     let suma = 0;
-    for (const [desde, hasta] of cortes?.get(e)?.values() || []) {
-      const m = Math.min(b, hasta) - Math.max(a, desde);
+    for (const parte of cortes?.get(e)?.values() || []) {
+      const m = dentro(parte, a, b, lado);
       if (m > 0) suma += POR_CORTE + POR_METRO * m;
     }
     return suma;
   };
-  const andar = (e, a, b) => (largo[e] ? tiempo[e] * (b - a) / largo[e] : tiempo[e]) + castigo(e, a, b);
+  const andar = (e, a, b, lado) => tiempo[2 * e + lado] * (largo[e] ? (b - a) / largo[e] : 1) + castigo(e, a, b, lado);
   // De la salida a cada punta de su tramo, y de cada punta del último tramo al destino: por el sentido en que se va.
-  const salir = [andar(o.e, o.metro, largo[o.e]), andar(o.e, 0, o.metro)], llegar = [andar(f.e, 0, f.metro), andar(f.e, f.metro, largo[f.e])];
-  const directo = o.e === f.e ? andar(o.e, Math.min(o.metro, f.metro), Math.max(o.metro, f.metro)) : Infinity;
-  for (const e of cortes?.keys() || []) tiempo[e] += castigo(e, 0, largo[e]);
+  const salir = [andar(o.e, o.metro, largo[o.e], 0), andar(o.e, 0, o.metro, 1)], llegar = [andar(f.e, 0, f.metro, 0), andar(f.e, f.metro, largo[f.e], 1)];
+  const directo = [0, 1].map(lado => o.e === f.e && (lado ? f.metro <= o.metro : f.metro >= o.metro)
+    ? andar(o.e, Math.min(o.metro, f.metro), Math.max(o.metro, f.metro), lado) : Infinity);
+  for (const e of cortes?.keys() || []) for (const lado of [0, 1]) tiempo[2 * e + lado] += castigo(e, 0, largo[e], lado);
   // Lo que falta en línea recta a la mayor velocidad: nunca es más que lo que falta de verdad.
   const kx = Math.cos(Math.max(...[o.y, f.y].map(Math.abs), 2.8e6) * 1e-5 * RAD), kt = GRADO * .998 / red.vmax;
   const falta = n => { const x = (X[n] - f.x) * kx, y = Y[n] - f.y; return Math.sqrt(x * x + y * y) * kt; };
@@ -342,7 +345,7 @@ export function camino(red, o, f, {cortes = null, recargo = null, ciego = false}
   // `ultimo` es el estado antes del tramo de llegada, y `entrada`, el sentido en que se entra a ese.
   let fin = Infinity, ultimo = -1, entrada = -1;
   for (const d of [2 * o.e, 2 * o.e + 1]) if (mano[o.e] !== 2 - (d & 1)) {
-    if (directo < fin && (d & 1 ? f.metro <= o.metro : f.metro >= o.metro)) { fin = directo; entrada = d; }
+    if (directo[d & 1] < fin) { fin = directo[d & 1]; entrada = d; }
     anotar(d, d, salir[d & 1], -1);
   }
   while (claves.length) {
@@ -361,19 +364,29 @@ export function camino(red, o, f, {cortes = null, recargo = null, ciego = false}
         const llega = c + llegar[s & 1];
         if (llega < fin) { fin = llega; ultimo = v; entrada = s; }
       }
-      if (!hechos[w]) anotar(w, s, c + tiempo[e], v);
+      if (!hechos[w]) anotar(w, s, c + tiempo[s], v);
     }
   }
-  if (fin === Infinity) return null;
+  if (fin === Infinity) {
+    const alcanzados = new Uint8Array(red.m);
+    for (let v = 0; v < total; v++) if (costo[v] < Infinity) alcanzados[ir(v) >> 1] = 1;
+    return {alcanzados};
+  }
   const sentidos = [entrada];
   for (let v = ultimo; v >= 0; v = por[v]) sentidos.push(ir(v));
-  return describir(red, o, f, sentidos.reverse());
+  return {sentidos: sentidos.reverse()};
+}
+export function camino(red, o, f, opciones) {
+  const {sentidos} = recorrer(red, o, f, opciones);
+  return sentidos ? describir(red, o, f, sentidos) : null;
 }
 
 // Dibujo, distancia, tiempo y partes de un camino ya elegido. `vados`: a cuántos metros de la salida está cada uno.
-// `partes`: qué se recorre de cada tramo, en metros desde su punta A.
+// `partes`: qué se recorre de cada tramo, en metros desde su punta A, y para qué lado. `cruces`: en qué punto del dibujo empieza
+// cada tramo, menos el primero. `peligros`: qué vados, partes para 4x4, balsas y partes privadas son, para saber si dos caminos
+// pasan por los mismos.
 function describir(red, o, f, sentidos) {
-  const {inicio, PX, PY, largo} = red, puntos = [], rutas = [], vados = [], partes = [];
+  const {inicio, PX, PY, largo} = red, puntos = [], rutas = [], vados = [], partes = [], cruces = [], peligros = [];
   let total = 0, segundos = 0, tierra = 0, cuatro = 0, balsa = false, privado = false, mojado = false, ruta = null;
   const poner = (lista, x, y) => {
     const p = [Math.round(y) / 1e5, Math.round(x) / 1e5], u = lista.at(-1);
@@ -389,18 +402,23 @@ function describir(red, o, f, sentidos) {
     for (let i = i0; atras ? i >= i1 : i <= i1; i += atras ? -1 : 1) poner(trozo, PX[i], PY[i]);
     if (hasta) poner(trozo, hasta.x, hasta.y);
     const desdeA = de ? de.metro : atras ? largo[e] : 0, hastaA = hasta ? hasta.metro : atras ? 0 : largo[e], m = Math.abs(hastaA - desdeA);
-    partes.push([e, Math.min(desdeA, hastaA), Math.max(desdeA, hastaA)]);
+    partes.push([e, Math.min(desdeA, hastaA), Math.max(desdeA, hastaA), atras]);
     // Tocar apenas la punta de un tramo no es pasar por él.
     if (m > .5) {
       if (cuidado & VADO && !mojado) vados.push(total);
       mojado = !!(cuidado & VADO);
       if (cuidado & CUATRO) cuatro += m;
       if (acceso === PRIVADO) privado = true;
+      if (cuidado & (VADO | CUATRO) || acceso === PRIVADO || clase === FERRY) {
+        const medio = (inicio[e] + inicio[e + 1]) >> 1;
+        peligros.push([PX[medio], PY[medio], Math.round(largo[e])].join());
+      }
     }
     total += m;
     segundos += m / (velocidad / 3.6) + (clase === FERRY ? ESPERA_BALSA : 0) + (n ? demora(red, sentidos[n - 1], d) : 0);
     if (piso === 2) tierra += m;
     if (clase === FERRY) balsa = true;
+    if (n) cruces.push(puntos.length - 1);
     for (const p of trozo) poner(puntos, p[1] * 1e5, p[0] * 1e5);
     if (!nombre) ruta = null;
     else {
@@ -409,7 +427,8 @@ function describir(red, o, f, sentidos) {
     }
   });
   if (puntos.length < 2) puntos.push([...puntos[0]]);
-  return {puntos, metros: total, segundos, tierra, balsa, vados, cuatro, privado, rutas: rutas.filter(r => r.puntos.length > 1), tramos: sentidos.map(d => d >> 1), partes};
+  return {puntos, cruces, metros: total, segundos, tierra, balsa, vados, cuatro, privado, peligros, rutas: rutas.filter(r => r.puntos.length > 1),
+    tramos: sentidos.map(d => d >> 1), partes};
 }
 
 // Entre qué metros de un tramo se está a menos de `radio` de un punto.
@@ -429,13 +448,17 @@ function dentroDe(red, e, x, y, radio) {
   return desde <= hasta ? [desde, hasta] : null;
 }
 
+// Metros de una parte de un tramo que tocan un corte, si se va para ese lado. Un corte sin lado vale para los dos.
+const dentro = ([desde, hasta, cerrado], a, b, lado) => cerrado === undefined || cerrado === lado ? Math.min(b, hasta) - Math.max(a, desde) : 0;
+
 // Qué parte de cada tramo toca cada corte. `lineas` son tramos cerrados dibujados: cuenta avanzar a lo largo de ellos, no
-// cruzarlos. `puntos` son [lat, lng, radio]. Devuelve un Map de tramo a otro Map, del número de corte (primero las líneas) a
-// [desde, hasta], en metros desde la punta A del tramo.
-export function marcarCortes(red, {lineas = [], puntos = []}) {
+// cruzarlos. `manos` son iguales, pero solo está cerrado ir en el orden del dibujo. `puntos` son [lat, lng, radio]. Devuelve un
+// Map de tramo a otro Map, del número de corte (en ese orden) a [desde, hasta], en metros desde la punta A del tramo. Los de
+// `manos` dicen también el lado cerrado: 0 es ir de A a B.
+export function marcarCortes(red, {lineas = [], manos = [], puntos = []}) {
   const marcados = new Map(), SOBRE = 25, CELDA = 60;
   const marcar = (e, c, parte) => { if (!marcados.has(e)) marcados.set(e, new Map()); marcados.get(e).set(c, parte); };
-  lineas.forEach((linea, c) => {
+  [...lineas, ...manos].forEach((linea, c) => {
     const p = linea.map(([lat, lng]) => [lng * 1e5, lat * 1e5]), celdas = new Map(), caja = [Infinity, Infinity, -Infinity, -Infinity];
     let metro = 0;
     for (let i = 1; i < p.length; i++) {
@@ -464,12 +487,13 @@ export function marcarCortes(red, {lineas = [], puntos = []}) {
     for (let e = 0; e < red.m; e++) {
       const k = 4 * e;
       if (red.caja[k] > caja[2] + 20 || red.caja[k + 2] < caja[0] - 20 || red.caja[k + 1] > caja[3] + 20 || red.caja[k + 3] < caja[1] - 20) continue;
-      let avance = 0, antes = null, recorrido = 0, desde = Infinity, hasta = 0;
+      const avances = [0, 0];  // Yendo de A a B, y volviendo.
+      let antes = null, recorrido = 0, desde = Infinity, hasta = 0;
       for (let i = red.inicio[e]; i < red.inicio[e + 1] - 1; i++) {
         const l = metros(red.PX[i], red.PY[i], red.PX[i + 1], red.PY[i + 1]), partes = Math.ceil(l / 20) || 1;
         for (let j = 0; j <= partes; j++) {
           const en = enLinea(red.PX[i] + (red.PX[i + 1] - red.PX[i]) * j / partes, red.PY[i] + (red.PY[i + 1] - red.PY[i]) * j / partes);
-          if (en !== null && antes !== null) avance += Math.min(Math.abs(en - antes), l / partes);
+          if (en !== null && antes !== null) avances[+(en < antes)] += Math.min(Math.abs(en - antes), l / partes);
           if (en !== null) {
             hasta = recorrido + l * j / partes;
             desde = Math.min(desde, hasta);
@@ -478,33 +502,40 @@ export function marcarCortes(red, {lineas = [], puntos = []}) {
         }
         recorrido += l;
       }
-      if (avance >= 75 || (red.largo[e] > 5 && avance >= .8 * red.largo[e])) marcar(e, c, [desde, hasta]);
+      const [ida, vuelta] = avances, mano = c >= lineas.length, avance = mano ? Math.max(ida, vuelta) : ida + vuelta;
+      if (avance >= 75 || (red.largo[e] > 5 && avance >= .8 * red.largo[e])) marcar(e, c, [desde, hasta, ...(mano ? [+(vuelta > ida)] : [])]);
     }
   });
   puntos.forEach(([lat, lng, radio], i) => {
     const x = lng * 1e5, y = lat * 1e5;
     for (let e = 0; e < red.m; e++) {
       const parte = !fueraDeCaja(red, e, x, y, radio) && dentroDe(red, e, x, y, radio);
-      if (parte) marcar(e, lineas.length + i, parte);
+      if (parte) marcar(e, lineas.length + manos.length + i, parte);
     }
   });
   return marcados;
 }
 
-// El mejor camino entre dos lugares ya pegados. Desde la calle más cercana puede no haber salida: se prueba con las siguientes.
-function unir(red, {cerca: salidas}, {cerca: llegadas}, opciones) {
-  const pares = salidas.flatMap((o, a) => llegadas.map((f, b) => ({o, f, orden: a + b}))).sort((p, q) => p.orden - q.orden)
-    .filter(({o, f}) => red.grupo[red.A[o.e]] === red.grupo[red.A[f.e]]).slice(0, INTENTOS);
+// El mejor camino entre dos lugares ya pegados. Desde la calle más cercana puede no haber salida, o no poderse llegar a ella: se
+// prueba con las siguientes. Una búsqueda sin camino ya recorrió todo lo que se alcanza desde esa salida: las otras llegadas a las
+// que no llegó se saltean, salvo que estén en una parte privada, donde no entró. `saltos`: cuántos metros más lejos que la calle
+// más cercana está la que se usa, en cada punta. `sueltas`: lo mismo, contra la más cercana que no está unida al resto.
+function unir(red, salida, llegada, opciones) {
+  const {zona, grupo, A} = red, sinLlegar = new Map(salida.cerca.map(o => [o, new Set()]));
+  const pares = salida.cerca.flatMap((o, a) => llegada.cerca.map((f, b) => ({o, f, orden: a + b}))).sort((p, q) => p.orden - q.orden);
   for (const {o, f} of pares) {
-    const c = camino(red, o, f, opciones);
-    if (c) return c;
+    if (grupo[A[o.e]] !== grupo[A[f.e]] || sinLlegar.get(o).has(f)) continue;
+    const {sentidos, alcanzados} = recorrer(red, o, f, opciones);
+    if (sentidos) return {...describir(red, o, f, sentidos), saltos: [o.d - salida.cercana, f.d - llegada.cercana],
+      sueltas: [o.d - salida.suelta, f.d - llegada.suelta].map(m => Math.max(0, m))};
+    for (const otra of llegada.cerca) if (!alcanzados[otra.e] && [-1, zona[o.e], zona[f.e]].includes(zona[otra.e])) sinLlegar.get(o).add(otra);
   }
   return null;
 }
 
 // `traer(nombre, version)` da el contenido de un archivo de calles/. Lo que devuelve busca caminos: `firmes` son cortes con
-// lugar conocido y `quizas`, los de ubicación aproximada, por los que no se propone cualquier desvío. Los radios son los que
-// mira la revisión.
+// lugar conocido (`lineas`, `manos` y `puntos`) y `quizas`, los de ubicación aproximada, por los que no se propone cualquier
+// desvío. Los radios son los que mira la revisión.
 export function crearBuscador(traer) {
   const archivos = new Map();
   let ultima = null;
@@ -558,8 +589,8 @@ export function crearBuscador(traer) {
     }).sort((a, b) => a.rodeo - b.rodeo).slice(0, CUADROS);
     // De un corte que ya abarca la salida o el destino no hay forma de alejarse: no sirve para elegir por dónde ir.
     const evitable = ([lat, lng, radio]) => puntas.every(([x, y]) => metros(x, y, lng * 1e5, lat * 1e5) > radio);
-    const lineas = firmes.lineas || [], puntos = (firmes.puntos || []).filter(evitable), seguros = lineas.length + puntos.length;
-    const cortes = {lineas, puntos: [...puntos, ...quizas.filter(evitable)].map(([lat, lng, radio]) => [lat, lng, radio + HOLGURA])};
+    const {lineas = [], manos = []} = firmes, puntos = (firmes.puntos || []).filter(evitable), seguros = lineas.length + manos.length + puntos.length;
+    const cortes = {lineas, manos, puntos: [...puntos, ...quizas.filter(evitable)].map(([lat, lng, radio]) => [lat, lng, radio + HOLGURA])};
     let red, pegados, marcados, ir, tocados, rapido, sinFirmes, sinNinguno, hallados = 0;
     // Los firmes primero: rodear uno vale aunque se pase cerca de uno dudoso.
     const menos = (a, b) => { const [p, q] = [a, b].map(tocados); return p.firmes < q.firmes || (p.firmes === q.firmes && p.total < q.total); };
@@ -577,8 +608,9 @@ export function crearBuscador(traer) {
       if (pegados.some(p => !p.cerca.length)) return {codigo: 'lejos', caminos: []};
       marcados = marcarCortes(red, cortes);
       const firmesAca = new Map([...marcados].map(([e, c]) => [e, new Map([...c].filter(([n]) => n < seguros))]).filter(([, c]) => c.size));
+      const cortesDe = ([e, a, b, lado]) => [...marcados.get(e) || []].filter(([, parte]) => dentro(parte, a, b, lado) > 0).map(([n]) => n);
       tocados = c => {
-        const suyos = new Set(c.partes.flatMap(([e, a, b]) => [...marcados.get(e) || []].filter(([, [desde, hasta]]) => Math.min(b, hasta) > Math.max(a, desde)).map(([n]) => n)));
+        const suyos = new Set(c.partes.flatMap(cortesDe));
         return {total: suyos.size, firmes: [...suyos].filter(n => n < seguros).length};
       };
       ir = opciones => unir(red, ...pegados, opciones);
@@ -599,7 +631,7 @@ export function crearBuscador(traer) {
       for (const c of [rapido, sinFirmes, sinNinguno]) if (c) {
         for (const {n, rodeo} of porRodeo) if (rodeo < c.segundos * RINDE && !cerca.includes(n)) otros.add(n);
         sumar(c.puntos.map(([lat, lng]) => [lng * 1e5, lat * 1e5]), JUNTO_A_CAMINO);
-        sumar(c.tramos.filter(e => marcados.has(e)).flatMap(e => [red.A[e], red.B[e]].map(n => [red.X[n], red.Y[n]])), CERCA_CORTE);
+        sumar(c.partes.filter(p => cortesDe(p).length).flatMap(([e]) => [red.A[e], red.B[e]].map(n => [red.X[n], red.Y[n]])), CERCA_CORTE);
       }
       if (rapido) hallados++;
       if (otros.size + cerca.length === antes || hallados === VUELTAS || (hallados === 2 && !sinFirmes && !sinNinguno)) break;
@@ -632,8 +664,11 @@ export function crearBuscador(traer) {
       for (let k = 1; k < lugares.length; k++) {
         const c = unir(red, lugares[k - 1], lugares[k], {ciego: true});
         if (!c) return null;
-        todo = todo ? {puntos: [...todo.puntos, ...c.puntos], metros: todo.metros + c.metros, segundos: todo.segundos + c.segundos, tierra: todo.tierra + c.tierra,
-          balsa: todo.balsa || c.balsa, vados: [...todo.vados, ...c.vados.map(m => m + todo.metros)], cuatro: todo.cuatro + c.cuatro, privado: todo.privado || c.privado, rutas: [...todo.rutas, ...c.rutas]} : c;
+        const antes = todo?.puntos.length;
+        todo = todo ? {puntos: [...todo.puntos, ...c.puntos], cruces: [...todo.cruces, antes, ...c.cruces.map(i => i + antes)], metros: todo.metros + c.metros,
+          segundos: todo.segundos + c.segundos, tierra: todo.tierra + c.tierra, balsa: todo.balsa || c.balsa, vados: [...todo.vados, ...c.vados.map(m => m + todo.metros)],
+          cuatro: todo.cuatro + c.cuatro, privado: todo.privado || c.privado, peligros: [...todo.peligros, ...c.peligros], rutas: [...todo.rutas, ...c.rutas],
+          saltos: [todo.saltos[0], c.saltos[1]], sueltas: [todo.sueltas[0], c.sueltas[1]]} : c;
       }
       return todo;
     },

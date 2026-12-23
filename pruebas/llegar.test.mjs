@@ -1,13 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { registerHooks } from 'node:module';
-import { TRAMOS } from './tramos-fijos.js';
-import { TRAMOS as PUBLICADOS } from '../demo/tramos.js';
+import { CAMBIOS, TRAMOS } from './tramos-fijos.js';
+import * as publicados from '../demo/tramos.js';
 import { resumirZona } from '../demo/comunidad/zonas.js';
 
 // Los tramos publicados cambian con los avisos: estas pruebas usan siempre los mismos.
 registerHooks({resolve: (nombre, contexto, seguir) => seguir(nombre === './tramos.js' ? new URL('tramos-fijos.js', import.meta.url).href : nombre, contexto)});
-const { decodificar, medir, revisar, elegir, alertas, problemas, numeros, utiles, paraRodear, separaciones, duracion, comparar, armarOpcion, revisarOpcion,
+const { decodificar, medir, revisar, elegir, alertas, loDice, problemas, numeros, utiles, paraRodear, separaciones, duracion, comparar, armarOpcion, revisarOpcion,
   metrosFuera, puntosDePaso, paradasGoogle, direccionGoogle, enlaceGoogle: enlaceComprobado, sobreTramo, tramoDe, sinUbicar, ubicacion, abrirBuscador } = await import('../demo/llegar.js');
 // El enlace sin comprobar por dónde iría Google.
 const enlaceGoogle = (o, ...resto) => { const paso = paradasGoogle(o, ...resto); return paso && direccionGoogle(o, paso); };
@@ -170,11 +170,14 @@ test('un paso verificado después baja un corte viejo sin esconderlo', () => {
   assert.equal(mirar([], [zona('v', -25.5, -57, reporte('cortada', 1), reporte('sin_corte', 5, 'aprobado'))]).nivel, 3);
 });
 
-test('a igualdad de alertas gana el camino que se pudo revisar entero', () => {
-  const o = incompleto => ({revision: {...mirar([]), incompleto}});
-  assert.equal(elegir([o(true), o(false)]), 1);
-  assert.equal(elegir([{revision: mirar([aviso('x', -25.5, -57)])}, o(true)]), 1);
-  assert.equal(mirar([], [], [camino[0], [-24.995, -57]]).incompleto, true);
+test('a igualdad de alertas gana el camino con menos cosas sin revisar', () => {
+  const o = (faltas = {}) => ({revision: {...mirar([]), faltas}});
+  assert.equal(elegir([o({vados: 1}), o()]), 1);
+  assert.equal(elegir([o({puntas: 1, vados: 1}), o({puntas: 1})]), 1, 'el vado se nota aunque a los dos les falte otra cosa');
+  assert.equal(elegir([o({vados: 3}), o({vados: 1})]), 0, 'cada cosa cuenta una vez');
+  assert.equal(elegir([{revision: mirar([aviso('x', -25.5, -57)])}, o({vados: 1})]), 1);
+  const r = mirar([], [], [camino[0], [-24.995, -57]]);
+  assert.deepEqual([r.incompleto, r.faltas], [true, {puntas: 1, dudas: 0}]);
 });
 
 test('avisa qué parte del camino queda fuera de Paraguay', () => {
@@ -193,8 +196,11 @@ test('avisa qué parte del camino queda fuera de Paraguay', () => {
 });
 
 const recto = Array.from({length: 101}, (_, i) => [-26 + i / 100, -57]);
-const opcion = (puntos, avisos = [], extra = {}) => ({puntos, extremos: [puntos[0], puntos.at(-1)], margen: 0,
+const opcion = (puntos, avisos = [], extra = {}) => ({puntos, extremos: [puntos[0], puntos.at(-1)], margen: 0, peligros: [],
   revision: revisar(puntos, avisos, []), ...extra});
+// Lo que da el buscador por un camino.
+const hallado = (puntos, extra) => ({puntos, metros: 1, segundos: 1, tierra: 0, balsa: false, vados: [], cuatro: 0, privado: false, peligros: [], rutas: [],
+  cruces: [], saltos: [0, 0], sueltas: [0, 0], ...extra});
 const paradas = enlace => (new URL(enlace).searchParams.get('waypoints') || '').split('|').filter(Boolean).map(p => p.split(',').map(Number));
 
 test('el enlace de Google Maps sigue el camino elegido y no manda la ubicación propia', () => {
@@ -250,33 +256,43 @@ test('antes de dar el enlace comprueba por dónde iría Google con esas paradas'
   // El camino elegido rodea un corte en -25,3. Otra calle, que el buscador no propuso, tiene uno en -25,7.
   const lado = (desde, hasta, lng) => recto.map(([lat], i) => [lat, -57 + (i > desde && i < hasta ? lng : 0)]);
   const cortes = [aviso('a', -25.3, -57, {corte: 'total'}), aviso('b', -25.7, -57.05, {corte: 'total'})], bueno = lado(60, 80, .1), otro = bueno.map((p, i) => i > 25 && i < 35 ? [p[0], -57.05] : p);
-  const camino = (puntos, extra) => ({puntos, metros: 1, segundos: 1, tierra: 0, balsa: false, vados: [], cuatro: 0, privado: false, rutas: [], ...extra});
-  const o = {...opcion(bueno, cortes), ...camino(bueno)}, malo = opcion(recto, cortes);
+  const o = {...opcion(bueno, cortes), ...hallado(bueno)}, malo = opcion(recto, cortes);
   assert.deepEqual([o, malo].map(p => p.revision.nivel), [1, 3]);
   const con = async (respuestas, elegido = o) => {
     const pedidos = [], enlace = await enlaceComprobado(elegido, [malo], cortes, [], async p => { pedidos.push(p); return respuestas[Math.min(pedidos.length, respuestas.length) - 1]; });
     return {enlace, pedidos};
   };
   // Va por el mismo camino.
-  let r = await con([camino(bueno)]);
+  let r = await con([hallado(bueno)]);
   assert.deepEqual([r.enlace, r.pedidos.length], [enlaceGoogle(o, [malo], cortes), 1]);
   assert.deepEqual([r.pedidos[0][0], r.pedidos[0].at(-1), r.pedidos[0].length], [bueno[0], bueno.at(-1), 5]);
   // Iría por la otra calle: se agrega una parada donde se separan.
-  r = await con([camino(otro), camino(bueno)]);
+  r = await con([hallado(otro), hallado(bueno)]);
   assert.equal(r.pedidos.length, 2);
   assert.ok(paradas(r.enlace).some(([lat]) => lat > -25.75 && lat < -25.65), r.enlace);
   // También si lo que tiene de malo es un vado. Si el elegido ya cruza uno, da lo mismo.
-  assert.equal((await con([camino(bueno, {vados: [500]}), camino(bueno)])).enlace, null, 'por el mismo lugar no hay cómo separarlos');
-  const conVado = {...o, vados: [900], revision: {...o.revision, incompleto: true}};
-  assert.ok((await con([camino(bueno, {vados: [900]})], conVado)).enlace);
+  assert.equal((await con([hallado(bueno, {vados: [500]}), hallado(bueno)])).enlace, null, 'por el mismo lugar no hay cómo separarlos');
+  const falta = (faltas, peligros = []) => ({...o, peligros, revision: {...o.revision, faltas: {...o.revision.faltas, ...faltas}}});
+  assert.ok((await con([hallado(bueno, {vados: [900]})], falta({vados: 1}))).enlace);
+  // Tiene que ser el mismo: por otro vado, o por otra parte para 4x4 o privada, no. Si a Google le queda una menos, da lo mismo.
+  const por = async (suyos, nuestros) => !!(await con([hallado(bueno, {vados: [900], peligros: suyos})], falta({vados: 1}, nuestros))).enlace;
+  assert.deepEqual([await por(['a'], ['a']), await por(['b'], ['a']), await por(['a', 'b'], ['a']), await por(['a'], ['b', 'a']), await por([], ['a'])], [true, false, false, true, true]);
+  // Un vado se nota aunque al elegido le falte revisar otra cosa, y cruzar dos no es lo mismo que cruzar uno. Lo privado, igual.
+  for (const [extra, faltas] of [[{vados: [500]}, {puntas: 1}], [{vados: [500, 900]}, {vados: 1}], [{cuatro: 300}, {vados: 1}], [{balsa: true}, {puntas: 1}], [{privado: true, peligros: ['a']}, {}]])
+    assert.equal((await con([hallado(bueno, extra)], falta(faltas))).enlace, null, JSON.stringify(extra));
+  // Rozar el límite no es lo mismo que ir 150 km por afuera. Si el elegido ya va lejos por ahí, unos kilómetros más dan lo mismo.
+  const afuera = async m => !!(await con([hallado([bueno[0], [-26, -58.6], ...bueno])], {...falta({fuera: +(m > 0)}), fuera: m})).enlace;
+  assert.deepEqual([await afuera(0), await afuera(500), await afuera(80000)], [false, false, true]);
+  // Si el elegido no pudo usar la calle más cercana a una punta, Google podría mandar por ahí: ni se pregunta.
+  assert.deepEqual(await con([hallado(bueno)], falta({cortadas: 1})), {enlace: null, pedidos: []});
   // Siempre termina en un corte, o no se puede saber.
-  r = await con([camino(recto)]);
+  r = await con([hallado(recto)]);
   assert.equal(r.enlace, null);
   assert.ok(r.pedidos.length <= 4);
   assert.equal((await con([null])).enlace, null);
-  assert.deepEqual(await con([camino(bueno)], opcion(recto, cortes)), {enlace: null, pedidos: []});
+  assert.deepEqual(await con([hallado(bueno)], opcion(recto, cortes)), {enlace: null, pedidos: []});
   // Con salida por GPS se comprueba desde la zona aproximada, que no va en el enlace.
-  r = await con([camino(bueno)], {...o, margen: 120});
+  r = await con([hallado(bueno)], {...o, margen: 120});
   assert.deepEqual([r.pedidos[0][0], new URL(r.enlace).searchParams.has('origin')], [bueno[0], false]);
 });
 
@@ -286,7 +302,13 @@ test('solo dice que un camino evita el corte si se sabe dónde está, y compara 
   assert.equal(comparar(o(2504), o(344, [exacto])), evita + '36 min más.');
   assert.equal(comparar(o(345), o(344, [exacto])), evita + 'casi lo mismo.');
   assert.equal(comparar(o(200), o(344, [exacto])), evita + '3 min menos.');
-  assert.equal(comparar(o(9000), o(344, [], [zona('v', -25.5, -57, reporte('cortada'))])), evita + '2 h 24 min más.');
+  // Lo que contaron vecinos y nadie verificó no se da por cierto.
+  const v = (id, lat, revision) => zona(id, lat, -57, reporte('cortada', 1, revision));
+  assert.equal(comparar(o(9000), o(344, [], [v(1, -25.5, 'aprobado')])), evita + '2 h 24 min más.');
+  assert.equal(comparar(o(9000), o(344, [], [v(1, -25.5)])), 'En el camino habitual hay un corte informado por vecinos, sin verificar. Este no pasa por ahí y tarda 2 h 24 min más.');
+  assert.equal(comparar(o(344), o(344, [], [v(1, -25.5), v(2, -25.4)])), 'En el camino habitual hay cortes informados por vecinos, sin verificar. Este no pasa por ahí y tarda casi lo mismo.');
+  assert.equal(comparar(o(2504), o(344, [], [v(1, -25.5), v(2, -25.4, 'aprobado')])), evita + '36 min más.', 'uno está verificado');
+  assert.equal(comparar(o(2504), o(344, [exacto], [v(1, -25.4)])), evita + '36 min más.', 'y hay un aviso');
   // Los barrios y los pasos limitados no son el corte.
   assert.equal(comparar(o(2504), o(344, [exacto, aviso('b', -25.4, -57, {tipo: 'barrio', aprox: true})])), evita + '36 min más.');
   // Un lugar aproximado, una parte de la ruta que no se conoce, u otro corte sin ubicar que puede tocar a los dos.
@@ -300,10 +322,25 @@ test('solo dice que un camino evita el corte si se sabe dónde está, y compara 
 });
 
 test('con un vado, una parte solo para 4x4 o una balsa, la revisión queda incompleta', () => {
-  const con = extra => { const c = armarOpcion({puntos: camino, rutas: [{ref: 'PY01', puntos: camino}, {ref: 'Camino viejo', puntos: camino}], vados: [], cuatro: 0, balsa: false, ...extra}, [camino[0], camino[2]], 0); return {c, r: revisarOpcion(c, null, [{id: 1, posicion: {lat: -25.5, lng: -57}}])}; };
+  const con = extra => { const c = armarOpcion(hallado(camino, {rutas: [{ref: 'PY01', puntos: camino}, {ref: 'Camino viejo', puntos: camino}], ...extra}), [camino[0], camino[2]], 0); return {c, r: revisarOpcion(c, null, [{id: 1, posicion: {lat: -25.5, lng: -57}}])}; };
   const {c, r} = con({});
   assert.deepEqual([c.desvios, c.fuera, c.rutas.map(x => x.numeros), r.nivel, r.incompleto], [[0, 0], 0, [['PY1']], 1, false]);
-  for (const extra of [{vados: [100]}, {cuatro: 50}, {balsa: true}]) assert.equal(con(extra).r.incompleto, true, JSON.stringify(extra));
+  for (const extra of [{vados: [100]}, {cuatro: 50}, {balsa: true}, {saltos: [0, 30]}]) assert.equal(con(extra).r.incompleto, true, JSON.stringify(extra));
+  const {puntas, dudas, ...propias} = con({vados: [100, 900], cuatro: 50, balsa: true, saltos: [30, 30]}).r.faltas;
+  assert.deepEqual([puntas, dudas, propias], [0, 0, {cortadas: 2, fuera: 0, balsa: 1, vados: 2, cuatro: 1}]);
+});
+
+test('si no se puede salir o llegar por la calle más cercana, lo dice y no manda a Google Maps', () => {
+  const con = (saltos, extremos = [camino[0], camino[2]], sueltas = [0, 0]) => armarOpcion(hallado(camino, {saltos, sueltas}), extremos, 0);
+  assert.deepEqual([[0, 0], [10, 0], [11, 0], [0, 30]].map(s => con(s).cortadas), [[false, false], [false, false], [true, false], [false, true]]);
+  // Si la más cercana no se une con ninguna otra, alcanzan unos metros: es el pedazo de calle que queda del otro lado de un portón.
+  assert.deepEqual([[1, 0], [2, 0], [0, 8]].map(s => con([0, 0], undefined, s).cortadas), [[false, false], [true, false], [false, true]]);
+  // Lejos de todas las calles, unos metros más no quieren decir nada: la salida está a 2 km.
+  const lejos = [[-26, -57.02], camino[2]];
+  assert.deepEqual([150, 250].map(m => con([m, 0], lejos).cortadas[0]), [false, true]);
+  assert.deepEqual([150, 250].map(m => con([0, 0], lejos, [m, 0]).cortadas[0]), [false, true]);
+  const o = con([30, 0]), r = o.revision = revisarOpcion(o, [], []);
+  assert.deepEqual([r.nivel, r.incompleto, r.faltas.cortadas, enlaceGoogle(o, [])], [1, true, 1, null]);
 });
 
 test('la búsqueda corre en otro hilo y, si ese falla, lo que esperaba sigue en la página', async t => {
@@ -357,11 +394,16 @@ test('un tramo cerrado cuenta entero, no solo cerca del punto del aviso', () => 
 });
 
 test('los tramos publicados se leen bien', () => {
-  for (const [clave, t] of Object.entries(PUBLICADOS)) {
+  const largo = l => medir(l, ...l.at(-1)).avance;
+  for (const [clave, t] of [...Object.entries(publicados.TRAMOS), ...Object.entries(publicados.CAMBIOS)]) {
     const lineas = t.lineas.map(decodificar);
     assert.ok(lineas.every(l => l.length > 1 && l.every(([lat, lng]) => lat > -28 && lat < -19 && lng > -63 && lng < -54)), clave);
-    assert.ok(sobreTramo(lineas[0], t).metros > 500, clave);
-    assert.equal(metrosFuera(lineas[0]), 0, clave);
+    for (const l of lineas) assert.equal(metrosFuera(l), 0, clave);
+    // Ir por el dibujo es usarlo. Las calles de CAMBIOS son cortas, y si es por un solo sentido, volver no lo es.
+    const cambio = clave in publicados.CAMBIOS, usa = (l, minimo) => sobreTramo(l, t, minimo).metros > .8 * largo(l);
+    if (cambio) assert.ok(lineas.every(l => usa(l, 5) && usa([...l].reverse(), 5) === !t.sentido), clave);
+    else assert.ok(usa(lineas.reduce((a, b) => largo(b) > largo(a) ? b : a)), clave);
+    if (cambio) assert.ok(t.titulo && t.lugar && Object.keys(t.avisos).length && Object.values(t.avisos).every(Boolean), clave);
   }
   // La salida de Asunción por el puente Héroes del Chaco y la PY09 sigue habilitada.
   assert.equal(sobreTramo([[-25.2538, -57.6421], [-25.2311, -57.6927], [-25.2514, -57.714]], TRAMOS['py12-bruguez']).metros, 0);
@@ -380,7 +422,8 @@ const conTodos = (...a) => [...a, ...Object.values(TRAMOS).filter(t => !a.some(x
 test('cada tramo llega hasta el punto de sus avisos, y ahí también es un posible corte', () => {
   // Los puntos del 21/12/2026. Los publicados los compara «tramos.mjs --revisar».
   const puntos = {'sp-py22-rosario-volendam': [-24.35651, -57.10664], 'ph-gralbruguez': [-24.74837, -58.83319], 'ph-ninfa-py12': [-24.75729, -58.42105], 'ph-esteban-martinez-py12': [-24.06702, -59.80365],
-    'ph-generaldiaz-py05': [-23.57366, -60.57548], 'ap-toropampa-d095': [-21.02318, -58.48267], 'ap-bahianegra-py14': [-20.23839, -58.17217], 'as-costanera-gralsantos': [-25.27081, -57.61342]};
+    'ph-generaldiaz-py05': [-23.57366, -60.57548], 'ap-toropampa-d095': [-21.02318, -58.48267], 'ap-bahianegra-py14': [-20.23839, -58.17217], 'as-costanera-gralsantos': [-25.27081, -57.61342],
+    'as-stellamaris': [-25.27655, -57.6429], 'as-costanera-montevideo': [-25.27707, -57.63863]};
   for (const [clave, t] of Object.entries(TRAMOS)) for (const id of Object.keys(t.avisos)) {
     const lejos = Math.min(...t.lineas.map(l => medir(decodificar(l), ...puntos[id]).distancia));
     assert.ok(lejos < 100, `${clave}: ${id} queda a ${Math.round(lejos)} m`);
@@ -618,7 +661,90 @@ test('al buscador se le pasan los mismos cortes que la revisión cuenta como gra
   assert.deepEqual(de([], [zona(1, -25, -57, reporte('cortada', 1, 'aprobado')), zona(2, -25, -57.1, reporte('cortada')), zona(3, -25, -57.2, reporte('parcial')), {id: 4, posicion: {lat: -25, lng: -57.3}}]), [0, [200], [200]]);
   // El tramo cerrado va dibujado, y su punto aproximado ya no hace falta. Sin su aviso, también: era lo último que se sabía.
   assert.deepEqual(de([DIAZ].map(x => ({...x}))).slice(0, 1), [tramoDe(DIAZ).lineas.length]);
-  assert.equal(paraRodear([], []).firmes.lineas.length, Object.values(TRAMOS).flatMap(t => t.lineas).length);
+  const {lineas, manos} = paraRodear([], []).firmes, cuantas = (l, si) => l.filter(si).flatMap(t => t.lineas).length, cambios = Object.values(CAMBIOS);
+  assert.deepEqual([lineas.length, manos.length], [cuantas([...Object.values(TRAMOS), ...cambios], t => !t.sentido), cuantas(cambios, t => t.sentido)]);
+});
+
+// De la Costanera a la Catedral por la calle Río Ypané y por Av. Colón, y de vuelta por Río Ypané, con las calles del 21/12/2026. Y
+// de Montevideo y Palma a la Catedral: usa los últimos 20 m de Río Ypané para el lado cerrado.
+const ENTRA = decodificar('jxgyCzow~ICDe@`A_AlB\\\\n@Zt@b@xBrAt@b@`EdCpBnA|DwEJMxBeCf@aAhA_CbCvAJF');
+const COLON = decodificar('jxgyCzow~ICDe@`A_AlBgAjCUlAIhBHfA~BvLRp@jAhCHT@^Dz@T\\lDvBxClB~BvAbAwBrAqC_CuAwCgBoC_BdB{BpBkCgBeAtCkD|DwEJMxBeCf@aAhA_CbCvAJF');
+const SALE = decodificar('nzhyCntw~IbBbAs@xAUd@qBkAaCwAg@`AyBdCKL}DvEqBoAaEeCu@c@yBsAu@c@OQCOBu@fA{Bt@}Aa@Uo@vA');
+const PALMA = decodificar('jghyCfbx~I\\T|DwEJMxBeCf@aAhA_CRa@');
+// En qué punto empieza cada cuadra.
+const hasta = n => Array.from({length: n}, (_, i) => i + 1), CRUCES = new Map([[ENTRA, hasta(16)], [COLON, [1, 2, 3, 9, 12, ...hasta(32).slice(13)]],
+  [SALE, [...hasta(14), 17, 18, 19, 20]], [PALMA, hasta(6)]]);
+const alReves = camino => { const c = [...camino].reverse(); CRUCES.set(c, CRUCES.get(camino).map(i => camino.length - 1 - i).reverse()); return c; };
+const revisarCuadras = (camino, avisos) => revisar(camino, avisos, [], undefined, 0, [], new Map(), CRUCES.get(camino));
+const DICE = CAMBIOS['costanera-rio-ypane'].avisos[SANTOS.id], SANTOS_DICE = {...SANTOS, detalle: '22/12 ABC: el acceso sigue cerrado. ' + DICE};
+const MONTEVIDEO = aviso('as-costanera-montevideo', -25.27707, -57.63863, {tipo: 'ruta', corte: 'total', lugar: 'Calle Montevideo y Costanera José Asunción Flores, Asunción', detalle: '21/12: bloqueada. ' + DICE});
+
+test('una calle que quedó de una sola mano es un corte solo para quien va en el otro sentido', () => {
+  const con = (gral, monte) => conTodos({...SANTOS_DICE, estado: gral}, {...MONTEVIDEO, estado: monte}), hoy = con('vigente', 'vigente');
+  const ver = (camino, avisos = hoy) => { const r = revisarCuadras(camino, avisos); return [r.nivel === 3, r.enCamino.filter(a => a.cambio).map(a => a.x.titulo), r.sinAviso.map(c => c.titulo)]; };
+  const {titulo, lugar} = CAMBIOS['costanera-rio-ypane'];
+  assert.deepEqual([ENTRA, COLON, SALE].map(c => ver(c)), [[true, [titulo], []], [false, [], []], [false, [], []]]);
+  // Se muestra con su nombre, y es un corte aunque el aviso que lo cuenta sea de otra calle.
+  const {enCamino: [a], pesos} = revisarCuadras(ENTRA, hoy);
+  assert.deepEqual([a.x.lugar, a.x.id, a.x.corte, a.cambio.sentido, pesos[0]], [lugar, SANTOS.id, '', true, 5]);
+  assert.ok(a.usa > 250 && a.usa < 450, String(a.usa));
+  // Alcanza con los últimos metros, si va para el lado cerrado. Cruzarla o ir para el otro no es usarla.
+  const {enCamino: [corto]} = revisarCuadras(PALMA, hoy);
+  assert.ok(corto.cambio && corto.usa > 15 && corto.usa < 25 && corto.avance < 5, JSON.stringify([corto.usa, corto.avance]));
+  assert.deepEqual(ver(alReves(PALMA)), [false, [], []]);
+  // En diagonal se va unos metros al lado de ella, pero no toda una cuadra.
+  const [[a1, b1], [a2, b2]] = decodificar(CAMBIOS['costanera-rio-ypane'].lineas[0]), k = Math.cos(a1 * Math.PI / 180), [y, x] = [a2 - a1, (b2 - b1) * k];
+  const diagonal = [-1, 0, 1].map(s => [(a1 + a2) / 2 + s * (y - x) / 3, (b1 + b2) / 2 + s * (x + y) / 3 / k]);
+  CRUCES.set(diagonal, [1]);
+  assert.ok(sobreTramo(diagonal, CAMBIOS['costanera-rio-ypane'], 1).metros > 20);
+  assert.deepEqual(ver(diagonal), [false, [], []]);
+  // Vale mientras quede vigente alguno de los avisos que lo cuentan. Si no está ninguno, no se sabe.
+  assert.deepEqual([ver(ENTRA, con('previo', 'vigente')), ver(ENTRA, con('previo', 'previo'))], [[true, [titulo], []], [false, [], []]]);
+  const sin = revisarCuadras(ENTRA, hoy.filter(x => ![SANTOS.id, MONTEVIDEO.id].includes(x.id)));
+  assert.deepEqual([sin.sinAviso.map(c => c.titulo).includes(titulo), sin.sinSaber], [true, true]);
+  // Al buscador se le pasa como un corte de un solo sentido, y no se manda a nadie por ahí con Google Maps.
+  const {lineas, manos} = paraRodear(hoy, []).firmes, dibujos = c => CAMBIOS[c].lineas.map(decodificar);
+  assert.deepEqual([manos, dibujos('costanera-chacarita').every(l => lineas.some(m => String(m) === String(l)))], [dibujos('costanera-rio-ypane'), true]);
+  assert.deepEqual(paraRodear(con('previo', 'previo'), []).firmes, {lineas: [], manos: [], puntos: []});
+  assert.equal(enlaceGoogle(opcion(ENTRA, hoy, {revision: revisarCuadras(ENTRA, hoy)}), []), null);
+  const minutos = (camino, segundos) => ({segundos, revision: revisarCuadras(camino, hoy)});
+  assert.equal(comparar(minutos(COLON, 321), minutos(ENTRA, 131)), 'El camino habitual tiene un posible corte. Este lo evita y tarda 3 min más.');
+});
+
+test('un cambio de mano vale mientras el aviso termine como cuando se leyó', () => {
+  const c = CAMBIOS['costanera-rio-ypane'], {id} = SANTOS, dice = (...partes) => loDice(c, {id, detalle: partes.join(' ')}), otra = '23/12: la calle Río Ypané vuelve a tener doble mano.';
+  // Después solo puede decir que sigue cerrado, como se viene escribiendo.
+  for (const mas of [[], ['23/12 ABC: el acceso sigue cerrado.'], ['23/12 ABC (8:40): el acceso sigue inhabilitado por inundación.', '24/12 MOPC: sigue totalmente cerrado por la crecida del río Paraguay.'], [otra, '24/12: ' + DICE]])
+    assert.equal(dice('21/12: bloqueada.', DICE, ...mas), true, mas.join(' '));
+  for (const mas of [[otra], ['23/12 ABC: el acceso sigue cerrado.', otra], ['23/12 ABC: el acceso sigue cerrado, pero por Río Ypané ya se entra.'], ['Desde el 23/12, solo de entrada.']])
+    assert.equal(dice('21/12: bloqueada.', DICE, ...mas), false, mas.join(' '));
+  assert.deepEqual([loDice(c, {id, detalle: otra}), loDice(c, {id, detalle: ''}), loDice(c, {id}), loDice(c, {id: 'otro', detalle: DICE})], [false, false, false, false]);
+  // Lo que se le agregó y alguien ya leyó no cambia nada. Lo que venga después, sí.
+  const leido = {avisos: {[id]: DICE + ' 23/12 ABC: el río bajó 5 cm.'}}, texto = '21/12: bloqueada. ' + leido.avisos[id];
+  assert.deepEqual(['', ' 24/12 ABC: el acceso sigue cerrado.', ' 24/12 ABC: el río subió 5 cm.'].map(mas => loDice(leido, {id, detalle: texto + mas})), [true, true, false]);
+});
+
+test('si a un aviso le agregaron otra cosa, no se sabe para qué lado está cerrada la calle', () => {
+  const con = detalle => conTodos({...SANTOS_DICE, detalle: SANTOS_DICE.detalle + detalle}, MONTEVIDEO), duda = con(' 23/12: Río Ypané ahora es solo de entrada.'), {titulo} = CAMBIOS['costanera-rio-ypane'];
+  const ver = (camino, avisos) => { const r = revisarCuadras(camino, avisos); return [r.nivel, r.cambiados.filter(a => a.c.titulo === titulo).map(a => a.x.id), r.sinSaber, r.faltas.dudas > 0]; };
+  // Para los dos lados queda sin saber, y no se manda a nadie por ahí con Google Maps. Quien va por otro lado no tiene nada que mirar.
+  assert.deepEqual([ENTRA, SALE, PALMA, alReves(PALMA), COLON].map(c => ver(c, duda)), [[3, [SANTOS.id], true, true], [1, [SANTOS.id], true, true], [3, [SANTOS.id], true, true], [1, [SANTOS.id], true, true], [2, [], false, false]]);
+  assert.deepEqual([ENTRA, SALE].map(c => ver(c, con(' 23/12 ABC: el acceso sigue cerrado.'))), [[3, [], false, false], [1, [], false, false]]);
+  for (const c of [ENTRA, SALE]) assert.equal(enlaceGoogle(opcion(c, duda, {revision: revisarCuadras(c, duda)}), []), null);
+  // El corte puede no estar más: pesa menos que uno seguro, y no se dice que el otro camino lo evita.
+  const [a] = revisarCuadras(ENTRA, duda).enCamino, minutos = (camino, segundos) => ({segundos, revision: revisarCuadras(camino, duda)});
+  assert.deepEqual([a.peso, a.duda], [4, true]);
+  assert.match(comparar(minutos(COLON, 321), minutos(ENTRA, 131)), /no sabemos si evita el corte\.$/);
+});
+
+test('un corte puede llegar a menos de 100 m de su punto, si ahí al lado hay otra calle abierta', () => {
+  // La Costanera, por donde se llega a Av. Colón, pasa a 97 m de la entrada cerrada de la calle Montevideo.
+  const {distancia} = medir(COLON, MONTEVIDEO.lat, MONTEVIDEO.lon), ver = (camino, x = MONTEVIDEO) => { const r = revisar(camino, conTodos(x), []); return [ids(r.enCamino), ids(r.cerca)]; };
+  assert.ok(distancia > 60 && distancia < 100, String(distancia));
+  assert.deepEqual(ver(COLON), [[], [MONTEVIDEO.id]]);
+  assert.deepEqual(ver(COLON, {...MONTEVIDEO, id: 'otro', lugar: 'Otra calle'}), [['otro'], []], 'los demás siguen en 100 m');
+  assert.deepEqual(ver(decodificar(TRAMOS.montevideo.lineas[0])), [[MONTEVIDEO.id], []]);
+  assert.deepEqual(paraRodear(conTodos(MONTEVIDEO), []).firmes.puntos, [[MONTEVIDEO.lat, MONTEVIDEO.lon, 60]]);
 });
 
 test('un desvío mucho más largo que igual tiene posibles cortes no se ofrece', () => {

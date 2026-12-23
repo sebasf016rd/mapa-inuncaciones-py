@@ -54,8 +54,12 @@ test('elige el camino más rápido, no el más corto, y mide lo que recorre', ()
   assert.ok(Math.abs(c.metros - 6 * 1112) < 10, String(c.metros));
   assert.ok(Math.abs(c.segundos - c.metros / (80 / 3.6)) < 1, String(c.segundos));  // En una esquina sin otra calle no hay demora.
   assert.deepEqual(c.rutas, [{ref: 'PY09', puntos: [en(0, 1), en(4, 1)]}]);
+  assert.deepEqual(ir(r, [0, .5], [4, .5]).cruces, [1, 2], 'dónde empieza cada cuadra');
   // Entre dos puntos en el medio de la misma calle, para los dos lados.
   assert.deepEqual([paso(ir(r, [1, 0], [3, 0])), paso(ir(r, [3, 0], [1, 0]))], ['1,0 3,0', '3,0 1,0']);
+  assert.deepEqual(ir(r, [1, 0], [3, 0]).cruces, []);
+  // Una cuadra con curvas es una sola: la siguiente empieza en la esquina.
+  assert.deepEqual(ir(red([[[0, 0], [0, 1], [1, 1], [1, 0]]], [[[1, 0], [2, 0]]]), [0, .5], [2, 0]).cruces, [3]);
 });
 
 test('respeta la mano, los giros prohibidos y no da la vuelta en U', () => {
@@ -90,7 +94,8 @@ test('una calle privada solo sirve para salir de ahí o para llegar, aunque haya
   const r = red([[[-1, 0], [0, 0]]], [[[0, 0], [0, 2]]], [[[0, 2], [2, 2]]], [[[2, 2], [2, 0]]], [[[2, 0], [3, 0]]],
     [[[0, 0], [1, 0]], {acceso: PRIVADA}], [[[1, 0], [2, 0]], {acceso: PRIVADA}], [[[1, 0], [1, 1]]]);
   const vuelta = ir(r, [-1, 0], [3, 0]), cortes = marcarCortes(r, {puntos: [[...en(1, 2), 100]]});
-  assert.deepEqual([paso(vuelta), vuelta.privado], ['-1,0 0,0 0,2 2,2 2,0 3,0', false]);
+  assert.deepEqual([paso(vuelta), vuelta.privado, vuelta.peligros], ['-1,0 0,0 0,2 2,2 2,0 3,0', false, []]);
+  assert.equal(ir(r, [1, 1], [3, 0]).peligros.length, 1);
   assert.equal(paso(ir(r, [-1, 0], [3, 0], {cortes})), '-1,0 0,0 0,2 2,2 2,0 3,0');
   for (const adentro of [[1, 1], [1, .5]]) assert.deepEqual([paso(ir(r, adentro, [3, 0])), ir(r, adentro, [3, 0]).privado], [adentro.join() + ' 1,0 2,0 3,0', true]);
   assert.equal(paso(ir(r, [-1, 0], [.5, 0])), '-1,0 0,0 0.5,0');
@@ -117,6 +122,9 @@ test('evita los vados y lo que es solo para 4x4 si no se tarda mucho más, y dic
   assert.deepEqual(ir(con({cuidado: VADO, piso: TIERRA}), [1.5, 0], [4, 0]).vados, [0]);
   const dos = red([[[0, 0], [1, 0]], {cuidado: VADO}], [[[1, 0], [2, 0]]], [[[2, 0], [3, 0]], {cuidado: VADO}]);
   assert.deepEqual(ver(dos, {}).slice(1, 2).concat(ir(dos, [0, 0], [3, 0]).vados.length), [[0, 2], 2]);
+  // Cada uno se reconoce, se vaya para el lado que se vaya: cruzar uno no es cruzar el otro.
+  const {peligros: [a, b, ...mas]} = ir(dos, [0, 0], [3, 0]), por = (...puntas) => ir(dos, ...puntas).peligros;
+  assert.deepEqual([por([0, 0], [1.5, 0]), por([1.5, 0], [.5, 0]), por([3, 0], [1.5, 0]), mas, a === b], [[a], [a], [b], [], false]);
 });
 
 test('una calle solo para quienes van ahí no se usa para pasar, y una huella solo donde se pide', () => {
@@ -154,6 +162,23 @@ test('reconoce qué calles toca un corte: ir por el tramo cerrado, no cruzarlo',
   assert.deepEqual(parte({lineas: [[en(2, 0), en(3, 0)]]}, 0), [2, 3]);
 });
 
+test('lo que está cerrado en un solo sentido no molesta para volver', () => {
+  const r = red([[[0, 0], [4, 0]]], [[[0, 0], [0, 1], [4, 1], [4, 0]]], [[[-1, 0], [0, 0]]], [[[4, 0], [5, 0]]]);
+  const derecho = '0,0 4,0', vuelta = '0,0 0,1 4,1 4,0', alReves = t => t.split(' ').reverse().join(' ');
+  // El dibujo puede ir a favor o en contra de cómo está guardada la calle.
+  for (const [mano, ida, regreso] of [[[en(0, 0), en(4, 0)], vuelta, alReves(derecho)], [[en(4, 0), en(0, 0)], derecho, alReves(vuelta)]]) {
+    const cortes = marcarCortes(r, {manos: [mano]});
+    assert.deepEqual([paso(ir(r, [0, 0], [4, 0], {cortes})), paso(ir(r, [4, 0], [0, 0], {cortes}))], [ida, regreso]);
+  }
+  // También si se sale de esa misma calle, si se llega a ella, o las dos cosas.
+  const cortes = marcarCortes(r, {manos: [[en(0, 0), en(4, 0)]]}), ver = (a, b) => paso(ir(r, a, b, {cortes}));
+  assert.deepEqual([ver([1, 0], [3, 0]), ver([1, 0], [5, 0]), ver([-1, 0], [3, 0])], ['1,0 0,0 0,1 4,1 4,0 3,0', '1,0 0,0 0,1 4,1 4,0 5,0', '-1,0 0,0 0,1 4,1 4,0 3,0']);
+  assert.deepEqual([ver([3, 0], [1, 0]), ver([5, 0], [1, 0]), ver([3, 0], [-1, 0])], ['3,0 1,0', '5,0 4,0 1,0', '3,0 0,0 -1,0']);
+  // Se numeran después de las líneas y antes de los puntos, y solo esos dicen el lado.
+  const [marcas] = [...marcarCortes(r, {lineas: [[en(4, 0), en(0, 0)]], manos: [[en(4, 0), en(0, 0)]], puntos: [[...en(2, 0), 100]]}).values()];
+  assert.deepEqual([...marcas].map(([n, [, , lado]]) => [n, lado]), [[0, undefined], [1, 1], [2, undefined]]);
+});
+
 // Una ruta directa, un desvío de 3 veces el largo y otro de 13.
 const MAPA = {principal: archivo([[[[0, 0], [10, 0]], {clase: RUTA, km: 60}], [[[0, 0], [-1, 0]]], [[[10, 0], [11, 0]]],
   [[[0, 0], [0, 10], [10, 10], [10, 0]], {clase: RUTA, km: 60}], [[[0, 0], [0, -60], [10, -60], [10, 0]], {clase: RUTA, km: 60}]])};
@@ -188,6 +213,44 @@ test('un corte en el medio de una calle no tapa sus dos puntas', async () => {
   assert.deepEqual(tipos(await b.buscar({extremos: [en(6, 0), en(12, 0)], firmes})), ['rapido 6']);
 });
 
+test('propone rodear una calle cerrada para entrar, y no al que sale por ella', async () => {
+  const b = buscador(), manos = [[en(2, 0), en(8, 0)]], [a, z] = viaje.extremos;
+  assert.deepEqual(tipos(await b.buscar({extremos: [a, z], firmes: {manos}})), ['rapido 12', 'desvio 32']);
+  assert.deepEqual(tipos(await b.buscar({extremos: [z, a], firmes: {manos}})), ['rapido 12']);
+  // Es un corte de lugar conocido: vale la pena un desvío largo si el corto también está cortado.
+  assert.deepEqual(tipos(await b.buscar({extremos: [a, z], firmes: {manos, puntos: [[...en(5, 10), 100]]}})), ['rapido 12', 'desvio 132']);
+});
+
+// Calles paralelas al lado de la salida, que está en (0,0): .02 son 22 m.
+test('dice cuánto más lejos que la calle más cercana está la que usa', async () => {
+  // La más cercana es de una sola mano y no tiene salida: de ahí no se puede salir, pero sí llegar.
+  const calles = [[[[-1, -.01], [1, -.01]], {mano: 1}], [[[-1, -.01], [-1, -.03]]], [[[-1, -.03], [2, -.03]]]];
+  const ver = async (extremos, ...mas) => { const {caminos: [c]} = await buscador({principal: archivo([...calles, ...mas])}).buscar({extremos}); return [c.saltos, c.sueltas].map(l => l.map(Math.round)); };
+  const aca = en(0, 0), alla = en(2, -.03);
+  assert.deepEqual([await ver([aca, alla]), await ver([alla, aca])], [[[22, 0], [0, 0]], [[0, 0], [0, 0]]]);
+  // Una que no se une con ninguna otra: ni para salir ni para llegar. Eso se dice aparte.
+  const suelta = [[[-1, 0], [1, 0]]];
+  assert.deepEqual([await ver([aca, alla], suelta), await ver([alla, aca], suelta)], [[[33, 0], [33, 0]], [[0, 11], [0, 11]]]);
+  // Si está más lejos que la que se usa, no importa.
+  assert.deepEqual(await ver([aca, alla], [[[-1, .05], [1, .05]]]), [[22, 0], [0, 0]]);
+});
+
+test('encuentra el camino aunque desde varias calles cercanas no se pueda salir o llegar', async () => {
+  // De las tres primeras no se sale: son de una sola mano hasta una calle que también va para ahí. La cuarta es común.
+  const alLado = [0, -.02, -.04, -.06], cerradas = alLado.slice(0, 3).map(y => [[[1, y], [-1, y]], {mano: 1}]), unen = alLado.slice(1).map((y, i) => [[[1, alLado[i]], [1, y]]]);
+  const calles = [...cerradas, [[[-1, -.06], [1, -.06]]], ...unen, [[[1, 0], [2, 0]]]];
+  // Con tres llegadas posibles, las combinaciones que no sirven son doce: antes se probaban ocho.
+  const llegadas = [.03, .05].map(y => [[[1, 0], [1, y], [2, y]]]), ida = [en(0, 0), en(1.5, 0)];
+  for (const mas of [[], llegadas]) {
+    const {codigo, caminos: [c]} = await buscador({principal: archivo([...calles, ...mas])}).buscar({extremos: ida});
+    assert.deepEqual([codigo, Math.round(c.metros), c.saltos.map(Math.round)], ['ok', 1735, [67, 0]]);
+  }
+  // Una parte privada sin entrada no descarta a otra que sí tiene: a esa todavía no se había buscado cómo entrar.
+  const privada = {acceso: PRIVADA}, {codigo, caminos: [c]} = await buscador({principal: archivo([[[[0, 0], [2, 0]]], [[[1, .05], [2, .05]], privada], [[[2, .05], [2, 0]], {...privada, mano: 1}],
+    [[[0, .08], [1, .08]], privada], [[[0, .08], [0, 0]], privada]])}).buscar({extremos: [en(1, 0), en(1, .06)]});
+  assert.deepEqual([codigo, c.puntos.at(-1), Math.round(c.saltos[1])], ['ok', en(1, .08), 11]);
+});
+
 test('si la calle de la salida queda suelta, busca más lejos la huella que la une', async () => {
   // La calle de la salida sigue por una huella que recién a 26 km llega a la ruta, en otro cuadro.
   const b = buscador({principal: archivo([26, 30, 40, 50, 60].slice(1).map((x, i, v) => [[[v[i - 1] || 26, 1], [x, 1]], {clase: RUTA, km: 60}])),
@@ -215,6 +278,8 @@ test('dice por dónde iría otra aplicación con esas paradas: no conoce los cor
   const directo = await b.guiar(viaje.extremos), dos = await b.guiar([en(-1, 0), en(5, 0), en(11, 0)]);
   assert.deepEqual([directo, dos].map(c => [[...new Set(paso(c).split(' '))].join(' '), Math.round(c.metros / 1112), c.vados.map(m => Math.round(m / 1112))]),
     [['-1,0 0,0 4,0 9,0 10,0 11,0', 12, [1, 10]], ['-1,0 0,0 4,0 5,0 9,0 10,0 11,0', 12, [1, 10]]]);
+  // La parada parte una cuadra en dos, y los vados son los mismos.
+  assert.deepEqual([directo.cruces, dos.cruces, dos.peligros, directo.peligros.length], [[1, 2, 3, 4], [1, 2, 4, 5, 6], directo.peligros, 2]);
   assert.match(paso(await b.guiar([en(-1, 0), en(5, 3), en(11, 0)])), /^-1,0 0,0 0,3 5,3 .*10,3 10,0 11,0$/);
   assert.deepEqual(Object.keys(directo).sort(), Object.keys({...dado, tipo: 0}).sort().filter(k => k !== 'tipo').concat('tramos', 'partes').sort());
 });
