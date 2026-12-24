@@ -24,12 +24,26 @@ globalThis.fetch = async (url, o) => {
     routes: [{geometry: codificar(puntos), legs: [{steps: [{distance: 1000, ref: process.env.RUTA ?? 'PY22', name: process.env.NOMBRE || ''}]}]}]})};
 };`;
 
+// Partir de los avisos que se leyeron al dibujar. Una actualización de noticias
+// puede quitar un aviso o pasarlo a «previo» y dejar sin probar la revisión de cortes vigentes.
+function avisosDePrueba() {
+  const porId = new Map();
+  for (const {avisos, titulo, lineas} of Object.values(TRAMOS)) {
+    const [lat, lon] = decodificar(lineas[0])[0];
+    for (const [id, lugar] of Object.entries(avisos)) porId.set(id, {titulo, lugar, detalle: '', lat, lon});
+  }
+  for (const {avisos} of Object.values(CAMBIOS)) {
+    for (const [id, leido] of Object.entries(avisos)) porId.set(id, {...porId.get(id), ...leido});
+  }
+  return [...porId].map(([id, datos]) => ({id, estado: 'vigente', tipo: 'ruta', corte: 'total', ...datos}));
+}
+
 // Corre la herramienta con los avisos cambiados y devuelve lo que escribió, o el error.
 async function correr(cambiar, entorno = {}, ...pedidos) {
   const lugar = mkdtempSync(join(tmpdir(), 'tramos-'));
   try {
     for (const f of ['herramientas/tramos.mjs', 'demo/llegar.js', 'demo/limite.js', 'demo/tramos.js', 'demo/comunidad/zonas.js']) cpSync(join(RAIZ, f), join(lugar, f), {recursive: true});
-    const datos = JSON.parse(readFileSync(join(RAIZ, 'reportes.json'), 'utf8'));
+    const datos = {reportes: avisosDePrueba()};
     cambiar(datos.reportes);
     writeFileSync(join(lugar, 'reportes.json'), JSON.stringify(datos));
     writeFileSync(join(lugar, 'servicios.mjs'), SERVICIOS);
