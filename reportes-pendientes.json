@@ -1669,15 +1669,20 @@
    "lugar": "Villa del Rosario (San Pedro)",
    "aprox": true,
    "fecha": "2026-12-21",
-   "detalle": "21/12 ABC: más de 1.300 familias (unas 6.000 personas) dejaron sus casas por el desborde del río Paraguay, según el intendente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "21/12 ABC: más de 1.300 familias (unas 6.000 personas) dejaron sus casas por el desborde del río Paraguay, según el intendente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 23/12 HOY: casi toda la ciudad está bajo agua. Publicado en el mapa como sp-villadelrosario-casco y sp-puertorosario.",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/21/familias-de-villa-del-rosario-abandonan-sus-casas-por-el-desborde-del-rio-paraguay/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/23/villa-del-rosario-supera-crecida-de-1983-y-evacua-a-8000-personas",
+     "fecha": "2026-12-23"
     }
    ],
-   "falta": "la nota no nombra barrios ni dice que el casco urbano esté inundado"
+   "falta": "ya publicado con los avisos sp-villadelrosario-casco y sp-puertorosario; se conserva como antecedente"
   },
   {
    "id": "nac-mopc-precaucion-py03-d005-py11",
@@ -1805,13 +1810,18 @@
    "titulo": "Paso fronterizo Paso de Patria – Paso de la Patria suspendido",
    "lugar": "Paso de Patria (Ñeembucú)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 ÚH (21:43): suspendido por el desborde del Paraná. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "21/12 ÚH (21:43): suspendido por el desborde del Paraná. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 22/12 ABC (20:02): figura habilitado de lunes a viernes de 07:00 a 15:00, con accesos inundados.",
    "falta": "Overture no tiene el embarcadero de Paso de Patria",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/paso-de-patria-en-alerta-roja-por-crecida-de-los-rios-parana-y-paraguay",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/22/estos-son-los-pasos-fronterizos-habilitados-y-horarios-para-viajar-a-la-argentina/",
+     "fecha": "2026-12-22"
     }
    ]
   },
@@ -1896,6 +1906,40 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/23/amambay-estos-son-los-caminos-intervenidos-por-el-mopc-y-los-puentes-con-restricciones/",
+     "fecha": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "sp-rosario-sanjose",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio San José bajo agua",
+   "lugar": "Barrio San José, Villa del Rosario (San Pedro)",
+   "fecha": "2026-12-23",
+   "detalle": "23/12 HOY: el agua cubre el barrio, en la zona de Puerto Rosario.",
+   "falta": "Overture no tiene el barrio San José de Villa del Rosario",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/23/villa-del-rosario-supera-crecida-de-1983-y-evacua-a-8000-personas",
+     "fecha": "2026-12-23"
+    }
+   ]
+  },
+  {
+   "id": "ph-py05-concepcion-km7",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Ruta PY05 cerca de Concepción: el agua está a centímetros de la calzada",
+   "lugar": "Ruta PY05, Pozo Colorado – Concepción, a unos 7 km de Concepción",
+   "fecha": "2026-12-23",
+   "detalle": "23/12 ABC: el río Paraguay está a menos de 10 cm de superar un tramo sin asfaltar de unos 100 m. La nota no informa corte del tránsito.",
+   "falta": "todavía no hay desborde ni corte confirmado; falta el km exacto",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/23/temen-que-el-agua-sobrepase-sectores-del-tramo-pozo-colorado-concepcion/",
      "fecha": "2026-12-23"
     }
    ]
