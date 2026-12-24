@@ -71,7 +71,7 @@ if (produccion) {
   assert.equal((await vendedores.text()).trim(), 'google.com, pub-7832295076323576, DIRECT, f08c47fec0942fa0');
   assert.doesNotMatch(robots, /noindex/i);
   assert.match(html, /id="reportar"/);
-  assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org/i);
+  assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org|floodhub/i);
   for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg']) {
     await pedir(ruta, 404);
   }
@@ -82,7 +82,15 @@ if (produccion) {
   assert.match(robots, /noindex/);
   assert.match(html, /id="avisoDemo"/);
   assert.match(html, /Publicidad de ejemplo/);
+  assert.match(html, /floodhub\/visor\.js/);
+  const muestra = await (await pedir('/demo/floodhub/ejemplo.json')).json();
+  assert.equal(muestra.ejemplo, true);
+  assert.equal(muestra.alertas.length, 2);
+  assert.equal(muestra.eventos.length, 1);
 }
+for (const nombre of ['datos.local.json', 'ejemplo.local.json']) await pedir(base + '/floodhub/' + nombre, 404);
+for (const nombre of ['datos.js', 'visor.js', 'visor.css']) await pedir(base + '/floodhub/' + nombre, produccion ? 404 : 200);
+if (produccion) await pedir('/floodhub/ejemplo.json', 404);
 assert.match(html, /id="llegar"/);
 assert.match(html, /href="#llegar"/);
 for (const ruta of ['llegar.js', 'llegar.css', 'limite.js', 'tramos.js', 'ruteo.js', 'ruteo-worker.js']) {

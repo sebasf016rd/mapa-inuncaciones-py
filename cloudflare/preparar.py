@@ -20,8 +20,10 @@ CALLES = "demo/calles/"
 # Las teselas del nivel máximo se publican en lotes de LOTE x LOTE: Workers gratis admite 20.000 archivos
 # y z13 (30 m) solo ya pasa de 18.000. demo/index.html las recorta del lote; el índice publicado dice "lote".
 LOTE = 4
+# Lista cerrada para que nunca se publique una descarga local del importador.
+FLOODHUB = {"demo/floodhub/" + nombre for nombre in ("datos.js", "visor.js", "visor.css", "ejemplo.json")}
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
-             "demo/comunidad/index.html"}
+             "demo/comunidad/index.html", *FLOODHUB}
 
 # Identificador público del titular. La verificación no necesita el script de Google.
 PUBLICADOR = "pub-7832295076323576"
@@ -61,7 +63,7 @@ def archivos_publicos():
     archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
                 "demo/revision/index.html", "demo/crecidas/index.html",
                 "demo/acerca/index.html", "demo/privacidad/index.html", "demo/informacion.css",
-                *teselas(indice, sin_zmax=True)}
+                *FLOODHUB, *teselas(indice, sin_zmax=True)}
     # Visor de crecidas: sus teselas y datos, si ya se generaron (herramientas/CRECIDAS.md).
     if (RAIZ / CRECIDAS).exists():
         crecidas = json.loads((RAIZ / CRECIDAS).read_bytes())

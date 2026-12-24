@@ -1,0 +1,44 @@
+/* En la prueba fluvial el acceso a los pronósticos ocupa el espacio del aviso de ejemplo. */
+#abrirFluvial{
+  grid-area:extra;display:flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px;
+  border:0;border-block:1px solid #d7cce4;background:#f6f2fa;color:#4d256f;font-size:15px;text-align:left
+}
+#abrirFluvial:hover{background:#eee7f6}
+body:is([data-vista=reportar],[data-vista=luz],[data-vista=pronostico]) #abrirFluvial{display:none}
+#abrirFluvial b{flex:1}
+#abrirFluvial [role=status]{
+  flex:none;max-width:46%;background:#67328f;color:white;padding:3px 9px;border-radius:14px;
+  text-align:center;font-size:13px;font-weight:600;line-height:1.25
+}
+#abrirFluvial span:last-child,.flecha-fluvial{font-size:24px;line-height:1;color:#62378b}
+#panelFluvial{
+  width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 32px);padding:0;
+  color:var(--ink);border:0;border-radius:18px;box-shadow:0 16px 52px #1026284d;overscroll-behavior:contain
+}
+#panelFluvial::backdrop{background:#0b232768}
+#panelFluvial header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;padding:10px 10px 8px 20px;background:#fff}
+#panelFluvial h2{font-size:25px}
+#panelFluvial header button{width:44px;height:44px;flex:none;border-radius:50%;border:0;color:var(--verde);background:var(--suave-fondo);font-size:24px}
+#panelFluvial .cuerpo-fluvial{padding:0 20px 18px}
+.origen-fluvial{font-size:14px;color:#603385}
+#panelFluvial p,#panelFluvial footer{font-size:14px;color:var(--gris);margin:6px 0}
+#panelFluvial label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;font-weight:600}
+#panelFluvial input{width:19px;height:19px;margin:0;accent-color:var(--verde)}
+#panelFluvial ul{padding:0;margin:4px 0 12px;list-style:none;border-bottom:1px solid var(--line)}
+#panelFluvial .fila{padding-block:12px;overflow-wrap:anywhere}
+#panelFluvial .fila b{font-size:17px;margin:2px 0}
+#panelFluvial .fila .flecha-fluvial{flex:none}
+#panelFluvial i,.onda-fluvial{width:32px;height:32px;flex:none;display:grid;place-items:center;box-sizing:border-box}
+.contorno-fluvial{border:2px dashed #7038a0;border-radius:8px;background:#eee3fa}
+.onda-fluvial{color:white;background:#bf281d;border:2px solid white;border-radius:50%;box-shadow:0 1px 5px #14282b61}
+.onda-fluvial.ABOVE_NORMAL{background:#a85503}
+.onda-fluvial.EXTREME{background:#87123c}
+.onda-fluvial svg{width:20px;height:20px}
+.aviso-fluvial{padding:10px 12px;margin:8px 0 12px;border-left:4px solid #7038a0;background:#f6f2fa;color:#452364;font-size:15px}
+@media(max-width:350px){
+  #abrirFluvial{gap:6px;padding-inline:9px;font-size:14px}
+  #panelFluvial .cuerpo-fluvial{padding-inline:14px}
+}
+@media(max-height:520px){
+  #abrirFluvial{min-height:38px}
+}

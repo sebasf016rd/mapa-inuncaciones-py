@@ -857,7 +857,9 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
   // Con las mismas listas de antes el resultado es el mismo: no se vuelve a calcular. Las listas se dan por revisadas al final:
   // si algo falla, la próxima vez se intenta de nuevo.
   function evaluar() {
-    const {avisos, vecinales} = fuentes();
+    const {avisos, vecinales, fluvial} = fuentes();
+    // El pronóstico es independiente de los cortes. No cambia la búsqueda ni el orden de las opciones.
+    if (fluvial) for (const o of opciones) o.fluvial = fluvial.revisar(o.puntos);
     for (const o of opciones) if (!o.revision || o.avisos !== avisos || o.vecinales !== vecinales) {
       const revision = revisarOpcion(o, avisos, vecinales);
       if (o.avisos !== avisos || dicen(o.vecinales) !== dicen(vecinales)) o.enlace = o.comprobando = undefined;
@@ -910,7 +912,9 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
       const encima = enCamino.length || previos.length || vecinos.some(v => v.peso > 1);
       return {titulo: `Hay alertas ${encima ? 'en' : 'cerca de'} este camino`, corto: 'Hay alertas', clase: 'atencion'};
     }
-    return faltasDe(o).length ? {titulo: 'Revisión incompleta', corto: 'Revisión incompleta', clase: 'atencion'}
+    if (o.fluvial?.cruce) return {titulo: 'Riesgo de inundación previsto en la zona', corto: 'Riesgo previsto', clase: 'atencion'};
+    return faltasDe(o).length || o.fluvial?.incompleto ? {titulo: 'Revisión incompleta', corto: 'Revisión incompleta', clase: 'atencion'}
+      : o.fluvial ? {titulo: 'Sin avisos viales conocidos en este camino', corto: 'Sin avisos viales', clase: ''}
       : {titulo: 'Sin alertas conocidas en este camino', corto: 'Sin alertas conocidas', clase: ''};
   }
 
@@ -986,6 +990,7 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     const titulo = crear('h3', v.titulo, v.clase);
     titulo.tabIndex = -1;
     const partes = [titulo];
+    if (o.fluvial?.texto) partes.push(crear('p', o.fluvial.texto, 'aviso-fluvial'));
     const cuenta = [enCamino.length && plural(enCamino.length, 'aviso vigente en la ruta', 'avisos vigentes en la ruta'),
       cerca.length && plural(cerca.length, 'aviso vigente cerca', 'avisos vigentes cerca'),
       cortes.length && plural(cortes.length, 'zona con reporte vecinal de corte total', 'zonas con reportes vecinales de corte total'),
@@ -1065,7 +1070,7 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
     if (o.margen) partes.push(crear('small', `Tu salida es aproximada: puede estar a ${distancia(o.margen)} de donde estás. También revisamos esa zona.`, 'fuentes-camino'));
     partes.push(crear('small', avisosFecha ? 'Avisos de medios actualizados el ' + momento.format(avisosFecha) + '.' : '', 'fuentes-camino'), fuentesTexto);
 
-    resumen = titulo.textContent + '|' + alertas(o.revision);
+    resumen = titulo.textContent + '|' + alertas(o.revision) + '|' + (o.fluvial?.texto || '');
     const nuevo = elegida + '|' + partes.map(p => p.textContent).join('|');
     if (nuevo === contenido && !caja.hidden) {
       // Lo de Google Maps puede cambiar sin que cambie el resto.

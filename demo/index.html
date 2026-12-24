@@ -465,6 +465,9 @@ const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
   return m.iniciar({
     version: 8, adelantar: !ahorrarDatos, map, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
     fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosEdad: hace(avisosLeidos), avisosFecha, avisosFallo: avisosFallas > 0, avisosDuda: dudaAvisos(avisosFecha, avisosMalos, horaServidor()),
+      /* solo-demo */
+      fluvial,
+      /* /solo-demo */
       vecinales, vecinalesLeidos: vecinalesLeidos?.reloj, vecinalesEdad: hace(vecinalesLeidos), vecinalesFallo, vecinalesCompletos}),
     // Sin `maximo` lo pidió alguien al buscar un camino. Con `maximo` es la revisión de cada minuto.
     refrescar: maximo => Promise.all([maximo ? mirarAvisos() : releerAvisos(), releerVecinales(maximo)])
@@ -1219,6 +1222,9 @@ async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
 function completar(lat, lng, turno, quieto) {
   const vigente = () => turno === consultaActual;
   $('estadoMas').hidden = false;
+  /* solo-demo */
+  fluvial?.actualizarPunto();
+  /* /solo-demo */
   const [tituloTiempo, detalleTiempo] = $('tiempoCerca').querySelectorAll('b,small');
   const ponerTiempo = (titulo, detalle) => { tituloTiempo.textContent = titulo; detalleTiempo.textContent = detalle; };
   ponerTiempo('Pronóstico de 24 h', 'Lluvia, viento, sol y temperatura');
@@ -1407,10 +1413,26 @@ map.on('click', ({latlng: {lat, lng}}) => {
 $('reportarPunto').onclick = () => { pasarPunto = true; };
 
 /* solo-demo */
+// En el dominio de la demo solo se admite la muestra ficticia. Los archivos locales nunca se publican.
+let fluvial;
+const modoFluvial = new URLSearchParams(location.search).get('floodhub');
+const muestraPublica = location.origin === 'https://demo.mapainundacionespy.org' && modoFluvial === 'ejemplo';
+const pruebaLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
+  ['ejemplo', 'local'].includes(modoFluvial);
+if (conCamino && (muestraPublica || pruebaLocal)) {
+  const hoja = document.createElement('link');
+  hoja.rel = 'stylesheet';
+  hoja.href = 'floodhub/visor.css';
+  document.head.append(hoja);
+  import('./floodhub/visor.js').then(m => {
+    fluvial = m.iniciar({map, controlCapas, margenes, abrirEnMapa, modo: modoFluvial, muestraPublica,
+      punto: () => consultado, cambio: () => camino?.then(c => c?.revisarDeNuevo())});
+  }).catch(() => { document.querySelector('#avisoDemo span').textContent = 'Pronóstico fluvial no disponible'; });
+}
 import('./comunidad/datos.js').then(({local, envioConfigurado}) => {
   const aviso = document.querySelector('#avisoDemo span');
   if (!local) {
-    if (!envioConfigurado) aviso.textContent = 'Envío de reportes no disponible';
+    if (!envioConfigurado && !fluvial) aviso.textContent = 'Envío de reportes no disponible';
     return;
   }
   aviso.textContent = 'Reportes inventados, no son reales';

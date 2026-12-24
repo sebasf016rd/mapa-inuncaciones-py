@@ -9,6 +9,8 @@ escenario: un solo juego de teselas guarda el terreno, y el navegador calcula
 el agua de cada día con la tabla `niveles.json`. Sumar un día nuevo es sumar
 un escenario a esa tabla, sin regenerar teselas.
 
+Los [pronósticos de Google Flood Hub](FLOODHUB.md) tienen una prueba independiente con datos ficticios en la demo.
+
 ## Lecturas automáticas del gráfico de tendencias
 
 El flujo [Lecturas de los ríos](../.github/workflows/rios.yml) consulta la
