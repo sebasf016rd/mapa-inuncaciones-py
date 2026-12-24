@@ -115,6 +115,14 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
   reciente. A igual fecha, una respuesta atrasada solo puede agregar o agravar
   cortes. Para dar por habilitado el paso o rebajar un corte, se espera otra
   lectura que confirme el cambio.
+- Los reportes vecinales se leen por fecha de creación, hasta 20 páginas de
+  500 filas. Si se alcanza el límite o hay una página entera con la misma
+  fecha, el mapa indica que la lectura es parcial. Cada reporte deja de contar
+  a las 48 horas aunque no haya conexión. El plazo se calcula con la hora de
+  la respuesta cuando está disponible.
+- Los archivos del [ejemplo fluvial](../herramientas/FLOODHUB.md) se piden
+  solo al abrir esa prueba en la demo. Su descarga no condiciona la instalación
+  de la aplicación sin conexión.
 - La lista y la versión salen de lo que se publica. Al publicar otra versión, la
   página abre con la copia anterior, baja la nueva completa y se recarga sola si
   nadie la tocó todavía. Si ya la están usando, cambia la próxima vez que la abren.
@@ -185,10 +193,14 @@ Es de solo lectura: no tiene formulario y no usa Supabase.
 - Límite conocido: el plan gratuito da unos 10 ms de proceso por pedido. Alcanza para los
   cientos de reportes por día de una semana tranquila. Con varios miles en 24 horas, la
   lectura puede pasar ese límite y la página avisa que no pudo cargar los reportes.
-- `luz.js` también trae el formulario para reportes propios. Ningún sitio publicado lo usa:
-  `index.html` llama a `iniciar` sin el argumento que lo activa.
+- Si faltan los polígonos de todos los barrios con reportes, se muestra la grilla de zonas
+  de unos 500 m. Si solo faltan algunos, se conserva el resto y se indica cuántos reportes
+  no se pudieron ubicar. El histórico no muestra porcentajes en los días sin participantes.
 
-Las pruebas están en `pruebas/luz.test.mjs` y `pruebas/worker-luz.test.mjs`. La vista local
+Además de `pruebas/luz.test.mjs` y `pruebas/worker-luz.test.mjs`, se puede ejecutar
+`playwright-cli run-code --filename pruebas/luz.playwright.js` en una sesión limpia con
+cualquiera de los dos Workers locales en el puerto 8787. La prueba usa datos ficticios.
+La vista local
 tampoco muestra la pestaña con `127.0.0.1`. Para verla, abrí Chromium con
 `--host-resolver-rules="MAP demo.mapainundacionespy.org 127.0.0.1"` y
 `--unsafely-treat-insecure-origin-as-secure=http://demo.mapainundacionespy.org:8787`

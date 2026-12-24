@@ -39,15 +39,23 @@ const RAMPA = (() => {
 })();
 const CAUCE = [43, 131, 186, 215];
 
-let IDX, NIV, W = [];          // índice de teselas, niveles y cotas del agua por escenario (Float32Array, m)
+let IDX, NIV, W = [];          // índice de teselas, niveles y cotas del agua por escenario (cm)
 let pos = 0;                   // posición en la barra (fraccionaria: permite transiciones)
+
+// Tanto el dibujo como la ficha comparan centímetros enteros en los escenarios de la tabla.
+const umbralCm = f => Math.round((IDX.f0 + f * IDX.fpaso) * 100);
+const distanciaCm = cm => cm < 10 ? 'menos de 0,1 m' : fmt(cm / 100, 1) + ' m';
 
 function decodificarNiveles(n) {
   // Cada escenario trae la cota del agua cada `spaso` km en cm, como diferencias sucesivas.
   W = n.escenarios.map(e => {
     const a = new Float32Array(e.wse.length);
     let v = 0;
-    for (let i = 0; i < a.length; i++) { v += e.wse[i]; a[i] = v / 100; }
+    for (let i = 0; i < a.length; i++) {
+      if (!Number.isInteger(e.wse[i])) throw new Error('Cota inválida');
+      v += e.wse[i];
+      a[i] = v;
+    }
     return a;
   });
   const valido = new Uint8Array(W[0].length);
@@ -55,12 +63,12 @@ function decodificarNiveles(n) {
   n.valido = valido;
 }
 
-function aguaEn(c, p) {
-  if (!NIV.valido[c]) return -Infinity;
+function aguaEnCm(c, p) {
+  if (!NIV.valido[c]) return NaN;
   const k = Math.floor(p), n = Math.min(k + 1, W.length - 1), a = W[k], b = W[n], e = NIV.escenarios;
   // Entre la última lectura y el primer escenario hipotético no hay niveles intermedios: se pasa de uno al otro.
   const t = (e[k].tipo === 'serie') === (e[n].tipo === 'serie') ? p - k : Math.round(p - k);
-  return a[c] + (b[c] - a[c]) * t;
+  return t === 0 ? a[c] : a[c] + (b[c] - a[c]) * t;
 }
 
 const activas = new Set(), fallidas = new Set(), demoradas = new Set();
@@ -103,7 +111,7 @@ const Crecida = L.GridLayer.extend({
         const v = (px[j] << 16) | (px[j + 1] << 8) | px[j + 2];
         cad[i] = v >>> 12;
         const f = v & 4095;
-        F[i] = f === 0 ? -Infinity : IDX.f0 + f * IDX.fpaso;
+        F[i] = f === 0 ? -Infinity : umbralCm(f);
       }
       c._d = {cad, F, z, x: coords.x, y: coords.y, ctx: c.getContext('2d'), im: null};
       activas.add(c);
@@ -142,10 +150,10 @@ function pintar(c) {
     if (f !== f) { o[j + 3] = 0; continue; }           // NaN: fuera del área de cálculo
     if (f === -Infinity) { o[j] = CAUCE[0]; o[j + 1] = CAUCE[1]; o[j + 2] = CAUCE[2]; o[j + 3] = CAUCE[3]; continue; }
     const ci = cad[i];
-    let w = cache.get(ci); if (w === undefined) { w = aguaEn(ci, pos); cache.set(ci, w); }
+    let w = cache.get(ci); if (w === undefined) { w = aguaEnCm(ci, pos); cache.set(ci, w); }
     const p = w - f;
-    if (p <= 0) { o[j + 3] = 0; continue; }
-    const r = RAMPA[Math.min(63, (p / 3 * 63) | 0)];
+    if (!(p > 0)) { o[j + 3] = 0; continue; }
+    const r = RAMPA[Math.min(63, (p / 300 * 63) | 0)];
     o[j] = r[0]; o[j + 1] = r[1]; o[j + 2] = r[2]; o[j + 3] = r[3];
   }
   d.ctx.putImageData(d.im, 0, 0);
@@ -241,9 +249,11 @@ async function consultar(punto, lugar = '', globo) {
         const v = (r << 16) | (gg << 8) | b, f = v & 4095, c = v >>> 12;
         if (f === 0) txt = 'Cauce permanente del río.';
         else {
-          const F = IDX.f0 + f * IDX.fpaso, w = aguaEn(c, consultado), prof = w - F;
-          txt = prof > 0 ? `<b>Profundidad estimada: ${fmt(prof, 1)} m</b><br>Cota del agua ${fmt(w, 1)} m · terreno ${fmt(F, 1)} m`
-                         : `Seco en este escenario.<br>Falta que el río suba ${fmt(-prof, 1)} m.`;
+          const F = umbralCm(f), w = aguaEnCm(c, consultado), prof = w - F;
+          if (!Number.isFinite(prof)) txt = 'Sin datos de nivel para este punto.';
+          else if (prof > 0) txt = `<b>Profundidad estimada: ${distanciaCm(prof)}</b><br>Cota del agua ${fmt(w / 100, 1)} m · terreno ${fmt(F / 100, 1)} m`;
+          else txt = 'Seco en este escenario.<br>' + (prof === 0 ? 'El nivel coincide con la cota de desborde.'
+            : `Falta que el río suba ${distanciaCm(-prof)}.`);
         }
       }
     } catch { txt = 'No se pudo leer el punto.'; }

@@ -48,6 +48,16 @@ test('rechaza archivos incompletos, fechas imposibles y valores no numéricos', 
   assert.equal(leer({'2026-12-21': -1, '2026-12-22': 0})[0].serie.at(-1).nivel, 0);
 });
 
+test('ni una primera lectura atrasada ni una respuesta tardía reemplazan una serie más nueva', () => {
+  const ahora = Date.parse('2026-12-24T12:00:00Z');
+  const reglas = [{id: 'pilar', serie: serie(1, 2, 3)}];
+  const datos = dia => ({version: 1, lecturas: {pilar: {'2026-12-10': 1, ['2026-12-' + dia]: 2}}});
+  assert.throws(() => actualizarSeries(reglas, datos(11), ahora), /anterior/);
+  const recientes = actualizarSeries(reglas, datos(23), ahora);
+  assert.throws(() => actualizarSeries(recientes, datos(20), ahora), /anterior/);
+  assert.equal(recientes[0].serie.at(-1).fecha, '2026-12-23');
+});
+
 test('la antigüedad usa el día de Paraguay', () => {
   assert.equal(antiguedad('2026-12-19', Date.parse('2026-12-22T01:00:00Z')), 2);
   assert.equal(antiguedad('2026-12-19', Date.parse('2026-12-22T12:00:00Z')), 3);

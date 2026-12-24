@@ -93,7 +93,9 @@ function tocaZona(camino, [exterior, ...huecos]) {
   return false;
 }
 
-export function cruces(lista, puntos) {
+export function cruces(lista, puntos, extremos) {
   if (!puntos.length) return [];
-  return lista.filter(e => e.zonas?.some(z => tocaZona(puntos, z)));
+  // La calle puede terminar antes de la zona donde se eligió la salida o el destino.
+  const recorrido = extremos ? [extremos[0], ...puntos, extremos[1]] : puntos;
+  return lista.filter(e => e.zonas?.some(z => tocaZona(recorrido, z)));
 }

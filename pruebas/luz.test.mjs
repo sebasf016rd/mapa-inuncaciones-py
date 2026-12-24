@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { celda, combinar, limites, diaInicial, colorBarrio, barriosConDatos, barriosSinDatos,
-  hace, antiguedad, proporcion, miReporte, totales } from '../demo/comunidad/luz.js';
+import { limites, diaInicial, colorBarrio, barriosConDatos, barriosSinDatos,
+  hace, antiguedad, proporcion, vistaLuz } from '../demo/comunidad/luz.js';
 
 const dias = cantidades => cantidades.map(n => ({barrios: Object.fromEntries(Array.from({length: n}, (_, i) => [i, 0]))}));
 
@@ -22,12 +22,12 @@ test('el tiempo transcurrido se lee en minutos y horas, y define tres franjas de
   assert.deepEqual([0, 3 * H - 1, 3 * H, 12 * H - 1, 12 * H, 24 * H].map(t => antiguedad(0, t)), [0, 0, 1, 1, 2, 2]);
 });
 
-test('los totales suman solo los reportes recientes de las fuentes disponibles', () => {
-  const fuente = (sin_luz, con_luz) => ({recientes: {sin_luz, con_luz}, zonas: [{sin_luz: 40, con_luz: 50}]});
-  assert.deepEqual(totales([fuente(1, 0), fuente(4, 5)]), {sin: 5, con: 5});
-  assert.deepEqual(totales([null, fuente(4, 5)]), {sin: 4, con: 5});
-  assert.deepEqual(totales([undefined, null]), {sin: 0, con: 0});
-  assert.deepEqual(totales([]), {sin: 0, con: 0});
+test('el histórico sin participantes no muestra porcentajes y un 100% real sí se conserva', () => {
+  const ver = (n, con) => vistaLuz({}, null, {n, con, barrios: {}}).totales;
+  assert.equal(ver(0, 0), null);
+  assert.equal(ver(0, 100), null);
+  assert.deepEqual(ver(3, 0), {sin: 100, con: 0});
+  assert.deepEqual(ver(3, 100), {sin: 0, con: 100});
 });
 
 test('con menos de 10 reportes se muestra la cantidad exacta y no un porcentaje', () => {
@@ -42,18 +42,6 @@ test('con menos de 10 reportes se muestra la cantidad exacta y no un porcentaje'
       assert.equal(proporcion({n, sin: Math.floor((100 * sin + Math.floor(n / 2)) / n)}), sin + ' de ' + n + ' sin luz');
     }
   }
-});
-
-test('el reporte propio se recuerda 24 h y se descarta si es inválido', () => {
-  const ahora = 100 * H, r = {fila: -5061, columna: -11521, luz: false, fecha: ahora - 2 * H};
-  assert.deepEqual(miReporte(JSON.stringify(r), ahora), r);
-  assert.equal(miReporte(JSON.stringify({...r, fecha: ahora - 24 * H}), ahora), null);
-  assert.equal(miReporte(JSON.stringify({...r, fecha: ahora + 1}), ahora), null);
-  assert.equal(miReporte(JSON.stringify({...r, luz: 'no'}), ahora), null);
-  assert.equal(miReporte(JSON.stringify({...r, fila: 1.5}), ahora), null);
-  assert.equal(miReporte('null', ahora), null);
-  assert.equal(miReporte('{', ahora), null);
-  assert.equal(miReporte(null, ahora), null);
 });
 
 test('la escala distingue las cuatro franjas y la falta de datos', () => {
@@ -85,30 +73,52 @@ test('los demás barrios con geometría quedan en gris, también si falla la fue
   assert.deepEqual(barriosSinDatos(undefined, activos), []);
 });
 
-const instante = Date.parse('2026-12-20T10:00:00Z');
-const zona = { fila: -5061, columna: -11521, sin_luz: 1, con_luz: 0,
-  ultimo: '2026-12-20T09:50:00Z', vence: '2026-12-20T11:50:00Z' };
+const barrio = {anillos: [[[0, 0], [1, 0], [0, 1], [0, 0]]]};
+const zona = {fila: -5061, columna: -11521, sin_luz: 2, con_luz: 1,
+  ultimo: '2026-12-20T09:50:00Z', vence: '2026-12-20T11:50:00Z'};
+const resumen = {n: 3, sin: 67, ultimo: zona.ultimo};
+const datos = {zonas: [zona], sueltas: [], barrios: {b: resumen}, recientes: {sin_luz: 2, con_luz: 1}};
 
-test('la vista previa y los reportes importados usan la misma cuadrícula de 0,005°', () => {
-  const c = celda([-25.30001, -57.60001]);
-  assert.deepEqual(c, {fila: zona.fila, columna: zona.columna});
-  assert.deepEqual(limites(c), [[-25.305, -57.605], [-25.3, -57.6]]);
+test('las marcas conservan la cuadrícula aproximada y los dos estados de una celda', () => {
+  const vista = vistaLuz(null, datos);
+  assert.equal(vista.zonas.length, 1);
+  const [z] = vista.zonas;
+  assert.equal(z.sin, 2);
+  assert.equal(z.con, 1);
+  assert.deepEqual(limites(z), [[-25.305, -57.605], [-25.3, -57.6]]);
+  assert.deepEqual(z.posicion, [-25.3025, -57.6025]);
 });
 
-test('muestra estados opuestos y su procedencia en una sola zona', () => {
-  const a = {zonas: [zona]}, b = {zonas: [{...zona, sin_luz: 0, con_luz: 2}]};
-  const zonas = combinar([a, b], instante);
-  assert.equal(zonas.length, 1);
-  assert.equal(zonas[0].sin, 1);
-  assert.equal(zonas[0].con, 2);
-  assert.deepEqual(zonas[0].detalle.map(r => r.fuente), [0, 1]);
-  assert.deepEqual(zonas[0].posicion, [-25.3025, -57.6025]);
+test('sin el polígono correcto los reportes siguen como marcas, y con el polígono no se duplican', () => {
+  for (const geo of [null, {}, {a: barrio}, {b: {anillos: []}}]) {
+    const vista = vistaLuz(geo, datos);
+    assert.equal(vista.barrios.length, 0);
+    assert.equal(vista.sinPlano, 3);
+    assert.equal(vista.zonas.length, 1);
+    assert.deepEqual(vista.totales, {sin: 2, con: 1});
+  }
+  const bien = vistaLuz({b: barrio}, datos);
+  assert.deepEqual(bien.barrios, [['b', resumen]]);
+  assert.equal(bien.sinPlano, 0);
+  assert.deepEqual(bien.zonas, []);
 });
 
-test('un fallo o una lectura vencida no borra datos independientes ni indica reposición', () => {
-  const d = {zonas: [zona]};
-  assert.equal(combinar([null, d], instante)[0].detalle[0].fuente, 1);
-  assert.equal(combinar([d, {...d, valido_hasta: '2026-12-20T09:59:00Z'}], instante)[0].sin, 1);
-  assert.deepEqual(combinar([undefined, d], Date.parse(zona.vence)), []);
-  assert.deepEqual(combinar([null, null], instante), []);
+test('la cobertura parcial conserva los barrios conocidos, cuenta los faltantes y separa los totales recientes', () => {
+  const suelta = {...zona, fila: zona.fila + 1, sin_luz: 1, con_luz: 0};
+  const otra = {...zona, columna: zona.columna + 1};
+  const vista = vistaLuz({a: barrio}, {...datos, zonas: [zona, otra, suelta], sueltas: [suelta],
+    barrios: {a: resumen, b: resumen}, recientes: {sin_luz: 1, con_luz: 0}});
+  assert.deepEqual(vista.barrios, [['a', resumen]]);
+  assert.equal(vista.sinPlano, 3);
+  assert.deepEqual(vista.zonas.map(z => z.fila), [suelta.fila]);
+  assert.deepEqual(vista.totales, {sin: 1, con: 0});
+  const historico = vistaLuz({a: barrio}, null, {n: 3, con: 33, barrios: datos.barrios});
+  assert.equal(historico.sinPlano, 3);
+  assert.equal(historico.zonas.length, 0);
+});
+
+test('la falta de conexión no presenta ceros como si hubiera mediciones', () => {
+  assert.equal(vistaLuz({}, null).totales, null);
+  assert.equal(vistaLuz({}, undefined).totales, null);
+  assert.deepEqual(vistaLuz({}, {...datos, recientes: {sin_luz: 0, con_luz: 0}}).totales, {sin: 0, con: 0});
 });

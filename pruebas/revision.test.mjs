@@ -10,11 +10,12 @@ const ficha = n => ({access_token: 'llave ' + n, refresh_token: 'renovar ' + n, 
 let pedidos, guardado, mapa, capa, veces = 0;
 
 globalThis.sessionStorage = {getItem: () => guardado, setItem: (clave, texto) => { guardado = texto; }, removeItem: () => { guardado = null; }};
-// Cada pedido queda sin contestar hasta que la prueba lo responde.
+// Salvo la salida, que no espera confirmación, cada pedido queda pendiente hasta que la prueba lo responde.
 globalThis.fetch = (url, {headers, body}) => {
   const p = pendiente();
   pedidos.push({ruta: url.split('.supabase.co')[1], llave: headers.Authorization?.slice(7), datos: body && JSON.parse(body),
     contestar: (datos, status = 200) => { p.responder(status === 204 ? new Response(null, {status}) : Response.json(datos, {status})); return unMomento(); }});
+  if (url.includes('/auth/v1/logout')) p.responder(new Response(null, {status: 204}));
   return p;
 };
 
@@ -37,6 +38,20 @@ async function abrir(vence = HORA) {
 }
 const SALIDA = {ingreso: true, panel: false, filtros: '', lista: '', estado: '', error: '', correo: '', marcas: 0};
 const botones = tarjeta => tarjeta.children.at(-1).children;
+
+test('puede actualizar la lista sin AbortSignal.timeout', async () => {
+  const original = AbortSignal.timeout;
+  try {
+    AbortSignal.timeout = undefined;
+    const {actualizar, pantalla} = await abrir();
+    const lista = await actualizar();
+    assert.ok(lista, 'el navegador debe consultar los reportes');
+    await lista.contestar([reporte('a')]);
+    assert.match(pantalla().lista, /texto de a/);
+  } finally {
+    AbortSignal.timeout = original;
+  }
+});
 
 test('vale la última lista pedida, aunque una anterior llegue después', async () => {
   const {actualizar, pantalla} = await abrir();
@@ -131,7 +146,11 @@ test('un conflicto avisa aunque coincidan las decisiones, sin reintentar con la 
   assert.equal(pedidos.filter(p => p.ruta.endsWith('revisar_reporte')).length, 1);
   $('filtros').children[1].onclick();
   botones(tarjeta(0))[0].onclick();
-  assert.deepEqual((await pedir('revisar_reporte')).datos, {id: 'a', revision: 'rechazado', version_esperada: 5});
+  const rechazo = await pedir('revisar_reporte');
+  assert.deepEqual(rechazo.datos, {id: 'a', revision: 'rechazado', version_esperada: 5});
+  await rechazo.contestar(null, 204);
+  await (await pedir('reportes_para_revisar')).contestar([reporte('a', {revision: 'rechazado', version_revision: 6})]);
+  assert.match(pantalla().filtros, /Rechazados1/);
 });
 
 test('si falla la lectura tras el conflicto, sólo se vuelve a decidir con una lista nueva', async () => {
@@ -218,6 +237,9 @@ test('una decisión sin confirmar no frena al reporte en la sesión siguiente', 
   assert.equal(nueva.llave, 'llave 2');
   await nueva.contestar([reporte('a', {revision: 'aprobado'})]);
   assert.match(pantalla().filtros, /Verificados1/);
+  await (await pedir('revisar_reporte')).contestar(null, 204);
+  await (await pedir('reportes_para_revisar')).contestar([reporte('a', {revision: 'rechazado'})]);
+  assert.match(pantalla().filtros, /Rechazados1/);
 });
 
 test('lo pedido en una sesión no aparece en la siguiente', async () => {

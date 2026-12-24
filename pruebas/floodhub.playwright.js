@@ -7,7 +7,7 @@ async page => {
   page.setDefaultTimeout(15000);
   page.on('pageerror', error => errores.push(error.message));
   await contexto.grantPermissions(['geolocation'], {origin: sitio});
-  await contexto.setGeolocation({latitude: -27.32621, longitude: -55.8664, accuracy: 18});
+  await contexto.setGeolocation({latitude: -27.31469, longitude: -55.89815, accuracy: 18});
   let modo = 'muestra', pedidos = 0;
   await contexto.route('**/*', async ruta => {
     const pedido = ruta.request(), destino = pedido.url();
@@ -45,6 +45,12 @@ async page => {
   await page.click('#abrirFluvial');
   const panel = page.locator('#panelFluvial');
   comprobar(await panel.locator('li').count() === 3, 'Lista incompleta');
+  for (const texto of ['Google Flood Hub', 'CC BY 4.0']) {
+    const credito = panel.getByRole('link', {name: texto});
+    comprobar(await credito.isVisible(), 'Crédito oculto: ' + texto);
+    await credito.click({trial: true});
+  }
+  await panel.evaluate(e => { e.scrollTop = 0; });
   comprobar(await panel.evaluate(e => e.scrollWidth <= e.clientWidth), 'Desborde del panel');
   await panel.locator('input').uncheck();
   await page.locator('#map .onda-fluvial').first().waitFor({state: 'detached'});
@@ -52,7 +58,8 @@ async page => {
   await page.locator('.pop').filter({hasText: 'Ejemplo ficticio'}).waitFor();
   await page.click('.leaflet-popup-close-button');
 
-  await page.evaluate(() => { location.hash = '#punto=-27.3175,-55.88533'; });
+  // La calle termina fuera de la zona de ejemplo, pero el destino elegido queda adentro.
+  await page.evaluate(() => { location.hash = '#punto=-27.31646,-55.89210'; });
   await page.locator('#estadoMas .aviso-fluvial').waitFor();
   await page.click('#irPunto');
   await page.click('#salidaGPS');

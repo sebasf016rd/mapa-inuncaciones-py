@@ -433,7 +433,7 @@ else requestAnimationFrame(activarEstilosDiferidos);
 const VISTAS = {mapa:'inundaciones', pronostico:'pronostico', avisos:'avisos', reportar:'reportar'};
 let conCamino = true;
 // Electricidad, solo lectura. Usa las rutas /api/luz del Worker: GitHub Pages y una copia local no las tienen.
-let conLuz = location.hostname.endsWith('mapainundacionespy.org');
+let conLuz = sitioPropio;
 /* solo-demo */
 // No combinar reportes inventados con la electricidad ni usarlos para revisar caminos reales.
 if (new URLSearchParams(location.search).has('ejemplo')) conLuz = conCamino = false;
@@ -813,7 +813,7 @@ let avisosLeidos = null, avisosFecha = 0, avisosMalos = 0, relectura = null, ini
 let turnoAvisos = 1, turnoAceptado = 0;
 let avisosFallas = 0, avisosPedidos = {reloj: Date.now(), contador: performance.now()};
 let actualizarCerca = () => {};  // Rehace el aviso cercano de la ficha abierta.
-let reportes = [], vecinales = [], vecinalesViejos = false, filtro = 'vigente';
+let reportes = [], vecinales = [], filtro = 'vigente';
 const filtros = document.querySelectorAll('#avisos [data-estado]');
 for (const b of filtros) b.onclick = () => {
   listar(b.dataset.estado);
@@ -833,13 +833,19 @@ function leerAvisos(r) {
   return r.json();
 }
 const horaServidor = () => Math.max(Date.now(), inicioServidor + performance.now());
+// Date.parse normaliza fechas imposibles (por ejemplo, 30 de febrero) y, sin zona, usa el reloj local.
+function fechaAvisos(texto) {
+  if (typeof texto !== 'string' || !/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(texto)) return 0;
+  const dia = texto.slice(0, 10), fecha = Date.parse(texto);
+  return Number.isFinite(fecha) && new Date(dia).toISOString().startsWith(dia) ? fecha : 0;
+}
 // Todas las lecturas pasan por acá. Una copia más vieja que la actual, o con fecha futura, puede no tener un corte nuevo:
 // no la reemplaza. La primera se muestra igual. Los cinco minutos son por los relojes mal puestos.
 function recibirAvisos(R, turno) {
-  const fecha = Date.parse(R.actualizado) || 0, tope = horaServidor() + 5 * 60000;
+  const fecha = fechaAvisos(R.actualizado), tope = horaServidor() + 5 * 60000;
   if (avisosLeidos && (fecha > tope || (fecha < avisosFecha && avisosFecha <= tope))) return false;
   // La primera descarga puede venir de una copia de GitHub más reciente. El turno solo desempata fechas iguales.
-  aplicarAvisos(R, turno < turnoAceptado && fecha === avisosFecha);
+  aplicarAvisos(R, fecha, turno < turnoAceptado && fecha === avisosFecha);
   turnoAceptado = Math.max(turnoAceptado, turno);
   return true;
 }
@@ -952,7 +958,7 @@ const sinAvisos = estado => (duda ? `No vemos avisos ${estado}s, pero la lista p
 
 let porConfirmar = new Set();
 // Se puede llamar otra vez con una lista más nueva: los avisos que no cambiaron conservan su marca y su globo.
-function aplicarAvisos(R, tardia) {
+function aplicarAvisos(R, fecha, tardia) {
   // La lista nunca está vacía: los avisos resueltos pasan a previos.
   if (!R.reportes.length) throw new Error('Sin avisos');
   const anteriores = new Map(reportes.map(x => [x.id, x]));
@@ -972,7 +978,7 @@ function aplicarAvisos(R, tardia) {
       if (gravedad(x) > gravedad(antes)) union.set(x.id, x);
     }
     lista = [...union.values()];
-  } else if ((Date.parse(R.actualizado) || 0) === avisosFecha) {
+  } else if (fecha === avisosFecha) {
     // Para rebajar un corte esperamos una segunda lectura igual o una edición con fecha nueva.
     lista = lista.map(x => {
       const antes = anteriores.get(x.id);
@@ -1026,7 +1032,7 @@ function aplicarAvisos(R, tardia) {
   // Recién acá se da por leída la lista: si un aviso está mal armado, queda la anterior y se avisa.
   if (!igual) reportes = lista;
   if (!tardia) avisosLeidos = {reloj: Date.now(), contador: performance.now()};
-  avisosFecha = Date.parse(R.actualizado) || 0;
+  avisosFecha = fecha;
   avisosMalos = malos;
   porConfirmar = pendientes;
   grupos.then(g => {
@@ -1102,36 +1108,27 @@ function listar(estado, conservar = false) {
   }
 }
 
-function actualizarVecinales(zonas, completo) {
-  vecinalesFallo = !zonas;
-  if (zonas) {
-    vecinalesLeidos = {reloj: Date.now(), contador: performance.now()};
-    vecinalesCompletos = completo === true;
-  }
-  // Después de guardar la lista nueva, más abajo.
-  queueMicrotask(() => camino?.then(c => c?.revisarDeNuevo()));
-  vecinalesViejos = !zonas;
-  if (!zonas) {
-    if (filtro === 'vecinal') listarVecinales();
-    $('actVecinal').textContent = vecinales.length
-      ? 'Sin actualizar. Se muestran los últimos reportes disponibles: algunos pueden haber vencido.'
-      : 'No se pudieron cargar los reportes vecinales. Revisá tu conexión.';
-    return;
-  }
-  vecinales = zonas;
-  $('actVecinal').textContent = zonas.length
-    ? `${zonas.length} ${zonas.length === 1 ? 'zona' : 'zonas'} · Radio aprox. de 100 m · Hora de Paraguay`
+function actualizarVecinales(zonas, {completo, lectura, fallo = true} = {}) {
+  vecinalesFallo = fallo;
+  vecinalesLeidos = lectura ?? null;
+  vecinalesCompletos = completo === true;
+  vecinales = zonas ?? [];
+  const cantidad = `${vecinales.length} ${vecinales.length === 1 ? 'zona' : 'zonas'}`;
+  $('actVecinal').textContent = fallo
+    ? vecinales.length ? 'Sin actualizar. Pueden faltar reportes vecinales.' : 'No se pudieron cargar los reportes vecinales. Revisá tu conexión.'
+    : !completo ? (vecinales.length ? cantidad + ' · ' : '') + 'Lectura parcial. Pueden faltar reportes.'
+    : vecinales.length ? cantidad + ' · Radio aprox. de 100 m · Hora de Paraguay'
     : 'No hay reportes vecinales en las últimas 48 h.';
   if (filtro === 'vecinal') listarVecinales();
+  queueMicrotask(() => camino?.then(c => c?.revisarDeNuevo()));
 }
-
 function listarVecinales() {
   $('listaAvisos').replaceChildren(...vecinales.map(z => {
     const li = document.createElement('li');
     li.className = 'vecinal';
     li.innerHTML = `<button type="button" class="fila"><i>${ICONOS.vecinal}</i>
       <span><b>${esc(z.titulo)}</b><small>${esc(z.detalle)}</small>
-      <small>${z.cantidad} ${z.cantidad === 1 ? 'reporte' : 'reportes'}${vecinalesViejos ? '' : ' en 48 h'}</small><small class="distancia"></small></span></button>`;
+      <small>${z.cantidad} ${z.cantidad === 1 ? 'reporte' : 'reportes'}${vecinalesFallo ? '' : ' en 48 h'}</small><small class="distancia"></small></span></button>`;
     li.firstChild.onclick = () => abrirEnMapa(z.abrir);
     return li;
   }));

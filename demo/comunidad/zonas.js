@@ -32,8 +32,7 @@ export const lecturaReportes = 'select=fila,columna,incidente,via,origen,creado,
 const VISIBLES = 4;  // Reportes que se muestran de cada zona. Los destacados entran siempre.
 // Los reportes de una zona y qué dicen en conjunto. Uno nuevo sin corte no tapa un corte anterior, ni un corte viejo tapa
 // uno verificado después: si se contradicen se muestran los dos, primero el más nuevo.
-// La base ya entrega solo los de las últimas 48 h. No se vuelve a filtrar acá: con el reloj del teléfono adelantado se
-// perdería un corte que sigue vigente.
+// El mapa ya descarta las filas vencidas según la hora de la respuesta de la base.
 export function resumirZona(reportes) {
   const gravedad = r => ({cortada: 3, parcial: 2, sin_corte: 0})[r.via] ?? 1;
   const fecha = r => Date.parse(r.creado), verificado = r => r.revision === 'aprobado';

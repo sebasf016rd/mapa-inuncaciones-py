@@ -68,8 +68,8 @@ export function iniciar({map, controlCapas, margenes, abrirEnMapa, modo, muestra
     if (!datos.estaciones && !activos.length) return 'Sin datos de cobertura';
     return '';
   };
-  function revisar(puntos) {
-    if (!consultas.has(puntos)) consultas.set(puntos, cruces(activos, puntos));
+  function revisar(puntos, extremos) {
+    if (!consultas.has(puntos)) consultas.set(puntos, cruces(activos, puntos, extremos));
     const zonas = consultas.get(puntos);
     const problema = estado();
     const mensaje = zonas.length ? 'El camino cruza una zona con riesgo de inundación previsto. ' +

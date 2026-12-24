@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {crearBuscador} from '../demo/ruteo.js';
 import {cruces, simular, validar, vigentes} from '../demo/floodhub/datos.js';
 
 const hora = 3600000;
@@ -67,4 +68,16 @@ test('una diagonal que solo toca la caja de la zona no genera avisos', () => {
   assert.deepEqual(cruces([triangulo], [[4, 5], [5, 4]]), []);
   assert.deepEqual(cruces([triangulo], [[1, 2]]), [triangulo]);
   assert.deepEqual(cruces([triangulo], [[6, 6], [0, 0]]), [triangulo]);
+});
+
+test('un extremo dentro de la zona cuenta aunque la calle termine fuera', async () => {
+  const {eventos} = JSON.parse(readFileSync(new URL('../demo/floodhub/ejemplo.json', import.meta.url)));
+  const buscador = crearBuscador(async nombre =>
+    JSON.parse(readFileSync(new URL('../demo/calles/' + nombre + '.json', import.meta.url))));
+  const extremos = [[-27.31469, -55.89815], [-27.31646, -55.8921]];
+  const {caminos: [{puntos}]} = await buscador.buscar({extremos});
+  assert.deepEqual(cruces(eventos, puntos), [], 'la calle queda fuera de la zona');
+  assert.deepEqual(cruces(eventos, puntos, extremos), eventos, 'destino');
+  assert.deepEqual(cruces(eventos, [...puntos].reverse(), [...extremos].reverse()), eventos, 'salida');
+  assert.deepEqual(cruces(eventos, puntos, [extremos[0], puntos.at(-1)]), []);
 });

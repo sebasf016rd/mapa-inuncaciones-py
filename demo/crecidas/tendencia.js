@@ -14,12 +14,12 @@ export function lecturas(niveles, id) {
 }
 
 // Solo se aceptan las estaciones del visor, sin retroceder respecto de la última copia válida.
-export function actualizarSeries(reglas, datos, ahora, comparar = true) {
+export function actualizarSeries(reglas, datos, ahora) {
   if (datos?.version !== 1) throw new Error('Formato de lecturas desconocido');
   return reglas.map(r => {
     const serie = Object.entries(datos.lecturas[r.id]).sort(([a], [b]) => a.localeCompare(b))
       .map(([fecha, nivel]) => ({fecha, nivel}));
-    if (serie.length < 2 || serie.length > 30 || (comparar && serie.at(-1).fecha < r.serie.at(-1).fecha))
+    if (serie.length < 2 || serie.length > 30 || serie.at(-1).fecha < r.serie.at(-1).fecha)
       throw new Error('Serie incompleta o anterior');
     for (const {fecha, nivel} of serie) {
       if (!/^20\d\d-\d\d-\d\d$/.test(fecha) || !Number.isFinite(Date.parse(fecha)) ||
@@ -81,10 +81,13 @@ function iniciar(niveles) {
   let reglas = niveles.reglas.map(r => ({...r, serie: lecturas(niveles, r.id)})).filter(r => r.serie.length > 1);
   if (!reglas.length) return;
   let guardadas = false;
-  try {
-    reglas = actualizarSeries(reglas, JSON.parse(localStorage.getItem(CLAVE)), Date.now(), false);
-    guardadas = true;
-  } catch { /* Primera visita, sin almacenamiento o copia inválida. */ }
+  function recuperar() {
+    try {
+      reglas = actualizarSeries(reglas, JSON.parse(localStorage.getItem(CLAVE)), Date.now());
+      guardadas = true;
+    } catch { /* Primera visita, sin almacenamiento o copia inválida o anterior. */ }
+  }
+  recuperar();
 
   const selector = $('reglaTendencia');
   for (const rio of new Set(reglas.map(r => r.rio))) {
@@ -192,20 +195,27 @@ function iniciar(niveles) {
       });
       if (!respuesta.ok) throw new Error('Error ' + respuesta.status);
       const datos = await respuesta.json();
-      reglas = actualizarSeries(reglas, datos, Date.now(), guardadas);
-      guardadas = true;
-      try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch { /* Sin almacenamiento. */ }
+      // Otra pestaña puede haber guardado lecturas más nuevas mientras llegaba esta respuesta.
+      const guardar = () => {
+        recuperar();
+        reglas = actualizarSeries(reglas, datos, Date.now());
+        guardadas = true;
+        try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch { /* Sin almacenamiento. */ }
+      };
+      if (navigator.locks) await navigator.locks.request(CLAVE, guardar);
+      else guardar();
       aviso.textContent = '';
-      tabla();
-      dibujar();
       proxima = Date.now() + 30 * 60000;
     } catch {
+      recuperar();
       aviso.textContent = guardadas ? 'Sin actualizar. Se muestran las últimas lecturas guardadas.'
         : 'Sin actualizar. Se muestran las lecturas históricas de la simulación.';
       proxima = Date.now() + 5 * 60000;
     } finally {
       clearTimeout(limite);
       consultando = false;
+      tabla();
+      dibujar();
     }
   }
   actualizar();

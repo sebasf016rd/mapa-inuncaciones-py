@@ -44,7 +44,9 @@ cálculo. Con alfa 255, los 24 bits `v = R<<16 | G<<8 | B` son:
 `F` es la cota mínima que tiene que alcanzar el agua para que el píxel quede
 inundado **y conectado al río** (relleno desde el cauce: el máximo entre el
 terreno y la cota de paso más baja). Así el navegador no tiene que calcular la
-conexión: profundidad = cota del agua en `c` − `F`.
+conexión. En cada escenario, la capa y la ficha comparan la cota del agua en
+`c` con `F` en centímetros enteros. Solo una diferencia positiva indica agua
+fuera del cauce. Si falta el nivel de la posición, la ficha indica que faltan datos.
 
 `indice.json`: `{f0, fpaso, spaso, zmin, zmax, limites:[[s,o],[n,e]], teselas:{z:{x:[y…]}}}`.
 
@@ -56,7 +58,8 @@ python herramientas/crecidas_teselas.py --f F.tif --cadena C.tif --permanente P.
 
 Los tres GeoTIFF van alineados (p. ej. EPSG:32721 a 30 m) y cubren todos los
 tramos juntos. En los zooms bajos, cada píxel toma el segundo `F` más bajo de
-sus cuatro hijos (se pinta si al menos la mitad se inunda).
+sus cuatro hijos con cota y posición válidas. Con menos de dos hijos válidos
+queda transparente. Dos o más hijos válidos de cauce permanente conservan el cauce.
 
 ## Eje global
 

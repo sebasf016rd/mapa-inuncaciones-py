@@ -261,6 +261,36 @@ async page => {
   await page.locator('#estadoTendencia').filter({hasText: /guardadas/}).waitFor();
   comprobar(await page.locator('#reglaTendencia').inputValue() === 'cde', 'Cambió la estación');
   comprobar(await escenario() === escenarioInicial, 'Cambió la simulación');
+  // Mientras esta pestaña espera, otra guarda el día siguiente. La respuesta tardía
+  // no puede reemplazar esa lectura ni en la pantalla ni al volver a abrir sin red.
+  const rios = '**/datos-rios/lecturas.json', cabeceras = {'access-control-allow-origin': '*'};
+  let responder;
+  const espera = new Promise(ok => { responder = ok; });
+  await page.route(rios, async ruta => {
+    await espera;
+    await ruta.fulfill({json: datosRios, headers: cabeceras});
+  }, {times: 1});
+  const solicitud = page.waitForRequest(rios), terminada = page.waitForEvent('requestfinished', r => r.url().endsWith('/datos-rios/lecturas.json'));
+  await page.evaluate(() => dispatchEvent(new Event('online')));
+  await solicitud;
+  const otra = await contexto.newPage();
+  try {
+    const actual = {version: 1, lecturas: Object.fromEntries(niveles.reglas.map(r =>
+      [r.id, {'2026-12-22': 4.14, '2026-12-23': 4.25}]))};
+    await otra.route('**/*', ruta => ruta.request().url().startsWith(sitio + '/') ? ruta.continue() : ruta.abort());
+    await otra.route(rios, ruta => ruta.fulfill({json: actual, headers: cabeceras}));
+    await otra.goto(sitio + '/crecidas/#tendencia');
+    await otra.locator('#fechaTendencia').filter({hasText: '23/12'}).waitFor();
+  } finally {
+    responder();
+    await otra.close();
+  }
+  await terminada;
+  await page.locator('#fechaTendencia').filter({hasText: '23/12'}).waitFor();
+  comprobar(await page.locator('#reglaTendencia').inputValue() === 'cde', 'Se perdió la estación al leer la otra pestaña');
+  await page.reload();
+  await page.locator('#estadoTendencia').filter({hasText: /guardadas/}).waitFor();
+  comprobar((await page.locator('#fechaTendencia').innerText()).includes('23/12'), 'La respuesta tardía reemplazó la copia guardada');
   comprobar(!errores.length, errores.join(', '));
   return 'Envíos, privacidad, mapa, contacto, avisos, caminos y lecturas correctos';
 }

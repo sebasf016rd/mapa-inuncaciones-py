@@ -109,13 +109,14 @@ function lecturas() {
   const elegir = funcion('aplicarAvisos').split('  const igual =')[0];
   return new Function('horaServidor', 'unaPorAviso', `
     let avisosLeidos, avisosFecha = 0, turnoAceptado = 0, avisosMalos = 0, reportes = [], porConfirmar = new Set();
+    ${funcion('fechaAvisos')}
     ${funcion('recibirAvisos')}
     ${elegir}
-      reportes = lista; avisosFecha = Date.parse(R.actualizado); avisosLeidos = true;
+      reportes = lista; avisosFecha = fecha; avisosLeidos = true;
       avisosMalos = malos; porConfirmar = pendientes;
     }
     return (turno, recibidos, fecha) => {
-      recibirAvisos({actualizado: new Date(fecha).toISOString(), reportes: recibidos}, turno);
+      recibirAvisos({actualizado: typeof fecha === 'number' ? new Date(fecha).toISOString() : fecha, reportes: recibidos}, turno);
       return {lista: reportes.map(x => [x.id, x.estado, x.corte, x.lon]), duda: avisosMalos > 0};
     };
   `)(() => AHORA, unaPorAviso);
@@ -130,6 +131,16 @@ test('manda la fecha válida más reciente aunque su descarga se haya pedido ant
     assert.equal(recibir(3, [previo], AHORA - MINUTO).lista[0][1], 'vigente');
     assert.equal(recibir(4, [previo], AHORA + HORA).lista[0][1], 'vigente');
     assert.equal(recibir(5, [previo], AHORA + MINUTO).lista[0][1], 'previo');
+  }
+});
+
+test('una fecha imposible o sin zona horaria no puede quitar un corte ni bloquear la siguiente lectura', () => {
+  const {total, previo} = COPIAS;
+  for (const invalida of ['2026-02-30T11:00:00Z', '2026-03-02T11:00:00', '2026-03-01T24:00:00-11:00', null]) {
+    const recibir = lecturas();
+    recibir(2, [total], '2026-03-02T07:00:00-03:00');
+    assert.equal(recibir(1, [previo], invalida).lista[0][1], 'vigente', String(invalida));
+    assert.equal(recibir(3, [previo], '2026-03-02T10:30:00.500Z').lista[0][1], 'previo');
   }
 });
 

@@ -12,8 +12,6 @@ Uso:  python herramientas/crecidas_teselas.py --f F.tif --cadena C.tif --permane
 import argparse, json, math
 from pathlib import Path
 import numpy as np
-import rasterio
-from rasterio.warp import reproject, Resampling, transform_bounds
 from PIL import Image
 
 ZMAX, ZMIN = 12, 6
@@ -26,7 +24,9 @@ def res(z):
     return 2 * ORIGEN / (256 * 2 ** z)
 
 
-def a_mercator(ruta, nombre, z, caja, remuestreo=Resampling.nearest):
+def a_mercator(ruta, z, caja):
+    import rasterio
+    from rasterio.warp import reproject, Resampling
     with rasterio.open(ruta) as s:
         x0, y0, x1, y1 = caja
         r = res(z)
@@ -34,15 +34,19 @@ def a_mercator(ruta, nombre, z, caja, remuestreo=Resampling.nearest):
         dst = np.full((alto, ancho), np.nan, np.float32)
         reproject(rasterio.band(s, 1), dst, src_nodata=s.nodata, dst_nodata=np.nan,
                   dst_transform=rasterio.transform.from_origin(x0, y1, r, r), dst_crs='EPSG:3857',
-                  resampling=remuestreo)
+                  resampling=Resampling.nearest)
 
         return dst
 
 
+def validos(F, cad):
+    return np.isfinite(F) & np.isfinite(cad)
+
+
 def codificar(F, cad, perm):
-    valido = ~np.isnan(F) & ~np.isnan(cad)
+    valido = validos(F, cad)
     fc = np.where(perm > 0.5, 0, np.clip(np.round((F - F0) / FPASO), 1, 4095))
-    cc = np.clip(np.round(np.nan_to_num(cad) / SPASO), 0, 4095)
+    cc = np.clip(np.round(np.where(valido, cad, 0) / SPASO), 0, 4095)
     v = (cc.astype(np.uint32) << 12) | np.nan_to_num(fc).astype(np.uint32)
     rgba = np.zeros(F.shape + (4,), np.uint8)
     rgba[..., 0], rgba[..., 1], rgba[..., 2] = (v >> 16) & 255, (v >> 8) & 255, v & 255
@@ -57,18 +61,22 @@ def reducir(F, cad, perm):
         a = a[:h, :w]
         return np.stack([a[0::2, 0::2], a[0::2, 1::2], a[1::2, 0::2], a[1::2, 1::2]])
     f4, c4, p4 = bloques(F), bloques(cad), bloques(perm)
-    clave = np.where(np.isnan(f4), np.inf, np.where(p4 > 0.5, -np.inf, f4))
+    valido = validos(f4, c4)
+    cauce = valido & (p4 > 0.5)
+    clave = np.where(valido, np.where(cauce, -np.inf, f4), np.inf)
     orden = np.argsort(clave, axis=0)
     i2 = orden[1:2]
-    n = np.sum(~np.isnan(f4), axis=0)
+    n = np.sum(valido, axis=0)
     Fn = np.take_along_axis(f4, i2, 0)[0]
     Cn = np.take_along_axis(c4, i2, 0)[0]
-    Pn = (np.sum(p4 > 0.5, axis=0) >= 2).astype(np.float32)
+    Pn = (np.sum(cauce, axis=0) >= 2).astype(np.float32)
     Fn[n < 2] = np.nan
     return Fn, Cn, Pn
 
 
 def main():
+    import rasterio
+    from rasterio.warp import transform_bounds
     ap = argparse.ArgumentParser()
     ap.add_argument('--f', required=True); ap.add_argument('--cadena', required=True)
     ap.add_argument('--permanente', required=True); ap.add_argument('--salida', required=True)
@@ -84,11 +92,11 @@ def main():
     for X in range(tx0, tx1 + 1):
         for Y in range(ty0, ty1 + 1):
             caja = (X * r6 - ORIGEN, ORIGEN - (Y + 1) * r6, (X + 1) * r6 - ORIGEN, ORIGEN - Y * r6)
-            F = a_mercator(a.f, f'F z6 {X}/{Y}', ZMAX, caja)
+            F = a_mercator(a.f, ZMAX, caja)
             if np.isnan(F).all():
                 continue
-            C = a_mercator(a.cadena, 'cadena', ZMAX, caja)
-            P = np.nan_to_num(a_mercator(a.permanente, 'permanente', ZMAX, caja))
+            C = a_mercator(a.cadena, ZMAX, caja)
+            P = np.nan_to_num(a_mercator(a.permanente, ZMAX, caja))
             for z in range(ZMAX, ZMIN - 1, -1):
                 rgba = codificar(F, C, P)
                 fac = 2 ** (z - ZMIN)

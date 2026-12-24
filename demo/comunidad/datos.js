@@ -32,20 +32,20 @@ function guardarSesion(datos) {
   try { localStorage.setItem(SESION, JSON.stringify(datos)); } catch {}
 }
 
-async function pedir(ruta, { token, espera = 15000, ...opciones } = {}) {
+async function pedir(ruta, { token, espera = 15000, soloEstado = false, ...opciones } = {}) {
   const destino = ruta.startsWith('/api/') ? sitio : supabaseURL;
   const headers = { ...opciones.headers };
   if (destino === supabaseURL) headers.apikey = clavePublica;
   if (token) headers.Authorization = 'Bearer ' + token;
   if (typeof opciones.body === 'string') headers['Content-Type'] = 'application/json';
   const control = new AbortController();
-  // El límite vale también para el contenido: con mala señal puede llegar el comienzo y quedarse ahí. A un envío le
-  // alcanza con el estado: si nadie lee el contenido, cortarlo después no cambia nada.
+  // El límite incluye la lectura del contenido. En los envíos exitosos alcanza con el estado.
   const limite = setTimeout(() => control.abort(), espera), listo = () => clearTimeout(limite);
   const res = await fetch(destino + ruta, { cache: 'no-store', ...opciones, headers, signal: control.signal })
     .catch(e => { listo(); throw e; });
   const leer = () => res.json().finally(listo);
-  if (res.ok) return { status: res.status, json: leer };
+  if (res.ok && soloEstado) { listo(); return res; }
+  if (res.ok) return { fecha: Date.parse(res.headers.get('Date')), json: leer };
   const { message } = await leer().catch(() => ({}));
   throw Object.assign(new Error(message || 'Error ' + res.status), { estado: res.status });
 }
@@ -68,28 +68,55 @@ async function sesion() {
   })().finally(() => { renovando = null; });
 }
 
-async function leerReportes() {
-  if (local) return local.reportes().sort((a, b) => Date.parse(b.creado) - Date.parse(a.creado));
-  if (!baseConfigurada) throw new Error('base_no_configurada');
-  const reportes = [];
-  for (let offset = 0; offset < 10000; offset += 500) {
-    const pagina = await (await pedir('/rest/v1/reportes_vecinales?' + lecturaReportes
-      + '&canal=eq.' + canal + '&limit=500&offset=' + offset)).json();
-    reportes.push(...pagina);
-    // Sin esta marca puede haber más reportes: quien los usa no debe darlos por completos.
-    if (pagina.length < 500) return Object.assign(reportes, { completo: true });
-  }
-  return reportes;
+// La primera lectura puede llegar antes que Leaflet. El tiempo corre desde la respuesta, no desde el dibujo.
+function alRecibir(fecha) {
+  const reloj = Date.now();
+  return {servidor: Number.isFinite(fecha) ? fecha : reloj, reloj, contador: performance.now()};
 }
 
-function agruparPorZona(reportes) {
+async function leerReportes() {
+  if (local) return {reportes: local.reportes().sort((a, b) => Date.parse(b.creado) - Date.parse(a.creado)),
+    completo: true, lectura: alRecibir()};
+  if (!baseConfigurada) throw new Error('base_no_configurada');
+  const reportes = [], limite = 500, paginas = 20;
+  let filtro = '', completo = true, lectura;
+  for (let i = 0; i < paginas; i++) {
+    const res = await pedir('/rest/v1/reportes_vecinales?' + lecturaReportes
+      + '&canal=eq.' + canal + '&limit=' + limite + filtro);
+    if (!lectura || Number.isFinite(res.fecha)) lectura = alRecibir(res.fecha);
+    const pagina = await res.json();
+    if (!Array.isArray(pagina)) throw new Error('Lista de reportes inválida');
+    const borde = pagina.at(-1)?.creado;
+    if (pagina.length < limite || i === paginas - 1 || !Number.isFinite(Date.parse(borde))) {
+      reportes.push(...pagina);
+      return {reportes, completo: completo && pagina.length < limite, lectura};
+    }
+    // Una baja antes de la página siguiente no debe saltarse un corte. La API pública no expone el ID:
+    // releer juntas las filas de la última fecha, con toda su precisión y sin duplicar las que ya vimos.
+    let fin = pagina.length - 1;
+    while (fin && pagina[fin - 1]?.creado === borde) fin--;
+    if (fin) reportes.push(...pagina.slice(0, fin));
+    else {
+      // No se puede saber si hay más de 500 con esa misma fecha. Conservar la página y seguir hacia atrás.
+      completo = false;
+      reportes.push(...pagina);
+    }
+    filtro = '&creado=' + (fin ? 'lte.' : 'lt.') + encodeURIComponent(borde);
+  }
+}
+
+function agruparPorZona({reportes, completo, lectura}) {
   const zonas = new Map();
   for (const r of reportes) {
+    if (!Number.isInteger(r?.fila) || !Number.isInteger(r.columna) || !Number.isFinite(Date.parse(r.creado))) {
+      completo = false;
+      continue;
+    }
     const clave = r.fila + '/' + r.columna;
     if (!zonas.has(clave)) zonas.set(clave, { fila: r.fila, columna: r.columna, reportes: [] });
     zonas.get(clave).reportes.push(r);
   }
-  return Object.assign([...zonas.values()], { completo: reportes.completo === true });
+  return Object.assign([...zonas.values()], {completo, lectura});
 }
 
 // Inicia la descarga en paralelo con Leaflet para evitar una espera en cascada al abrir el mapa.
@@ -113,7 +140,7 @@ async function enviar(ruta, datos, desafio) {
   if (!envioConfigurado) throw new Error('envio_no_configurado');
   if (!desafio?.respuesta) throw new Error('verificacion_invalida');
   const token = await sesion(), {id, respuesta} = desafio;
-  const envio = await pedir(ruta, { method: 'POST', token, espera: 25000,
+  const envio = await pedir(ruta, { method: 'POST', token, espera: 25000, soloEstado: true,
     body: JSON.stringify({ id, respuesta, ...datos }) });
   if (envio.status !== 201) throw new Error('envio_fallido');
   return token;
@@ -131,6 +158,6 @@ export async function guardar({ descripcion, ...reporte }, foto, desafio) {
   const token = await enviar('/api/reportes', { ...reporte, descripcion: descripcion || null }, desafio)
     .finally(() => { leyendo = precarga = null; });
   if (!foto) return true;
-  return pedir(`/storage/v1/object/fotos-vecinales/${desafio.id}.jpg`, { method: 'POST', token, espera: 60000,
+  return pedir(`/storage/v1/object/fotos-vecinales/${desafio.id}.jpg`, { method: 'POST', token, espera: 60000, soloEstado: true,
     headers: { 'Content-Type': 'image/jpeg' }, body: foto }).then(() => true, () => false);
 }

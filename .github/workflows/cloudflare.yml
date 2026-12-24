@@ -27,6 +27,9 @@ on:
       - 'pruebas/test_preparar.py'
       - 'pruebas/datos.test.mjs'
       - 'pruebas/tendencia.test.mjs'
+      - 'pruebas/crecidas.test.mjs'
+      - 'pruebas/test_crecidas.py'
+      - 'herramientas/crecidas_teselas.py'
       - 'pruebas/pronostico.test.mjs'
       - 'pruebas/floodhub.test.mjs'
       - 'pruebas/test_floodhub.py'
@@ -54,11 +57,11 @@ jobs:
         with:
           python-version: '3.13'
       - run: npm ci --prefix cloudflare --ignore-scripts --no-audit --no-fund
-      # preparar.py arma los lotes de z13 con Pillow.
-      - run: python -m pip install --user 'pillow~=13.0'
+      # Pillow arma los lotes de z13 y NumPy permite probar la reducción de las teselas de crecidas.
+      - run: python -m pip install --user 'pillow~=13.0' 'numpy~=2.0'
       - run: node --test pruebas/worker.test.mjs pruebas/worker-luz.test.mjs pruebas/agrupar.test.mjs pruebas/luz.test.mjs pruebas/llegar.test.mjs pruebas/tramos.test.mjs pruebas/ruteo.test.mjs pruebas/avisos.test.mjs pruebas/datos.test.mjs pruebas/tendencia.test.mjs pruebas/pronostico.test.mjs pruebas/sw.test.mjs pruebas/contacto.test.mjs pruebas/revision.test.mjs
-      - run: node --test pruebas/floodhub.test.mjs
-      - run: python -m unittest pruebas.test_calles pruebas.test_preparar pruebas.test_floodhub
+      - run: node --test pruebas/floodhub.test.mjs pruebas/crecidas.test.mjs
+      - run: python -m unittest pruebas.test_calles pruebas.test_preparar pruebas.test_floodhub pruebas.test_crecidas
       - name: Comprobar el filtro de reportes antes de publicar
         run: node cloudflare/verificar-base.mjs
       - name: Publicar y verificar la demo (con vuelta atrás si falla)

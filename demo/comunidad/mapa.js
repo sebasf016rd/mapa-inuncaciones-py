@@ -3,8 +3,9 @@ import { local, leerZonas } from './datos.js';
 
 const hora = new Intl.DateTimeFormat('es-PY', { timeZone: 'America/Asuncion', day: 'numeric', month: 'short',
   hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
-// La base entrega los de las últimas 48 h. Sin conexión siguen a la vista los que ya se habían leído.
-const AL_DIA = 'Últimas 48 h', VIEJOS = 'Sin actualizar: algunos pueden haber vencido';
+const AL_DIA = 'Últimas 48 h', PARCIAL = 'Lectura parcial · Pueden faltar reportes';
+const VIEJOS = 'Sin actualizar · Pueden faltar reportes';
+const DURACION = 48 * 3600000;
 const VENCE = 12 * 60000;  // Se leen cada 5 minutos. Pasado este tiempo sin una lectura nueva, ya no se dan por recientes.
 
 function crear(etiqueta, texto, clase) {
@@ -66,61 +67,80 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
   const info = document.createElement('div');
   info.className = 'info-vecinal';
   document.querySelector('.leyenda').append(info);
-  let puntos, pedido = 0, ultima, ultimaCarga = null, viejos = false;
-  // Si corrigieron el reloj del teléfono hacia atrás, la resta da de menos: también se mira el contador de la página.
-  const edad = () => {
-    if (!ultimaCarga) return Infinity;
-    const reloj = Date.now() - ultimaCarga.reloj;
-    return reloj < 0 ? Infinity : Math.max(reloj, performance.now() - ultimaCarga.contador);
-  };
-  const marcar = pasados => {
-    viejos = pasados;
-    for (const p of puntos?.values() ?? []) p.vigencia.textContent = viejos ? VIEJOS : AL_DIA;
-  };
+  let puntos, pedido = 0, ultima, lectura, zonas, vencimiento, fallo = false;
   let actualizarConsulta = () => {};
-  // Se conservan los reportes que ya estaban en el mapa y se dice que pueden haber vencido.
-  function sinActualizar() {
-    puntos ??= null;
-    info.textContent = puntos?.size ? 'Sin actualizar. Se muestran los últimos reportes disponibles: algunos pueden haber vencido.' : 'Reportes vecinales no disponibles';
-    info.hidden = false;
-    marcar(true);
-    actualizarAvisos(null);
-    actualizarConsulta();
-  }
-  const actualizar = () => ultima = leer(++pedido);
-  async function leer(turno) {
-    // Al volver después de un rato, lo vencido se marca antes de esperar a la red.
-    if (ultimaCarga && edad() > VENCE) sinActualizar();
-    const zonas = await leerZonas().catch(() => null);
-    if (turno !== pedido) return ultima; // Ya hay una consulta más nueva en curso: quien espera, espera a esa.
-    if (!zonas) return sinActualizar();
-    ultimaCarga = {reloj: Date.now(), contador: performance.now()};
-    const nuevos = new Map();
-    let total = 0;
+  const edad = () => lectura ? Math.max(Date.now() - lectura.reloj, performance.now() - lectura.contador) : Infinity;
+  const vigencia = () => fallo ? VIEJOS : zonas.completo ? AL_DIA : PARCIAL;
+
+  // La hora de la respuesta y el tiempo transcurrido evitan que un teléfono adelantado borre un corte.
+  // Al vencer una fila se recalcula toda su zona, sin dar por hecha una nueva consulta a la base.
+  function mostrar() {
+    clearTimeout(vencimiento);
+    if (!zonas) {
+      puntos = null;
+      info.textContent = 'Reportes vecinales no disponibles';
+      info.hidden = false;
+      actualizarAvisos(null);
+      actualizarConsulta();
+      return;
+    }
+    const transcurrido = edad();
+    if (transcurrido > VENCE) fallo = true;
+    const ahora = lectura.servidor + transcurrido, nuevos = new Map(), avisos = [];
+    let total = 0, proximo = Infinity;
     for (const zona of zonas) {
+      const reportes = zona.reportes.filter(r => {
+        const vence = Date.parse(r.creado) + DURACION;
+        if (!(vence > ahora)) return false;
+        proximo = Math.min(proximo, vence);
+        return true;
+      });
+      if (!reportes.length) continue;
       const clave = zona.fila + '/' + zona.columna;
-      nuevos.set(clave, dibujar(zona, margenes, puntos?.get(clave)));
-      total += zona.reportes.length;
+      const p = dibujar({...zona, reportes}, margenes, puntos?.get(clave));
+      p.vigencia.textContent = vigencia();
+      nuevos.set(clave, p);
+      total += reportes.length;
+      avisos.push({
+        reportes, titulo: p.aviso.titulo, detalle: p.aviso.detalle, cantidad: p.cantidad, posicion: p.posicion,
+        abrir() {
+          const actual = puntos?.get(clave);
+          if (!actual) return;
+          map.closePopup();
+          if (!map.hasLayer(capa)) capa.addTo(map);
+          map.setView(actual.posicion, 16, { animate: false });
+          actual.marca.openPopup();
+        }
+      });
     }
     puntos = nuevos;
-    marcar(false);
+    if (Number.isFinite(proximo)) vencimiento = setTimeout(mostrar, proximo - ahora + 1);
     grupos.poner(capa, [...puntos.values()]);
-    actualizarAvisos(Array.from(puntos.entries(), ([claveZona, p], i) => ({
-      reportes: zonas[i].reportes,
-      titulo: p.aviso.titulo, detalle: p.aviso.detalle, cantidad: p.cantidad, posicion: p.posicion,
-      abrir() {
-        const actual = puntos?.get(claveZona) || p;
-        map.closePopup();
-        if (!map.hasLayer(capa)) capa.addTo(map);
-        map.setView(actual.posicion, 16, { animate: false });
-        actual.marca.openPopup();
-      }
-    })), zonas.completo);
-    info.textContent = `${local?.titulo ?? 'Reportes vecinales'} · ${total} en 48 h`;
-    info.hidden = !total;
+    actualizarAvisos(avisos, {completo: zonas.completo, lectura, fallo});
+    const titulo = local?.titulo ?? 'Reportes vecinales';
+    info.textContent = fallo || !zonas.completo ? titulo + ' · ' + vigencia() : `${titulo} · ${total} en 48 h`;
+    info.hidden = !total && !fallo && zonas.completo;
     actualizarConsulta();
   }
-  const refrescar = () => { if (!document.hidden && edad() >= 30000) actualizar(); };
+
+  const actualizar = () => ultima = leer(++pedido);
+  async function leer(turno) {
+    if (lectura && !fallo && edad() > VENCE) mostrar();
+    const recibidas = await leerZonas().catch(() => null);
+    if (turno !== pedido) return ultima;
+    fallo = !recibidas;
+    if (recibidas) {
+      zonas = recibidas;
+      lectura = zonas.lectura;
+    }
+    mostrar();
+  }
+  const refrescar = () => {
+    if (document.hidden) return;
+    // Los temporizadores pueden haber quedado suspendidos en segundo plano.
+    if (lectura) mostrar();
+    if (edad() >= 30000) actualizar();
+  };
   map.whenReady(actualizar);
   setInterval(() => { if (!document.hidden) actualizar(); }, 300000);
   window.addEventListener('pageshow', e => { if (e.persisted) refrescar(); });
@@ -132,9 +152,10 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
     dato.className = 'info-vecinal';
     salida.append(dato);
     actualizarConsulta = () => {
-      dato.textContent = puntos
-        ? cantidadVecinal(puntos.get(fila + '/' + columna)?.cantidad || 0) + ' en esta zona · ' + (viejos ? VIEJOS : AL_DIA)
-        : puntos === null ? 'Reportes vecinales no disponibles' : 'Consultando reportes vecinales…';
+      const n = puntos?.get(fila + '/' + columna)?.cantidad || 0;
+      if (!puntos) dato.textContent = puntos === null ? 'Reportes vecinales no disponibles' : 'Consultando reportes vecinales…';
+      else if (!n && (fallo || !zonas.completo)) dato.textContent = 'Reportes vecinales en esta zona · ' + vigencia();
+      else dato.textContent = cantidadVecinal(n) + ' en esta zona · ' + vigencia();
     };
     actualizarConsulta();
   }

@@ -33,22 +33,28 @@ function guardarSesion(nueva) {
   } catch {}
 }
 
-async function pedir(ruta, { token, datos, keepalive } = {}) {
+async function pedir(ruta, { token, datos, keepalive, leer } = {}) {
   const headers = { apikey: clavePublica };
   if (token) headers.Authorization = 'Bearer ' + token;
   if (datos) headers['Content-Type'] = 'application/json';
-  const res = await fetch(supabaseURL + ruta, { method: datos ? 'POST' : 'GET', headers, cache: 'no-store', keepalive,
-    body: datos && JSON.stringify(datos), signal: AbortSignal.timeout(30000) });
-  if (res.ok) return res;
-  const { message } = await res.json().catch(() => ({}));
-  throw Object.assign(new Error(message || 'Error ' + res.status), { estado: res.status });
+  const control = new AbortController();
+  const limite = setTimeout(() => control.abort(), 30000);
+  try {
+    const res = await fetch(supabaseURL + ruta, { method: datos ? 'POST' : 'GET', headers, cache: 'no-store', keepalive,
+      body: datos && JSON.stringify(datos), signal: control.signal });
+    if (res.ok) return await leer?.(res);
+    const { message } = await res.json().catch(() => ({}));
+    throw Object.assign(new Error(message || 'Error ' + res.status), { estado: res.status });
+  } finally {
+    clearTimeout(limite);
+  }
 }
 
-const pedirSesion = (tipo, datos) => pedir('/auth/v1/token?grant_type=' + tipo, { datos }).then(r => r.json())
+const pedirSesion = (tipo, datos) => pedir('/auth/v1/token?grant_type=' + tipo, { datos, leer: r => r.json() })
   .then(r => ({ token: r.access_token, renovar: r.refresh_token, vence: Date.now() + r.expires_in * 1000 }));
 
 // `alSalir`: el pedido que cierra la sesión sigue aunque ya se haya salido o se cierre la pestaña.
-async function conSesion(ruta, datos, alSalir = false) {
+async function conSesion(ruta, datos, {alSalir = false, leer} = {}) {
   const esta = sesion, sinSesion = () => Object.assign(new Error('sin_sesion'), { estado: 401 });
   if (!esta) throw sinSesion();
   if (esta.vence < Date.now() + 60000) {
@@ -60,7 +66,7 @@ async function conSesion(ruta, datos, alSalir = false) {
       .catch(e => { throw e.estado >= 400 && e.estado < 429 ? Object.assign(e, { estado: 401 }) : e; });
     if (esta !== sesion && !alSalir) throw sinSesion();
   }
-  return pedir(ruta, { token: esta.token, datos, keepalive: alSalir });
+  return pedir(ruta, { token: esta.token, datos, keepalive: alSalir, leer });
 }
 
 // No queda nada de la sesión a la vista: tampoco las marcas, los contadores ni la zona que se miraba.
@@ -116,7 +122,7 @@ async function mostrarFoto(id, ver) {
   ver.textContent = 'Cargando la foto…';
   try {
     if (!fotos.has(id)) {
-      const foto = await (await conSesion(`/storage/v1/object/authenticated/fotos-vecinales/${id}.jpg`)).blob();
+      const foto = await conSesion(`/storage/v1/object/authenticated/fotos-vecinales/${id}.jpg`, null, {leer: r => r.blob()});
       if (esta !== sesion) return;
       // La subió un desconocido: se abre siempre como imagen, nunca como página.
       fotos.set(id, URL.createObjectURL(new Blob([foto], { type: 'image/jpeg' })));
@@ -244,7 +250,7 @@ async function cargar() {
   const esta = sesion, turno = ++pedidas, antes = cambios;
   let datos;
   try {
-    datos = await (await conSesion('/rest/v1/rpc/reportes_para_revisar', { canal })).json();
+    datos = await conSesion('/rest/v1/rpc/reportes_para_revisar', { canal }, {leer: r => r.json()});
   } catch (error) {
     // Ya se salió, o hay una lista pedida después: vale lo que pase con esa.
     if (esta !== sesion || turno !== pedidas || cerroSesion(error)) return;
@@ -282,7 +288,7 @@ $('entrar').onsubmit = async evento => {
   $('campos').disabled = false;
 };
 $('salir').onclick = () => {
-  conSesion('/auth/v1/logout?scope=local', {}, true).catch(() => {}); // También la cierra en Supabase, sin hacer esperar.
+  conSesion('/auth/v1/logout?scope=local', {}, {alSalir: true}).catch(() => {}); // También la cierra en Supabase, sin hacer esperar.
   salir();
 };
 $('actualizar').onclick = cargar;

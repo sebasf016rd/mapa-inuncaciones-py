@@ -53,7 +53,7 @@ def teselas(indice, sin_zmax=False):
                 yield f"{prefijo}teselas/{z}/{x}/{y}.png"
 
 
-def archivos_publicos():
+def archivos_publicos(produccion=False):
     salida = subprocess.check_output(
         ["git", "ls-files", "-z", "--", "demo", "teselas", "vendor/leaflet-1.9.4"],
         cwd=RAIZ,
@@ -87,6 +87,11 @@ def archivos_publicos():
                                   "vendor/leaflet-1.9.4", "vendor/leaflet-1.9.4/images"}:
             if p.suffix in {".css", ".js", ".woff2", ".svg", ".png"} or p.name in {"OFL.txt", "LICENSE"}:
                 archivos.add(ruta)
+    if produccion:
+        archivos -= SOLO_DEMO
+    else:
+        # La demo pública no debe pedir la contraseña de un revisor.
+        archivos = {ruta for ruta in archivos if not ruta.startswith("demo/revision/")}
     faltantes = archivos - versionados
     if faltantes:
         raise ValueError(f"Faltan {len(faltantes)} archivos en Git, por ejemplo {min(faltantes)}")
@@ -189,10 +194,10 @@ def aislar_revision(sitio):
 
 
 def guardar_aplicacion(sitio, publicados, base):
-    """Escribir sw.js con la lista de lo que el navegador guarda: todo menos las teselas sueltas, las calles y la revisión."""
+    """Guardar la aplicación sin las teselas sueltas, calles, revisión ni la muestra fluvial opcional."""
     rutas = {}
     for ruta in sorted(publicados):
-        if re.search(r"(^|/)(teselas/\d+|calles|revision)/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
+        if ruta in FLOODHUB or re.search(r"(^|/)(teselas/\d+|calles|revision)/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
             continue
         # Una carpeta se guarda con su dirección real: /contacto/index.html redirige a /contacto/.
         rutas["/" + ruta.removesuffix("index.html")] = hashlib.sha256((sitio / ruta).read_bytes()).hexdigest()
@@ -229,20 +234,8 @@ def reglas(sitio, produccion):
             continue
         lineas = origen.read_text(encoding="utf-8").splitlines()
         if nombre == "_headers":
-            filtradas = []
-            saltar = False
-            for linea in lineas:
-                if linea.startswith("/demo/teselas/"):
-                    saltar = True
-                    continue
-                if saltar:
-                    if linea.startswith((" ", "\t")):
-                        continue
-                    saltar = False
-                if linea.lstrip().startswith("X-Robots-Tag:"):
-                    continue
-                filtradas.append(linea.replace("/demo/", "/", 1) if linea.startswith("/demo/") else linea)
-            lineas = filtradas
+            lineas = [linea.replace("/demo/", "/", 1) if linea.startswith("/demo/") else linea
+                      for linea in lineas if not linea.lstrip().startswith("X-Robots-Tag:")]
         else:
             lineas = [linea.replace("/demo/gfs", "/gfs", 1) for linea in lineas
                       if not re.match(r"^\s*/\s+", linea)]
@@ -251,12 +244,7 @@ def reglas(sitio, produccion):
 
 def preparar(produccion=False):
     salida = CARPETA / ("dist-produccion" if produccion else "dist")
-    archivos = archivos_publicos()
-    if produccion:
-        archivos -= SOLO_DEMO
-    else:
-        # La demo se publica sola con cada cambio en main: no debe pedir la contraseña de un revisor.
-        archivos = {ruta for ruta in archivos if not ruta.startswith("demo/revision/")}
+    archivos = archivos_publicos(produccion)
     generados = 3 if produccion else 2  # sw.js, robots.txt y, en producción, ads.txt
     indice = json.loads((RAIZ / INDICE).read_bytes())
     cantidad_lotes = len(lotes(indice))

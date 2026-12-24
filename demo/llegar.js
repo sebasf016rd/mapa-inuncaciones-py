@@ -859,7 +859,7 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
   function evaluar() {
     const {avisos, vecinales, fluvial} = fuentes();
     // El pronóstico es independiente de los cortes. No cambia la búsqueda ni el orden de las opciones.
-    if (fluvial) for (const o of opciones) o.fluvial = fluvial.revisar(o.puntos);
+    if (fluvial) for (const o of opciones) o.fluvial = fluvial.revisar(o.puntos, o.extremos);
     for (const o of opciones) if (!o.revision || o.avisos !== avisos || o.vecinales !== vecinales) {
       const revision = revisarOpcion(o, avisos, vecinales);
       if (o.avisos !== avisos || dicen(o.vecinales) !== dicen(vecinales)) o.enlace = o.comprobando = undefined;
@@ -982,9 +982,8 @@ export function iniciar({version, map, fuentes, refrescar, activa, verAviso, abr
   function mostrar() {
     const caja = $('resultadoLlegar'), o = opciones[elegida], {enCamino, cerca, previos, vecinos, nivel} = o.revision;
     const faltas = faltasDe(o), v = veredicto(o), f = fuentes();
-    // La base entrega los de las últimas 48 h, pero sin conexión se siguen mostrando los que ya se habían leído.
     const notaVecinos = f.vecinalesFallo || !(f.vecinalesEdad <= AL_DIA)
-      ? (f.vecinalesLeidos <= Date.now() ? `Leídos el ${momento.format(f.vecinalesLeidos)}. ` : '') + 'No pudimos actualizarlos: algunos pueden haber vencido.'
+      ? (f.vecinalesLeidos && f.vecinalesLeidos <= Date.now() ? `Leídos el ${momento.format(f.vecinalesLeidos)}. ` : '') + 'No pudimos actualizarlos. Pueden faltar reportes.'
       : 'De las últimas 48 h.';
     const cortes = vecinos.filter(v => v.resumen.peor === 'cortada'), otros = vecinos.filter(v => v.resumen.peor !== 'cortada');
     const titulo = crear('h3', v.titulo, v.clase);

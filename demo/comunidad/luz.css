@@ -12,7 +12,6 @@
   .pestanas a{font-size:13px}
 }
 body:has(#panelLuz:not([hidden])) main{visibility:hidden}
-body[data-vista="reportar"] #panelLuz :is(.contenido-luz,.acciones-mapa-luz,#vacioLuz,#leyendaLuz){display:none}
 #panelLuz:not([hidden]){display:grid;grid-template-rows:minmax(0,1fr) min(47%,326px);background:white}
 .vista-luz{position:relative;isolation:isolate;overflow:hidden;background:#e6eeec}
 #mapaLuz{position:absolute;inset:0;isolation:isolate;container-type:size;font-family:var(--texto)}
@@ -43,17 +42,11 @@ body[data-vista="reportar"] #panelLuz :is(.contenido-luz,.acciones-mapa-luz,#vac
 .barrio-luz b{display:block;margin:8px 0}
 .barrio-luz b+small{display:block;margin:-4px 0 8px}
 .contenido-luz{width:100%;max-width:640px;margin-inline:auto;padding:14px 18px 22px;overflow:auto;overscroll-behavior:contain;background:white}
-.titulo-luz{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.titulo-luz{margin-bottom:12px}
 .titulo-luz h2{font-size:28px}
 .titulo-luz small{display:block;font-size:13px;margin-top:2px}
-.titulo-luz .boton{flex:none;min-height:42px;padding-inline:12px;gap:5px;font-size:15px}
-.titulo-luz svg{width:18px;height:18px}
 #detalleLuz summary{font-size:14px;font-weight:600;color:var(--verde);cursor:pointer;padding:12px 0}
 #tituloListaLuz{font:700 21px/1.2 var(--titulo);margin:8px 0 10px}
-#miLuz{padding:10px 12px 12px;margin-bottom:12px;border:1px solid #e3b56a;border-radius:12px;background:#fff6e0}
-#panelLuz #miLuzTexto{margin-bottom:9px;font-size:15px;font-weight:600;color:var(--ink)}
-#miLuz div{display:flex;gap:8px}
-#miLuz .boton{min-height:42px;font-size:15px}
 #periodosLuz{display:flex;gap:5px;margin-bottom:12px}
 #periodosLuz button{flex:1;min-height:40px;padding:4px 0;border:1px solid var(--line);background:white;border-radius:10px;font-size:14px;font-weight:600}
 #periodosLuz button:last-child{flex:1.65}
@@ -99,13 +92,8 @@ body[data-vista="reportar"] #panelLuz :is(.contenido-luz,.acciones-mapa-luz,#vac
 .corte{--fondo:#ffb142;--tinta:#4d2500}
 .servicio{--fondo:#006864;--tinta:#fff}
 .mixto{--fondo:linear-gradient(130deg,#ffb142 49%,#8bd4cc 50%);--tinta:var(--ink)}
-#tipoReporte{margin-block:15px}
-#opcionLuz label{min-height:76px;font-size:16px}
-#opcionLuz label:first-child svg{color:#9d4800}
-#opcionLuz label:first-child:has(:checked){background:#fff0ca;border-color:#b85a00;box-shadow:inset 0 0 0 1px #b85a00}
 @media(max-width:355px){
   .contenido-luz{padding-inline:14px}
-  .titulo-luz .boton{padding-inline:9px}
 }
 @media(max-width:899px) and (min-height:521px),(max-width:479px){
   #panelLuz.ampliado:not([hidden]){grid-template-rows:1fr}

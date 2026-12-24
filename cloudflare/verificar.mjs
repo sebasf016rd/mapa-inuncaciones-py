@@ -181,6 +181,7 @@ const [, versionGuardada] = guardado.match(/const VERSION = '([0-9a-f]{12})';/);
 const hashes = JSON.parse(guardado.match(/const HASHES = (\{[^}]*\});/)[1]);
 const guardados = JSON.parse(guardado.match(/const ARCHIVOS = (\[[^\]]*\]);/)[1]);
 assert.ok(!guardados.includes('/ads.txt'));
+assert.ok(!guardados.some(ruta => ruta.includes('/floodhub/')), 'La muestra fluvial solo debe descargarse al abrirla');
 for (const ruta of ['/acerca/', '/privacidad/', '/informacion.css']) assert.ok(guardados.includes(base + ruta));
 for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/teselas/inicio-13.webp']) {
   assert.ok(guardados.includes(base + ruta), 'sw.js no guarda ' + ruta);

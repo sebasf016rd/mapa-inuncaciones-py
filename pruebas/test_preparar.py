@@ -6,9 +6,34 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cloudflare"))
 import preparar
+
+
+class ArchivosPublicosTest(unittest.TestCase):
+    def test_cada_sitio_exige_solo_los_archivos_que_publica(self):
+        comunes = {preparar.INDICE, "demo/index.html", "demo/contacto/index.html", "demo/acerca/index.html",
+                   "demo/privacidad/index.html", "demo/crecidas/index.html", "demo/informacion.css",
+                   "demo/calles/indice.json", "demo/calles/LEEME.txt"}
+        demo = comunes | preparar.SOLO_DEMO
+        principal = comunes | {"demo/revision/index.html"}
+        with tempfile.TemporaryDirectory() as carpeta, patch.object(preparar, "RAIZ", Path(carpeta)), \
+                patch.object(preparar.subprocess, "check_output") as git:
+            for nombre, contenido in [(preparar.INDICE, {"teselas": {}, "mosaicos": {}}),
+                                      ("demo/calles/indice.json", {"archivos": {}})]:
+                ruta = Path(carpeta) / nombre
+                ruta.parent.mkdir(parents=True)
+                ruta.write_text(json.dumps(contenido), encoding="utf-8")
+            for produccion, archivos in [(True, principal), (False, demo)]:
+                git.return_value = "\0".join(archivos).encode()
+                self.assertEqual(preparar.archivos_publicos(produccion), archivos)
+                with self.assertRaisesRegex(ValueError, "Faltan"):
+                    preparar.archivos_publicos(not produccion)
+            git.return_value = "\0".join(principal | demo | {"demo/floodhub/datos.local.json"}).encode()
+            self.assertEqual(preparar.archivos_publicos(True), principal)
+            self.assertEqual(preparar.archivos_publicos(False), demo)
 
 
 class GuardarAplicacionTest(unittest.TestCase):
@@ -41,6 +66,13 @@ class GuardarAplicacionTest(unittest.TestCase):
         self.assertEqual(self.armar(textos)[0], version)
         self.assertNotEqual(self.armar({**textos, "demo/app.js": "2"})[0], version)
         self.assertNotEqual(self.armar({**textos, "demo/index.html": "<html> </html>"})[0], version)
+
+    def test_abrir_la_demo_normal_no_descarga_la_muestra_fluvial(self):
+        portada = {"demo/index.html": "<html></html>", "demo/app.js": "1"}
+        version, hashes, escritos = self.armar({**portada, **dict.fromkeys(preparar.FLOODHUB, "muestra")})
+        self.assertEqual(set(hashes), {"/demo/", "/demo/app.js"})
+        self.assertEqual(version, self.armar(portada)[0])
+        self.assertTrue(preparar.FLOODHUB.issubset(escritos))
 
 
 if __name__ == "__main__":
