@@ -1,4 +1,6 @@
 /* En la prueba fluvial el acceso a los pronósticos ocupa el espacio del aviso de ejemplo. */
+/* Mientras llegan los reportes, la fila vacía no debe subir los créditos sobre las estaciones. */
+.leyenda .info-vecinal:empty{display:none}
 #abrirFluvial{
   grid-area:extra;display:flex;align-items:center;gap:9px;min-height:46px;padding:6px 14px;
   border:0;border-block:1px solid #d7cce4;background:#f6f2fa;color:#4d256f;font-size:15px;text-align:left
