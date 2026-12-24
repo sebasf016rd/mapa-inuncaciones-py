@@ -52,6 +52,14 @@ async function pedir(ruta, estado = 200) {
   return r;
 }
 
+// Abrir todas las conexiones a la vez agota el tiempo de conexión en GitHub Actions.
+async function comprobarPorLotes(rutas, comprobar) {
+  const lote = 6;
+  for (let i = 0; i < rutas.length; i += lote) {
+    await Promise.all(rutas.slice(i, i + lote).map(comprobar));
+  }
+}
+
 const pagina = await pedir('/?ejemplo');
 assert.equal(pagina.url, new URL(base + '/?ejemplo', origen).href);
 assert.equal(pagina.headers.get('x-frame-options'), 'DENY');
@@ -191,14 +199,14 @@ assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/calles\/|\/api\/
 // sw.js solo instala archivos iguales a los publicados. Si algo los cambia en el camino, nadie recibiría esta versión.
 // Lo único que se acepta de más es el script de visitas que Cloudflare agrega a las páginas.
 const visitas = /<script\b[^>]*\ssrc="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js[^"]*"[^>]*><\/script>\n?/;
-await Promise.all(guardados.map(async ruta => {
+await comprobarPorLotes(guardados, async ruta => {
   const r = await pedir(ruta);
   assert.equal(r.redirected, false, ruta);
   const contenido = Buffer.from(await r.arrayBuffer());
   const igual = c => createHash('sha256').update(c).digest('hex') === hashes[ruta];
   assert.ok(igual(contenido) || (ruta.endsWith('/') && igual(contenido.toString().replace(visitas, ''))), 'No es el archivo publicado: ' + ruta);
   if (ruta.endsWith('/')) assert.ok(contenido.includes(`<!-- mapa-${versionGuardada} ${ruta} -->`), 'Falta la marca de la página: ' + ruta);
-}));
+});
 assert.match(html, /\.register\('sw\.js'\)/);
 for (const ruta of ['/vendor/leaflet-1.9.4/leaflet.min.js', base + '/fuentes/barlow-400.woff2']) {
   assert.match((await pedir(ruta)).headers.get('cache-control') || '', /immutable/, ruta);
@@ -242,11 +250,11 @@ for (const [z, columnas] of Object.entries(indice.teselas)) {
 }
 assert.ok(indice.lote ? muestras.has('lote/' + indice.zmax) && muestras.has('/demo/12')
                       : muestras.has('/13') && muestras.has('/demo/13'));
-await Promise.all([...muestras.values()].map(async ruta => {
+await comprobarPorLotes([...muestras.values()], async ruta => {
   const r = await pedir(ruta);
   assert.equal(r.headers.get('content-type'), 'image/png', ruta);
   assert.equal(Buffer.from(await r.arrayBuffer()).readUInt32BE(), 0x89504e47, ruta);
-}));
+});
 const imagen = await pedir(base + '/teselas/inicio-13.webp');
 const hash = createHash('sha256').update(Buffer.from(await imagen.arrayBuffer())).digest('hex');
 assert.equal(hash, indice.mosaicos[13].sha256);
