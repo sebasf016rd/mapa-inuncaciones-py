@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23T09:42:50-03:00",
+ "actualizado": "2026-12-23T21:43:35-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -190,8 +190,8 @@
    "lat": -24.07998,
    "lon": -56.0842,
    "aprox": true,
-   "fecha": "2026-12-22",
-   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado. 22/12 MOPC: clausura total por riesgo de colapso; hacen estudios para un puente nuevo.",
+   "fecha": "2026-12-23",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado. 22/12 MOPC: clausura total por riesgo de colapso; hacen estudios para un puente nuevo. 23/12 ABC (MOPC): el puente de Maracaná sigue clausurado; la estructura está comprometida y no se puede habilitar.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -241,6 +241,11 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-prepara-la-habilitacion-de-tres-conexiones-viales-afectadas-por-el-temporal/",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color (MOPC)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/23/mopc-habilita-tres-puentes-clave-en-el-norte-tras-cortes-por-temporales/",
+     "fecha": "2026-12-23"
     }
    ],
    "ubicacion": "cruce del camino Pancholo–Maracaná con el río Jejuí (OSM; verificar)"
@@ -376,7 +381,7 @@
   },
   {
    "id": "as-chacarita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Chacarita (Ricardo Brugada) inundada",
    "lugar": "Barrio Ricardo Brugada, Asunción",
@@ -384,7 +389,7 @@
    "lon": -57.62217,
    "aprox": false,
    "fecha": "2026-12-21",
-   "detalle": "Zona ribereña afectada por la crecida del río Paraguay. 18/12: pasa a previo por falta de una nota nueva que nombre el barrio (más de 48 h); el río sigue subiendo en Asunción (7,70 m). 21/12 La Nación: la Chacarita está anegada. El río llegó a 8,50 m en Asunción (ÚH). Vuelve a vigente. Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12.",
+   "detalle": "Zona ribereña afectada por la crecida del río Paraguay. 18/12: pasa a previo por falta de una nota nueva que nombre el barrio (más de 48 h); el río sigue subiendo en Asunción (7,70 m). 21/12 La Nación: la Chacarita está anegada. El río llegó a 8,50 m en Asunción (ÚH). Vuelve a vigente. Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -436,7 +441,7 @@
   },
   {
    "id": "ne-pilar",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Pilar – Puerto Colonia Cano cerrado",
    "lugar": "Puerto de Pilar (Ñeembucú)",
@@ -444,7 +449,7 @@
    "lon": -58.31978,
    "aprox": false,
    "fecha": "2026-12-21",
-   "detalle": "Cierre total del cruce por colapso de un puente de acceso del lado argentino. Balsa Villa Florida suspendida. Río a 7,27 m en Pilar. 18/12: pasa a previo por vencimiento (más de 48 h sin reporte nuevo); no se informó la reapertura. 21/12 Migraciones: Pilar – Puerto Cano / Puerto Bermejo sigue clausurado por afectaciones del lado argentino. Vuelve a vigente.",
+   "detalle": "Cierre total del cruce por colapso de un puente de acceso del lado argentino. Balsa Villa Florida suspendida. Río a 7,27 m en Pilar. 18/12: pasa a previo por vencimiento (más de 48 h sin reporte nuevo); no se informó la reapertura. 21/12 Migraciones: Pilar – Puerto Cano / Puerto Bermejo sigue clausurado por afectaciones del lado argentino. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Prensa Libre Formosa",
@@ -558,7 +563,7 @@
   },
   {
    "id": "ap-cde-sanagustin",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San Agustín inundado por la crecida del Paraná",
    "lugar": "Barrio San Agustín, Ciudad del Este",
@@ -566,7 +571,7 @@
    "lon": -54.61654,
    "aprox": false,
    "fecha": "2026-12-21",
-   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): figura entre los barrios inundados por el Paraná, junto con San Rafael y Remansito; 43 familias en el albergue de la parroquia San Agustín. Vuelve a vigente. (Primer reporte: 15/12.)",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): figura entre los barrios inundados por el Paraná, junto con San Rafael y Remansito; 43 familias en el albergue de la parroquia San Agustín. Vuelve a vigente. (Primer reporte: 15/12.) 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -648,8 +653,8 @@
    "lon": -56.86331,
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
-   "fecha": "2026-12-22",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero.",
+   "fecha": "2026-12-23",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero. 23/12 ABC (MOPC): sigue cortado, con toda la estructura de apoyo hundida; hay una balsa en funcionamiento.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -720,6 +725,11 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-prepara-la-habilitacion-de-tres-conexiones-viales-afectadas-por-el-temporal/",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color (MOPC)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/23/mopc-habilita-tres-puentes-clave-en-el-norte-tras-cortes-por-temporales/",
+     "fecha": "2026-12-23"
     }
    ],
    "corte": "total"
@@ -844,8 +854,8 @@
    "lon": -57.43617,
    "aprox": false,
    "ubicacion": "cruce PY22 – arroyo Tagatiyá (Overture 2026-12-16)",
-   "fecha": "2026-12-22",
-   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado. 22/12 MOPC: sigue restringido; trabajan en un desvío paralelo con alcantarillas para un paso provisorio.",
+   "fecha": "2026-12-23",
+   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado. 22/12 MOPC: sigue restringido; trabajan en un desvío paralelo con alcantarillas para un paso provisorio. 23/12 ABC (MOPC): el tránsito sigue interrumpido; trabajan en un camino auxiliar aguas abajo del puente.",
    "fuentes": [
     {
      "medio": "MOPC",
@@ -871,6 +881,11 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/mopc-prepara-la-habilitacion-de-tres-conexiones-viales-afectadas-por-el-temporal/",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color (MOPC)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/23/mopc-habilita-tres-puentes-clave-en-el-norte-tras-cortes-por-temporales/",
+     "fecha": "2026-12-23"
     }
    ],
    "corte": "total"
@@ -902,7 +917,7 @@
   },
   {
    "id": "cz-tebicuary-py08-oviedo",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "precaución",
    "titulo": "Puente sobre el río Tebicuary (PY08): pasar con precaución",
@@ -912,7 +927,7 @@
    "aprox": false,
    "ubicacion": "puente de la PY08 (230 m) sobre el límite Caazapá–Itapúa, único entre Yuty y J. L. Oviedo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "Habilitado para todo tipo de vehículos, con precaución: problemas en la junta de dilatación. 18/12 MOPC (Radiocomunicaciones, 10:00): figura como km 195 de la PY08. 19/12 MOPC: sigue con precaución (junta de dilatación). 21/12 MOPC (informe de las 13:00): sigue con precaución (junta de dilatación).",
+   "detalle": "Habilitado para todo tipo de vehículos, con precaución: problemas en la junta de dilatación. 18/12 MOPC (Radiocomunicaciones, 10:00): figura como km 195 de la PY08. 19/12 MOPC: sigue con precaución (junta de dilatación). 21/12 MOPC (informe de las 13:00): sigue con precaución (junta de dilatación). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -933,7 +948,7 @@
   },
   {
    "id": "cz-tebicuary-tiricanada",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "parcial",
    "titulo": "Puente sobre el río Tebicuary en Tiri Cañada: prohibido para pesados",
@@ -943,7 +958,7 @@
    "aprox": false,
    "ubicacion": "puente sobre el límite Caazapá–Itapúa junto al puesto policial de Tiri Cañada (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue prohibido para pesados. 21/12 MOPC (informe de las 13:00): sigue prohibido para pesados.",
+   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue prohibido para pesados. 21/12 MOPC (informe de las 13:00): sigue prohibido para pesados. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -964,7 +979,7 @@
   },
   {
    "id": "cz-pirapo-py08",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "total",
    "titulo": "Puente sobre el arroyo Pirapó (PY08) cerrado",
@@ -974,7 +989,7 @@
    "aprox": false,
    "ubicacion": "único puente de la PY08 entre Yuty y Yegros (OSM lo rotula como río Tebicuary)",
    "fecha": "2026-12-21",
-   "detalle": "Corte total: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos.",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -995,7 +1010,7 @@
   },
   {
    "id": "cz-pirapo-tavai",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "parcial",
    "titulo": "Puente sobre el río Pirapó en Tava'i: prohibido para pesados",
@@ -1005,7 +1020,7 @@
    "aprox": true,
    "ubicacion": "puente de madera de la ex ruta 8 junto a Tava'i, sobre el mismo cauce que cruza la PY08 (OSM); verificar",
    "fecha": "2026-12-21",
-   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue prohibido para pesados. 21/12 MOPC (informe de las 13:00): sigue prohibido para pesados.",
+   "detalle": "Corte parcial: habilitado para vehículos livianos; prohibido el paso de vehículos pesados. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue prohibido para pesados. 21/12 MOPC (informe de las 13:00): sigue prohibido para pesados. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1026,7 +1041,7 @@
   },
   {
    "id": "co-aquidaban-pasobarreto",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "total",
    "titulo": "Puente sobre el río Aquidabán cerrado por desborde",
@@ -1036,7 +1051,7 @@
    "aprox": false,
    "ubicacion": "cruce D028 – río Aquidabán en Paso Barreto (OSM/Overture)",
    "fecha": "2026-12-21",
-   "detalle": "Corte total: cerrado para todo tipo de vehículos por el desborde del río. En la planilla de rutas, Loreto y Paso Barreto figuran clausurados. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos por el desborde del río.",
+   "detalle": "Corte total: cerrado para todo tipo de vehículos por el desborde del río. En la planilla de rutas, Loreto y Paso Barreto figuran clausurados. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos por el desborde del río. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1057,7 +1072,7 @@
   },
   {
    "id": "ph-parara-rionegro",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "precaución",
    "titulo": "Puente Parará (río Negro) en reparación: pasar con precaución",
@@ -1067,7 +1082,7 @@
    "aprox": false,
    "ubicacion": "cruce de la ruta a Nanawa con el río Negro (OSM/Overture)",
    "fecha": "2026-12-21",
-   "detalle": "Habilitado con precaución: el puente está en reparación. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue en reparación. 21/12 MOPC (informe de las 13:00): sigue en reparación.",
+   "detalle": "Habilitado con precaución: el puente está en reparación. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue en reparación. 21/12 MOPC (informe de las 13:00): sigue en reparación. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1139,7 +1154,7 @@
   },
   {
    "id": "ph-pozocolorado-py09",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Pozo Colorado: ruta cerrada por lluvia",
@@ -1149,7 +1164,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la PY09 frente a Pozo Colorado (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia (Transchaco y tramo de la ruta Ñ Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (Transchaco y tramo de la ruta Ñ Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1165,7 +1180,7 @@
   },
   {
    "id": "ph-generaldiaz-py05",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "General Díaz: ruta cerrada por lluvia",
@@ -1175,7 +1190,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la PY05 en General Díaz (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1191,7 +1206,7 @@
   },
   {
    "id": "ph-fortincaballero-d088",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Fortín Caballero: ruta cerrada por lluvia",
@@ -1201,7 +1216,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la D088 en Fortín Caballero (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1217,7 +1232,7 @@
   },
   {
    "id": "ph-esteban-martinez-py12",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Teniente Esteban Martínez: ruta cerrada por lluvia",
@@ -1227,7 +1242,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; punto de la PY12 más cercano a Tte. Esteban Martínez (OSM, a ~2 km)",
    "fecha": "2026-12-21",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Chaco'i – Tte. Esteban Martínez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Chaco'i – Tte. Esteban Martínez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1243,7 +1258,7 @@
   },
   {
    "id": "ph-ninfa-py12",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Ninfa: ruta PY12 cerrada por lluvia",
@@ -1253,7 +1268,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; punto de la PY12 más cercano a Ninfa (OSM, a ~2 km)",
    "fecha": "2026-12-21",
-   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): siguen cerrados los puntos de la PY12 entre Chaco'i y General Bruguez. Vuelve a vigente.",
+   "detalle": "Corte total por lluvia. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): siguen cerrados los puntos de la PY12 entre Chaco'i y General Bruguez. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1269,7 +1284,7 @@
   },
   {
    "id": "ph-gralbruguez",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "General Bruguez: ruta cerrada por lluvia",
@@ -1279,7 +1294,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre el camino 23 en General Bruguez (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "Corte total por lluvia (tramo PY12 Chaco'i – General Bruguez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): siguen cerrados los puntos de la PY12 entre Chaco'i y General Bruguez. Vuelve a vigente.",
+   "detalle": "Corte total por lluvia (tramo PY12 Chaco'i – General Bruguez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): siguen cerrados los puntos de la PY12 entre Chaco'i y General Bruguez. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1304,8 +1319,8 @@
    "lon": -58.48267,
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la D095 en Toro Pampa (OSM)",
-   "fecha": "2026-12-21",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente.",
+   "fecha": "2026-12-23",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. A Fuerte Olimpo se llega por otro camino, que está transitable.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1316,6 +1331,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/23/rio-paraguay-comienza-a-bajar-y-renace-la-esperanza-en-el-pantanal/",
+     "fecha": "2026-12-23"
     }
    ]
   },
@@ -1351,8 +1371,8 @@
    "lon": -58.17217,
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la PY14 en el acceso a Bahía Negra (OSM)",
-   "fecha": "2026-12-21",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente.",
+   "fecha": "2026-12-23",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1363,6 +1383,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/23/rio-paraguay-comienza-a-bajar-y-renace-la-esperanza-en-el-pantanal/",
+     "fecha": "2026-12-23"
     }
    ]
   },
@@ -1497,8 +1522,8 @@
    "lon": -57.88839,
    "aprox": true,
    "ubicacion": "dentro del polígono de la Isla Margarita (Overture 2026-12-16, verificado con shapely); punto interior",
-   "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir. 21/12 DMH: el río llegó a 7,37 m, nivel de desastre.",
+   "fecha": "2026-12-23",
+   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir. 21/12 DMH: el río llegó a 7,37 m, nivel de desastre. 23/12 ABC: el río bajó unos 6 cm en dos días; parte de los pobladores sigue en Porto Murtinho (Brasil).",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1509,6 +1534,11 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/21/rio-en-asuncion-llega-a-850-metros-y-ya-son-siete-las-ciudades-en-situacion-de-desastre",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/23/rio-paraguay-comienza-a-bajar-y-renace-la-esperanza-en-el-pantanal/",
+     "fecha": "2026-12-23"
     }
    ]
   },
@@ -1713,7 +1743,7 @@
   },
   {
    "id": "sp-py22-rosario-volendam",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Ruta PY22 cerrada entre Villa del Rosario y Volendam",
    "lugar": "Ruta PY22, tramo Villa del Rosario – Colonia Volendam (San Pedro)",
@@ -1722,7 +1752,7 @@
    "aprox": true,
    "ubicacion": "punto sobre la PY22 en la mitad del tramo cerrado (OSM); el MOPC no informa el km",
    "fecha": "2026-12-21",
-   "detalle": "21/12 MOPC (informe de las 13:00): tramo cerrado por acumulación de agua.",
+   "detalle": "21/12 MOPC (informe de las 13:00): tramo cerrado por acumulación de agua. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora (MOPC)",
@@ -1734,7 +1764,7 @@
   },
   {
    "id": "co-pinedo-calaverita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Desborde del arroyo Calaverita sobre la Av. Pinedo",
    "lugar": "Av. Agustín Fernando de Pinedo, sector norte, Concepción",
@@ -1743,7 +1773,7 @@
    "aprox": true,
    "ubicacion": "único cruce de la avenida con un cauce en su sector norte (OSM no rotula el nombre del arroyo)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 ABC: la avenida está afectada en su sector norte por el desborde del arroyo Calaverita.",
+   "detalle": "21/12 ABC: la avenida está afectada en su sector norte por el desborde del arroyo Calaverita. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1787,19 +1817,24 @@
    "lon": -57.84112,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 ÚH (intendente): el muro de contención dejó de cumplir su función y el agua entra a la ciudad. Unas 500 familias del casco urbano están afectadas y faltaría evacuar a unas 200; 4.500 familias del distrito siguen aisladas. Refugios en Itacuá; se coordinan evacuaciones a Itapucumí, Cerro Lorito y Puerto Max.",
+   "fecha": "2026-12-22",
+   "detalle": "21/12 ÚH (intendente): el muro de contención dejó de cumplir su función y el agua entra a la ciudad. Unas 500 familias del casco urbano están afectadas y faltaría evacuar a unas 200; 4.500 familias del distrito siguen aisladas. Refugios en Itacuá; se coordinan evacuaciones a Itapucumí, Cerro Lorito y Puerto Max. La Nación (23/12): por la inundación y los caminos deteriorados, el juzgado de paz suspendió los plazos desde el 22/12.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/puerto-pinasco-el-95-del-casco-urbano-esta-bajo-agua-y-4-500-familias-permanecen-aisladas",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/judiciales/2026/12/23/las-inundaciones-obligan-a-suspender-plazos-judiciales-en-tres-distritos-del-chaco/",
+     "fecha": "2026-12-23"
     }
    ]
   },
   {
    "id": "ph-pinasco-sancarlos",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "San Carlos (Puerto Pinasco) prácticamente bajo agua",
    "lugar": "San Carlos, distrito de Puerto Pinasco (Presidente Hayes)",
@@ -1808,7 +1843,7 @@
    "aprox": true,
    "ubicacion": "localidad San Carlos (OSM), dentro del distrito de Pinasco",
    "fecha": "2026-12-21",
-   "detalle": "21/12 ÚH: comunidad prácticamente bajo agua por la crecida del río Paraguay.",
+   "detalle": "21/12 ÚH: comunidad prácticamente bajo agua por la crecida del río Paraguay. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1819,7 +1854,7 @@
   },
   {
    "id": "ph-pinasco-huguachini",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Huguachiní prácticamente bajo agua",
    "lugar": "Huguachiní, distrito de Puerto Pinasco (Presidente Hayes)",
@@ -1828,7 +1863,7 @@
    "aprox": true,
    "ubicacion": "localidad Hugua Chini (OSM), dentro del distrito de Pinasco",
    "fecha": "2026-12-21",
-   "detalle": "21/12 ÚH: comunidad prácticamente bajo agua por la crecida del río Paraguay.",
+   "detalle": "21/12 ÚH: comunidad prácticamente bajo agua por la crecida del río Paraguay. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1847,8 +1882,8 @@
    "lon": -57.70296,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
-   "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: toda la ciudad está tomada por el agua y solo un barrio sigue en pie; casi todos sus 6.000 habitantes fueron evacuados. Se circula en canoa. Primer reporte: 15/12. 21/12 Migraciones: el paso Nanawa – Clorinda opera, con los caminos de acceso inundados.",
+   "fecha": "2026-12-22",
+   "detalle": "20/12 ABC: toda la ciudad está tomada por el agua y solo un barrio sigue en pie; casi todos sus 6.000 habitantes fueron evacuados. Se circula en canoa. Primer reporte: 15/12. 21/12 Migraciones: el paso Nanawa – Clorinda opera, con los caminos de acceso inundados. La Nación (23/12): por la inundación y los caminos deteriorados, el juzgado de paz suspendió los plazos desde el 22/12.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1864,6 +1899,11 @@
      "medio": "Migraciones",
      "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/judiciales/2026/12/23/las-inundaciones-obligan-a-suspender-plazos-judiciales-en-tres-distritos-del-chaco/",
+     "fecha": "2026-12-23"
     }
    ]
   },
@@ -1877,8 +1917,8 @@
    "lon": -57.90626,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
-   "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: 65 % del casco urbano bajo agua y más de 150 familias desplazadas. 21/12 ABC: ya es el 70 %.",
+   "fecha": "2026-12-23",
+   "detalle": "20/12 ABC: 65 % del casco urbano bajo agua y más de 150 familias desplazadas. 21/12 ABC: ya es el 70 %. 23/12 ABC: el río empezó a bajar muy despacio (unos 6 cm en dos días); unas 350 familias siguen en albergues.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1889,6 +1929,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/21/puerto-casado-a-pesar-de-la-escasa-ayuda-estatal-sobreviviremos-resalta-intendente/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/23/rio-paraguay-comienza-a-bajar-y-renace-la-esperanza-en-el-pantanal/",
+     "fecha": "2026-12-23"
     }
    ]
   },
@@ -1902,8 +1947,8 @@
    "lon": -58.14249,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
-   "fecha": "2026-12-21",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm).",
+   "fecha": "2026-12-22",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1924,12 +1969,17 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/politica/2026/12/22/inundaciones-afectan-a-41919-familias-mientras-el-rio-paraguay-sube-a-868-metros-en-asuncion/",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/politica/2026/12/22/pobladores-de-alberdi-se-refugian-en-argentina-ante-inundaciones-afirmo-intendente/",
+     "fecha": "2026-12-22"
     }
    ]
   },
   {
    "id": "ne-pasodepatria",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Paso de Patria: el Paraná rompió el muro y entra a la ciudad",
    "lugar": "Paso de Patria (Ñeembucú)",
@@ -1938,7 +1988,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota no precisa el lugar de la rotura",
    "fecha": "2026-12-21",
-   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados. 21/12 ÚH (21:43): alerta roja; se inundó gran parte del sector urbano y el paso a Corrientes está suspendido. El camino a Gral. Díaz quedó inutilizable; el de Humaitá sirve como salida.",
+   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados. 21/12 ÚH (21:43): alerta roja; se inundó gran parte del sector urbano y el paso a Corrientes está suspendido. El camino a Gral. Díaz quedó inutilizable; el de Humaitá sirve como salida. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1997,8 +2047,8 @@
    "lon": -57.44654,
    "aprox": true,
    "ubicacion": "punto sobre la calle Presidente Franco (OSM); la nota no precisa la cuadra",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 Telefuturo: la calle comercial Presidente Franco está anegada; cerraron comercios y oficinas públicas. El río superó el muro de contención (9 m): 9,30 m según la DMH. También hay agua en calles al norte y al sur (ABC). Pronóstico DMH: 9,79 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,50 m en Concepción (+20 cm). 22/12 (19:30): récord de 9,64 m; el COE pide la evacuación preventiva y voluntaria del centro, la zona del puerto y los barrios junto al muro (La Nación, 23/12).",
+   "fecha": "2026-12-23",
+   "detalle": "21/12 Telefuturo: la calle comercial Presidente Franco está anegada; cerraron comercios y oficinas públicas. El río superó el muro de contención (9 m): 9,30 m según la DMH. También hay agua en calles al norte y al sur (ABC). Pronóstico DMH: 9,79 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,50 m en Concepción (+20 cm). 22/12 (19:30): récord de 9,64 m; el COE pide la evacuación preventiva y voluntaria del centro, la zona del puerto y los barrios junto al muro (La Nación, 23/12). 23/12 Extra: el río llegó a 9,65 m y el agua alcanzó la parroquia de la ciudad.",
    "fuentes": [
     {
      "medio": "Telefuturo",
@@ -2029,12 +2079,17 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/23/coe-pide-evacuar-tres-zonas-de-concepcion-ante-crecida-record-del-rio-paraguay-a-964-m/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "Extra",
+     "url": "https://www.extra.com.py/actualidad/concepcion-el-rio-paraguay-alcanza-los-9-65-metros-y-deja-mas-familias-damnificadas",
+     "fecha": "2026-12-23"
     }
    ]
   },
   {
    "id": "ap-cde-remansito",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Remansito: 35 familias afectadas por el Paraná",
    "lugar": "Barrio Remansito, Ciudad del Este",
@@ -2043,7 +2098,7 @@
    "aprox": false,
    "ubicacion": "dentro del límite del barrio Remansito (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 ABC: unas 35 familias afectadas por la crecida del río Paraná. La Nación (23/12, balance al 21/12): sigue entre los barrios inundados; aumentaron las familias en el refugio.",
+   "detalle": "21/12 ABC: unas 35 familias afectadas por la crecida del río Paraná. La Nación (23/12, balance al 21/12): sigue entre los barrios inundados; aumentaron las familias en el refugio. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2059,7 +2114,7 @@
   },
   {
    "id": "ap-franco-sanjuan",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San Juan: 17 familias dejaron sus casas",
    "lugar": "Barrio San Juan, Presidente Franco (Alto Paraná)",
@@ -2068,7 +2123,7 @@
    "aprox": false,
    "ubicacion": "dentro del límite del barrio San Juan (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 ABC: 17 familias dejaron sus viviendas por la crecida del río Paraná.",
+   "detalle": "21/12 ABC: 17 familias dejaron sus viviendas por la crecida del río Paraná. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2119,7 +2174,7 @@
   },
   {
    "id": "as-paso-itaenramada",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Itá Enramada cerrado: sin balsa ni lancha",
    "lugar": "Puerto Itá Enramada (Asunción) – Puerto Pilcomayo (Formosa, Argentina)",
@@ -2128,7 +2183,7 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2140,7 +2195,7 @@
   },
   {
    "id": "ap-paso-franco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Presidente Franco (Tres Fronteras) cerrado: sin balsa ni lancha",
    "lugar": "Puerto Presidente Franco (Alto Paraná) – Puerto Iguazú / Foz de Iguazú (Argentina / Brasil)",
@@ -2149,7 +2204,7 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2161,7 +2216,7 @@
   },
   {
    "id": "it-paso-bellavista",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Bella Vista Sur cerrado: sin balsa ni lancha",
    "lugar": "Puerto Bella Vista Sur (Itapúa) – Corpus Christi (Misiones, Argentina)",
@@ -2170,7 +2225,7 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2182,7 +2237,7 @@
   },
   {
    "id": "it-paso-triunfo",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Puerto Triunfo cerrado: sin balsa ni lancha",
    "lugar": "Puerto Triunfo (Itapúa) – Puerto Rico (Misiones, Argentina)",
@@ -2191,7 +2246,7 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2203,7 +2258,7 @@
   },
   {
    "id": "it-paso-capitanmeza",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Capitán Meza cerrado: sin balsa ni lancha",
    "lugar": "Puerto Capitán Meza (Itapúa) – Jardín América (Misiones, Argentina)",
@@ -2212,7 +2267,7 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2224,7 +2279,7 @@
   },
   {
    "id": "it-paso-campichuelo",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Campichuelo cerrado: sin balsa ni lancha",
    "lugar": "Campichuelo (Itapúa) – Candelaria (Misiones, Argentina)",
@@ -2233,7 +2288,7 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2245,7 +2300,7 @@
   },
   {
    "id": "it-paso-mayorotano",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Mayor Otaño cerrado: sin balsa ni lancha",
    "lugar": "Puerto Mayor Otaño (Itapúa) – Puerto Eldorado (Misiones, Argentina)",
@@ -2254,7 +2309,7 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2266,7 +2321,7 @@
   },
   {
    "id": "it-paso-apeaime",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Apé Aimé cerrado: sin balsa ni lancha",
    "lugar": "Puerto Apé Aimé (Itapúa) – Puerto Montecarlo (Misiones, Argentina)",
@@ -2275,7 +2330,7 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2287,7 +2342,7 @@
   },
   {
    "id": "it-paso-7deagosto",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso 7 de Agosto cerrado: sin balsa ni lancha",
    "lugar": "Puerto 7 de Agosto (Itapúa) – Puerto Piray (Misiones, Argentina)",
@@ -2296,7 +2351,7 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2308,7 +2363,7 @@
   },
   {
    "id": "ne-paso-itacora",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Itá Corá cerrado: sin balsa ni lancha",
    "lugar": "Itá Corá (Ñeembucú) – Puerto Itatí (Corrientes, Argentina)",
@@ -2317,7 +2372,7 @@
    "aprox": true,
    "ubicacion": "localidad Itá Corá (OSM); el embarcadero no está mapeado",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2329,7 +2384,7 @@
   },
   {
    "id": "ph-paso-bruguez",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso General Bruguez – General Belgrano cerrado",
    "lugar": "General Bruguez (Presidente Hayes) – General Belgrano (Formosa, Argentina)",
@@ -2338,7 +2393,7 @@
    "aprox": false,
    "ubicacion": "cabecera paraguaya del puente fronterizo sobre el Pilcomayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: clausurado temporalmente por cierres o afectaciones del lado argentino.",
+   "detalle": "21/12 Migraciones: clausurado temporalmente por cierres o afectaciones del lado argentino. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2350,7 +2405,7 @@
   },
   {
    "id": "ne-paso-alberdi",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Alberdi – Formosa cerrado: sin cruce por el río",
    "lugar": "Puerto de Alberdi (Ñeembucú) – Puerto Formosa (Argentina)",
@@ -2359,7 +2414,7 @@
    "aprox": false,
    "ubicacion": "Pontón de Alberdi (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: clausurado temporalmente. 21/12 ABC: la Prefectura argentina suspendió el cruce fluvial; el pontón de control quedó sin electricidad ni agua potable, con el río a 9,10 m.",
+   "detalle": "21/12 Migraciones: clausurado temporalmente. 21/12 ABC: la Prefectura argentina suspendió el cruce fluvial; el pontón de control quedó sin electricidad ni agua potable, con el río a 9,10 m. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2376,7 +2431,7 @@
   },
   {
    "id": "ne-paso-puertoita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Puerto Itá – Itatí cerrado",
    "lugar": "Puerto Itá (Ñeembucú) – Puerto Itatí (Corrientes, Argentina)",
@@ -2385,7 +2440,7 @@
    "aprox": false,
    "ubicacion": "ubicación indicada por Sebastián (27°14'07.0\"S 58°12'40.0\"W)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: clausurado temporalmente por afectaciones del lado argentino.",
+   "detalle": "21/12 Migraciones: clausurado temporalmente por afectaciones del lado argentino. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2406,19 +2461,24 @@
    "lon": -56.02817,
    "aprox": true,
    "ubicacion": "puente de la PY05 a unos 35 km de Pedro Juan Caballero (Overture/OSM); el arroyo figura sin nombre en el mapa",
-   "fecha": "2026-12-22",
-   "detalle": "22/12 ABC (21:16): se hundió parte de la calzada y la estructura está deteriorada; tránsito limitado a un solo carril. El intendente de Cerro Corá pidió al MOPC una verificación urgente y evaluar la clausura total. Circular con extrema precaución.",
+   "fecha": "2026-12-23",
+   "detalle": "22/12 ABC (21:16): se hundió parte de la calzada y la estructura está deteriorada; tránsito limitado a un solo carril. El intendente de Cerro Corá pidió al MOPC una verificación urgente y evaluar la clausura total. Circular con extrema precaución. 23/12 ABC: el MOPC interviene el puente; sigue el paso por un solo carril.",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/22/cerro-cora-nueva-alerta-por-peligroso-hundimiento-en-un-puente-de-la-ruta-py05/",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/23/amambay-estos-son-los-caminos-intervenidos-por-el-mopc-y-los-puentes-con-restricciones/",
+     "fecha": "2026-12-23"
     }
    ]
   },
   {
    "id": "cn-salto-atracadero",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Salto del Guairá: atracadero de la balsa inundado",
    "lugar": "Atracadero de la balsa a Guaíra (Brasil), Salto del Guairá (Canindeyú)",
@@ -2427,12 +2487,33 @@
    "aprox": false,
    "ubicacion": "terminal de balsa Salto del Guairá (Overture/OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 La Nación: el río Paraná inundó el sector del atracadero de la balsa y viviendas de la ribera. La nota no dice si la balsa opera.",
+   "detalle": "21/12 La Nación: el río Paraná inundó el sector del atracadero de la balsa y viviendas de la ribera. La nota no dice si la balsa opera. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/21/el-rio-parana-alcanza-niveles-historicos-en-saltos-del-guaira-y-amenaza-a-paso-de-la-patria/",
      "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "co-aquidaban-pasombutu",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Ruta a Paso Mbutú y Hugua Ñandú cortada por el río Aquidabán",
+   "lugar": "Ruta PY05 (Calle 15) – Paso Mbutú – Hugua Ñandú, puente sobre el río Aquidabán (Concepción)",
+   "lat": -23.08187,
+   "lon": -56.85873,
+   "aprox": false,
+   "ubicacion": "cruce de la ruta asfaltada a Paso Mbutú y Hugua Ñandú con el río Aquidabán (Overture 2026-12-16); el daño está al norte del puente",
+   "fecha": "2026-12-23",
+   "detalle": "23/12 ABC (MOPC): la crecida del Aquidabán pasó sobre el pavimento al norte del puente y dañó el asfalto; el paso entre la PY05 y Hugua Ñandú está interrumpido.",
+   "fuentes": [
+    {
+     "medio": "ABC Color (MOPC)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/23/mopc-habilita-tres-puentes-clave-en-el-norte-tras-cortes-por-temporales/",
+     "fecha": "2026-12-23"
     }
    ]
   }
