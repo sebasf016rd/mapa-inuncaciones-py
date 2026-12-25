@@ -93,9 +93,14 @@ def historial(pagina, estacion, hoy):
 
 
 def actualizar(anterior, hoy, obtener=descargar):
+    revision = 0
     if anterior is not None:
         if anterior["version"] != 1 or anterior["lecturas"].keys() != ESTACIONES.keys():
             raise ValueError("Archivo anterior incompatible")
+        if "revision" in anterior:
+            revision = anterior["revision"]
+            if type(revision) is not int or not 1 <= revision < 2**53:
+                raise ValueError("Revisión de lecturas inválida")
         for estacion, serie in anterior["lecturas"].items():
             for fecha, nivel in serie.items():
                 verificar_lectura(estacion, fecha, nivel, hoy)
@@ -126,7 +131,12 @@ def actualizar(anterior, hoy, obtener=descargar):
             raise ValueError(f"Faltan lecturas para {estacion}")
         resultado[estacion] = dict(sorted(serie.items())[-CANTIDAD:])
         print(estacion, max(serie), serie[max(serie)], "m")
-    return {"version": 1, "lecturas": resultado}
+    # La fecha de observación puede repetirse si la DMH corrige el nivel del día.
+    if not revision or resultado != anterior["lecturas"]:
+        revision += 1
+        if revision >= 2**53:
+            raise ValueError("Revisión de lecturas fuera de rango")
+    return {"version": 1, "revision": revision, "lecturas": resultado}
 
 
 if __name__ == "__main__":

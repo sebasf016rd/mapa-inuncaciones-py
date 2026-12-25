@@ -74,6 +74,15 @@ class GuardarAplicacionTest(unittest.TestCase):
         self.assertEqual(version, self.armar(portada)[0])
         self.assertTrue(preparar.FLOODHUB.issubset(escritos))
 
+    def test_los_mosaicos_se_publican_sin_condicionar_la_instalacion(self):
+        for base, inicio in (("demo", "demo/"), ("", "")):
+            comunes = {inicio + "index.html": "<html></html>", inicio + "teselas/indice.json": "{}"}
+            imagenes = {f"{inicio}teselas/inicio-{z}.webp": "webp" for z in (10, 13)}
+            version, hashes, escritos = self.armar({**comunes, **imagenes}, base)
+            self.assertEqual(set(hashes), {"/" + inicio, "/" + inicio + "teselas/indice.json"})
+            self.assertEqual(version, self.armar(comunes, base)[0])
+            self.assertTrue(imagenes.keys() <= escritos.keys())
+
 
 if __name__ == "__main__":
     unittest.main()

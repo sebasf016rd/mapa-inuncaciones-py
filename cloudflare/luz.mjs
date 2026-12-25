@@ -128,7 +128,7 @@ async function leer(nombre, request, ctx) {
       'Cache-Control': 'max-age=' + vigencia / 1000, 'X-Consulta': String(consulta), 'X-Intento': String(intento)
     }})));
   }
-  if (fecha - consulta >= vigencia) return null;
+  if (Date.now() - consulta >= vigencia) return null;
   return {texto, credito: {...CREDITO, consulta: iso(consulta), reintento: consulta !== intento,
     valido_hasta: iso(consulta + vigencia)}};
 }
@@ -150,22 +150,33 @@ function agrupar(filas, desde, ventana) {
 function resumir(filas, fecha, horas) {
   const ventana = horas * HORA, desde = fecha - ventana, reciente = fecha - Math.min(ventana, RECIENTE);
   const conteos = new Map(), barrios = {}, recientes = {sin_luz: 0, con_luz: 0};
+  let venceRecientes = Infinity, venceBarrios = Infinity;
   for (const [, , luz, hora, barrio] of filas) {
     // Los totales cuentan solo las últimas 3 h del período. Lo más antiguo queda en el mapa.
-    if (hora > reciente) recientes[luz ? 'con_luz' : 'sin_luz']++;
+    if (hora > reciente) {
+      recientes[luz ? 'con_luz' : 'sin_luz']++;
+      venceRecientes = Math.min(venceRecientes, hora + Math.min(ventana, RECIENTE));
+    }
     if (!barrio || hora <= desde) continue;
     let b = conteos.get(barrio);
-    if (!b) conteos.set(barrio, b = {n: 0, sin: 0, ultimo: hora});
+    if (!b) conteos.set(barrio, b = {n: 0, sin: 0, ultimo: hora, primero: hora});
     b.n++;
     b.sin += !luz;
     b.ultimo = Math.max(b.ultimo, hora);
+    b.primero = Math.min(b.primero, hora);
   }
   for (const [id, b] of conteos) {
-    if (b.n >= 3) barrios[id] = {n: b.n, sin: Math.round(100 * b.sin / b.n), ultimo: iso(b.ultimo)};
+    if (b.n < 3) continue;
+    barrios[id] = {n: b.n, sin: Math.round(100 * b.sin / b.n), ultimo: iso(b.ultimo)};
+    venceBarrios = Math.min(venceBarrios, b.primero + ventana);
   }
   // El mapa marca por zona los reportes que no entran en un barrio con el mínimo.
   const sueltas = filas.filter(f => !Object.hasOwn(barrios, f[4]));
-  return {horas, zonas: agrupar(filas, desde, ventana), sueltas: agrupar(sueltas, desde, ventana), barrios, recientes};
+  // Solo el servidor conoce los reportes que componen cada total. Indicar hasta
+  // cuándo se puede mostrar cada resumen sin publicar las filas individuales.
+  return {horas, zonas: agrupar(filas, desde, ventana), sueltas: agrupar(sueltas, desde, ventana), barrios, recientes,
+    barrios_hasta: Number.isFinite(venceBarrios) ? iso(venceBarrios) : null,
+    recientes_hasta: Number.isFinite(venceRecientes) ? iso(venceRecientes) : null};
 }
 
 export async function luz(request, ctx) {
@@ -180,9 +191,11 @@ export async function luz(request, ctx) {
     return responder('{"error":"periodo_invalido"}', 400);
   const lectura = await leer(recurso === 'externa' ? 'filas' : recurso, request, ctx);
   if (!lectura) return responder('{"error":"fuente_no_disponible"}', 503);
-  const credito = JSON.stringify(lectura.credito);
+  // «consulta» corresponde a la fuente y puede llevar varios minutos en caché.
+  const ahora = Date.now();
+  const credito = JSON.stringify({...lectura.credito, ahora: iso(ahora)});
   // Los barrios y el histórico salen como se guardaron: el crédito se une al texto sin volver a interpretarlo.
   if (recurso !== 'externa') return responder(credito.slice(0, -1) + ',' + lectura.texto.slice(1));
-  const resumen = resumir(JSON.parse(lectura.texto).filas, Date.now(), Number(horas[0] ?? 24));
+  const resumen = resumir(JSON.parse(lectura.texto).filas, ahora, Number(horas[0] ?? 24));
   return responder(credito.slice(0, -1) + ',' + JSON.stringify(resumen).slice(1));
 }

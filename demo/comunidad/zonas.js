@@ -29,6 +29,17 @@ export const centro = ({ fila, columna }) => [fila / 800, columna / 750];
 // con otra (id, por ejemplo) Supabase rechaza todo el pedido. verificar-base.mjs prueba esta misma lectura.
 export const lecturaReportes = 'select=fila,columna,incidente,via,origen,creado,revision&order=creado.desc';
 
+// El teléfono puede cambiar de hora mientras la página está abierta. Si el contador se
+// detuvo al dormir, solo otra respuesta del servidor puede confirmar cuánto tiempo pasó.
+export function relojLectura(fecha, reloj = Date.now(), contador = performance.now()) {
+  return {
+    servidor: Number.isFinite(fecha) ? fecha : reloj,
+    get edad() { return Math.max(0, performance.now() - contador); },
+    get ahora() { return this.servidor + this.edad; },
+    get incierto() { return Math.abs(Date.now() - reloj - this.edad) > 2000; }
+  };
+}
+
 const VISIBLES = 4;  // Reportes que se muestran de cada zona. Los destacados entran siempre.
 // Los reportes de una zona y qué dicen en conjunto. Uno nuevo sin corte no tapa un corte anterior, ni un corte viejo tapa
 // uno verificado después: si se contradicen se muestran los dos, primero el más nuevo.

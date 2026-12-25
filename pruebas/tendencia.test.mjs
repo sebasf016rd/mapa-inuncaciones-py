@@ -58,6 +58,21 @@ test('ni una primera lectura atrasada ni una respuesta tardía reemplazan una se
   assert.equal(recientes[0].serie.at(-1).fecha, '2026-12-23');
 });
 
+test('la revisión ordena las correcciones del mismo día, incluso a la baja y con copias antiguas', () => {
+  const ahora = Date.parse('2026-12-24T12:00:00Z');
+  const base = [{id: 'asuncion', serie: serie(1, 2)}];
+  const leer = (reglas, revision, valor, dia = '23') => actualizarSeries(reglas, {
+    version: 1, revision, lecturas: {asuncion: {'2026-12-10': 1, ['2026-12-' + dia]: valor}}
+  }, ahora);
+  const anterior = leer(base, undefined, 8.8);
+  const corregida = leer(leer(anterior, 1, 8.81), 2, 8.82);
+  for (const rev of [undefined, 0, -1, 1, 2, 2.5, '3', true, null, 2 ** 53])
+    assert.throws(() => leer(corregida, rev, 8.81), String(rev));
+  assert.deepEqual(leer(corregida, 2, 8.82), corregida);
+  assert.equal(leer(corregida, 3, 8.79)[0].serie.at(-1).nivel, 8.79);
+  assert.throws(() => leer(corregida, 4, 8.9, '22'), /anterior/);
+});
+
 test('la antigüedad usa el día de Paraguay', () => {
   assert.equal(antiguedad('2026-12-19', Date.parse('2026-12-22T01:00:00Z')), 2);
   assert.equal(antiguedad('2026-12-19', Date.parse('2026-12-22T12:00:00Z')), 3);

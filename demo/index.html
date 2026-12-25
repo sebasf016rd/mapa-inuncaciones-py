@@ -18,13 +18,16 @@
 <link rel="modulepreload" href="comunidad/datos.js">
 <link rel="modulepreload" href="comunidad/config.js">
 <script>
-// En paralelo con Leaflet. Si la vista real difiere, se usan los PNG normales.
+// Las descargas opcionales esperan en conexiones lentas.
 const red = navigator.connection;
 const ahorrarDatos = red?.saveData || ['slow-2g','2g','3g'].includes(red?.effectiveType);
-// En una conexión lenta el mosaico le quita lugar a Leaflet y al mapa base: alcanzan las teselas de la vista.
 const conexionLenta = ahorrarDatos || red?.downlink < 5;
-// En Cloudflare la aplicación queda guardada en el navegador (sw.js) y el mosaico ya no se baja.
-const guardada = !!navigator.serviceWorker?.controller;
+function puntoCompartido(hash) {
+  const punto = hash.match(/^#punto=(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
+  if (!punto || Math.abs(+punto[1]) > 90 || Math.abs(+punto[2]) > 180) return null;
+  return [+punto[1], +punto[2]];
+}
+const hashInicial = location.hash, puntoInicial = puntoCompartido(hashInicial), ZOOM_PUNTO = 16;
 // El mapa abre con todo Paraguay a la vista, en la franja que dejan libre los controles.
 // Si al nivel siguiente falta poco, se usa ese y se recorta el norte del Chaco: el sur (Encarnación, Ñeembucú) queda siempre a la vista.
 const PARAGUAY = [[-27.61, -62.65], [-19.29, -54.26]];
@@ -42,29 +45,8 @@ function vistaPais(ancho, alto){
   const lat = Math.atan(Math.sinh(Math.PI * (1 - cy / k / 128))) * 180 / Math.PI;
   return {zoom, centro: [lat, (o + e) / 2]};
 }
-// Antes de Leaflet se estima el tamaño del mapa con el ancho del panel lateral de app.css.
-const anchoPanel = innerHeight <= 520 ? Math.min(320, Math.max(288, innerWidth - 240)) : 400;
-const inicial = dosColumnasInicio.matches ? vistaPais(innerWidth - anchoPanel, innerHeight - 38) : vistaPais(innerWidth, innerHeight - 110);
-const zoomInicial = inicial.zoom, centroInicial = inicial.centro;
 const mapaBase = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const sitioPropio = location.hostname === 'mapainundacionespy.org' || location.hostname.endsWith('.mapainundacionespy.org');
-async function pedirMosaico(z, prioridad){
-  if (!window.createImageBitmap || (!guardada && !crypto.subtle)) return null;
-  try {
-    const r = await fetch('teselas/inicio-' + z + '.webp', {priority:prioridad});
-    if (!r.ok) return null;
-    const blob = await r.blob();
-    // Con la aplicación guardada en sw.js, el índice y el mosaico pertenecen a la misma versión atómica.
-    if (guardada) return {imagen: await createImageBitmap(blob), sha256: null};
-    const [hash, imagen] = await Promise.all([
-      blob.arrayBuffer().then(b => crypto.subtle.digest('SHA-256', b)), createImageBitmap(blob)
-    ]);
-    const sha256 = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
-    return {imagen, sha256};
-  } catch { return null; } // Sin WebP, se conservan las teselas individuales.
-}
-// Los mosaicos existen solo para vistas de ciudad (z10 a z13, herramientas/mosaicos.py).
-const inicio = window.INDICE || zoomInicial < 10 || (!guardada && (conexionLenta || innerWidth < 600)) ? null : pedirMosaico(zoomInicial, 'high');
 // Rutas, puentes y barrios afectados según medios. En Cloudflare se pide directo a GitHub para evitar un salto 302.
 const urlAvisos = sitioPropio ? 'https://raw.githubusercontent.com/sebasf016rd/mapa-inuncaciones-py/main/reportes.json' : '../reportes.json';
 const pedidoAvisos = window.REPORTES ? null : fetch(urlAvisos, sitioPropio ? undefined : {cache:'no-cache'});
@@ -74,7 +56,11 @@ import('./comunidad/datos.js').then(m => m.precargar?.()).catch(() => {});
 // Las teselas del mapa base del medio de la pantalla también se piden ya: Leaflet las toma después de la caché.
 // Solo el medio, porque acá todavía no se sabe el tamaño del mapa y una tesela de más sería un pedido perdido.
 // En una conexión lenta no: le quitarían lugar a Leaflet y el mapa tardaría más en responder.
-if (!conexionLenta) {
+if (!conexionLenta && !puntoInicial) {
+  // Antes de Leaflet se estima el tamaño del mapa con el ancho del panel lateral de app.css.
+  const anchoPanel = innerHeight <= 520 ? Math.min(320, Math.max(288, innerWidth - 240)) : 400;
+  const inicial = dosColumnasInicio.matches ? vistaPais(innerWidth - anchoPanel, innerHeight - 38) : vistaPais(innerWidth, innerHeight - 110);
+  const zoomInicial = inicial.zoom, centroInicial = inicial.centro;
   const mundo = 2 ** zoomInicial * 256, r = centroInicial[0] * Math.PI / 180;
   const cx = Math.floor((centroInicial[1] + 180) / 360 * mundo);
   const cy = Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * mundo);
@@ -416,7 +402,7 @@ for (const creditos of document.querySelectorAll('.creditos')) {
 }
 const map = L.map('map',{zoomControl:false,attributionControl:false,fadeAnimation:false});
 // Ya con el tamaño real del mapa: normalmente coincide con la estimación de arriba.
-const vista0 = vistaPais(map.getSize().x, map.getSize().y);
+const vista0 = puntoInicial ? {centro: puntoInicial, zoom: ZOOM_PUNTO} : vistaPais(map.getSize().x, map.getSize().y);
 map.setView(vista0.centro, vista0.zoom);
 L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autorZonas)
   .addAttribution(creditoWeb)
@@ -468,7 +454,8 @@ const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
       /* solo-demo */
       fluvial,
       /* /solo-demo */
-      vecinales, vecinalesLeidos: vecinalesLeidos?.reloj, vecinalesEdad: hace(vecinalesLeidos), vecinalesFallo, vecinalesCompletos}),
+      vecinales, vecinalesLeidos: vecinalesLeidos?.servidor, vecinalesEdad: hace(vecinalesLeidos),
+      vecinalesFallo: vecinalesFallo || !!vecinalesLeidos?.incierto, vecinalesCompletos}),
     // Sin `maximo` lo pidió alguien al buscar un camino. Con `maximo` es la revisión de cada minuto.
     refrescar: maximo => Promise.all([maximo ? mirarAvisos() : releerAvisos(), releerVecinales(maximo)])
   });
@@ -485,7 +472,7 @@ const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
 });
 // Antes de revisar un camino se vuelven a leer los avisos y los reportes, con un tiempo límite.
 function releerVecinales(maximo = 60000) {
-  if (!vecinalesFallo && hace(vecinalesLeidos) < maximo) return;
+  if (!vecinalesFallo && !vecinalesLeidos?.incierto && hace(vecinalesLeidos) < maximo) return;
   const limite = new Promise(ok => setTimeout(ok, 10000, 'tarde'));
   return Promise.race([comunidad.then(c => c ? c.actualizar() : 'tarde'), limite])
     .then(r => { if (r === 'tarde') vecinalesFallo = true; });
@@ -540,7 +527,7 @@ function acomodar() {
 }
 async function cambiarVista() {
   if ($('permisoGPS').open) $('permisoGPS').close('cancelar');
-  const punto = location.hash.match(/^#punto=(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
+  const punto = location.hash === hashInicial ? puntoInicial : puntoCompartido(location.hash);
   const clave = location.hash.slice(1);
   const anterior = vista;
   const foco = document.activeElement || document.body;
@@ -558,10 +545,7 @@ async function cambiarVista() {
   if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
   if (anterior === 'luz' && vista !== anterior) electricidad?.cerrar();
   if (vista === 'avisos') mirarAvisos(true);
-  if (punto) {
-    const lat = +punto[1], lng = +punto[2];
-    if (lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180) ubicar(lat, lng, 'Punto compartido');
-  }
+  if (punto) ubicar(...punto, 'Punto compartido');
   if (vista === 'pronostico') {
     try {
       const modulo = await import('./pronostico.js');
@@ -656,39 +640,20 @@ function lote(z, x, y){
   if (!n || z !== IDX.zmax) return null;
   return {url:`${CFG.teselasAgua}${z}/lote-${Math.floor(x / n)}-${Math.floor(y / n)}.png`, sx:(x % n) * 256, sy:(y % n) * 256};
 }
-const mosaicos = new Map();
-function guardarMosaico(z, datos){
-  const info = IDX.mosaicos?.[z];
-  if (!datos) return;
-  // Si la caché aún tiene la versión anterior, volver a los PNG.
-  if (!info || (datos.sha256 !== null && datos.sha256 !== info.sha256)) return datos.imagen.close();
-  mosaicos.set(z, {...info, imagen:datos.imagen});
-}
-function recorte(z, x, y){
-  const m = mosaicos.get(z);
-  if (!m) return;
-  const sx = (x - m.x) * 256, sy = (y - m.y) * 256;
-  if (sx >= 0 && sy >= 0 && sx < m.imagen.width && sy < m.imagen.height)
-    return {imagen:m.imagen, sx, sy};
-}
 
 const Riesgo = L.TileLayer.extend({
   getTileUrl({z,x,y}){
     return existe(z,x,y) ? tesela(z,x,y) : VACIO;
   },
   createTile(coords, done){
-    const c = recorte(coords.z, coords.x, coords.y);
-    const l = !c && existe(coords.z, coords.x, coords.y) && lote(coords.z, coords.x, coords.y);
-    if (!c && !l) return L.TileLayer.prototype.createTile.call(this, coords, done);
+    const l = existe(coords.z, coords.x, coords.y) && lote(coords.z, coords.x, coords.y);
+    if (!l) return L.TileLayer.prototype.createTile.call(this, coords, done);
     const tile = document.createElement('canvas');
     tile.width = tile.height = 256;
-    const pintar = (imagen, sx, sy) => tile.getContext('2d').drawImage(imagen, sx, sy, 256, 256, 0, 0, 256, 256);
-    if (c) {
-      pintar(c.imagen, c.sx, c.sy);
-      queueMicrotask(() => done(null, tile));
-    } else {
-      cargarImg(l.url).then(im => { pintar(im, l.sx, l.sy); done(null, tile); }, e => done(e, tile));
-    }
+    cargarImg(l.url).then(im => {
+      tile.getContext('2d').drawImage(im, l.sx, l.sy, 256, 256, 0, 0, 256, 256);
+      done(null, tile);
+    }, e => done(e, tile));
     return tile;
   }
 });
@@ -702,7 +667,7 @@ const indice = window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.tesela
   if (!r.ok) throw new Error('Error ' + r.status);
   return r.json();
 });
-indice.then(async idx => {
+indice.then(idx => {
   IDX = idx; riesgo.options.minNativeZoom = idx.zmin; riesgo.options.maxNativeZoom = idx.zmax;
   idx.zonas.forEach((z, i) => {
     const b = L.latLngBounds([z.b[0], z.b[1]], [z.b[2], z.b[3]]);
@@ -711,17 +676,8 @@ indice.then(async idx => {
   });
   if (zonasCiudad[0]?.contains(map.getCenter())) zona.value = '0';
   zona.disabled = false;
-  if (inicio) {
-    if (idx.mosaicos?.[zoomInicial]) {
-      const guardado = inicio.then(m => guardarMosaico(zoomInicial, m));
-      await Promise.race([guardado, new Promise(ok => setTimeout(ok, 250))]);
-    } else {
-      inicio.then(m => m?.imagen?.close());
-    }
-  }
   riesgo.addTo(map);
 }).catch(() => {
-  inicio?.then(m => m?.imagen?.close());
   mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.');
 });
 
@@ -764,13 +720,12 @@ async function consultar(lat, lng){
   const x = Math.floor(fx), y = Math.floor(fy);
   if (!existe(z, x, y)) return null;
   const l = lote(z, x, y);
-  const c = recorte(z, x, y) || (l && {imagen: await cargarImg(l.url), sx:l.sx, sy:l.sy});
   // Si Leaflet ya dibujó esa tesela de máxima resolución en pantalla, reutilizarla sin otra descarga.
-  const enMapa = !c && riesgo._tiles?.[`${x}:${y}:${z}`]?.el;
+  const enMapa = !l && riesgo._tiles?.[`${x}:${y}:${z}`]?.el;
   const lista = enMapa && enMapa.tagName === 'IMG' && enMapa.complete && enMapa.naturalWidth > 0;
-  const im = c ? c.imagen : lista ? enMapa : await cargarImg(tesela(z, x, y));
-  const px = (c?.sx || 0) + Math.floor((fx - x) * 256);
-  const py = (c?.sy || 0) + Math.floor((fy - y) * 256);
+  const im = lista ? enMapa : await cargarImg(l?.url ?? tesela(z, x, y));
+  const px = (l?.sx ?? 0) + Math.floor((fx - x) * 256);
+  const py = (l?.sy ?? 0) + Math.floor((fy - y) * 256);
   pincel.clearRect(0, 0, 1, 1);
   pincel.drawImage(im, px, py, 1, 1, 0, 0, 1, 1);
   const [R, G, B, A] = pincel.getImageData(0, 0, 1, 1).data;
@@ -849,11 +804,11 @@ function recibirAvisos(R, turno) {
   turnoAceptado = Math.max(turnoAceptado, turno);
   return true;
 }
-// Cuánto pasó desde una lectura. Si corrigieron el reloj del teléfono hacia atrás, la resta da de menos: también se mira el
-// contador de la página, que no depende del reloj pero puede frenarse con el teléfono dormido.
+// Mapa y caminos usan la misma edad. Cambiar el reloj puede adelantar una
+// consulta, pero nunca suma ni resta horas a lo que ya se leyó.
 function hace(lectura) {
-  const reloj = lectura ? Date.now() - lectura.reloj : -1;
-  return reloj < 0 ? Infinity : Math.max(reloj, performance.now() - lectura.contador);
+  if (!lectura) return Infinity;
+  return lectura.edad ?? Math.max(0, performance.now() - lectura.contador);
 }
 // El límite incluye la lectura del cuerpo, también en navegadores sin AbortSignal.timeout.
 function releerAvisos(maximo = 60000) {
@@ -946,7 +901,9 @@ function revisarAvisos() {
 function mirarAvisos(alVolver) {
   if (document.hidden) return;
   const minutos = avisosLeidos && !avisosFallas ? 5 : alVolver ? 1 : Math.min(avisosFallas || 1, 5);
-  const lectura = hace(avisosPedidos) > minutos * 60000 - 5000 ? releerAvisos(0) : relectura;
+  const espera = hace(avisosPedidos), reloj = Date.now() - avisosPedidos.reloj;
+  const reanudar = alVolver && Math.abs(reloj - espera) > 2000;
+  const lectura = reanudar || Math.max(espera, reloj) > minutos * 60000 - 5000 ? releerAvisos(0) : relectura;
   revisarAvisos();
   return lectura;
 }
@@ -1031,7 +988,7 @@ function aplicarAvisos(R, fecha, tardia) {
   });
   // Recién acá se da por leída la lista: si un aviso está mal armado, queda la anterior y se avisa.
   if (!igual) reportes = lista;
-  if (!tardia) avisosLeidos = {reloj: Date.now(), contador: performance.now()};
+  if (!tardia) avisosLeidos = {contador: performance.now()};
   avisosFecha = fecha;
   avisosMalos = malos;
   porConfirmar = pendientes;
@@ -1073,7 +1030,20 @@ function listar(estado, conservar = false) {
   for (const b of filtros) b.setAttribute('aria-pressed', String(b.dataset.estado === estado));
   $('actRep').hidden = estado === 'vecinal';
   $('actVecinal').hidden = estado !== 'vecinal';
-  if (estado === 'vecinal') return listarVecinales();
+  if (estado === 'vecinal') listarVecinales();
+  else listarMedios(estado);
+  if (conservar && !panel.hidden) {
+    const filas = new Map([...panel.querySelectorAll('.fila')].map(e => [e.dataset.aviso, e]));
+    const misma = ancla && filas.get(ancla.dataset.aviso);
+    if (misma) {
+      const inicio = Math.max(panel.getBoundingClientRect().top, panel.querySelector('.vista-cabecera').getBoundingClientRect().bottom);
+      panel.scrollTop += misma.getBoundingClientRect().top - inicio - distancia;
+    }
+    if (foco?.dataset.aviso != null) (filas.get(foco.dataset.aviso) || misma || panel.querySelector('[aria-pressed=true]')).focus({preventScroll:true});
+  }
+}
+
+function listarMedios(estado) {
   revisarAvisos();
   const lista = reportes.filter(x => estadoAviso(x) === estado);
   $('listaAvisos').replaceChildren(...lista.map(x => {
@@ -1097,29 +1067,24 @@ function listar(estado, conservar = false) {
   publicidad.append(...[...$('anuncio').children].map(e => e.cloneNode(true)));
   $('listaAvisos').children[3]?.after(publicidad);
   /* /solo-demo */
-  if (conservar && !panel.hidden) {
-    const filas = new Map([...panel.querySelectorAll('.fila')].map(e => [e.dataset.aviso, e]));
-    const misma = ancla && filas.get(ancla.dataset.aviso);
-    if (misma) {
-      const inicio = Math.max(panel.getBoundingClientRect().top, panel.querySelector('.vista-cabecera').getBoundingClientRect().bottom);
-      panel.scrollTop += misma.getBoundingClientRect().top - inicio - distancia;
-    }
-    if (foco?.dataset.aviso != null) (filas.get(foco.dataset.aviso) || misma || panel.querySelector('[aria-pressed=true]')).focus({preventScroll:true});
-  }
 }
 
 function actualizarVecinales(zonas, {completo, lectura, fallo = true} = {}) {
+  const anteriores = vecinales, cambioEstado = vecinalesFallo !== fallo;
   vecinalesFallo = fallo;
   vecinalesLeidos = lectura ?? null;
   vecinalesCompletos = completo === true;
   vecinales = zonas ?? [];
   const cantidad = `${vecinales.length} ${vecinales.length === 1 ? 'zona' : 'zonas'}`;
-  $('actVecinal').textContent = fallo
-    ? vecinales.length ? 'Sin actualizar. Pueden faltar reportes vecinales.' : 'No se pudieron cargar los reportes vecinales. Revisá tu conexión.'
+  $('actVecinal').textContent = lectura?.incierto ? 'Sin actualizar. No pudimos confirmar la hora de los reportes.'
+    : fallo ? (vecinales.length ? 'Sin actualizar. Pueden faltar reportes vecinales.' : 'No se pudieron cargar los reportes vecinales. Revisá tu conexión.')
     : !completo ? (vecinales.length ? cantidad + ' · ' : '') + 'Lectura parcial. Pueden faltar reportes.'
     : vecinales.length ? cantidad + ' · Radio aprox. de 100 m · Hora de Paraguay'
     : 'No hay reportes vecinales en las últimas 48 h.';
-  if (filtro === 'vecinal') listarVecinales();
+  if (filtro === 'vecinal' && (cambioEstado || anteriores.length !== vecinales.length || vecinales.some((z, i) => {
+    const a = anteriores[i];
+    return z.clave !== a.clave || z.titulo !== a.titulo || z.detalle !== a.detalle || z.cantidad !== a.cantidad;
+  }))) listar(filtro, true);
   queueMicrotask(() => camino?.then(c => c?.revisarDeNuevo()));
 }
 function listarVecinales() {
@@ -1129,6 +1094,7 @@ function listarVecinales() {
     li.innerHTML = `<button type="button" class="fila"><i>${ICONOS.vecinal}</i>
       <span><b>${esc(z.titulo)}</b><small>${esc(z.detalle)}</small>
       <small>${z.cantidad} ${z.cantidad === 1 ? 'reporte' : 'reportes'}${vecinalesFallo ? '' : ' en 48 h'}</small><small class="distancia"></small></span></button>`;
+    li.firstChild.dataset.aviso = z.clave;
     li.firstChild.onclick = () => abrirEnMapa(z.abrir);
     return li;
   }));
@@ -1193,7 +1159,7 @@ async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
   }
   const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
   const respuesta = fuera ? null : consultar(lat, lng);
-  if (!quieto) map.setView([lat,lng], 16, {animate:false});
+  if (!quieto) map.setView([lat,lng], ZOOM_PUNTO, {animate:false});
   consultado = {lat, lng, tipo, nivel: map.getZoom()};
   pasarPunto = quieto;
   mostrarMarcas();

@@ -74,6 +74,23 @@ class PruebaRios(unittest.TestCase):
         self.assertEqual(series["asuncion"]["2026-12-23"], 8.82)
         self.assertEqual(self.previo["lecturas"]["asuncion"]["2026-12-23"], 8.81)
 
+    def test_la_revision_cambia_solo_si_cambia_la_serie(self):
+        self.previo["lecturas"]["asuncion"]["2026-12-23"] = 8.82
+        with redirect_stdout(io.StringIO()):
+            inicial = rios.actualizar(self.previo, HOY, lambda _: fila())
+            self.assertEqual(inicial["revision"], 1)
+            self.assertEqual(inicial["lecturas"], self.previo["lecturas"])
+            self.assertEqual(rios.actualizar(inicial, HOY, lambda _: fila()), inicial)
+            corregida = rios.actualizar(inicial, HOY, lambda _: fila("8.81 m"))
+            self.assertEqual(corregida["revision"], 2)
+            self.assertEqual(corregida["lecturas"]["asuncion"]["2026-12-23"], 8.81)
+            self.assertEqual(rios.actualizar(corregida, HOY, lambda _: fila())["revision"], 3)
+
+    def test_una_revision_danada_no_reinicia_el_contador(self):
+        for revision in (True, 0, -1, "2", 1.5, 2**53, None):
+            with self.subTest(revision=revision), self.assertRaises(ValueError):
+                rios.actualizar({**self.previo, "revision": revision}, HOY, lambda _: fila())
+
     def test_dia_siguiente_rota_una_vez_sin_pedir_historicos(self):
         def obtener(ruta):
             self.assertEqual(ruta, "indexconvencional.php")

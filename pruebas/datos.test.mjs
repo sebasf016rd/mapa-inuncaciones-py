@@ -147,9 +147,16 @@ test('la ficha no asegura cero con una lectura parcial o fallida y distingue una
   assert.doesNotMatch(ficha.textContent, /0 reportes/);
 });
 
+// Los temporizadores de Node avanzan Date pero no performance.now().
+function avanzarAmbosRelojes(t) {
+  const inicio = Date.now();
+  t.mock.method(performance, 'now', () => Date.now() - inicio);
+}
+
 test('al vencer un reporte se actualizan la marca, la ficha y los caminos incluso sin red y con el teléfono adelantado', async t => {
   const servidor = Date.parse(REPORTE.creado);
   t.mock.timers.enable({apis: ['Date', 'setTimeout', 'setInterval'], now: servidor + 2 * 3600000});
+  avanzarAmbosRelojes(t);
   const corte = {...REPORTE, fila: 2, creado: fecha(48 * 3600 - 30)};
   simular(t, [corte]);
   const {control, grupos, ficha, avisos} = await abrirMapa(t);
@@ -169,6 +176,7 @@ test('al vencer un reporte se actualizan la marca, la ficha y los caminos inclus
 
 test('la precarga no alarga la vida de un corte si el mapa tarda en abrir', async t => {
   t.mock.timers.enable({apis: ['Date', 'setTimeout', 'setInterval'], now: Date.parse(REPORTE.creado)});
+  avanzarAmbosRelojes(t);
   simular(t, [{...REPORTE, creado: fecha(48 * 3600 - 30)}]);
   precargar();
   await new Promise(setImmediate);
@@ -181,6 +189,7 @@ test('la precarga no alarga la vida de un corte si el mapa tarda en abrir', asyn
 test('al volver sin red solo se descartan las filas vencidas de la misma zona', async t => {
   const ahora = Date.parse(REPORTE.creado);
   t.mock.timers.enable({apis: ['Date', 'setTimeout', 'setInterval'], now: ahora});
+  avanzarAmbosRelojes(t);
   const corte = {...REPORTE, fila: 2, creado: fecha(48 * 3600 - 30)};
   simular(t, [{...REPORTE, fila: 2, via: 'parcial'}, corte]);
   const {grupos, avisos, ficha} = await abrirMapa(t);
@@ -192,6 +201,44 @@ test('al volver sin red solo se descartan las filas vencidas de la misma zona', 
   assert.equal(grupos.puntos[0].cantidad, 1);
   assert.deepEqual(avisos.at(-1)[0].reportes.map(r => r.via), ['parcial']);
   assert.match(ficha.textContent, /1 reporte vecinal.*Sin actualizar/);
+});
+
+for (const horas of [-2, 2]) test(`ajustar el reloj ${horas} h sin red no cambia el vencimiento de un corte verificado`, async t => {
+  const servidor = Date.parse(REPORTE.creado);
+  t.mock.timers.enable({apis: ['Date', 'setTimeout', 'setInterval'], now: servidor - horas * 3600000});
+  let contador = 0;
+  t.mock.method(performance, 'now', () => contador);
+  simular(t, [{...REPORTE, fila: 2, creado: fecha(47 * 3600), revision: 'aprobado'}]);
+  const {grupos, avisos, ficha} = await abrirMapa(t);
+  document.avisar('visibilitychange');
+  assert.equal(avisos.length, 1, 'no se reconstruye la lista al volver enseguida');
+  const pedir = t.mock.method(globalThis, 'fetch', async () => { throw new Error('sin red'); });
+  t.mock.timers.setTime(servidor);
+  document.avisar('visibilitychange');
+  await new Promise(setImmediate);
+  assert.equal(pedir.mock.callCount(), 1);
+  assert.equal(grupos.puntos.length, 1);
+  assert.equal(avisos.at(-1)[0].reportes[0].revision, 'aprobado');
+  assert.match(ficha.textContent, /1 reporte vecinal.*Hora sin confirmar/);
+  contador = 3600000;
+  document.avisar('visibilitychange');
+  assert.equal(grupos.puntos.length, 0);
+  assert.deepEqual(avisos.at(-1), []);
+});
+
+test('al despertar con el contador detenido se confirma el vencimiento con la hora del servidor', async t => {
+  const ahora = Date.parse(REPORTE.creado);
+  t.mock.timers.enable({apis: ['Date', 'setTimeout', 'setInterval'], now: ahora});
+  const filas = [{...REPORTE, fila: 2, creado: fecha(47 * 3600)}];
+  simular(t, filas);
+  const {grupos, avisos} = await abrirMapa(t);
+  t.mock.timers.setTime(ahora + 2 * 3600000);
+  t.mock.method(globalThis, 'fetch', async () => Response.json(filas, {headers: {Date: new Date().toUTCString()}}));
+  document.avisar('visibilitychange');
+  assert.equal(grupos.puntos.length, 1);
+  await new Promise(setImmediate);
+  assert.equal(grupos.puntos.length, 0);
+  assert.deepEqual(avisos.at(-1), []);
 });
 
 test('una fila sin fecha no se presenta como una lectura completa sin reportes', async t => {

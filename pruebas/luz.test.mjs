@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { limites, diaInicial, colorBarrio, barriosConDatos, barriosSinDatos,
-  hace, antiguedad, proporcion, vistaLuz } from '../demo/comunidad/luz.js';
+  hace, antiguedad, proporcion, vistaLuz, vigenteLuz } from '../demo/comunidad/luz.js';
 
 const dias = cantidades => cantidades.map(n => ({barrios: Object.fromEntries(Array.from({length: n}, (_, i) => [i, 0]))}));
 
@@ -78,6 +78,49 @@ const zona = {fila: -5061, columna: -11521, sin_luz: 2, con_luz: 1,
   ultimo: '2026-12-20T09:50:00Z', vence: '2026-12-20T11:50:00Z'};
 const resumen = {n: 3, sin: 67, ultimo: zona.ultimo};
 const datos = {zonas: [zona], sueltas: [], barrios: {b: resumen}, recientes: {sin_luz: 2, con_luz: 1}};
+
+test('una zona vencida al recibir la respuesta conserva las demás sin sostener totales ni barrios dudosos', () => {
+  const ahora = Date.parse(zona.vence);
+  const otra = {...zona, fila: zona.fila + 1, vence: new Date(ahora + H).toISOString()};
+  const original = {...datos, valido_hasta: new Date(ahora + 900000).toISOString(), zonas: [zona, otra]};
+  assert.equal(vigenteLuz(original, ahora - 1).proxima, ahora);
+  const parcial = vigenteLuz(original, ahora);
+  assert.equal(parcial.parcial, true);
+  assert.equal(parcial.proxima, ahora + 900000);
+  const vista = vistaLuz({b: barrio}, parcial);
+  assert.deepEqual(vista.barrios, []);
+  assert.equal(vista.totales, null);
+  assert.deepEqual(vista.zonas.map(z => z.fila), [otra.fila]);
+  assert.equal(original.zonas.length, 2);
+  assert.equal(vigenteLuz(original, ahora + 900000), null);
+});
+
+test('el total reciente puede vencer antes que el barrio y la zona', () => {
+  const ahora = Date.parse(zona.vence) - 5000;
+  const original = {...datos, valido_hasta: new Date(ahora + 900000).toISOString(),
+    recientes_hasta: new Date(ahora).toISOString(), barrios_hasta: zona.vence};
+  assert.equal(vigenteLuz(original, ahora - 1).proxima, ahora);
+  const actual = vigenteLuz(original, ahora);
+  assert.equal(actual.proxima, ahora + 5000);
+  assert.equal(actual.recientes, null);
+  assert.equal(actual.parcial, false);
+  assert.equal(vistaLuz({b: barrio}, actual).barrios.length, 1);
+  const sinBarrio = vigenteLuz(original, ahora + 5000);
+  assert.equal(sinBarrio.sinBarrios, true);
+  assert.equal(sinBarrio.zonas.length, 0);
+});
+
+test('una marca suelta vencida no borra los barrios ni los totales con plazos independientes', () => {
+  const ahora = Date.parse(zona.vence);
+  const despues = new Date(ahora + 60000).toISOString();
+  const suelta = {...zona, fila: zona.fila + 1};
+  const original = {...datos, valido_hasta: despues, recientes_hasta: despues, barrios_hasta: despues,
+    zonas: [{...zona, vence: despues}, suelta], sueltas: [suelta]};
+  const vista = vistaLuz({b: barrio}, vigenteLuz(original, ahora));
+  assert.equal(vista.barrios.length, 1);
+  assert.deepEqual(vista.zonas, []);
+  assert.deepEqual(vista.totales, {sin: 2, con: 1});
+});
 
 test('las marcas conservan la cuadrícula aproximada y los dos estados de una celda', () => {
   const vista = vistaLuz(null, datos);

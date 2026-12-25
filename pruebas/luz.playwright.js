@@ -12,7 +12,10 @@ async page => {
     AbortSignal.timeout = undefined;
   });
   const fecha = ms => new Date(Date.now() + ms).toISOString();
-  const datos = {consulta: fecha(0), valido_hasta: fecha(900000)};
+  const datos = {ahora: fecha(0), consulta: fecha(-120000), valido_hasta: fecha(780000)};
+  // La hora del dispositivo está adelantada respecto del Worker.
+  await page.clock.install({time: Date.now() + 16 * 60000});
+  let pedidosCortos = 0;
   const zona = {fila: -5061, columna: -11521, sin_luz: 3, con_luz: 0, ultimo: fecha(-60000), vence: fecha(600000)};
   const resumen = {n: 3, sin: 100, ultimo: zona.ultimo};
   const barrio = {nombre: 'Prueba', ciudad: 'Asunción',
@@ -28,10 +31,20 @@ async page => {
     if (p === '/api/luz/barrios') return ruta.fulfill({json: {...datos, barrios: {a: barrio}}});
     if (p === '/api/luz/externa') {
       const horas = +url.searchParams.get('horas');
+      if (horas === 12) return ruta.fulfill({status: 503, json: {}});
+      if (horas === 2) {
+        pedidosCortos++;
+        const zonas = [-500, 5000, 10000, 600000].map((ms, i) => ({
+          ...zona, fila: zona.fila + i, vence: fecha(ms), ultimo: fecha(ms - 7200000)
+        }));
+        return ruta.fulfill({json: {...datos, ahora: fecha(0), horas, zonas, sueltas: zonas, barrios: {},
+          recientes: {sin_luz: 12, con_luz: 0}}});
+      }
       return ruta.fulfill({json: {...datos, horas, recientes: {sin_luz: 3, con_luz: 0}, zonas: [zona], sueltas: [],
         barrios: horas === 24 ? {b: resumen} : {a: resumen}}});
     }
     if (p === '/api/luz/historico') return ruta.fulfill({json: {...datos, dias: [
+      {fecha: '2026-12-19', n: 0, con: 0, barrios: {}},
       {fecha: '2026-12-20', n: 0, con: 0, barrios: {}},
       {fecha: '2026-12-21', n: 3, con: 0, barrios: {a: {n: 3, sin: 100}}}
     ]}});
@@ -55,6 +68,34 @@ async page => {
   await page.locator('#vacioLuz').filter({hasText: 'Sin datos'}).waitFor();
   comprobar(await page.locator('#resumenLuz').isHidden() && await page.locator('#proporcionLuz').isHidden(),
     'Aparecen porcentajes sin participantes');
+  const gris = page.locator('#mapaLuz path.barrio-sin-datos').first();
+  const abrirGris = () => gris.dispatchEvent('click', {clientX: 150, clientY: 150});
+  const globo = page.locator('#mapaLuz .leaflet-popup-content');
+  await abrirGris();
+  await globo.filter({hasText: /20 dic/}).waitFor();
+  await page.locator('[data-dia="-1"]').click();
+  await globo.waitFor({state: 'hidden'});
+  await abrirGris();
+  await globo.filter({hasText: /19 dic/}).waitFor();
+  await page.locator('[data-horas="12"]').click();
+  await page.locator('#vacioLuz').filter({hasText: 'No se pudieron cargar'}).waitFor();
+  await abrirGris();
+  await globo.filter({hasText: 'No pudimos consultar los reportes de este barrio'}).waitFor();
+  comprobar(!/menos de 3/i.test(await globo.innerText()), 'Se afirmó una cantidad sin haber podido leer');
+
+  // Incluso el único reintento trae una celda vencida. Las otras siguen vigentes.
+  const reintento = page.waitForEvent('requestfinished', r => r.url().endsWith('/api/luz/externa?horas=2') && pedidosCortos === 2);
+  await page.locator('[data-horas="2"]').click();
+  await reintento;
+  await page.locator('#estadoLuz').filter({hasText: 'Vista parcial'}).waitFor();
+  await page.waitForFunction(() => document.querySelectorAll('#zonasLuz .fila').length === 3);
+  await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await page.clock.fastForward(15000);
+  comprobar(await page.locator('#zonasLuz .fila').count() === 1, 'Se perdieron las zonas vigentes');
+  comprobar(await page.locator('#resumenLuz').isHidden(), 'Se conservó el total vencido');
+  comprobar(pedidosCortos === 2, 'Se hizo más de un reintento o se pidió al vencer una zona');
+  // El adelanto del reloj también dispara las descargas diferidas de la portada.
+  await page.waitForLoadState('networkidle');
   comprobar(!errores.length, errores.join(', '));
-  return 'Luz en ' + raiz + ' con y sin cartografía, fuentes e histórico correctos';
+  return 'Luz en ' + raiz + ' con cartografía, histórico, reloj, fallos y vencimientos correctos';
 }

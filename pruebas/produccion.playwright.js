@@ -241,6 +241,39 @@ async page => {
   comprobar(!/volver a leer/.test(await page.locator('#actRep').innerText()), 'Sigue el aviso tras recuperar conexión');
   comprobar(!errores.length, errores.join(', '));
   comprobar(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Desborde horizontal');
+  // Al volver a Vecinales se conserva el botón y, tras una actualización, el lugar de esa celda.
+  const vecinal = i => ({fila: -21854 + i, columna: -41914, incidente: 'camino', via: 'cortada',
+    origen: 'manual', creado: actualizado, revision: 'aprobado'});
+  reportes.splice(0, reportes.length, ...Array.from({length: 20}, (_, i) => vecinal(i)));
+  await avanzar(301000);
+  await page.locator('[data-estado="vecinal"]').click();
+  const celda = page.locator('#listaAvisos [data-aviso="-21844/-41914"]');
+  await celda.waitFor();
+  const inicioFila = await celda.evaluate(e => {
+    e.scrollIntoView({block: 'center'});
+    e.focus();
+    document.dispatchEvent(new Event('visibilitychange'));
+    return document.activeElement === e && e.getBoundingClientRect().top;
+  });
+  comprobar(inicioFila !== false, 'Se perdió el foco al volver a la pestaña');
+  reportes.unshift(vecinal(25));
+  await avanzar(301000);
+  await page.locator('#listaAvisos [data-aviso="-21829/-41914"]').waitFor();
+  comprobar(await celda.evaluate((e, y) => document.activeElement === e && Math.abs(e.getBoundingClientRect().top - y) <= 1,
+    inicioFila), 'Se perdió el foco o la posición al insertar un aviso vecinal');
+  // Un enlace directo solo debe pedir la vista del punto. Una coordenada inválida conserva la vista nacional.
+  for (const [hash, valido] of [['-27.31800,-55.88500', true], ['99.123,200.100', false]]) {
+    const nivelesBase = [];
+    const observar = req => {
+      const url = new URL(req.url());
+      if (url.hostname === 'tile.openstreetmap.org') nivelesBase.push(+url.pathname.split('/')[1]);
+    };
+    page.on('request', observar);
+    await page.goto(sitio + '/?prueba=' + valido + '#punto=' + hash);
+    if (valido) await page.locator('#estadoTxt h2').waitFor();
+    page.off('request', observar);
+    comprobar(nivelesBase.length && nivelesBase.every(z => valido ? z === 16 : z <= 8), 'Descarga inicial fuera de la vista');
+  }
   // La serie independiente no mueve la fecha ni el área de la simulación.
   const niveles = await (await contexto.request.get(sitio + '/crecidas/niveles.json')).json();
   const datosRios = {version: 1, lecturas: Object.fromEntries(niveles.reglas.map(r =>
@@ -275,7 +308,7 @@ async page => {
   await solicitud;
   const otra = await contexto.newPage();
   try {
-    const actual = {version: 1, lecturas: Object.fromEntries(niveles.reglas.map(r =>
+    const actual = {version: 1, revision: 2, lecturas: Object.fromEntries(niveles.reglas.map(r =>
       [r.id, {'2026-12-22': 4.14, '2026-12-23': 4.25}]))};
     await otra.route('**/*', ruta => ruta.request().url().startsWith(sitio + '/') ? ruta.continue() : ruta.abort());
     await otra.route(rios, ruta => ruta.fulfill({json: actual, headers: cabeceras}));
@@ -291,6 +324,13 @@ async page => {
   await page.reload();
   await page.locator('#estadoTendencia').filter({hasText: /guardadas/}).waitFor();
   comprobar((await page.locator('#fechaTendencia').innerText()).includes('23/12'), 'La respuesta tardía reemplazó la copia guardada');
+  // Una revisión anterior de la misma fecha tampoco puede pisar una corrección a la baja.
+  const atrasada = {version: 1, revision: 1, lecturas: Object.fromEntries(niveles.reglas.map(r =>
+    [r.id, {'2026-12-22': 4.14, '2026-12-23': 4.26}]))};
+  await page.route(rios, ruta => ruta.fulfill({json: atrasada, headers: cabeceras}), {times: 1});
+  await page.reload();
+  await page.locator('#estadoTendencia').filter({hasText: /guardadas/}).waitFor();
+  comprobar(/4[,.]25/.test(await page.locator('#nivelTendencia').innerText()), 'Se perdió la corrección de la misma fecha');
   comprobar(!errores.length, errores.join(', '));
   return 'Envíos, privacidad, mapa, contacto, avisos, caminos y lecturas correctos';
 }

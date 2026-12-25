@@ -102,9 +102,12 @@ datos, y cada resultado tiene un enlace a `LEEME.txt`. El código de este reposi
 `preparar.py` escribe `sw.js` a partir de [`sw.js`](sw.js) y agrega su registro
 ([`sw-registro.js`](sw-registro.js)) a la página del mapa. Después de la primera
 visita el navegador guarda la página, los estilos, los programas, Leaflet, las
-fuentes, el índice y el mosaico. Desde la segunda visita abre con esa copia, sin
+fuentes y el índice. Desde la segunda visita abre con esa copia, sin
 esperar a la red, y también sin conexión. GitHub Pages no lo usa.
 
+- La vista inicial muestra el país. Un enlace válido con `#punto` abre directamente
+  el lugar compartido en el nivel 16. El mosaico de ciudad sigue publicado para
+  versiones anteriores, pero no se descarga para instalar la aplicación.
 - Los avisos, los reportes vecinales, el pronóstico y las teselas sueltas no se
   guardan. Se piden siempre a la red. Con la página abierta y a la vista, los avisos
   y los reportes se vuelven a leer cada 5 minutos. Los avisos salen de GitHub, que
@@ -119,7 +122,10 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
   500 filas. Si se alcanza el límite o hay una página entera con la misma
   fecha, el mapa indica que la lectura es parcial. Cada reporte deja de contar
   a las 48 horas aunque no haya conexión. El plazo se calcula con la hora de
-  la respuesta cuando está disponible.
+  la respuesta cuando está disponible y el contador de la página. Si el reloj
+  del teléfono cambia o el contador se detiene al dormir, se vuelve a consultar
+  al servidor. Mientras no se pueda confirmar la hora, se advierte al usuario
+  y solo se descartan los reportes cuyo plazo ya transcurrió en el contador.
 - Los archivos del [ejemplo fluvial](../herramientas/FLOODHUB.md) se piden
   solo al abrir esa prueba en la demo. Su descarga no condiciona la instalación
   de la aplicación sin conexión.
@@ -187,9 +193,19 @@ Es de solo lectura: no tiene formulario y no usa Supabase.
   **Fuentes y criterios** y en cada globo. Mantenelo visible al cambiar la página.
 - Los dos Workers responden esas rutas y cada sitio guarda sus propias lecturas. El navegador
   consulta solo a nuestro dominio: no hace pedidos a Mapa de Emergencia.
-- Con **Luz** abierta, la página consulta al Worker una vez por minuto. El plan gratuito da
+- Con **Luz** abierta, la página actualiza el resumen una vez por minuto. Cambiar
+  de período inicia una lectura inmediata. Se comparte cualquier consulta del mismo
+  período en curso. Solo se admite un reintento si la respuesta ya llega vencida.
+  El plan gratuito da
   100.000 llamadas por día entre los dos Workers, y `/api/reportes` y `/api/contacto` usan el
   mismo cupo. Revisá el uso en Cloudflare si las visitas crecen mucho.
+- `ahora` es la hora de la respuesta del Worker y `consulta` la de la lectura
+  de la fuente. Las zonas vencen en pantalla sin pedir otro resumen. Hasta la
+  próxima lectura se muestran las zonas vigentes y se avisa si la vista es parcial.
+  `barrios_hasta` y `recientes_hasta` indican cuándo se deja de conocer cada
+  agregado. Si vencen los barrios, se usa la grilla de zonas. Si vence el total
+  reciente, se oculta. El gris solo indica menos de tres reportes cuando hay
+  una lectura que lo confirma.
 - Límite conocido: el plan gratuito da unos 10 ms de proceso por pedido. Alcanza para los
   cientos de reportes por día de una semana tranquila. Con varios miles en 24 horas, la
   lectura puede pasar ese límite y la página avisa que no pudo cargar los reportes.

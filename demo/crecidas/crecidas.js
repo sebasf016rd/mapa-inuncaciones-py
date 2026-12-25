@@ -171,6 +171,9 @@ function mostrar() {
   const e = NIV.escenarios[Math.round(pos)];
   // Un globo abierto habla del escenario anterior. Entre dos escenarios el agua dibujada tampoco es la del globo.
   if (mostrado && (e !== mostrado || !Number.isInteger(pos))) map.closePopup();
+  $('tiempo').value = pos;
+  // El agua y el deslizador se interpolan en cada cuadro. La tabla cambia solo de escenario.
+  if (e === mostrado) return;
   mostrado = e;
   $('tipo').textContent = e.tipo === 'serie' ? 'Simulación del mapa' : 'Escenario hipotético';
   $('etiqueta').textContent = e.etiqueta;
@@ -180,7 +183,6 @@ function mostrar() {
     return `<tr><td>${r.nombre}</td><td>${r.rio}</td><td>${v == null ? '–' : fmt(v) + ' m'}</td></tr>`;
   });
   $('tablaReglas').innerHTML = filas.join('');
-  $('tiempo').value = pos;
   $('tiempo').setAttribute('aria-valuetext', e.etiqueta);
 }
 

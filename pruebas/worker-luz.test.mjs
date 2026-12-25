@@ -48,6 +48,7 @@ test('una lectura sirve a todos los períodos, se conserva ante un fallo y caduc
   const respuesta = await pedir('/api/luz/externa?horas=2');
   assert.equal(respuesta.headers.get('Cache-Control'), 'no-store');
   const datos = await respuesta.json();
+  assert.equal(Date.parse(datos.ahora), AHORA);
   assert.deepEqual(datos.zonas, [{fila: -5063, columna: -11521, con_luz: 1, sin_luz: 1,
     ultimo: new Date(AHORA - 2 * MINUTO).toISOString(), vence: new Date(AHORA + MINUTO).toISOString()}]);
   assert.match(datos.fuente, /mapaemergencia\.org/);
@@ -56,7 +57,10 @@ test('una lectura sirve a todos los períodos, se conserva ante un fallo y caduc
   assert.equal(datos.valido_hasta, new Date(AHORA + 15 * MINUTO).toISOString());
   assert.equal(datos.reintento, false);
   t.mock.timers.setTime(AHORA + MINUTO);
-  assert.equal((await leer('externa?horas=2')).zonas[0].con_luz, 0);
+  const siguiente = await leer('externa?horas=2');
+  assert.equal(siguiente.zonas[0].con_luz, 0);
+  assert.equal(Date.parse(siguiente.ahora), AHORA + MINUTO);
+  assert.equal(siguiente.consulta, datos.consulta);
   assert.equal((await leer('externa')).zonas[0].con_luz, 1);
   assert.equal(pedidos.mock.callCount(), 2);
   falla = true;
@@ -83,6 +87,8 @@ test('cuatro períodos, totales recientes y barrio con tres reportes', async t =
   for (const [horas, n, sueltos] of [[2, 1, [1, 0]], [6, 2, [1, 1]], [12, 3, null], [24, 4, [0, 1]]]) {
     const datos = await leer('externa?horas=' + horas);
     assert.equal(datos.horas, horas);
+    assert.equal(Date.parse(datos.recientes_hasta), AHORA + HORA);
+    assert.equal(datos.barrios_hasta, n < 3 ? null : new Date(AHORA + (horas - 6) * HORA).toISOString());
     assert.deepEqual(datos.recientes, {sin_luz: 1, con_luz: +(horas > 2)});
     assert.equal(datos.zonas[0].con_luz, n - 1);
     assert.deepEqual(datos.barrios, n < 3 ? {} : barrio);
@@ -90,6 +96,21 @@ test('cuatro períodos, totales recientes y barrio con tres reportes', async t =
     assert.equal('filas' in datos, false);
   }
   assert.equal(pedidos.mock.callCount(), 2);
+});
+
+test('al bajar del mínimo caduca el barrio y los reportes restantes se ven como zonas', async t => {
+  const {leer} = preparar(t, () => Response.json(filas([1, 2, 24 * 60 - 1].map(m => ({
+    created_at: hace(m * MINUTO), barrio_id: '0000001'
+  })))));
+  const antes = await leer('externa');
+  assert.equal(Date.parse(antes.barrios_hasta), AHORA + MINUTO);
+  assert.equal(Date.parse(antes.recientes_hasta), AHORA + 178 * MINUTO);
+  assert.deepEqual(antes.sueltas, []);
+  t.mock.timers.setTime(AHORA + MINUTO);
+  const despues = await leer('externa');
+  assert.equal(despues.barrios_hasta, null);
+  assert.equal(despues.sueltas[0].sin_luz, 2);
+  assert.deepEqual(despues.barrios, {});
 });
 
 test('pagina con cursor y descarta la lectura ante un reporte fuera de formato', async t => {

@@ -191,9 +191,10 @@ const guardados = JSON.parse(guardado.match(/const ARCHIVOS = (\[[^\]]*\]);/)[1]
 assert.ok(!guardados.includes('/ads.txt'));
 assert.ok(!guardados.some(ruta => ruta.includes('/floodhub/')), 'La muestra fluvial solo debe descargarse al abrirla');
 for (const ruta of ['/acerca/', '/privacidad/', '/informacion.css']) assert.ok(guardados.includes(base + ruta));
-for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/teselas/inicio-13.webp']) {
+for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/comunidad/zonas.js', '/comunidad/luz.js']) {
   assert.ok(guardados.includes(base + ruta), 'sw.js no guarda ' + ruta);
 }
+assert.ok(!guardados.some(ruta => /\/teselas\/inicio-\d+\.webp$/.test(ruta)), 'El mosaico no debe condicionar la instalación');
 assert.ok(guardados.includes('/vendor/leaflet-1.9.4/leaflet.min.js'));
 assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/calles\/|\/api\/|\/revision\//.test(ruta)), 'sw.js no debe guardar datos, teselas sueltas, calles ni la revisión');
 // sw.js solo instala archivos iguales a los publicados. Si algo los cambia en el camino, nadie recibiría esta versión.

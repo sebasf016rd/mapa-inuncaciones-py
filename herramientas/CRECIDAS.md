@@ -21,7 +21,10 @@ La primera vez pide los históricos. Después vuelve a pedirlos si detecta un sa
 entre días. Una estación atrasada conserva su última lectura y fecha.
 
 El flujo publica hasta 30 observaciones por estación en `lecturas.json` de la rama
-`datos-rios`, solo si cambiaron los datos. Si falla la descarga del índice o la
+`datos-rios`. La primera publicación con `revision` empieza en 1. Después solo
+aumenta al cambiar las lecturas, incluidas las correcciones del mismo día.
+El visor verifica la revisión y las fechas de cada estación antes de reemplazar
+la copia compartida entre pestañas. Si falla la descarga del índice o la
 validación, queda el archivo anterior. Para reproducir una actualización local,
 usá Python 3.13 y `python herramientas/rios.py nuevas.json --anterior lecturas.json`.
 Omití `--anterior lecturas.json` para reconstruir las series desde la fuente.

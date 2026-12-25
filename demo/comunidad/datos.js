@@ -1,5 +1,5 @@
 import { supabaseURL, clavePublica, sitio, canal, claveSitio, accion } from './config.js';
-import { lecturaReportes } from './zonas.js';
+import { lecturaReportes, relojLectura } from './zonas.js';
 
 export let local = null;
 /* solo-demo */
@@ -68,22 +68,17 @@ async function sesion() {
   })().finally(() => { renovando = null; });
 }
 
-// La primera lectura puede llegar antes que Leaflet. El tiempo corre desde la respuesta, no desde el dibujo.
-function alRecibir(fecha) {
-  const reloj = Date.now();
-  return {servidor: Number.isFinite(fecha) ? fecha : reloj, reloj, contador: performance.now()};
-}
-
 async function leerReportes() {
   if (local) return {reportes: local.reportes().sort((a, b) => Date.parse(b.creado) - Date.parse(a.creado)),
-    completo: true, lectura: alRecibir()};
+    completo: true, lectura: relojLectura()};
   if (!baseConfigurada) throw new Error('base_no_configurada');
   const reportes = [], limite = 500, paginas = 20;
   let filtro = '', completo = true, lectura;
   for (let i = 0; i < paginas; i++) {
     const res = await pedir('/rest/v1/reportes_vecinales?' + lecturaReportes
       + '&canal=eq.' + canal + '&limit=' + limite + filtro);
-    if (!lectura || Number.isFinite(res.fecha)) lectura = alRecibir(res.fecha);
+    // La precarga puede llegar antes que Leaflet. El plazo corre desde la respuesta.
+    if (!lectura || Number.isFinite(res.fecha)) lectura = relojLectura(res.fecha);
     const pagina = await res.json();
     if (!Array.isArray(pagina)) throw new Error('Lista de reportes inválida');
     const borde = pagina.at(-1)?.creado;

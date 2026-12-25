@@ -16,7 +16,12 @@ export function lecturas(niveles, id) {
 // Solo se aceptan las estaciones del visor, sin retroceder respecto de la última copia válida.
 export function actualizarSeries(reglas, datos, ahora) {
   if (datos?.version !== 1) throw new Error('Formato de lecturas desconocido');
-  return reglas.map(r => {
+  // Una corrección puede bajar o subir la lectura sin cambiar su fecha.
+  const revision = datos.revision === undefined ? 0 : datos.revision;
+  if (!Number.isSafeInteger(revision) || (datos.revision !== undefined && revision < 1))
+    throw new Error('Revisión de lecturas inválida');
+  if (revision < (reglas.revision ?? 0)) throw new Error('Publicación anterior');
+  const nuevas = reglas.map(r => {
     const serie = Object.entries(datos.lecturas[r.id]).sort(([a], [b]) => a.localeCompare(b))
       .map(([fecha, nivel]) => ({fecha, nivel}));
     if (serie.length < 2 || serie.length > 30 || serie.at(-1).fecha < r.serie.at(-1).fecha)
@@ -27,8 +32,12 @@ export function actualizarSeries(reglas, datos, ahora) {
           !Number.isFinite(nivel) || nivel < -5 || nivel > (r.id === 'cde' ? 50 : 20))
         throw new Error('Lectura inválida');
     }
+    if (revision && revision === reglas.revision && (serie.length !== r.serie.length ||
+        serie.some((l, i) => l.fecha !== r.serie[i].fecha || l.nivel !== r.serie[i].nivel)))
+      throw new Error('Lecturas distintas en la misma revisión');
     return {...r, serie};
   });
+  return Object.assign(nuevas, {revision});
 }
 
 // Cada tramo empieza después de un día sin lectura.
@@ -80,11 +89,13 @@ function iniciar(niveles) {
   const $ = id => document.getElementById(id);
   let reglas = niveles.reglas.map(r => ({...r, serie: lecturas(niveles, r.id)})).filter(r => r.serie.length > 1);
   if (!reglas.length) return;
-  let guardadas = false;
+  let guardadas;
   function recuperar() {
     try {
-      reglas = actualizarSeries(reglas, JSON.parse(localStorage.getItem(CLAVE)), Date.now());
-      guardadas = true;
+      const copia = localStorage.getItem(CLAVE);
+      if (!copia || copia === guardadas) return;
+      reglas = actualizarSeries(reglas, JSON.parse(copia), Date.now());
+      guardadas = copia;
     } catch { /* Primera visita, sin almacenamiento o copia inválida o anterior. */ }
   }
   recuperar();
@@ -190,6 +201,8 @@ function iniciar(niveles) {
     const control = new AbortController();
     const limite = setTimeout(() => control.abort(), 12000);
     try {
+      recuperar();
+      const alPedir = guardadas;
       const respuesta = await fetch(URL_RIOS, {
         cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer', signal: control.signal
       });
@@ -198,9 +211,14 @@ function iniciar(niveles) {
       // Otra pestaña puede haber guardado lecturas más nuevas mientras llegaba esta respuesta.
       const guardar = () => {
         recuperar();
-        reglas = actualizarSeries(reglas, datos, Date.now());
-        guardadas = true;
-        try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch { /* Sin almacenamiento. */ }
+        const nuevas = actualizarSeries(reglas, datos, Date.now());
+        // Durante la migración, si ambas copias carecen de revisión y empatan
+        // las fechas, respetar la copia que otra pestaña guardó mientras tanto.
+        if (!nuevas.revision && alPedir !== guardadas &&
+            nuevas.every((r, i) => r.serie.at(-1).fecha === reglas[i].serie.at(-1).fecha)) return;
+        reglas = nuevas;
+        guardadas = JSON.stringify(datos);
+        try { localStorage.setItem(CLAVE, guardadas); } catch { /* Sin almacenamiento. */ }
       };
       if (navigator.locks) await navigator.locks.request(CLAVE, guardar);
       else guardar();

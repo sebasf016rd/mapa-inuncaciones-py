@@ -67,10 +67,10 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
   const info = document.createElement('div');
   info.className = 'info-vecinal';
   document.querySelector('.leyenda').append(info);
-  let puntos, pedido = 0, ultima, lectura, zonas, vencimiento, fallo = false;
+  let puntos, pedido = 0, ultima, lectura, zonas, vencimiento, proximo, fallo = false;
   let actualizarConsulta = () => {};
-  const edad = () => lectura ? Math.max(Date.now() - lectura.reloj, performance.now() - lectura.contador) : Infinity;
-  const vigencia = () => fallo ? VIEJOS : zonas.completo ? AL_DIA : PARCIAL;
+  const vigencia = () => lectura.incierto ? 'Sin actualizar · Hora sin confirmar'
+    : fallo ? VIEJOS : zonas.completo ? AL_DIA : PARCIAL;
 
   // La hora de la respuesta y el tiempo transcurrido evitan que un teléfono adelantado borre un corte.
   // Al vencer una fila se recalcula toda su zona, sin dar por hecha una nueva consulta a la base.
@@ -84,10 +84,10 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
       actualizarConsulta();
       return;
     }
-    const transcurrido = edad();
-    if (transcurrido > VENCE) fallo = true;
-    const ahora = lectura.servidor + transcurrido, nuevos = new Map(), avisos = [];
-    let total = 0, proximo = Infinity;
+    if (lectura.incierto || lectura.edad > VENCE) fallo = true;
+    const ahora = lectura.ahora, nuevos = new Map(), avisos = [];
+    let total = 0;
+    proximo = Infinity;
     for (const zona of zonas) {
       const reportes = zona.reportes.filter(r => {
         const vence = Date.parse(r.creado) + DURACION;
@@ -102,7 +102,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
       nuevos.set(clave, p);
       total += reportes.length;
       avisos.push({
-        reportes, titulo: p.aviso.titulo, detalle: p.aviso.detalle, cantidad: p.cantidad, posicion: p.posicion,
+        clave, reportes, titulo: p.aviso.titulo, detalle: p.aviso.detalle, cantidad: p.cantidad, posicion: p.posicion,
         abrir() {
           const actual = puntos?.get(clave);
           if (!actual) return;
@@ -125,7 +125,7 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
 
   const actualizar = () => ultima = leer(++pedido);
   async function leer(turno) {
-    if (lectura && !fallo && edad() > VENCE) mostrar();
+    if (lectura && !fallo && (lectura.incierto || lectura.edad > VENCE)) mostrar();
     const recibidas = await leerZonas().catch(() => null);
     if (turno !== pedido) return ultima;
     fallo = !recibidas;
@@ -137,9 +137,9 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
   }
   const refrescar = () => {
     if (document.hidden) return;
-    // Los temporizadores pueden haber quedado suspendidos en segundo plano.
-    if (lectura) mostrar();
-    if (edad() >= 30000) actualizar();
+    // Al volver pueden quedar vencimientos pendientes. Con la misma lista se conserva el foco.
+    if (lectura && lectura.ahora >= proximo) mostrar();
+    if (!lectura || lectura.incierto || lectura.edad >= 30000) actualizar();
   };
   map.whenReady(actualizar);
   setInterval(() => { if (!document.hidden) actualizar(); }, 300000);

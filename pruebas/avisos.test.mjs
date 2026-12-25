@@ -74,6 +74,15 @@ test('un aviso igual conserva su marca, y solo las copias distintas se cuentan c
 const funcion = nombre => pagina.match(new RegExp(`^function ${nombre}\\([\\s\\S]*?\\n}\\n`, 'm'))[0];
 const AHORA = Date.parse('2026-12-23T12:00:00Z'), MINUTO = 60000, HORA = 60 * MINUTO;
 
+test('la edad de la lectura para el camino no salta al corregir el reloj en ninguna dirección', () => {
+  const hace = new Function('performance', funcion('hace') + 'return hace;')({now: () => 8500});
+  for (const ajuste of [-2, 2]) {
+    assert.equal(hace({reloj: Date.now() + ajuste * HORA, contador: 500}), 8000);
+  }
+  assert.equal(hace({edad: 0}), 0);
+  assert.equal(hace(null), Infinity);
+});
+
 test('se dice por qué puede faltar un aviso, y nada si la lista está completa y al día', () => {
   const dudaAvisos = new Function(funcion('dudaAvisos') + 'return dudaAvisos;')();
   const ver = (horas, malos = 0, sinLeer) => dudaAvisos(horas === null ? 0 : AHORA - horas * HORA, malos, AHORA, sinLeer);

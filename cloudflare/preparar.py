@@ -194,10 +194,13 @@ def aislar_revision(sitio):
 
 
 def guardar_aplicacion(sitio, publicados, base):
-    """Guardar la aplicación sin las teselas sueltas, calles, revisión ni la muestra fluvial opcional."""
+    """Guardar la aplicación sin las imágenes del mapa, calles, revisión ni la muestra fluvial opcional."""
     rutas = {}
     for ruta in sorted(publicados):
         if ruta in FLOODHUB or re.search(r"(^|/)(teselas/\d+|calles|revision)/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
+            continue
+        # El mosaico sigue publicado para copias anteriores. La vista nacional no lo usa.
+        if re.search(r"(^|/)teselas/inicio-\d+\.webp$", ruta):
             continue
         # Una carpeta se guarda con su dirección real: /contacto/index.html redirige a /contacto/.
         rutas["/" + ruta.removesuffix("index.html")] = hashlib.sha256((sitio / ruta).read_bytes()).hexdigest()

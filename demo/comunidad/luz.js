@@ -1,4 +1,5 @@
 import { iniciar as iniciarGrupos } from '../agrupar.js';
+import { relojLectura } from './zonas.js';
 
 const $ = id => document.getElementById(id);
 const reloj = new Intl.DateTimeFormat('es-PY', { timeZone: 'America/Asuncion', day:'numeric', month:'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
@@ -102,8 +103,30 @@ export function vistaLuz(geo, actual, hist) {
   })).sort((a, b) => Date.parse(b.ultimo) - Date.parse(a.ultimo));
   // Sin participantes el histórico no tiene porcentajes, aunque la fuente devuelva con=0.
   const totales = hist ? (hist.n ? {sin: 100 - hist.con, con: hist.con} : null)
-    : actual ? {sin: actual.recientes.sin_luz, con: actual.recientes.con_luz} : null;
+    : actual?.recientes ? {sin: actual.recientes.sin_luz, con: actual.recientes.con_luz} : null;
   return {barrios, zonas, sinPlano, totales};
+}
+
+// Al vencer el primer reporte de una celda se desconoce el nuevo conteo de esa
+// celda. Si cambió la agrupación por barrio, las otras celdas siguen sirviendo.
+export function vigenteLuz(datos, ahora) {
+  if (!datos) return datos;
+  let proxima = Date.parse(datos.valido_hasta);
+  if (!(proxima > ahora)) return null;
+  function vigente(fecha) {
+    const vence = Date.parse(fecha);
+    if (!(vence > ahora)) return false;
+    proxima = Math.min(proxima, vence);
+    return true;
+  }
+  const zonas = datos.zonas.filter(z => vigente(z.vence));
+  const sueltas = datos.sueltas.filter(z => vigente(z.vence));
+  const parcial = zonas.length !== datos.zonas.length || sueltas.length !== datos.sueltas.length;
+  // Con una respuesta anterior a los plazos separados solo se conocen los de las celdas.
+  const sinBarrios = datos.barrios_hasta ? !vigente(datos.barrios_hasta) : parcial && !('barrios_hasta' in datos);
+  const sinTotales = datos.recientes_hasta ? !vigente(datos.recientes_hasta) : parcial && !('recientes_hasta' in datos);
+  return {...datos, zonas, sueltas, parcial, proxima, sinBarrios,
+    barrios: sinBarrios ? {} : datos.barrios, recientes: sinTotales ? null : datos.recientes};
 }
 
 async function pedir(ruta) {
@@ -112,13 +135,20 @@ async function pedir(ruta) {
   try {
     const r = await fetch(ruta, {cache: 'no-store', signal: control.signal});
     if (r.ok) {
+      const reloj = Date.now(), contador = performance.now();
       const d = await r.json();
-      if (Number.isFinite(Date.parse(d.consulta)) && Date.parse(d.valido_hasta) > Date.now()) return d;
+      const ahora = Date.parse(d.ahora) || Date.parse(r.headers.get('Date'));
+      if (Number.isFinite(Date.parse(d.consulta)) && Number.isFinite(Date.parse(d.valido_hasta))) {
+        d.lectura = relojLectura(ahora, reloj, contador);
+        return d;
+      }
     }
   } catch { /* El panel distingue la falta de conexión de una respuesta sin reportes. */ }
   finally { clearTimeout(limite); }
   return null;
 }
+
+const recursoVigente = d => d && Date.parse(d.valido_hasta) > d.lectura.ahora;
 
 // Los barrios con geometría que no llegan al mínimo se dibujan en gris.
 export function barriosSinDatos(geo, activos) {
@@ -128,7 +158,7 @@ export function barriosSinDatos(geo, activos) {
 
 // `relativos` reúne los textos que dicen hace cuánto fue un reporte, para ponerlos al día.
 function crearBarrios(map, capa, fondo, margenes, relativos) {
-  let geometria, anterior, periodoActual;
+  let geometria, anterior, periodoActual, notaActual, lectura;
   const grises = new Map();
   const anillos = barrio => barrio.anillos.map(r => r.map(([x, y]) => [y, x]));
   const cantidad = dato => dato.n < 10 ? '' : ' · ' + dato.n + ' reportes';
@@ -137,7 +167,7 @@ function crearBarrios(map, capa, fondo, margenes, relativos) {
     const pop = document.createElement('div');
     pop.className = 'pop barrio-luz';
     pop.append(texto('h3', nombre + ' · ' + ciudad), texto('small', periodoActual),
-      texto('b', 'Sin datos suficientes · menos de 3 reportes'));
+      texto('b', notaActual));
     agregarCredito(pop);
     return pop;
   }
@@ -156,7 +186,7 @@ function crearBarrios(map, capa, fondo, margenes, relativos) {
     pop.className = 'pop barrio-luz';
     pop.append(texto('h3', nombre + ' · ' + ciudad), texto('small', periodo + ' · Sin verificar'),
       texto('b', proporcion(dato) + cantidad(dato)));
-    if (dato.ultimo) pop.append(texto('small', 'Último reporte ' + hace(Date.parse(dato.ultimo), Date.now())));
+    if (dato.ultimo) pop.append(texto('small', 'Último reporte ' + hace(Date.parse(dato.ultimo), lectura.ahora)));
     agregarCredito(pop);
     return pop;
   }
@@ -184,7 +214,12 @@ function crearBarrios(map, capa, fondo, margenes, relativos) {
     return li;
   }
 
-  return (geo, activos, periodo, ahora) => {
+  return (geo, activos, periodo, ahora, nota, reloj) => {
+    lectura = reloj;
+    // El mismo polígono puede seguir en gris al cambiar la fecha o llegar la respuesta.
+    if (periodoActual !== periodo || notaActual !== nota) map.closePopup();
+    periodoActual = periodo;
+    notaActual = nota;
     const clave = JSON.stringify([periodo, activos.map(([id, d]) =>
       [id, d.n, d.sin, d.ultimo, d.ultimo && antiguedad(Date.parse(d.ultimo), ahora)])]);
     if (geometria === geo && anterior === clave) return;
@@ -194,7 +229,6 @@ function crearBarrios(map, capa, fondo, margenes, relativos) {
     }
     anterior = clave;
     geometria = geo;
-    periodoActual = periodo;
     capa.clearLayers();
     $('listaBarrios').replaceChildren(...activos.map(par => dibujar(par, periodo, ahora)));
     // Cada polígono gris se crea una vez. Al cambiar de período solo se agrega o se quita.
@@ -230,7 +264,8 @@ export function iniciar(mapaBase, pais) {
   // y todo el Gran Asunción después de elegir un período.
   let horas = 24, geometria, archivo, dia, encuadre = 'pais', altoLeyenda = 0;
   map.on('movestart', () => { encuadre = null; });
-  let pidiendoGeo, pidiendoArchivo, vencimiento, intervalo, datos, pedido = 0;
+  let pidiendoGeo, pidiendoArchivo, vencimiento, intervalo, resumenActual, ultimoIntento;
+  const pendientes = new Set();
   let marcas = new Map(), zonas = [], firma;
   const ubicaciones = new Map();
 
@@ -343,22 +378,30 @@ export function iniciar(mapaBase, pais) {
     return dias[i];
   }
 
-  function dibujar() {
+  function dibujar(vista) {
     if (panel.hidden || document.hidden) return;
-    const ahora = Date.now();
     clearTimeout(vencimiento);
-    if (horas && datos) {
-      // Al vencer una celda también pueden cambiar los barrios y los totales del mismo resumen.
-      const proxima = Math.min(...[datos.valido_hasta, ...datos.zonas.map(z => z.vence)]
-        .map(f => Date.parse(f)).filter(Number.isFinite));
-      if (proxima <= ahora) datos = undefined;
-      else if (Number.isFinite(proxima)) vencimiento = setTimeout(() => { dibujar(); actualizar(); }, proxima - ahora + 50);
+    const lectura = (horas ? resumenActual : archivo)?.lectura;
+    const ahora = lectura?.ahora;
+    const datos = vista ?? vigenteLuz(resumenActual, ahora);
+    if (datos) vencimiento = setTimeout(dibujar, datos.proxima - ahora + 1);
+    if (!horas && archivo) {
+      const plazo = Date.parse(archivo.valido_hasta) - ahora;
+      if (plazo <= 0) archivo = null;
+      else vencimiento = setTimeout(dibujar, plazo + 1);
     }
     const hist = calendario();
     const periodo = horas ? 'Últimas ' + horas + ' h' : hist ? 'Histórico · ' + fechaDia(dia) : 'Histórico';
     const geo = geometria && geometria.barrios;
     const {barrios, zonas: nuevas, sinPlano, totales} = vistaLuz(geo, datos, hist);
-    pintarBarrios(geo, barrios, periodo, ahora);
+    const cargando = horas ? datos === undefined : archivo === undefined;
+    const sinLectura = horas ? !datos : !hist;
+    const sinConfirmar = datos?.sinBarrios || lectura?.incierto || (horas ? datos : archivo)?.reintento;
+    const nota = cargando ? 'Consultando los reportes de este barrio…'
+      : sinLectura ? 'No pudimos consultar los reportes de este barrio.'
+      : sinConfirmar ? 'Sin datos actualizados de este barrio.'
+      : 'Sin datos suficientes · menos de 3 reportes';
+    pintarBarrios(geo, barrios, periodo, ahora, nota, lectura);
     const franjas = nuevas.map(z => antiguedad(Date.parse(z.ultimo), ahora));
     const nuevaFirma = JSON.stringify([horas, nuevas, franjas]);
     if (firma !== nuevaFirma) {
@@ -376,15 +419,17 @@ export function iniciar(mapaBase, pais) {
     $('leyendaLuz').hidden = !cantidad && !sueltos;
     $('escalaBarrios').hidden = !cantidad;
     $('sinDatosLuz').hidden = !grises;
+    $('sinDatosLuz').lastChild.textContent = sinLectura || sinConfirmar ? 'Sin datos confirmados' : 'Menos de 3 reportes';
     $('clavesLuz').hidden = !sueltos;
     // La clave de antigüedad aparece solo si algo de lo dibujado está aclarado.
     $('edadLuz').hidden = !franjas.some(Boolean) &&
       !barrios.some(([, d]) => d.ultimo && antiguedad(Date.parse(d.ultimo), ahora));
     $('vacioLuz').hidden = !!(cantidad || sueltos);
     if (!cantidad && !sueltos) {
-      const cargando = geometria === undefined || (horas ? datos === undefined : archivo === undefined);
       $('vacioLuz').textContent = cargando ? 'Cargando reportes…'
-        : (horas ? !datos : !hist) ? 'No se pudieron cargar los reportes.'
+        : sinLectura ? 'No se pudieron cargar los reportes.'
+        : geometria === undefined ? 'Cargando el mapa de barrios…'
+        : datos?.parcial ? 'No quedan zonas con datos vigentes. Esperando la próxima lectura.'
         : horas ? 'No hay reportes en este período.'
         : !hist.n ? 'Sin datos para esta fecha.'
         : !geometria || sinPlano ? 'Cartografía no disponible para estos reportes.'
@@ -399,22 +444,27 @@ export function iniciar(mapaBase, pais) {
     $('conLuz').textContent = total ? con + unidad : '—';
     $('resumenLuz').hidden = $('proporcionLuz').hidden = !total;
     // Con reportes en el período pero ninguno reciente, se dice eso en lugar de mostrar ceros.
-    $('tituloResumenLuz').hidden = !total && !datos?.zonas.length;
+    $('tituloResumenLuz').hidden = !totales || (!total && !datos?.zonas.length);
     $('tituloResumenLuz').textContent = hist ? 'Total de participantes'
       : (total ? 'Reportes recientes · ' : 'Sin reportes recientes · ') + tramo + ' h';
     if (total) $('proporcionLuz').style.setProperty('--sin-luz', (100 * sin / total) + '%');
     const estado = [];
     if (horas) {
-      if (!datos) estado.push(FUENTE + (datos === null ? ' sin conexión' : ' cargando…'));
-      else {
+      if (!datos) estado.push(FUENTE + (datos === null ? ' · Sin datos disponibles' : ' cargando…'));
+      else if (datos.parcial) {
+        estado.push(FUENTE + ' · Vista parcial · Últimas ' + horas + ' h', 'Solo se muestran las zonas vigentes.');
+      } else {
         const n = datos.zonas.reduce((s, z) => s + z.sin_luz + z.con_luz, 0);
         estado.push(FUENTE + ' · ' + n + (n === 1 ? ' reporte' : ' reportes') + ' en ' + horas + ' h' +
-          ' · ' + hora(datos.consulta) + ' PY' + (datos.reintento ? ' (sin actualizar)' : ''));
+          ' · ' + hora(datos.consulta) + ' PY');
       }
+      if (datos?.sinBarrios) estado.push((totales ? 'Barrios' : 'Barrios y totales') + ' pendientes de actualización.');
+      else if (datos && !totales) estado.push('Totales recientes pendientes de actualización.');
+      if (datos?.reintento || (datos && lectura.incierto)) estado.push('Última lectura sin actualizar.');
     } else if (hist) {
       estado.push(FUENTE, hist.n.toLocaleString('es-PY') + (hist.n === 1 ? ' participante' : ' participantes') + ' · ' + fechaDia(dia, true));
       if (!hist.n) estado.push('Sin datos para esta fecha.');
-      if (archivo.reintento) estado.push('Última lectura guardada del histórico.');
+      if (archivo.reintento || lectura.incierto) estado.push('Última lectura guardada del histórico.');
     } else estado.push(archivo === undefined ? 'Cargando histórico…' : 'Histórico no disponible.');
     if (geometria !== undefined) {
       if (sueltos && !cantidad && (!geometria || sinPlano)) estado.push('Falta cartografía de barrios. Los reportes se muestran por zona.');
@@ -422,7 +472,7 @@ export function iniciar(mapaBase, pais) {
     }
     $('criterioLuz').textContent = !horas
       ? 'Último reporte por dispositivo en 48 h. El día en curso puede estar incompleto. Solo Mapa de Emergencia. Datos sin verificar.'
-      : 'Se colorean los barrios con al menos 3 reportes de Mapa de Emergencia. El color es más claro cuando el último reporte es más antiguo. Los barrios en gris no llegan a ese mínimo. Sus reportes se ven como marcas, en zonas de ≈500 m. Los totales cuentan solo los reportes de las últimas ' + tramo + ' h. Datos sin verificar. Sin datos, el estado se desconoce.';
+      : 'Se colorean los barrios con al menos 3 reportes de Mapa de Emergencia. El color es más claro cuando el último reporte es más antiguo. El gris indica datos insuficientes o no disponibles. Las marcas representan zonas de ≈500 m. Los totales cuentan solo los reportes de las últimas ' + tramo + ' h. Datos sin verificar. Sin datos, el estado se desconoce.';
     $('estadoLuz').replaceChildren(...estado.map(linea => {
       const fila = texto('span', linea);
       if (linea.startsWith(FUENTE)) {
@@ -432,33 +482,49 @@ export function iniciar(mapaBase, pais) {
     }));
     $('tituloListaLuz').textContent = cantidad === 1 ? '1 barrio con datos'
       : cantidad ? cantidad + ' barrios con datos' : 'Ningún barrio reúne 3 reportes';
-    $('tituloListaLuz').hidden = !cantidad && (!sueltos || !geometria || !!sinPlano);
+    $('tituloListaLuz').hidden = !cantidad && (!sueltos || !geometria || !!sinPlano || sinConfirmar);
     $('otrosLuz').hidden = !sueltos;
     $('tituloZonasLuz').textContent = cantidad ? 'Otros reportes' : 'Reportes por zona';
   }
 
-  async function leer() {
-    const turno = ++pedido;
-    const actual = await pedir('/api/luz/externa?horas=' + horas);
-    if (turno !== pedido || !horas) return;
-    datos = actual?.horas === horas && Array.isArray(actual.zonas) && Array.isArray(actual.sueltas) &&
-      Number.isInteger(actual.recientes?.sin_luz) && Number.isInteger(actual.recientes?.con_luz) ? actual : null;
-    dibujar();
+  async function leer(periodo) {
+    if (pendientes.has(periodo)) return;
+    pendientes.add(periodo);
+    try {
+      // Solo se repite una vez si la respuesta ya llegó vencida. Los vencimientos
+      // posteriores se resuelven en pantalla sin adelantar el próximo pedido.
+      for (let intento = 0; intento < 2; intento++) {
+        const actual = await pedir('/api/luz/externa?horas=' + periodo);
+        if (periodo !== horas) return;
+        const valido = actual?.horas === periodo && Array.isArray(actual.zonas) && Array.isArray(actual.sueltas) &&
+          Number.isInteger(actual.recientes?.sin_luz) && Number.isInteger(actual.recientes?.con_luz);
+        const vista = valido ? vigenteLuz(actual, actual.lectura.ahora) : null;
+        if (vista) resumenActual = actual;
+        else if (recursoVigente(resumenActual)) resumenActual.reintento = true;
+        else resumenActual = null;
+        dibujar(vista);
+        if (!valido || (vista && !vista.parcial && !vista.sinBarrios && vista.recientes) || document.hidden || panel.hidden) break;
+      }
+    } finally {
+      pendientes.delete(periodo);
+    }
   }
 
   function recursos() {
-    if (!pidiendoGeo && !(Date.parse(geometria?.valido_hasta) > Date.now())) {
+    if (!pidiendoGeo && !recursoVigente(geometria)) {
       pidiendoGeo = pedir('/api/luz/barrios').then(d => {
-        geometria = d?.barrios ? d : null;
+        geometria = recursoVigente(d) && d.barrios ? d : null;
         pidiendoGeo = null;
         dibujar();
         // Si se eligió un período antes de tener la cartografía, la región se encuadra ahora.
         encuadrar();
       });
     }
-    if (!horas && !pidiendoArchivo && !(Date.parse(archivo?.consulta) + HORA > Date.now())) {
+    if (!horas && !pidiendoArchivo && (!archivo || archivo.lectura.incierto || Date.parse(archivo.consulta) + HORA <= archivo.lectura.ahora)) {
       pidiendoArchivo = pedir('/api/luz/historico').then(d => {
-        archivo = d?.dias?.length ? d : null;
+        if (recursoVigente(d) && d.dias?.length) archivo = d;
+        else if (recursoVigente(archivo)) archivo.reintento = true;
+        else archivo = null;
         if (archivo && !archivo.dias.some(r => r.fecha === dia)) dia = archivo.dias[diaInicial(archivo.dias)].fecha;
         pidiendoArchivo = null;
         dibujar();
@@ -467,15 +533,20 @@ export function iniciar(mapaBase, pais) {
   }
 
   function actualizar() {
+    clearTimeout(intervalo);
     if (document.hidden || panel.hidden) return;
-    if (horas) leer();
-    recursos();
+    // Abrir el panel o volver a la pestaña conserva el plazo de la consulta anterior.
+    if (!ultimoIntento || ultimoIntento.incierto || ultimoIntento.edad >= 60000) {
+      ultimoIntento = relojLectura();
+      if (horas) leer(horas);
+      recursos();
+    }
+    intervalo = setTimeout(actualizar, 60000 - ultimoIntento.edad);
   }
 
   function cambiar(periodo) {
     if (periodo !== horas) {
-      pedido++;
-      datos = undefined;
+      resumenActual = ultimoIntento = undefined;
     }
     map.closePopup();
     encuadre = 'region';
@@ -488,6 +559,7 @@ export function iniciar(mapaBase, pais) {
 
   for (const b of document.querySelectorAll('[data-horas]')) b.onclick = () => cambiar(+b.dataset.horas);
   $('diaLuz').oninput = () => {
+    if (!archivo) return;
     dia = archivo.dias[+$('diaLuz').value].fecha;
     dibujar();
   };
@@ -502,11 +574,9 @@ export function iniciar(mapaBase, pais) {
       map.invalidateSize({animate: false});
       dibujar();
       actualizar();
-      clearInterval(intervalo);
-      intervalo = setInterval(actualizar, 60000);
     },
     cerrar() {
-      clearInterval(intervalo);
+      clearTimeout(intervalo);
       clearTimeout(vencimiento);
       ampliar(false);
       map.closePopup();
