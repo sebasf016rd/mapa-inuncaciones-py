@@ -32,17 +32,22 @@ function pausa() {
 
 play.onclick = () => {
   if (animacion) return pausa();
+  if (play.disabled || !periodo?.completa) return;
   if (selector.valueAsNumber === 23) selector.value = 0;
   dibujarHora(false);
   play.textContent = 'Ⅱ';
   play.setAttribute('aria-label', 'Pausar pronóstico');
   animacion = setInterval(() => {
+    if (play.disabled || !periodo?.completa) return pausa();
     selector.stepUp();
     dibujarHora(false);
     if (selector.valueAsNumber === 23) pausa();
   }, 1100);
 };
-selector.oninput = () => { pausa(); dibujarHora(true); };
+selector.oninput = () => {
+  pausa();
+  if (!selector.disabled && periodo?.completa) dibujarHora(true);
+};
 
 // En iOS Safari, tocar una barra sobre <input type="range" opacity:0> no mueve el control.
 // Convertir el toque o arrastre horizontal en el índice de hora (0..23).
@@ -149,6 +154,7 @@ function limitar() {
 }
 
 function dibujar() {
+  if (!periodo) return;
   const {lat, lng} = punto;
   // Reutilizar la serie del punto cuando solo cambia la variable (viento/lluvia/sol/temp).
   const clave = `${periodo.inicio}:${periodo.ciclo}:${periodo.completa}:${lat}:${lng}`;
@@ -254,7 +260,8 @@ async function leerHoraCacheada(ruta, numHora, signal, forzarRed) {
     try {
       const guardado = await cache.match(clave);
       const fechaGuardado = Number(guardado?.headers.get('X-Guardado') || 0);
-      if (guardado && Date.now() - fechaGuardado < TTL_CACHE) {
+      const edad = Date.now() - fechaGuardado;
+      if (guardado && edad >= 0 && edad < TTL_CACHE) {
         return [await guardado.json(), guardado.headers.get('X-Origen') || clave];
       }
     } catch {}
@@ -278,7 +285,7 @@ async function entera() {
     const {ciclo, nx, ny, norte, oeste, paso} = validar(datos);
     const tramo = ventana(datos, Date.now());
     if (!tramo) throw Error('La grilla no cubre las próximas 24 h');
-    grilla = {...tramo, ciclo, nx, ny, norte, oeste, paso, completa:true};
+    return {...tramo, ciclo, nx, ny, norte, oeste, paso, completa:true};
   } finally {
     fin();
   }
@@ -306,7 +313,10 @@ function renovar(forzarRed = false) {
     nueva.horas[i] = h;
   };
   const p0 = plazo();
-  const primera = hora(0, p0.signal).then(() => { grilla = nueva; }).finally(p0.fin);
+  // Una descarga iniciada antes del cambio de hora puede terminar después de la nueva.
+  const primera = hora(0, p0.signal).then(() => {
+    if (descarga === actual) grilla = nueva;
+  }).finally(p0.fin);
   const actual = {
     inicio,
     primera,
@@ -322,7 +332,11 @@ function renovar(forzarRed = false) {
           pResto.fin();
         }
       })
-      .catch(entera)
+      .catch(async () => {
+        if (descarga !== actual) return;
+        const completa = await entera();
+        if (descarga === actual) grilla = completa;
+      })
       .finally(() => { if (descarga === actual) descarga = null; })
   };
   primera.catch(() => {});
@@ -352,41 +366,45 @@ function mostrar() {
   mapa.invalidateSize({animate:false});
   limitar();
   dibujar();
+  programarActualizacion();
+}
+
+function retirarPeriodo() {
+  pausa();
+  clearTimeout(actualizar);
+  periodo = serie = null;
+  serieClave = '';
+  selector.disabled = play.disabled = true;
+  selector.removeAttribute('aria-valuetext');
+  capas.limpiar();
+  el('ciclo').textContent = '';
 }
 
 async function consultar(forzarRed = false, reintentoHora = false) {
-  pausa();
-  clearTimeout(actualizar);
   const control = pedido = {};
-  if (!periodo) estado('Consultando el pronóstico…');
-  const {primera, todas} = renovar(forzarRed);
+  const renovando = !!periodo || reintentoHora;
+  retirarPeriodo();
+  estado(renovando ? 'Actualizando el pronóstico…' : 'Consultando el pronóstico…');
+  const {inicio, primera, todas} = renovar(forzarRed);
   // Con la primera hora ya se ve el mapa. El gráfico y la reproducción esperan a las 24.
-  if (!periodo) {
-    try { await primera; }
-    catch {}
-    if (control !== pedido) return;
-    if (grilla?.inicio === horaActual() && !grilla.completa) mostrar();
-  }
+  const primeraLista = await primera.then(() => true, () => false);
+  if (control !== pedido) return;
+  if (primeraLista && grilla?.inicio === horaActual() && !grilla.completa) mostrar();
   try { await todas; }
   catch {}
   if (control !== pedido) return;
   pedido = null;
   if (!vigente()) {
     // Si cambió la hora mientras se descargaba la ventana anterior, pedir la nueva una vez.
-    if (!reintentoHora && grilla?.completa && grilla.inicio < horaActual()) {
+    if (!reintentoHora && inicio !== horaActual()) {
       return consultar(forzarRed, true);
     }
-    periodo = null;
-    serie = null;
-    serieClave = '';
-    capas.limpiar();
-    el('ciclo').textContent = '';
+    retirarPeriodo();
     estado('No hay un pronóstico actualizado para las próximas 24 h.', true);
     mapa.invalidateSize({animate:false});
     return;
   }
   mostrar();
-  programarActualizacion();
 }
 el('reintentarTiempo').onclick = () => consultar(true);
 
@@ -399,7 +417,7 @@ function suspender() {
 document.addEventListener('visibilitychange', () => {
   if (!mapa) return;
   if (document.hidden) suspender();
-  else if (!periodo || !periodo.completa || selector.disabled || Date.now() >= periodo.inicio + HORA) consultar();
+  else if (!periodo?.completa || selector.disabled || periodo.inicio !== horaActual()) consultar();
   else {
     dibujarHora(false);
     programarActualizacion();
@@ -466,15 +484,13 @@ export function abrir(centro) {
 
 export function cerrar() {
   if (!mapa) return;
-  suspender();
+  pedido = null;
+  retirarPeriodo();
   limpiarDespejar?.();
   limpiarDespejar = null;
   tamano.disconnect();
   capas?.destruir();
   capas = null;
-  periodo = null;
-  serie = null;
-  serieClave = '';
   el('graficoTiempo').children[barraActual]?.classList.remove('actual');
   barraActual = -1;
   ajustando = conZoom = movido = false;

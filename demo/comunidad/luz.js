@@ -96,7 +96,12 @@ export function vistaLuz(geo, actual, hist) {
   const barrios = barriosConDatos(geo, resumen);
   const sinPlano = Object.entries(resumen ?? {}).reduce((n, [id, dato]) =>
     n + (!geo?.[id]?.anillos?.length && colorBarrio(dato) ? dato.n : 0), 0);
-  const celdas = barrios.length ? actual?.sueltas : actual?.zonas;
+  let celdas = barrios.length ? actual?.sueltas : actual?.zonas;
+  if (!barrios.length && actual?.parcial && actual.sueltas.length) {
+    // Al vencer una celda mixta puede seguir vigente su parte sin barrio.
+    const completas = new Set(celdas.map(clave));
+    celdas = celdas.concat(actual.sueltas.filter(z => !completas.has(clave(z))));
+  }
   const zonas = (geo === undefined ? [] : celdas ?? []).map(z => ({
     id: clave(z), fila: z.fila, columna: z.columna, posicion: punto(z),
     sin: z.sin_luz, con: z.con_luz, ultimo: z.ultimo
@@ -132,14 +137,18 @@ export function vigenteLuz(datos, ahora) {
 async function pedir(ruta) {
   const control = new AbortController();
   const limite = setTimeout(() => control.abort(), 18000);
+  // La hora del Worker se tomó entre el pedido y la llegada de las cabeceras.
+  // Contar desde el pedido evita extender un plazo que venció en el trayecto.
+  const reloj = Date.now(), contador = performance.now();
   try {
     const r = await fetch(ruta, {cache: 'no-store', signal: control.signal});
     if (r.ok) {
-      const reloj = Date.now(), contador = performance.now();
       const d = await r.json();
       const ahora = Date.parse(d.ahora) || Date.parse(r.headers.get('Date'));
-      if (Number.isFinite(Date.parse(d.consulta)) && Number.isFinite(Date.parse(d.valido_hasta))) {
-        d.lectura = relojLectura(ahora, reloj, contador);
+      const consulta = Date.parse(d.consulta), incierto = !Number.isFinite(ahora);
+      if (Number.isFinite(consulta) && Number.isFinite(Date.parse(d.valido_hasta))) {
+        // Las copias antiguas pueden traer solo la fecha de consulta. Se señalan como desactualizadas.
+        d.lectura = relojLectura(incierto ? Math.max(consulta, reloj) : ahora, {reloj, contador, incierto});
         return d;
       }
     }
@@ -186,7 +195,12 @@ function crearBarrios(map, capa, fondo, margenes, relativos) {
     pop.className = 'pop barrio-luz';
     pop.append(texto('h3', nombre + ' · ' + ciudad), texto('small', periodo + ' · Sin verificar'),
       texto('b', proporcion(dato) + cantidad(dato)));
-    if (dato.ultimo) pop.append(texto('small', 'Último reporte ' + hace(Date.parse(dato.ultimo), lectura.ahora)));
+    if (dato.ultimo) {
+      const fecha = Date.parse(dato.ultimo), antes = 'Último reporte';
+      const edad = texto('small', antes + ' ' + hace(fecha, lectura.ahora));
+      relativos.set(edad, {antes, fecha, separador: ' '});
+      pop.append(edad);
+    }
     agregarCredito(pop);
     return pop;
   }
@@ -289,7 +303,7 @@ export function iniciar(mapaBase, pais) {
   function edades(ahora) {
     for (const [nodo, r] of relativos) {
       if (!nodo.isConnected) relativos.delete(nodo);
-      else nodo.textContent = [r.antes, r.fecha && hace(r.fecha, ahora)].filter(Boolean).join(' · ');
+      else nodo.textContent = [r.antes, r.fecha && hace(r.fecha, ahora)].filter(Boolean).join(r.separador ?? ' · ');
     }
   }
 
@@ -444,7 +458,7 @@ export function iniciar(mapaBase, pais) {
     $('conLuz').textContent = total ? con + unidad : '—';
     $('resumenLuz').hidden = $('proporcionLuz').hidden = !total;
     // Con reportes en el período pero ninguno reciente, se dice eso en lugar de mostrar ceros.
-    $('tituloResumenLuz').hidden = !totales || (!total && !datos?.zonas.length);
+    $('tituloResumenLuz').hidden = !totales || (!total && !datos?.zonas.length && !sueltos);
     $('tituloResumenLuz').textContent = hist ? 'Total de participantes'
       : (total ? 'Reportes recientes · ' : 'Sin reportes recientes · ') + tramo + ' h';
     if (total) $('proporcionLuz').style.setProperty('--sin-luz', (100 * sin / total) + '%');
@@ -493,11 +507,17 @@ export function iniciar(mapaBase, pais) {
     try {
       // Solo se repite una vez si la respuesta ya llegó vencida. Los vencimientos
       // posteriores se resuelven en pantalla sin adelantar el próximo pedido.
+      let anterior = resumenActual?.lectura;
       for (let intento = 0; intento < 2; intento++) {
         const actual = await pedir('/api/luz/externa?horas=' + periodo);
         if (periodo !== horas) return;
         const valido = actual?.horas === periodo && Array.isArray(actual.zonas) && Array.isArray(actual.sueltas) &&
           Number.isInteger(actual.recientes?.sin_luz) && Number.isInteger(actual.recientes?.con_luz);
+        // El reintento puede devolver la misma copia. No reiniciar su plazo.
+        if (valido) {
+          if (anterior && actual.lectura.servidor <= anterior.servidor) actual.lectura = anterior;
+          anterior = actual.lectura;
+        }
         const vista = valido ? vigenteLuz(actual, actual.lectura.ahora) : null;
         if (vista) resumenActual = actual;
         else if (recursoVigente(resumenActual)) resumenActual.reintento = true;

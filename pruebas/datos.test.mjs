@@ -226,6 +226,32 @@ for (const horas of [-2, 2]) test(`ajustar el reloj ${horas} h sin red no cambia
   assert.deepEqual(avisos.at(-1), []);
 });
 
+for (const conHora of [true, false]) test(`un 200 sin Date no descarta el corte por el reloj del teléfono (hora previa: ${conHora})`, async t => {
+  const ahora = Date.parse(REPORTE.creado);
+  t.mock.timers.enable({apis: ['Date', 'setTimeout', 'setInterval'], now: ahora});
+  let contador = 0, confirmado = conHora;
+  t.mock.method(performance, 'now', () => contador);
+  const corte = {...REPORTE, fila: 2, creado: fecha(47 * 3600), revision: 'aprobado'};
+  t.mock.method(globalThis, 'fetch', async () => Response.json([corte],
+    {headers: confirmado ? {Date: new Date(ahora + contador).toUTCString()} : {}}));
+  const {control, grupos, ficha} = await abrirMapa(t);
+  confirmado = false;
+  t.mock.timers.setTime(ahora + 2 * 3600000);
+  await control.actualizar();
+  assert.equal(grupos.puntos.length, 1);
+  assert.match(ficha.textContent, /1 reporte vecinal.*Hora sin confirmar/);
+  if (!conHora) {
+    confirmado = true;
+    await control.actualizar();
+    assert.doesNotMatch(ficha.textContent, /Hora sin confirmar/);
+  }
+  contador = 3600000;
+  document.avisar('visibilitychange');
+  assert.equal(grupos.puntos.length, 0);
+  await new Promise(setImmediate);
+  assert.equal(grupos.puntos.length, 0);
+});
+
 test('al despertar con el contador detenido se confirma el vencimiento con la hora del servidor', async t => {
   const ahora = Date.parse(REPORTE.creado);
   t.mock.timers.enable({apis: ['Date', 'setTimeout', 'setInterval'], now: ahora});

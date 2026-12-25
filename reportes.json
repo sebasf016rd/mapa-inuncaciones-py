@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T13:43:13-03:00",
+ "actualizado": "2026-12-25T14:50:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -2706,6 +2706,7 @@
    "id": "as-colon-constant",
    "estado": "vigente",
    "tipo": "ruta",
+   "corte": "parcial",
    "titulo": "El agua llegó a Av. Colón y Benjamín Constant",
    "lugar": "Av. Colón y calle Benjamín Constant, Asunción",
    "lat": -25.2767,
@@ -2713,8 +2714,13 @@
    "aprox": false,
    "ubicacion": "esquina de Av. Colón y Benjamín Constant (Overture 2026-12-16)",
    "fecha": "2026-12-25",
-   "detalle": "24/12 ÚH: el agua del río Paraguay llegó a esta esquina, frente al puerto. A la mañana algunos vehículos todavía cruzaban la zona anegada; no se informó un cierre. En la calle Garibaldi, los comercios levantan muros de bolsas de arena. Río a 9,01 m en Asunción (17:00), igual al récord de 1983. 25/12 ÚH (12:51): el agua cubre los dos carriles de acceso al centro en esta esquina; todavía pasan vehículos.",
+   "detalle": "25/12 ÚH (12:51): el agua cubría los dos carriles de ingreso al centro por Colón y aún circulaban vehículos. 20/12 Municipalidad: el operativo de tránsito concentra el ingreso por Colón y cierra el acceso a Benjamín Constant en esta esquina. Verificá las indicaciones de la PMT antes de acercarte. 24/12 ÚH: el agua del río Paraguay llegó a esta esquina, frente al puerto. En Garibaldi, los comercios levantaron muros de bolsas de arena. Río a 9,01 m en Asunción (17:00), igual al récord de 1983.",
    "fuentes": [
+    {
+     "medio": "Municipalidad de Asunción",
+     "url": "https://www.asuncion.gov.py/costanera/costanera-ingreso-al-microcentro-por-colon-y-salida-por-rio-ypane",
+     "fecha": "2026-12-20"
+    },
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/impactante-crecida-del-rio-paraguay-iguala-record-historico-de-1983-en-asuncion",
@@ -2742,11 +2748,11 @@
    "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Loma San Jerónimo: el agua alcanza la zona alta",
-   "lugar": "Loma San Jerónimo, calle Piravevé, Asunción",
+   "lugar": "Calle Piravevé, Loma San Jerónimo, barrio Doctor Francia, Asunción",
    "lat": -25.27698,
    "lon": -57.64678,
    "aprox": true,
-   "ubicacion": "punto sobre la calle Piravevé, en Loma San Jerónimo (Overture 2026-12-16); el mapa no tiene el límite del barrio",
+   "ubicacion": "punto aproximado en la calle Piravevé (OSM vía 771342098), dentro del polígono del barrio Doctor Francia (OSM relación 3683445, verificado el 25/12/2026). La fuente identifica el sector como Loma San Jerónimo.",
    "fecha": "2026-12-24",
    "detalle": "24/12 ABC (comisión vecinal): la calle Agustín Barboza está completamente inundada y el agua llega a la zona alta de la calle Piravevé. Unas 90 familias dejaron sus casas; unas 80 personas siguen en el centro comunal, que solo tiene salida por una escalera. Antecedentes: 21/12, el agua avanzaba sobre el barrio; 22/12, entró al centro comunal.",
    "fuentes": [

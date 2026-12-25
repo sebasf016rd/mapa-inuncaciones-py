@@ -145,5 +145,21 @@ export const CAMBIOS = {
       "jihyCbeu~IgMgA",
       "ffgyCn_t~IcAnB"
     ]
+  },
+  "costanera-constant": {
+    "titulo": "Acceso cerrado a Benjamín Constant desde Colón",
+    "lugar": "Benjamín Constant y Av. Colón, Asunción",
+    "sentido": true,
+    "avisos": {
+      "as-colon-constant": {
+        "titulo": "El agua llegó a Av. Colón y Benjamín Constant",
+        "lugar": "Av. Colón y calle Benjamín Constant, Asunción",
+        "ubicacion": "esquina de Av. Colón y Benjamín Constant (Overture 2026-12-16)",
+        "detalle": "25/12 ÚH (12:51): el agua cubría los dos carriles de ingreso al centro por Colón y aún circulaban vehículos. 20/12 Municipalidad: el operativo de tránsito concentra el ingreso por Colón y cierra el acceso a Benjamín Constant en esta esquina. Verificá las indicaciones de la PMT antes de acercarte. 24/12 ÚH: el agua del río Paraguay llegó a esta esquina, frente al puerto. En Garibaldi, los comercios levantaron muros de bolsas de arena. Río a 9,01 m en Asunción (17:00), igual al récord de 1983."
+      }
+    },
+    "lineas": [
+      "jzgyC`zx~I`@o@"
+    ]
   }
 };

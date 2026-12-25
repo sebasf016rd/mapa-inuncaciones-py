@@ -28,7 +28,8 @@ async page => {
     }
     if (url.includes('/rest/v1/reportes_vecinales?') && req.method() === 'GET') {
       consultas.push(url);
-      return ruta.fulfill({json: reportes, headers: {'access-control-allow-origin': '*'}});
+      return ruta.fulfill({json: reportes, headers: {'access-control-allow-origin': '*',
+        'access-control-expose-headers': 'Date', date: new Date().toUTCString()}});
     }
     if (url.endsWith('/auth/v1/signup')) {
       return ruta.fulfill({json: {access_token: 'local', expires_in: 3600, refresh_token: 'local'},
@@ -261,6 +262,14 @@ async page => {
   await page.locator('#listaAvisos [data-aviso="-21829/-41914"]').waitFor();
   comprobar(await celda.evaluate((e, y) => document.activeElement === e && Math.abs(e.getBoundingClientRect().top - y) <= 1,
     inicioFila), 'Se perdió el foco o la posición al insertar un aviso vecinal');
+  reportes.unshift({...vecinal(10), creado: new Date(Date.parse(actualizado) + 1000).toISOString()});
+  await avanzar(301000);
+  await page.locator('#listaAvisos li:first-child [data-aviso="-21844/-41914"]').waitFor();
+  comprobar(await celda.evaluate(e => {
+    const rect = e.getBoundingClientRect(), panel = document.getElementById('avisos');
+    return e === document.activeElement && rect.top >= panel.querySelector('.vista-cabecera').getBoundingClientRect().bottom - 1 &&
+      rect.bottom <= panel.getBoundingClientRect().bottom + 1;
+  }), 'El foco quedó fuera de la pantalla al reordenarse la lista');
   // Un enlace directo solo debe pedir la vista del punto. Una coordenada inválida conserva la vista nacional.
   for (const [hash, valido] of [['-27.31800,-55.88500', true], ['99.123,200.100', false]]) {
     const nivelesBase = [];
@@ -274,6 +283,25 @@ async page => {
     page.off('request', observar);
     comprobar(nivelesBase.length && nivelesBase.every(z => valido ? z === 16 : z <= 8), 'Descarga inicial fuera de la vista');
   }
+  // En el borde de un píxel de Encarnación, redondear sin mirar la tesela cambiaba alto por sin marca.
+  const anterior = page.viewportSize();
+  await page.setViewportSize({width: 390, height: 844});
+  await page.goto(sitio + '/?origen=prueba#punto=-27.3177132,-55.8859052');
+  await page.evaluate(() => Object.defineProperty(navigator, 'share', {value: async ({url}) => { window.enlace = url; }}));
+  await page.locator('#compartir').click();
+  const enlace = await page.evaluate(() => window.enlace);
+  comprobar(await page.locator('#estadoTxt h2').innerText() === 'Riesgo alto', 'Píxel de prueba sin riesgo alto');
+  comprobar(enlace === sitio + '/?origen=prueba#punto=-27.31771,-55.88590', 'Se compartió otro píxel');
+  await page.goto(enlace);
+  await page.locator('#estadoTxt h2').filter({hasText: 'Riesgo alto'}).waitFor();
+  await page.locator('#cerrar').click();
+  comprobar(page.url() === sitio + '/?origen=prueba#mapa', 'Al cerrar quedó un punto viejo en la URL');
+  await page.goto(enlace);
+  await page.locator('#estadoTxt h2').waitFor();
+  await page.mouse.click(153, 198);
+  await page.locator('#estadoTxt .lugar').filter({hasText: 'Punto elegido'}).waitFor();
+  comprobar(page.url() === sitio + '/?origen=prueba#mapa', 'Al consultar otro punto quedó el enlace anterior');
+  await page.setViewportSize(anterior);
   // La serie independiente no mueve la fecha ni el área de la simulación.
   const niveles = await (await contexto.request.get(sitio + '/crecidas/niveles.json')).json();
   const datosRios = {version: 1, lecturas: Object.fromEntries(niveles.reglas.map(r =>
@@ -331,6 +359,10 @@ async page => {
   await page.reload();
   await page.locator('#estadoTendencia').filter({hasText: /guardadas/}).waitFor();
   comprobar(/4[,.]25/.test(await page.locator('#nivelTendencia').innerText()), 'Se perdió la corrección de la misma fecha');
+  // La lectura vecinal es independiente del resultado de una tesela.
+  await page.route('**/comunidad/zonas.js', ruta => ruta.abort());
+  await page.goto(sitio + '/?sinVecinales=1#punto=-27.31771,-55.88590');
+  await page.locator('#estadoTxt h2').filter({hasText: 'Riesgo alto'}).waitFor();
   comprobar(!errores.length, errores.join(', '));
   return 'Envíos, privacidad, mapa, contacto, avisos, caminos y lecturas correctos';
 }

@@ -15,8 +15,9 @@ async page => {
   const datos = {ahora: fecha(0), consulta: fecha(-120000), valido_hasta: fecha(780000)};
   // La hora del dispositivo está adelantada respecto del Worker.
   await page.clock.install({time: Date.now() + 16 * 60000});
-  let pedidosCortos = 0;
+  let pedidosCortos = 0, pedidosSeis = 0;
   const zona = {fila: -5061, columna: -11521, sin_luz: 3, con_luz: 0, ultimo: fecha(-60000), vence: fecha(600000)};
+  let copiaCorta;
   const resumen = {n: 3, sin: 100, ultimo: zona.ultimo};
   const barrio = {nombre: 'Prueba', ciudad: 'Asunción',
     anillos: [[[-57.61, -25.31], [-57.61, -25.30], [-57.60, -25.30], [-57.61, -25.31]]]};
@@ -34,13 +35,18 @@ async page => {
       if (horas === 12) return ruta.fulfill({status: 503, json: {}});
       if (horas === 2) {
         pedidosCortos++;
-        const zonas = [-500, 5000, 10000, 600000].map((ms, i) => ({
-          ...zona, fila: zona.fila + i, vence: fecha(ms), ultimo: fecha(ms - 7200000)
-        }));
-        return ruta.fulfill({json: {...datos, ahora: fecha(0), horas, zonas, sueltas: zonas, barrios: {},
-          recientes: {sin_luz: 12, con_luz: 0}}});
+        if (!copiaCorta) {
+          const zonas = [250, 5000, 10000, 600000].map((ms, i) => ({
+            ...zona, fila: zona.fila + i, vence: fecha(ms), ultimo: fecha(ms - 7200000)
+          }));
+          copiaCorta = {...datos, ahora: fecha(0), horas, zonas, sueltas: zonas, barrios: {},
+            recientes: {sin_luz: 12, con_luz: 0}};
+          await page.clock.fastForward(500); // Vence la primera antes de recibir las cabeceras.
+        }
+        return ruta.fulfill({json: copiaCorta});
       }
-      return ruta.fulfill({json: {...datos, horas, recientes: {sin_luz: 3, con_luz: 0}, zonas: [zona], sueltas: [],
+      const ahora = horas === 6 && ++pedidosSeis > 1 ? fecha(60000) : datos.ahora;
+      return ruta.fulfill({json: {...datos, ahora, horas, recientes: {sin_luz: 3, con_luz: 0}, zonas: [zona], sueltas: [],
         barrios: horas === 24 ? {b: resumen} : {a: resumen}}});
     }
     if (p === '/api/luz/historico') return ruta.fulfill({json: {...datos, dias: [
@@ -61,6 +67,12 @@ async page => {
   await page.locator('[data-horas="6"]').click();
   await page.locator('#listaBarrios .fila').filter({hasText: '3 de 3 sin luz'}).waitFor();
   comprobar(!await page.locator('#zonasLuz .fila').count(), 'El barrio se cuenta dos veces');
+  await page.locator('#listaBarrios .fila').click();
+  const edad = page.locator('#mapaLuz .leaflet-popup-content');
+  await edad.filter({hasText: 'Último reporte hace 1 min'}).waitFor();
+  await page.clock.fastForward(61000);
+  await page.locator('#listaBarrios .fila').filter({hasText: 'hace 2 min'}).waitFor();
+  await edad.filter({hasText: 'Último reporte hace 2 min'}).waitFor();
   await page.locator('[data-horas="0"]').click();
   await page.locator('#estadoLuz').filter({hasText: '3 participantes'}).waitFor();
   comprobar(await page.locator('#sinLuz').innerText() === '100%', 'Falta el 100% con participantes');

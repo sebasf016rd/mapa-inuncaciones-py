@@ -6,7 +6,7 @@ import { cpSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync }
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { decodificar, medir, revisar, sobreTramo } from '../demo/llegar.js';
+import { decodificar, medir, paraRodear, revisar, sobreTramo } from '../demo/llegar.js';
 import { armarRed, crearBuscador } from '../demo/ruteo.js';
 import { CAMBIOS, TRAMOS } from '../demo/tramos.js';
 
@@ -17,8 +17,15 @@ const codificar = puntos => { let t = '', a = 0, b = 0; const n = v => { v = v <
 const esperar = setTimeout;
 globalThis.setTimeout = f => esperar(f, 0);
 AbortSignal.timeout = () => undefined;
+function geometria(id, i) {
+  if (id === 23146738) return [{lat: -25.2767017, lon: -57.6401661}, {lat: -25.2767475, lon: -57.6400746}];
+  if (id === 817924082 && !process.env.SIN_CRUCE) return [{lat: -25.2767475, lon: -57.6400746},
+    {lat: -25.2768654, lon: -57.6399303}, {lat: -25.279418, lon: -57.6368055}];
+  if (process.env.VUELVEN) return [{lat: -25, lon: -57}, {lat: -25.01, lon: -57 - i / 5000}];
+  return [i, i + 1].map(k => ({lat: +(-25 - k / 100).toFixed(2), lon: -57}));
+}
 globalThis.fetch = async (url, o) => {
-  if (o?.body) return {ok: true, json: async () => ({elements: String(o.body.get('data')).match(/id:([\\d,]+)/)[1].split(',').map((id, i) => ({id: +id, geometry: process.env.VUELVEN ? [{lat: -25, lon: -57}, {lat: -25.01, lon: -57 - i / 5000}] : [i, i + 1].map(k => ({lat: +(-25 - k / 100).toFixed(2), lon: -57}))}))})};
+  if (o?.body) return {ok: true, json: async () => ({elements: String(o.body.get('data')).match(/id:([\\d,]+)/)[1].split(',').map((id, i) => ({id: +id, geometry: geometria(+id, i)}))})};
   const puntos = url.split('/driving/')[1].split('?')[0].split(';').map(p => p.split(',').map(Number).reverse());
   return {ok: true, json: async () => ({code: 'Ok', waypoints: puntos.map(() => ({distance: +process.env.LEJOS || 1})),
     routes: [{geometry: codificar(puntos), legs: [{steps: [{distance: 1000, ref: process.env.RUTA ?? 'PY22', name: process.env.NOMBRE || ''}]}]}]})};
@@ -32,8 +39,9 @@ function avisosDePrueba() {
     const [lat, lon] = decodificar(lineas[0])[0];
     for (const [id, lugar] of Object.entries(avisos)) porId.set(id, {titulo, lugar, detalle: '', lat, lon});
   }
-  for (const {avisos} of Object.values(CAMBIOS)) {
-    for (const [id, leido] of Object.entries(avisos)) porId.set(id, {...porId.get(id), ...leido});
+  for (const {avisos, lineas} of Object.values(CAMBIOS)) {
+    const [lat, lon] = decodificar(lineas[0])[0];
+    for (const [id, leido] of Object.entries(avisos)) porId.set(id, {lat, lon, ...porId.get(id), ...leido});
   }
   return [...porId].map(([id, datos]) => ({id, estado: 'vigente', tipo: 'ruta', corte: 'total', ...datos}));
 }
@@ -245,6 +253,27 @@ test('cada dibujo de CAMBIOS va por cuadras de calles que existen, y se nota sal
     assert.ok(parciales >= 14, clave);
     assert.ok(cubierto > .9 * dibujo && cubierto < 1.6 * dibujo, `${clave}: ${Math.round(cubierto)} de ${Math.round(dibujo)} m`);
   }
+});
+
+test('en Colón solo se rodea la entrada a Constant, hasta la primera conexión vehicular', {skip: !CAMBIOS['costanera-constant']}, async () => {
+  const clave = 'costanera-constant', c = CAMBIOS[clave];
+  const r = await correr(() => {}, {}, clave);
+  assert.equal(r.error, null);
+  assert.deepEqual(r.cambios[clave], c);
+  const [entrada, cruce] = decodificar(c.lineas[0]);
+  assert.deepEqual([entrada, cruce], [[-25.2767, -57.64017], [-25.27687, -57.63993]]);
+  const x = {...c.avisos['as-colon-constant'], id: 'as-colon-constant', tipo: 'ruta', estado: 'vigente',
+    corte: 'parcial', aprox: false, lat: entrada[0], lon: entrada[1]};
+  const {firmes} = paraRodear([x], []);
+  assert.deepEqual(firmes.puntos, []);
+  assert.ok(firmes.manos.some(l => l[0][0] === entrada[0] && l[0][1] === entrada[1]));
+  const usa = camino => revisar(camino, [x], []).enCamino.some(a => a.cambio === c);
+  assert.equal(usa([entrada, cruce]), true);
+  assert.equal(usa([cruce, [-25.27762, -57.63900]]), false);
+  assert.equal(usa([entrada, [-25.27757, -57.64077]]), false);
+  const rota = await correr(() => {}, {SIN_CRUCE: '1'}, clave);
+  assert.match(rota.error, /Verificá los extremos/);
+  assert.ok(rota.igual);
 });
 
 test('entrar al centro por Av. Colón no es usar Stella Maris, que empieza ahí', {skip: !TRAMOS['stella-maris']}, async () => {

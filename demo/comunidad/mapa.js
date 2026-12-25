@@ -1,4 +1,4 @@
-import { celda, centro, vias, incidentes, resumirZona } from './zonas.js';
+import { celda, centro, vias, incidentes, resumirZona, relojLectura } from './zonas.js';
 import { local, leerZonas } from './datos.js';
 
 const hora = new Intl.DateTimeFormat('es-PY', { timeZone: 'America/Asuncion', day: 'numeric', month: 'short',
@@ -131,7 +131,14 @@ export function iniciar(map, control, margenes, grupos, actualizarAvisos) {
     fallo = !recibidas;
     if (recibidas) {
       zonas = recibidas;
-      lectura = zonas.lectura;
+      // Sin Date, el reloj del teléfono podría dar por vencido un corte vigente.
+      // La última hora conocida y los reportes recibidos solo dan un límite inferior.
+      if (zonas.lectura) lectura = zonas.lectura;
+      else {
+        let desde = lectura?.ahora ?? 0;
+        for (const zona of zonas) desde = Math.max(desde, Date.parse(zona.reportes[0].creado));
+        lectura = relojLectura(desde, {incierto: true});
+      }
     }
     mostrar();
   }

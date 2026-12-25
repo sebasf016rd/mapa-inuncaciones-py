@@ -52,6 +52,7 @@ const urlAvisos = sitioPropio ? 'https://raw.githubusercontent.com/sebasf016rd/m
 const pedidoAvisos = window.REPORTES ? null : fetch(urlAvisos, sitioPropio ? undefined : {cache:'no-cache'});
 pedidoAvisos?.catch(() => {}); // El error se muestra más abajo, donde se usan.
 // Arrancar la lectura de reportes vecinales mientras baja Leaflet.
+const moduloReloj = import('./comunidad/zonas.js').catch(() => null);
 import('./comunidad/datos.js').then(m => m.precargar?.()).catch(() => {});
 // Las teselas del mapa base del medio de la pantalla también se piden ya: Leaflet las toma después de la caché.
 // Solo el medio, porque acá todavía no se sabe el tamaño del mapa y una tesela de más sería un pedido perdido.
@@ -450,7 +451,7 @@ const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
   if (m.VERSION !== 8) throw new Error('Otra versión');
   return m.iniciar({
     version: 8, adelantar: !ahorrarDatos, map, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
-    fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosEdad: hace(avisosLeidos), avisosFecha, avisosFallo: avisosFallas > 0, avisosDuda: dudaAvisos(avisosFecha, avisosMalos, horaServidor()),
+    fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosEdad: hace(avisosLeidos), avisosFecha, avisosFallo: avisosFallas > 0 || !!avisosLeidos?.incierto, avisosDuda: dudaAvisos(avisosFecha, avisosMalos, horaServidor()),
       /* solo-demo */
       fluvial,
       /* /solo-demo */
@@ -713,19 +714,44 @@ function cargarImg(clave){
   imagenes.set(clave, carga);
   return carga;
 }
+function pixelRiesgo(lat, lng, z) {
+  const n = 256 * 2 ** z, r = lat * Math.PI / 180;
+  return [Math.floor((lng + 180) / 360 * n),
+    Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)];
+}
+function fueraDelModelo(lat, lng) {
+  return zonasCiudad.length > 0 && !zonasCiudad.some(b => b.contains([lat, lng]));
+}
+// Redondear a cinco decimales puede cruzar el borde del píxel. Elegir el par
+// más cercano que conserve el resultado, sin publicar más precisión.
+function coordenadasEnlace(lat, lng, z) {
+  const fuera = fueraDelModelo(lat, lng), [x, y] = pixelRiesgo(lat, lng, z);
+  const vecinos = v => [Math.floor(v * 1e5) / 1e5, Math.ceil(v * 1e5) / 1e5];
+  let mejor, distancia = Infinity;
+  for (const a of vecinos(lat)) for (const b of vecinos(lng)) {
+    if (fueraDelModelo(a, b) !== fuera) continue;
+    const [px, py] = pixelRiesgo(a, b, z);
+    if (!fuera && (px !== x || py !== y)) continue;
+    const d = (a - lat) ** 2 + ((b - lng) * Math.cos(lat * Math.PI / 180)) ** 2;
+    if (d < distancia) {
+      mejor = a.toFixed(5) + ',' + b.toFixed(5);
+      distancia = d;
+    }
+  }
+  return mejor;
+}
 async function consultar(lat, lng){
   if (!IDX) await indice;
-  const z = IDX.zmax, n = 2 ** z, r = lat * Math.PI / 180;
-  const fx = (lng + 180) / 360 * n, fy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
-  const x = Math.floor(fx), y = Math.floor(fy);
+  const z = IDX.zmax, [columna, fila] = pixelRiesgo(lat, lng, z);
+  const x = Math.floor(columna / 256), y = Math.floor(fila / 256);
   if (!existe(z, x, y)) return null;
   const l = lote(z, x, y);
   // Si Leaflet ya dibujó esa tesela de máxima resolución en pantalla, reutilizarla sin otra descarga.
   const enMapa = !l && riesgo._tiles?.[`${x}:${y}:${z}`]?.el;
   const lista = enMapa && enMapa.tagName === 'IMG' && enMapa.complete && enMapa.naturalWidth > 0;
   const im = lista ? enMapa : await cargarImg(l?.url ?? tesela(z, x, y));
-  const px = (l?.sx ?? 0) + Math.floor((fx - x) * 256);
-  const py = (l?.sy ?? 0) + Math.floor((fy - y) * 256);
+  const px = (l?.sx ?? 0) + columna - x * 256;
+  const py = (l?.sy ?? 0) + fila - y * 256;
   pincel.clearRect(0, 0, 1, 1);
   pincel.drawImage(im, px, py, 1, 1, 0, 0, 1, 1);
   const [R, G, B, A] = pincel.getImageData(0, 0, 1, 1).data;
@@ -766,7 +792,7 @@ const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
 let avisosLeidos = null, avisosFecha = 0, avisosMalos = 0, relectura = null, inicioServidor = -Infinity;
 // Cuántas veces seguidas no se pudo leer la lista, y cuándo se pidió por última vez.
 let turnoAvisos = 1, turnoAceptado = 0;
-let avisosFallas = 0, avisosPedidos = {reloj: Date.now(), contador: performance.now()};
+let avisosFallas = 0, avisosPedidos = relojAvisos();
 let actualizarCerca = () => {};  // Rehace el aviso cercano de la ficha abierta.
 let reportes = [], vecinales = [], filtro = 'vigente';
 const filtros = document.querySelectorAll('#avisos [data-estado]');
@@ -807,15 +833,25 @@ function recibirAvisos(R, turno) {
 // Mapa y caminos usan la misma edad. Cambiar el reloj puede adelantar una
 // consulta, pero nunca suma ni resta horas a lo que ya se leyó.
 function hace(lectura) {
-  if (!lectura) return Infinity;
-  return lectura.edad ?? Math.max(0, performance.now() - lectura.contador);
+  return lectura?.edad ?? Infinity;
+}
+// El mapa y los avisos deben abrir aunque no cargue el módulo vecinal.
+// Tomar los dos tiempos ahora y usar la misma referencia cuando llegue el módulo.
+function relojAvisos() {
+  const reloj = Date.now(), contador = performance.now();
+  let lectura;
+  moduloReloj.then(m => { lectura = m?.relojLectura(undefined, {reloj, contador}); });
+  return {
+    get edad() { return lectura?.edad ?? Math.max(performance.now() - contador, Date.now() - reloj); },
+    get incierto() { return lectura?.incierto ?? false; }
+  };
 }
 // El límite incluye la lectura del cuerpo, también en navegadores sin AbortSignal.timeout.
 function releerAvisos(maximo = 60000) {
-  if (window.REPORTES || (!avisosFallas && hace(avisosLeidos) < maximo)) return;
+  if (window.REPORTES || (!avisosFallas && !avisosLeidos?.incierto && hace(avisosLeidos) < maximo)) return;
   if (relectura) return relectura;
   const turno = ++turnoAvisos, control = new AbortController();
-  avisosPedidos = {reloj: Date.now(), contador: performance.now()};
+  avisosPedidos = relojAvisos();
   const limite = setTimeout(() => control.abort(), 10000);
   relectura = fetch(urlAvisos, {cache: 'no-cache', signal: control.signal}).then(leerAvisos).then(R => {
     if (!recibirAvisos(R, turno)) throw new Error('Copia vieja');
@@ -886,7 +922,7 @@ let duda = '';
 function revisarAvisos() {
   let texto = '';
   if (avisosLeidos) {
-    duda = dudaAvisos(avisosFecha, avisosMalos, horaServidor(), hace(avisosLeidos) > 12 * 60000);
+    duda = dudaAvisos(avisosFecha, avisosMalos, horaServidor(), avisosLeidos.incierto || avisosLeidos.edad > 12 * 60000);
     texto = 'Según medios.' + (avisosFecha ? ' Actualizado el ' + new Date(avisosFecha).toLocaleString('es-PY',
       {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '') +
       (duda && ` ${duda[0].toUpperCase() + duda.slice(1)}: puede faltar alguno.`);
@@ -901,9 +937,8 @@ function revisarAvisos() {
 function mirarAvisos(alVolver) {
   if (document.hidden) return;
   const minutos = avisosLeidos && !avisosFallas ? 5 : alVolver ? 1 : Math.min(avisosFallas || 1, 5);
-  const espera = hace(avisosPedidos), reloj = Date.now() - avisosPedidos.reloj;
-  const reanudar = alVolver && Math.abs(reloj - espera) > 2000;
-  const lectura = reanudar || Math.max(espera, reloj) > minutos * 60000 - 5000 ? releerAvisos(0) : relectura;
+  const renovar = avisosPedidos.incierto || avisosPedidos.edad > minutos * 60000 - 5000;
+  const lectura = renovar ? releerAvisos(0) : relectura;
   revisarAvisos();
   return lectura;
 }
@@ -988,7 +1023,7 @@ function aplicarAvisos(R, fecha, tardia) {
   });
   // Recién acá se da por leída la lista: si un aviso está mal armado, queda la anterior y se avisa.
   if (!igual) reportes = lista;
-  if (!tardia) avisosLeidos = {contador: performance.now()};
+  if (!tardia) avisosLeidos = relojAvisos();
   avisosFecha = fecha;
   avisosMalos = malos;
   porConfirmar = pendientes;
@@ -1020,10 +1055,12 @@ avisos.catch(() => {
 function listar(estado, conservar = false) {
   const panel = $('avisos'), foco = document.activeElement;
   let ancla, distancia;
-  if (conservar && !panel.hidden && panel.scrollTop) {
+  if (conservar && !panel.hidden) {
     const cabecera = panel.querySelector('.vista-cabecera');
-    const inicio = Math.max(panel.getBoundingClientRect().top, cabecera.getBoundingClientRect().bottom);
-    ancla = [...panel.querySelectorAll('.fila')].find(e => e.getBoundingClientRect().bottom > inicio);
+    const limites = panel.getBoundingClientRect(), inicio = Math.max(limites.top, cabecera.getBoundingClientRect().bottom);
+    const rect = foco?.matches('.fila[data-aviso]') && panel.contains(foco) && foco.getBoundingClientRect();
+    if (rect && rect.bottom > inicio && rect.top < limites.bottom) ancla = foco;
+    else if (panel.scrollTop) ancla = [...panel.querySelectorAll('.fila')].find(e => e.getBoundingClientRect().bottom > inicio);
     if (ancla) distancia = ancla.getBoundingClientRect().top - inicio;
   }
   filtro = estado;
@@ -1142,13 +1179,20 @@ function mostrarMarcas() {
   marca ??= crearMarca(punto);
   marca.setLatLng(punto).addTo(map);
 }
+// Al reemplazar o cerrar la ficha, quitar solo el punto anterior. La nueva
+// consulta, en particular la del GPS, no se escribe en el historial.
+function quitarEnlacePunto() {
+  if (puntoCompartido(location.hash)) history.replaceState(history.state, '', '#mapa');
+}
 // Tipo: 'toque' en el mapa, 'gps' o 'lugar' (búsqueda o enlace).
 // Al tocar el mapa, la vista queda quieta. Los otros sí llevan el mapa hasta el punto.
 async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
+  const enlace = puntoCompartido(location.hash);
+  if (enlace && (enlace[0] !== lat || enlace[1] !== lng)) quitarEnlacePunto();
   const turno = ++consultaActual, quieto = tipo === 'toque', lugar = `<p class="lugar">${esc(etiqueta)}</p>`;
   map.closePopup();
   // La ficha anterior se saca ya, con sus botones: si no, mientras se consulta este punto, Compartir mandaría el otro.
-  mostrar(lugar + '<p>Consultando el riesgo de este punto…</p>');
+  mostrar(lugar + '<p>Consultando el riesgo de este punto…</p>', true);
   if (!IDX) {
     try { await indice; }
     catch {
@@ -1157,7 +1201,7 @@ async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
     }
     if (turno !== consultaActual) return;
   }
-  const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
+  const fuera = fueraDelModelo(lat, lng);
   const respuesta = fuera ? null : consultar(lat, lng);
   if (!quieto) map.setView([lat,lng], ZOOM_PUNTO, {animate:false});
   consultado = {lat, lng, tipo, nivel: map.getZoom()};
@@ -1232,7 +1276,12 @@ function completar(lat, lng, turno, quieto) {
   const textoCompartir = $('compartir').querySelector('span');
   textoCompartir.textContent = 'Compartir';
   $('compartir').onclick = async () => {
-    const url = location.href.split('#')[0] + `#punto=${lat.toFixed(5)},${lng.toFixed(5)}`;
+    const punto = coordenadasEnlace(lat, lng, IDX.zmax);
+    if (!punto) {
+      textoCompartir.textContent = 'No se pudo compartir este punto';
+      return;
+    }
+    const url = location.href.split('#')[0] + '#punto=' + punto;
     try {
       if (navigator.share) await navigator.share({title:'Mapa de inundaciones', url});
       else { await navigator.clipboard.writeText(url); if (vigente()) textoCompartir.textContent = 'Enlace copiado'; }
@@ -1252,13 +1301,15 @@ function completar(lat, lng, turno, quieto) {
     if (falta) map.panBy([0, falta], {duration:.3, animate:!matchMedia('(prefers-reduced-motion:reduce)').matches});
   });
 }
-function mostrar(html){
+function mostrar(html, consultando = false){
+  $('estado').classList.toggle('consultando', consultando);
   $('estadoTxt').innerHTML = html;
   $('estadoMas').hidden = true;
   $('estado').hidden = false;
   document.body.classList.add('con-estado');
 }
 function cerrarEstado(){
+  quitarEnlacePunto();
   ++consultaActual;
   $('estado').hidden = true;
   document.body.classList.remove('con-estado');
@@ -1353,6 +1404,7 @@ function confirmarGPS(uso) {
 $('yo').onclick = async () => {
   if(!navigator.geolocation) return mostrar('Tu navegador no permite obtener la ubicación.');
   if (!await confirmarGPS('Usamos tu ubicación para consultar el riesgo y mostrarte tu zona aproximada. También podés tocar un punto del mapa.')) return;
+  quitarEnlacePunto();
   const turno = ++consultaActual;
   mostrar('Buscando tu ubicación…');
   navigator.geolocation.getCurrentPosition(
@@ -1407,7 +1459,7 @@ import('./comunidad/datos.js').then(({local, envioConfigurado}) => {
     local.borrar();
     location.reload();
   };
-});
+}).catch(() => { document.querySelector('#avisoDemo span').textContent = 'Reportes vecinales no disponibles'; });
 /* /solo-demo */
 const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos])
   .then(([m, g]) => m.iniciar(map, controlCapas, margenes, g, actualizarVecinales))

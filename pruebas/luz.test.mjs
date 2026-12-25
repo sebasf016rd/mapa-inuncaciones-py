@@ -122,6 +122,23 @@ test('una marca suelta vencida no borra los barrios ni los totales con plazos in
   assert.deepEqual(vista.totales, {sin: 2, con: 1});
 });
 
+test('al vencer el barrio se recupera la parte suelta de una celda mixta sin duplicar las demás', () => {
+  const ahora = Date.parse(zona.vence), despues = new Date(ahora + 60000).toISOString();
+  const suelta = {...zona, sin_luz: 0, con_luz: 1, vence: despues};
+  const otra = {...zona, columna: zona.columna + 1, vence: despues};
+  const original = {...datos, valido_hasta: despues, recientes_hasta: despues, barrios_hasta: zona.vence,
+    zonas: [zona, otra], sueltas: [suelta, {...suelta, columna: otra.columna}]};
+  const ver = ms => vistaLuz({b: barrio}, vigenteLuz(original, ms));
+  assert.equal(ver(ahora - 1).barrios.length, 1);
+  assert.equal(ver(ahora - 1).zonas.length, 2);
+  const vista = ver(ahora);
+  assert.equal(vista.barrios.length, 0);
+  assert.deepEqual(vista.zonas.map(z => [z.columna, z.sin, z.con]).sort(),
+    [[zona.columna, 0, 1], [otra.columna, 2, 1]].sort());
+  assert.deepEqual(vista.totales, {sin: 2, con: 1});
+  assert.equal(ver(ahora + 60000).zonas.length, 0);
+});
+
 test('las marcas conservan la cuadrícula aproximada y los dos estados de una celda', () => {
   const vista = vistaLuz(null, datos);
   assert.equal(vista.zonas.length, 1);

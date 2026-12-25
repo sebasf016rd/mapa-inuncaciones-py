@@ -78,7 +78,7 @@ async function leerReportes() {
     const res = await pedir('/rest/v1/reportes_vecinales?' + lecturaReportes
       + '&canal=eq.' + canal + '&limit=' + limite + filtro);
     // La precarga puede llegar antes que Leaflet. El plazo corre desde la respuesta.
-    if (!lectura || Number.isFinite(res.fecha)) lectura = relojLectura(res.fecha);
+    if (Number.isFinite(res.fecha)) lectura = relojLectura(res.fecha);
     const pagina = await res.json();
     if (!Array.isArray(pagina)) throw new Error('Lista de reportes inválida');
     const borde = pagina.at(-1)?.creado;

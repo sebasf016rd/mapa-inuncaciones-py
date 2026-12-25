@@ -31,12 +31,15 @@ export const lecturaReportes = 'select=fila,columna,incidente,via,origen,creado,
 
 // El teléfono puede cambiar de hora mientras la página está abierta. Si el contador se
 // detuvo al dormir, solo otra respuesta del servidor puede confirmar cuánto tiempo pasó.
-export function relojLectura(fecha, reloj = Date.now(), contador = performance.now()) {
+export function relojLectura(fecha, {reloj = Date.now(), contador = performance.now(), incierto = false} = {}) {
   return {
     servidor: Number.isFinite(fecha) ? fecha : reloj,
     get edad() { return Math.max(0, performance.now() - contador); },
     get ahora() { return this.servidor + this.edad; },
-    get incierto() { return Math.abs(Date.now() - reloj - this.edad) > 2000; }
+    get incierto() {
+      // Volver a ajustar el reloj no confirma una lectura que ya quedó en duda.
+      return incierto ||= Math.abs(Date.now() - reloj - this.edad) > 2000;
+    }
   };
 }
 

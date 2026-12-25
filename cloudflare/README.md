@@ -108,12 +108,16 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
 - La vista inicial muestra el país. Un enlace válido con `#punto` abre directamente
   el lugar compartido en el nivel 16. El mosaico de ciudad sigue publicado para
   versiones anteriores, pero no se descarga para instalar la aplicación.
-- Los avisos, los reportes vecinales, el pronóstico y las teselas sueltas no se
-  guardan. Se piden siempre a la red. Con la página abierta y a la vista, los avisos
+- El service worker no guarda los avisos, los reportes vecinales, el pronóstico
+  ni las teselas sueltas. Por separado, la aplicación puede reutilizar durante
+  30 minutos cada archivo horario validado del [pronóstico](../demo/PRONOSTICO.md)
+  mediante la API Cache. El botón de reintento omite esa copia.
+- Con la página abierta y a la vista, los avisos
   y los reportes se vuelven a leer cada 5 minutos. Los avisos salen de GitHub, que
   limita los pedidos de cada dirección (en la red celular la comparten muchos
   teléfonos): si no se pueden leer, la página espera cada vez más antes de insistir,
-  hasta 5 minutos. Si pasan más de 12 minutos sin una lectura exitosa, lo avisa.
+  hasta 5 minutos. Si pasan más de 12 minutos sin una lectura exitosa o el
+  contador se desajusta al dormir, la lista muestra una advertencia hasta que se vuelva a leer.
   Conviene adelantar `actualizado` en cada edición. Vale la fecha válida más
   reciente. A igual fecha, una respuesta atrasada solo puede agregar o agravar
   cortes. Para dar por habilitado el paso o rebajar un corte, se espera otra
@@ -126,6 +130,8 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
   del teléfono cambia o el contador se detiene al dormir, se vuelve a consultar
   al servidor. Mientras no se pueda confirmar la hora, se advierte al usuario
   y solo se descartan los reportes cuyo plazo ya transcurrió en el contador.
+  Si falta la cabecera `Date`, se conserva la última referencia conocida y se
+  toma la fecha del reporte más nuevo como límite inferior de la hora actual.
 - Los archivos del [ejemplo fluvial](../herramientas/FLOODHUB.md) se piden
   solo al abrir esa prueba en la demo. Su descarga no condiciona la instalación
   de la aplicación sin conexión.
@@ -203,7 +209,9 @@ Es de solo lectura: no tiene formulario y no usa Supabase.
   de la fuente. Las zonas vencen en pantalla sin pedir otro resumen. Hasta la
   próxima lectura se muestran las zonas vigentes y se avisa si la vista es parcial.
   `barrios_hasta` y `recientes_hasta` indican cuándo se deja de conocer cada
-  agregado. Si vencen los barrios, se usa la grilla de zonas. Si vence el total
+  agregado. Si vencen los barrios, se usa la grilla de zonas. Una celda mixta
+  vencida puede conservar reportes sueltos con un plazo propio. Si la respuesta
+  llega con plazos vencidos, se vuelve a consultar una sola vez. Si vence el total
   reciente, se oculta. El gris solo indica menos de tres reportes cuando hay
   una lectura que lo confirma.
 - Límite conocido: el plan gratuito da unos 10 ms de proceso por pedido. Alcanza para los

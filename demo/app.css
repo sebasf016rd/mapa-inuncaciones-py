@@ -276,6 +276,8 @@ body>footer{display:none}
 }
 @media(max-width:899px) and (min-height:521px),(max-width:479px){
   #busca,#zona,#yo,#crecidas{transition:opacity .18s}
+  /* Reservar el alto de la ficha mientras se carga el píxel sin tapar el buscador. */
+  #estado.consultando{min-height:min(440px,calc(100% - 180px))}
   #estado{transition:transform .2s}
   .moviendo #inundaciones :is(#busca,#zona,#yo,#crecidas){opacity:0;pointer-events:none}
   .moviendo #estado{transform:translateY(105%);pointer-events:none}

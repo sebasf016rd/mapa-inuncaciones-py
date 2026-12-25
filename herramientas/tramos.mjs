@@ -66,6 +66,10 @@ const TRAMOS = {
 const COSTANERA = {avisos: ['as-costanera-montevideo', 'as-costanera-gralsantos', 'as-costanera-canadon'],
   dice: 'La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón.'};
 const CAMBIOS = {
+  // Solo la entrada desde Colón hasta la primera conexión vehicular. El resto de la vía 817924082 sigue hacia el centro.
+  'costanera-constant': {avisos: ['as-colon-constant'], dice: 'cierra el acceso a Benjamín Constant en esta esquina.',
+    titulo: 'Acceso cerrado a Benjamín Constant desde Colón', lugar: 'Benjamín Constant y Av. Colón, Asunción',
+    desde: [-25.2767017, -57.6401661], hasta: [-25.2768654, -57.6399303], vias: [23146738, 817924082]},
   'costanera-rio-ypane': {...COSTANERA, titulo: 'Calle Río Ypané: por ahora solo se usa para salir del centro', lugar: 'Calle Río Ypané, desde la Costanera, Asunción',
     desde: [-25.27585, -57.63433], vias: [401489437, 420104341, 459231194, 23175034]},
   // Las otras calles que bajan a la Costanera van a la Chacarita, y de ahí al centro.
@@ -260,9 +264,19 @@ function leido(clave, id) {
 const [salida, cambios] = pedidos.length ? structuredClone([guardados, cambiosGuardados]) : [{}, {}];
 const contar = (clave, lineas) => console.log(clave, lineas.map(l => (largo(l) / 1000).toFixed(1) + ' km, ' + l.length + ' puntos').join(' + '));
 for (const clave of claves.filter(c => CAMBIOS[c])) {
-  const {titulo, lugar, avisos, desde, vias: ids} = CAMBIOS[clave];
+  const {titulo, lugar, avisos, desde, hasta, vias: ids} = CAMBIOS[clave];
   // El sentido cerrado es el del dibujo: empieza en la punta por donde no se puede entrar.
-  const lineas = porVias(clave, ids).map(l => simplificar(desde && metros(l[0], desde) > metros(l.at(-1), desde) ? [...l].reverse() : l, 5));
+  const partes = porVias(clave, ids);
+  const lineas = partes.map(l => {
+    if (desde && metros(l[0], desde) > metros(l.at(-1), desde)) l = [...l].reverse();
+    if (hasta) {
+      const fin = l.findIndex(p => metros(p, hasta) < 2);
+      if (partes.length !== 1 || metros(l[0], desde) >= 2 || fin < 1)
+        throw new Error(`${clave}: cambió la vía de OpenStreetMap. Verificá los extremos del acceso.`);
+      l = l.slice(0, fin + 1);
+    }
+    return simplificar(l, 5);
+  });
   cambios[clave] = {titulo, lugar, ...(desde && {sentido: true}), avisos: Object.fromEntries(avisos.map(id => [id, leido(clave, id)])), lineas: lineas.map(codificar)};
   contar(clave, lineas);
 }

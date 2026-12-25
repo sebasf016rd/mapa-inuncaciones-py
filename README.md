@@ -19,11 +19,12 @@ La web muestra imágenes preparadas por nivel de zoom en `teselas/{z}/{x}/{y}.pn
 La consulta de un punto siempre usa el píxel de zoom 13, a la resolución del análisis de unos 30 m.
 Los niveles más alejados se calculan por mayoría de cuatro píxeles. Ante un empate gana el código más alto.
 
-Para abrir la primera zona, la página pide el índice y un mosaico WebP sin pérdida de zoom 10, 11 o 12 en paralelo.
-Una vez visible la capa, puede descargar en segundo plano el mosaico de zoom 13 para consultar esa zona.
-Omite esa descarga si el navegador indica ahorro de datos o una conexión 3G o más lenta.
-Si falta un mosaico, su SHA-256 difiere del índice o el punto cae fuera de él, usa los PNG correspondientes.
-Los reportes se siguen consultando por separado.
+La página pide el índice al abrir y carga las teselas PNG de la vista inicial.
+Un enlace con `#punto` abre directamente el lugar compartido. En Cloudflare las
+teselas de zoom 13 se agrupan en lotes PNG. La consulta aprovecha las imágenes
+ya cargadas y el enlace compartido conserva el píxel consultado con cinco decimales.
+Los mosaicos WebP se siguen publicando por compatibilidad con versiones anteriores.
+Los avisos y los reportes vecinales se consultan por separado.
 
 ## Agregar o actualizar una zona
 1. Dejá la fuente en el repo: un `.geojson` (campo `riesgo` = alto / medio / bajo / agua) o una carpeta de teselas compactas (`indice.json` + `t_*.json` / `a_*.json`).

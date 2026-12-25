@@ -43,6 +43,13 @@ mapa. Después pide juntas las otras 23, y recién entonces habilita el gráfico
 y la reproducción. Si falta algún archivo por hora, usa la grilla entera. Con
 ahorro de datos, el resumen no descarga nada.
 
+Cada hora validada se puede reutilizar por 30 minutos con la API Cache del
+navegador. Es una caché independiente de la instalación sin conexión. Al cambiar
+la hora o volver a la pestaña se oculta la ventana vencida mientras se actualiza.
+La primera hora nueva permite consultar el mapa. El selector y la reproducción
+se habilitan al completar las 24 horas. Si falla la descarga, **Reintentar**
+vuelve a pedir los archivos a la red.
+
 Los colores de cada hora se calculan una sola vez, en una imagen que cubre toda
 la grilla. Leaflet la mueve y la agranda con el mapa, así que arrastrar o
 acercar no recalcula nada. Las estelas del viento siguen su camino cuando
@@ -57,8 +64,8 @@ el ciclo más reciente en `datos-gfs`, en un commit sin padres. No guardes
 trabajo manual en esa rama. Si cambia la firma del commit automático, el
 contenido esperado o la referencia durante la actualización, se detiene.
 
-En la URL de proyecto de GitHub Pages se leen `gfs/` y `gfs.json` de esa rama
-por `raw.githubusercontent.com`. En otros dominios se usan `./gfs/` y
+En la URL de proyecto de GitHub Pages y en los dos sitios de Cloudflare se leen
+`gfs/` y `gfs.json` de esa rama por `raw.githubusercontent.com`. En otros dominios se usan `./gfs/` y
 `./gfs.json`, que deben renovarse con el generador en el servidor de
 publicación o redirigir a esa rama. Si faltan horas, la interfaz ofrece
 reintentar y oculta los valores vencidos.

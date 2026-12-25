@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { relojLectura } from '../demo/comunidad/zonas.js';
 
 const pagina = readFileSync(new URL('../demo/index.html', import.meta.url), 'utf8').replaceAll('\r\n', '\n');
 const [codigo] = pagina.match(/^function unaPorAviso\([\s\S]*?\n}\n/m);
@@ -74,10 +75,35 @@ test('un aviso igual conserva su marca, y solo las copias distintas se cuentan c
 const funcion = nombre => pagina.match(new RegExp(`^function ${nombre}\\([\\s\\S]*?\\n}\\n`, 'm'))[0];
 const AHORA = Date.parse('2026-12-23T12:00:00Z'), MINUTO = 60000, HORA = 60 * MINUTO;
 
-test('la edad de la lectura para el camino no salta al corregir el reloj en ninguna dirección', () => {
-  const hace = new Function('performance', funcion('hace') + 'return hace;')({now: () => 8500});
+test('Compartir conserva el píxel de riesgo y los cinco decimales a ambos lados de los bordes', () => {
+  const {pixelRiesgo, coordenadasEnlace, puntoCompartido} = new Function('zonasCiudad',
+    ['pixelRiesgo', 'fueraDelModelo', 'coordenadasEnlace', 'puntoCompartido'].map(funcion).join('') +
+    'return {pixelRiesgo, coordenadasEnlace, puntoCompartido};')([]);
+  const enviar = (lat, lng) => {
+    const par = coordenadasEnlace(lat, lng, 13);
+    assert.match(par, /^-\d+\.\d{5},-\d+\.\d{5}$/);
+    const destino = puntoCompartido('#punto=' + par);
+    assert.deepEqual(pixelRiesgo(...destino, 13), pixelRiesgo(lat, lng, 13));
+    assert.equal(coordenadasEnlace(...destino, 13), par);
+    return par;
+  };
+  assert.equal(enviar(-27.317713238657355, -55.88590621948243), '-27.31771,-55.88590');
+  assert.equal(enviar(-27.318, -55.885), '-27.31800,-55.88500');
+  const ancho = 256 * 2 ** 13;
+  for (const [x, y] of [[723017, 1214109], [723200, 1214208], [713728, 1200640]]) {
+    const norte = Math.atan(Math.sinh(Math.PI * (1 - 2 * y / ancho))) * 180 / Math.PI;
+    const oeste = x * 360 / ancho - 180;
+    for (const dy of [-1e-7, 0, 1e-7]) for (const dx of [-1e-7, 0, 1e-7]) enviar(norte + dy, oeste + dx);
+  }
+});
+
+test('la edad de la lectura para el camino no salta al corregir el reloj en ninguna dirección', t => {
+  const hace = new Function(funcion('hace') + 'return hace;')();
+  t.mock.method(performance, 'now', () => 8500);
   for (const ajuste of [-2, 2]) {
-    assert.equal(hace({reloj: Date.now() + ajuste * HORA, contador: 500}), 8000);
+    const lectura = relojLectura(AHORA, {reloj: Date.now() + ajuste * HORA, contador: 500});
+    assert.equal(hace(lectura), 8000);
+    assert.equal(lectura.incierto, true);
   }
   assert.equal(hace({edad: 0}), 0);
   assert.equal(hace(null), Infinity);
@@ -175,14 +201,16 @@ test('si empatan las fechas, se conservan los cortes más graves de ambas listas
 function abrirLista() {
   const textos = {actRep: {textContent: 'Cargando los avisos…'}, vacio: {textContent: ''}}, pedidos = [], documento = {hidden: false};
   let reloj = AHORA, contador = 1000;
-  const codigo = ['hace', 'releerAvisos', 'dudaAvisos', 'revisarAvisos', 'mirarAvisos'].map(funcion).join('') +
+  const codigo = ['hace', 'relojAvisos', 'releerAvisos', 'dudaAvisos', 'revisarAvisos', 'mirarAvisos'].map(funcion).join('') +
     [/^const sinAvisos = [\s\S]*?;\n/m, /^let turnoAvisos = .*\n/m, /^let avisosFallas = .*\n/m, /^addEventListener\('online', .*\n/m, /^avisos\.catch\([\s\S]*?\n}\);\n/m].map(r => pagina.match(r)[0]).join('');
   const lista = new Function('Date', 'performance', 'fetch', 'document', '$', `
+    ${relojLectura.toString()}
+    const moduloReloj = Promise.resolve({relojLectura});
     let avisosLeidos = null, avisosFecha = 0, avisosMalos = 0, relectura = null, duda = '', filtro = 'vigente', fallar, conectar;
     const avisos = {catch(f) { fallar = f; }}, addEventListener = (_, f) => { conectar = f; };
     const window = {}, urlAvisos = 'reportes.json', AbortSignal = {}, horaServidor = () => Date.now(), leerAvisos = r => r;
     function recibirAvisos(fecha) {
-      avisosLeidos = {reloj: Date.now(), contador: performance.now()};
+      avisosLeidos = relojAvisos();
       avisosFecha = fecha;
       revisarAvisos();
       return true;
@@ -193,6 +221,7 @@ function abrirLista() {
     id => id === 'listaAvisos' ? {querySelector: () => textos.vacio} : textos[id]);
   return {
     ...lista, pedidos, documento,
+    ajustar(ms) { reloj += ms; },
     // Pasa el tiempo de a un minuto, como el reloj de la página, y la red contesta con `respuesta`: una fecha, o nada si no hay conexión.
     async pasar(minutos, respuesta) {
       for (let i = 0; i < minutos; i++) {
@@ -219,6 +248,24 @@ function abrirLista() {
 }
 const FIGURAN = 'No figuran avisos vigentes en esta lista. Los anteriores están en Previos.';
 const FALTAN = 'No vemos avisos vigentes, pero la lista puede estar incompleta. Los anteriores están en Previos.';
+
+test('tras dormir sin conexión la duda persiste hasta que se vuelve a leer la lista', async () => {
+  const l = abrirLista();
+  l.recibirAvisos(AHORA);
+  await new Promise(setImmediate);
+  l.ajustar(HORA);
+  const pendiente = l.mirarAvisos(true);
+  assert.equal(l.dice[1], FALTAN);
+  l.pedidos[0].no(new TypeError('sin conexión'));
+  await pendiente;
+  assert.equal(l.dice[1], FALTAN);
+  l.ajustar(-HORA);
+  const confirmar = l.mirarAvisos(true);
+  assert.equal(l.dice[1], FALTAN);
+  l.pedidos[1].si(AHORA);
+  await confirmar;
+  assert.equal(l.dice[1], FIGURAN);
+});
 
 test('con la página abierta, el texto cambia solo cuando la lista cumple 48 h', async () => {
   const l = abrirLista(), fecha = AHORA - 48 * HORA + 90000;
