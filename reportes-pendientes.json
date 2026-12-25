@@ -1438,7 +1438,7 @@
    "titulo": "Villeta inundada: más de 500 familias asistidas",
    "lugar": "Villeta (Central)",
    "fecha": "2026-12-25",
-   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: siguen unas 575 familias afectadas y el agua avanza. Río a 8,90 m. Vuelve a vigente.",
+   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: siguen unas 575 familias afectadas y el agua avanza. Río a 8,90 m. Vuelve a vigente. 25/12 ABC (16:05): río a 8,90 m en Villeta, 11 cm más.",
    "falta": "la nota no nombra barrios ni calles",
    "fuentes": [
     {
@@ -1454,6 +1454,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/25/villeta-registran-575-familias-afectadas-por-las-inundaciones-y-refuerzan-la-asistencia-municipal/",
+     "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color (ANNP)",
+     "url": "https://www.abc.com.py/clima/2026/12/25/inundaciones-rio-paraguay-supera-su-record-historico-en-asuncion/",
      "fecha": "2026-12-25"
     }
    ]
@@ -2130,6 +2135,91 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/25/una-nochebuena-bajo-el-agua-la-solidaridad-intento-devolver-la-esperanza-a-las-familias-damnificadas/",
+     "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "as-puertobotanico",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Puerto Botánico: pobladores afectados por la crecida",
+   "lugar": "Puerto Botánico, Asunción",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ÚH: personas de esta zona fueron llevadas a la Plaza Héroes del Chaco por la crecida del río Paraguay.",
+   "falta": "Overture solo tiene lugares sueltos con ese nombre, sin el límite del barrio",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/tras-un-leve-respiro-el-rio-paraguay-vuelve-a-subir-2-centimetros-en-asuncion-y-alcanza-los-9-03-metros",
+     "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "as-santarosa",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Santa Rosa: pobladores afectados por la crecida",
+   "lugar": "Santa Rosa, Asunción",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ÚH: la zona figura entre las afectadas por la crecida del río Paraguay.",
+   "falta": "Overture tiene un barrio Santa Rosa junto a Trinidad, pero hay otros homónimos en Asunción: confirmar que sea ese",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/tras-un-leve-respiro-el-rio-paraguay-vuelve-a-subir-2-centimetros-en-asuncion-y-alcanza-los-9-03-metros",
+     "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "as-nuevaesperanza",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Nueva Esperanza: pobladores afectados por la crecida",
+   "lugar": "Nueva Esperanza, Asunción",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ÚH: la zona figura entre las afectadas por la crecida del río Paraguay.",
+   "falta": "no figura en Overture en esa zona de Asunción",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/tras-un-leve-respiro-el-rio-paraguay-vuelve-a-subir-2-centimetros-en-asuncion-y-alcanza-los-9-03-metros",
+     "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "as-cerrito",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Cerrito: pobladores afectados por la crecida",
+   "lugar": "Cerrito, Asunción",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ÚH: la zona figura entre las afectadas por la crecida del río Paraguay.",
+   "falta": "no figura en Overture en esa zona de Asunción",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/tras-un-leve-respiro-el-rio-paraguay-vuelve-a-subir-2-centimetros-en-asuncion-y-alcanza-los-9-03-metros",
+     "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "as-lombardo",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Lombardo: pobladores afectados por la crecida",
+   "lugar": "Lombardo, Asunción",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ÚH: la zona figura entre las afectadas por la crecida del río Paraguay.",
+   "falta": "la nota no aclara si es un barrio o la zona de la calle Lombardo",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/tras-un-leve-respiro-el-rio-paraguay-vuelve-a-subir-2-centimetros-en-asuncion-y-alcanza-los-9-03-metros",
      "fecha": "2026-12-25"
     }
    ]

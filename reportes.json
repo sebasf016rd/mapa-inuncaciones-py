@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T14:50:00-03:00",
+ "actualizado": "2026-12-25T17:55:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -1501,8 +1501,8 @@
    "lon": -57.48354,
    "aprox": true,
    "ubicacion": "dentro del límite del barrio Piquete Cué (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
-   "fecha": "2026-12-23",
-   "detalle": "17/12 ABC: más de 250 familias desplazadas en Limpio por la crecida del río Paraguay. 18/12 HOY: Piquete Cué bajo agua; unas 250 familias afectadas, refugiadas en escuelas (Escuela 311 Obreros Unidos, Colegio Faniel) y en el polideportivo de la plaza San Blas; el puesto de IPS de la zona también evacuó. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 Telefuturo: el agua inunda la zona de Piquete Cué y bloquea accesos, incluido el del puesto del IPS. Vuelve a vigente. 22/12 Monumental: más de 350 familias evacuadas de Piquete Cué; faltan agua potable y atención en los refugios. 23/12 ÚH: Piquete Cué es la zona más golpeada de Limpio; el distrito evacúa a unas 1.000 familias, repartidas en 37 albergues.",
+   "fecha": "2026-12-25",
+   "detalle": "17/12 ABC: más de 250 familias desplazadas en Limpio por la crecida del río Paraguay. 18/12 HOY: Piquete Cué bajo agua; unas 250 familias afectadas, refugiadas en escuelas (Escuela 311 Obreros Unidos, Colegio Faniel) y en el polideportivo de la plaza San Blas; el puesto de IPS de la zona también evacuó. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 Telefuturo: el agua inunda la zona de Piquete Cué y bloquea accesos, incluido el del puesto del IPS. Vuelve a vigente. 22/12 Monumental: más de 350 familias evacuadas de Piquete Cué; faltan agua potable y atención en los refugios. 23/12 ÚH: Piquete Cué es la zona más golpeada de Limpio; el distrito evacúa a unas 1.000 familias, repartidas en 37 albergues. 25/12 ABC: sigue entre las comunidades ribereñas bajo agua.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1528,6 +1528,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/mas-de-mil-familias-evacuadas-y-alerta-por-posible-aislamiento-en-limpio",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/25/albergue-de-emergencia-en-predio-del-ips-alivio-navideno-frente-a-una-crisis/",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -1740,8 +1745,8 @@
    "lon": -57.5916,
    "aprox": true,
    "ubicacion": "extremo de la calle Cañadón Chaqueño del lado de la Costanera Norte (OSM)",
-   "fecha": "2026-12-23",
-   "detalle": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00).",
+   "fecha": "2026-12-25",
+   "detalle": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00). 25/12 ÚH (16:22): el agua tomó los alrededores del Refugio Roggio, sobre Cañadón Chaqueño y cerca del puente Héroes del Chaco, e inundó casas enteras; los damnificados se trasladaron. La nota no informa si el acceso reabrió. Río a 9,03 m en Asunción (15:30).",
    "fuentes": [
     {
      "medio": "HOY",
@@ -1762,6 +1767,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/crecida-del-rio-paraguay-no-se-detiene-y-llega-a-8-82-metros-en-el-puerto-de-asuncion",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/tras-un-leve-respiro-el-rio-paraguay-vuelve-a-subir-2-centimetros-en-asuncion-y-alcanza-los-9-03-metros",
+     "fecha": "2026-12-25"
     }
    ],
    "corte": "total"
@@ -2043,7 +2053,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
    "fecha": "2026-12-24",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm).",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2078,6 +2088,11 @@
     {
      "medio": "ABC Color (ANNP)",
      "url": "https://www.abc.com.py/nacionales/2026/12/25/tregua-de-navidad-rio-paraguay-retrocede-un-centimetro-en-asuncion/",
+     "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color (ANNP)",
+     "url": "https://www.abc.com.py/clima/2026/12/25/inundaciones-rio-paraguay-supera-su-record-historico-en-asuncion/",
      "fecha": "2026-12-25"
     }
    ]
