@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T21:43:21-03:00",
+ "actualizado": "2026-12-25T09:42:25-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -37,7 +37,7 @@
    "lon": -56.50483,
    "aprox": false,
    "fecha": "2026-12-21",
-   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: sigue cerrado al tránsito. 20/12 ABC: sigue colapsado el puente del ramal Choré – Liberación. 21/12 ABC: sigue colapsado; se construye al costado un paso alternativo con tubos en el cauce. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 22/12 MOPC: habilitado el paso auxiliar con alcantarillas celulares; se restableció la conexión Liberación – Choré. ABC: pasan todo tipo de vehículos, con precaución. La reconstrucción del puente queda para más adelante. Pasa a previo.",
+   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: sigue cerrado al tránsito. 20/12 ABC: sigue colapsado el puente del ramal Choré – Liberación. 21/12 ABC: sigue colapsado; se construye al costado un paso alternativo con tubos en el cauce. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 22/12 MOPC: habilitado el paso auxiliar con alcantarillas celulares; se restableció la conexión Liberación – Choré. ABC: pasan todo tipo de vehículos, con precaución. La reconstrucción del puente queda para más adelante. Pasa a previo. 23/12 MOPC: el camino auxiliar está en uso; sigue pendiente la solución definitiva del puente.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -97,6 +97,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/22/habilitan-puente-alternativo-en-chore-y-queda-pendiente-el-de-general-resquin/",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/san-pedro-pobladores-usan-camino-auxiliar-y-aplauden-la-posibilidad-de-volver-a-trabajar/",
+     "fecha": "2026-12-23"
     }
    ],
    "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)",
@@ -1558,7 +1563,7 @@
    "aprox": true,
    "ubicacion": "dentro del polígono de la Isla Margarita (Overture 2026-12-16, verificado con shapely); punto interior",
    "fecha": "2026-12-24",
-   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir. 21/12 DMH: el río llegó a 7,37 m, nivel de desastre. 23/12 ABC: el río bajó unos 6 cm en dos días; parte de los pobladores sigue en Porto Murtinho (Brasil). 24/12 ABC: siguen afectadas 120 familias; río a 7,29 m (bajó 8 cm en tres días).",
+   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir. 21/12 DMH: el río llegó a 7,37 m, nivel de desastre. 23/12 ABC: el río bajó unos 6 cm en dos días; parte de los pobladores sigue en Porto Murtinho (Brasil). 24/12 ABC: siguen afectadas 120 familias; río a 7,29 m (bajó 8 cm en tres días). 24/12 ÚH: numerosas familias siguen rodeadas por el agua.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1578,6 +1583,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/24/esperanza-de-navidad-nivel-del-rio-vuelve-a-bajar-en-el-pantanal-aunque-siguen-las-inundaciones/",
+     "fecha": "2026-12-24"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/alto-paraguay-registra-leve-bajante-del-rio-pero-cientos-de-familias-siguen-afectadas-por-inundaciones",
      "fecha": "2026-12-24"
     }
    ]
@@ -2778,6 +2788,51 @@
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/24/armada-paraguaya-continua-con-la-evacuacion-de-familias-afectadas-por-la-crecida-del-pilcomayo/",
+     "fecha": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "ne-cerrito-casco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Cerrito: la ciudad sigue bajo agua del río Paraná",
+   "lugar": "Casco urbano de Cerrito (Ñeembucú)",
+   "lat": -27.33419,
+   "lon": -57.63844,
+   "aprox": true,
+   "ubicacion": "dentro del límite del casco urbano de Cerrito (Overture 2026-12-16); la nota habla de la ciudad, no de una calle",
+   "fecha": "2026-12-24",
+   "detalle": "24/12 ABC: la ciudad permanece bajo agua del río Paraná; 68 personas están en albergues escolares (dato al 23/12). La nota no precisa qué parte está inundada. Antecedente: 20/12, 507 familias evacuadas en el distrito.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/21/rio-paraguay-llega-a-910-metros-y-cierran-el-cruce-fronterizo-alberdi-formosa/",
+     "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/24/inundaciones-en-neembucu-1171-familias-estan-afectadas-y-617-ya-fueron-evacuadas/",
+     "fecha": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "ne-humaita-tuyucue",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Tuyucué: ocho viviendas inundadas",
+   "lugar": "Zona urbana de Tuyucué, Humaitá (Ñeembucú)",
+   "lat": -27.12388,
+   "lon": -58.45394,
+   "aprox": true,
+   "ubicacion": "dentro del límite de la localidad Tuyu Cue (Overture 2026-12-16); no son las casas exactas",
+   "fecha": "2026-12-24",
+   "detalle": "24/12 ABC (COE, datos al 23/12): ocho viviendas inundadas en la zona urbana de Tuyucué.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/24/inundaciones-en-neembucu-1171-familias-estan-afectadas-y-617-ya-fueron-evacuadas/",
      "fecha": "2026-12-24"
     }
    ]

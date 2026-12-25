@@ -345,52 +345,67 @@
   },
   {
    "id": "mi-vflorida-mangaita",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Barrio Manga Ita inundado por el Tebicuary",
    "lugar": "Barrio Manga Ita, Villa Florida (Misiones)",
-   "fecha": "2026-12-17",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
+   "fecha": "2026-12-24",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/17/villa-florida-crecida-del-rio-tebicuary-obliga-a-106-familias-a-evacuar-sus-viviendas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/24/villa-florida-familias-pasaran-la-nochebuena-fuera-de-sus-casas-por-la-crecida-del-rio-tebicuary/",
+     "fecha": "2026-12-24"
     }
    ]
   },
   {
    "id": "mi-vflorida-mangayvyra",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Barrio Manga Yvyra inundado por el Tebicuary",
    "lugar": "Barrio Manga Yvyra, Villa Florida (Misiones)",
-   "fecha": "2026-12-17",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
+   "fecha": "2026-12-24",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/17/villa-florida-crecida-del-rio-tebicuary-obliga-a-106-familias-a-evacuar-sus-viviendas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/24/villa-florida-familias-pasaran-la-nochebuena-fuera-de-sus-casas-por-la-crecida-del-rio-tebicuary/",
+     "fecha": "2026-12-24"
     }
    ]
   },
   {
    "id": "mi-vflorida-sanfrancisco",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Barrio San Francisco inundado por el Tebicuary",
    "lugar": "Barrio San Francisco, Villa Florida (Misiones)",
-   "fecha": "2026-12-17",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
+   "fecha": "2026-12-24",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/17/villa-florida-crecida-del-rio-tebicuary-obliga-a-106-familias-a-evacuar-sus-viviendas/",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/24/villa-florida-familias-pasaran-la-nochebuena-fuera-de-sus-casas-por-la-crecida-del-rio-tebicuary/",
+     "fecha": "2026-12-24"
     }
    ]
   },
@@ -1068,7 +1083,7 @@
    "titulo": "Parte baja de Puerto Sastre inundada",
    "lugar": "Puerto Sastre, Carmelo Peralta (Alto Paraguay)",
    "fecha": "2026-12-24",
-   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente. 24/12 ABC: la mayoría de las familias afectadas fue trasladada a Vallemí.",
+   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente. 24/12 ABC: la mayoría de las familias afectadas fue trasladada a Vallemí. 24/12 ÚH: viviendas, patios y caminos internos siguen bajo agua.",
    "falta": "la nota no nombra el barrio ni el sector exacto",
    "fuentes": [
     {
@@ -1084,6 +1099,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/24/esperanza-de-navidad-nivel-del-rio-vuelve-a-bajar-en-el-pantanal-aunque-siguen-las-inundaciones/",
+     "fecha": "2026-12-24"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/alto-paraguay-registra-leve-bajante-del-rio-pero-cientos-de-familias-siguen-afectadas-por-inundaciones",
      "fecha": "2026-12-24"
     }
    ]
@@ -1295,7 +1315,7 @@
    "titulo": "Sajonia anegada",
    "lugar": "Sajonia, Asunción",
    "fecha": "2026-12-24",
-   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación.",
+   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación. 24/12 ABC (22:22): sigue afectada; el río llegó a 9,02 m (21:00), nuevo récord.",
    "falta": "Overture no tiene el límite del barrio Sajonia",
    "fuentes": [
     {
@@ -1316,6 +1336,11 @@
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/24/el-rio-paraguay-iguala-en-asuncion-el-record-historico-de-1983-al-alcanzar-los-901-metros/",
+     "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/24/record-historico-rio-paraguay-supera-la-marca-de-1983-y-asuncion-esta-bajo-agua/",
      "fecha": "2026-12-24"
     }
    ]
@@ -1561,13 +1586,13 @@
   },
   {
    "id": "ne-cerrito",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Cerrito: 507 familias evacuadas",
    "lugar": "Cerrito (Ñeembucú)",
-   "fecha": "2026-12-21",
-   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12). 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
-   "falta": "la nota no nombra barrios ni dice que el casco urbano esté inundado",
+   "fecha": "2026-12-24",
+   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12). 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC: la ciudad permanece bajo agua del río Paraná. Vuelve a vigente.",
+   "falta": "ya está en el mapa como ne-cerrito-casco",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1578,6 +1603,11 @@
      "medio": "Migraciones",
      "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/24/inundaciones-en-neembucu-1171-familias-estan-afectadas-y-617-ya-fueron-evacuadas/",
+     "fecha": "2026-12-24"
     }
    ]
   },
@@ -2019,6 +2049,40 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/24/hay-familias-que-aun-no-tienen-un-colchon-seco-soledad-nunez-destaca-la-solidaridad-frente-a-la-catastrofe/",
+     "fecha": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "ce-limpio-salado",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Sector Salado de Limpio: agua casi hasta el techo",
+   "lugar": "Sector Salado, Limpio (Central)",
+   "fecha": "2026-12-24",
+   "detalle": "24/12 HOY: el agua subió de noche y cubrió casas casi hasta el techo; unas 16 familias están en un tinglado de la zona.",
+   "falta": "Overture no tiene el sector Salado de Limpio; solo Tarumandy del Río Salado, que es otro lugar (Luque)",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/24/agua-cubrio-hasta-el-techo-en-limpio-no-tuvimos-tiempo-ni-de-sacar-nuestras-cosas",
+     "fecha": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "ap-puenteseco-acaray",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente Seco sobre el río Acaray: evalúan clausura preventiva",
+   "lugar": "Av. Perú, entre Ciudad del Este y Hernandarias (Alto Paraná)",
+   "fecha": "2026-12-24",
+   "detalle": "24/12 ABC: alerta preventiva de la Municipalidad; el agua podría sobrepasar el puente. Todavía no está cerrado. Cruce de Av. República del Perú con el río Acaray según Overture: -25.46827, -54.62613 (sin confirmar que sea el Puente Seco).",
+   "falta": "confirmar el cierre o que el agua haya llegado al puente",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/este/2026/12/24/alertan-sobre-posible-clausura-del-puente-sobre-el-rio-acaray/",
      "fecha": "2026-12-24"
     }
    ]
