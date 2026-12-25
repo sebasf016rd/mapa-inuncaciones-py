@@ -1067,8 +1067,8 @@
    "tipo": "barrio",
    "titulo": "Parte baja de Puerto Sastre inundada",
    "lugar": "Puerto Sastre, Carmelo Peralta (Alto Paraguay)",
-   "fecha": "2026-12-23",
-   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente.",
+   "fecha": "2026-12-24",
+   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente. 24/12 ABC: la mayoría de las familias afectadas fue trasladada a Vallemí.",
    "falta": "la nota no nombra el barrio ni el sector exacto",
    "fuentes": [
     {
@@ -1080,6 +1080,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/23/rio-paraguay-comienza-a-bajar-y-renace-la-esperanza-en-el-pantanal/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/24/esperanza-de-navidad-nivel-del-rio-vuelve-a-bajar-en-el-pantanal-aunque-siguen-las-inundaciones/",
+     "fecha": "2026-12-24"
     }
    ]
   },
@@ -1262,9 +1267,9 @@
    "tipo": "barrio",
    "titulo": "San Jerónimo alcanzado por el agua",
    "lugar": "San Jerónimo, Asunción",
-   "fecha": "2026-12-22",
-   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo. 22/12 ÚH: el agua entró al Centro Comunal de San Jerónimo, que era refugio de unas 80 personas; calle Agustín Barboza inundada; unas 120 familias evacuadas de la zona baja.",
-   "falta": "Overture no tiene el límite de San Jerónimo",
+   "fecha": "2026-12-24",
+   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo. 22/12 ÚH: el agua entró al Centro Comunal de San Jerónimo, que era refugio de unas 80 personas; calle Agustín Barboza inundada; unas 120 familias evacuadas de la zona baja. 24/12: publicado en el mapa (as-lomasanjeronimo).",
+   "falta": "ya está en el mapa como as-lomasanjeronimo",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -1275,23 +1280,43 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/el-nino-acorrala-a-damnificados-refugios-en-asuncion-cerca-de-hundirse-por-crecida-del-rio",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/24/crecida-del-rio-paraguay-inundaciones-en-asuncion-ya-alcanzan-loma-san-jeronimo/",
+     "fecha": "2026-12-24"
     }
    ]
   },
   {
    "id": "as-sajonia",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Sajonia anegada",
    "lugar": "Sajonia, Asunción",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-24",
+   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación.",
    "falta": "Overture no tiene el límite del barrio Sajonia",
    "fuentes": [
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/21/el-puerto-de-asuncion-comenzo-a-inundarse-y-ya-empezaron-las-evacuaciones/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/24/hay-familias-que-aun-no-tienen-un-colchon-seco-soledad-nunez-destaca-la-solidaridad-frente-a-la-catastrofe/",
+     "fecha": "2026-12-24"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/impactante-crecida-del-rio-paraguay-iguala-record-historico-de-1983-en-asuncion",
+     "fecha": "2026-12-24"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/24/el-rio-paraguay-iguala-en-asuncion-el-record-historico-de-1983-al-alcanzar-los-901-metros/",
+     "fecha": "2026-12-24"
     }
    ]
   },
@@ -1301,9 +1326,9 @@
    "tipo": "barrio",
    "titulo": "Cateura anegada",
    "lugar": "Cateura, Asunción",
-   "fecha": "2026-12-22",
-   "detalle": "21/12 La Nación: Cateura figura entre las zonas anegadas. 22/12 ÚH: la crecida dificulta el ingreso de los camiones recolectores al vertedero.",
-   "falta": "Overture no tiene el límite de Cateura",
+   "fecha": "2026-12-24",
+   "detalle": "21/12 La Nación: Cateura figura entre las zonas anegadas. 22/12 ÚH: la crecida dificulta el ingreso de los camiones recolectores al vertedero. 24/12: publicado en el mapa (as-cateura-vertedero).",
+   "falta": "ya está en el mapa como as-cateura-vertedero",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -1314,6 +1339,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/nadie-nos-esta-apoyando-el-drama-de-las-familias-de-falcon-que-evacuan-por-cuenta-propia",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/24/hay-familias-que-aun-no-tienen-un-colchon-seco-soledad-nunez-destaca-la-solidaridad-frente-a-la-catastrofe/",
+     "fecha": "2026-12-24"
     }
    ]
   },
@@ -1340,8 +1370,8 @@
    "tipo": "barrio",
    "titulo": "Yataity bajo más de 2 m de agua",
    "lugar": "Compañía Yataity, Pilar (Ñeembucú)",
-   "fecha": "2026-12-23",
-   "detalle": "21/12 ABC: zona fuera del muro de contención, con más de dos metros de agua. 23/12 ABC: la compañía sigue inundada por el desborde del arroyo Ñeembucú.",
+   "fecha": "2026-12-24",
+   "detalle": "21/12 ABC: zona fuera del muro de contención, con más de dos metros de agua. 23/12 ABC: la compañía sigue inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm).",
    "falta": "Yataity (Pilar) no figura en Overture",
    "fuentes": [
     {
@@ -1353,17 +1383,22 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/23/inundaciones-obligan-a-suspender-la-fiesta-hawaiana-de-pilar/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/24/pilar-habilitan-centro-de-mando-para-monitorear-la-crecida-y-coordinar-evacuaciones-las-24-horas/",
+     "fecha": "2026-12-24"
     }
    ]
   },
   {
    "id": "ce-villeta",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Villeta inundada: más de 500 familias asistidas",
    "lugar": "Villeta (Central)",
    "fecha": "2026-12-22",
-   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta.",
+   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
    "falta": "la nota no nombra barrios ni calles",
    "fuentes": [
     {
@@ -1599,13 +1634,13 @@
   },
   {
    "id": "ne-py04-montuoso-corte",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Corte anunciado de la Ruta PY04 en el sector Montuoso",
    "lugar": "Ruta PY04, tramo Pilar – San Ignacio (Ñeembucú)",
    "aprox": true,
    "fecha": "2026-12-22",
-   "detalle": "21/12 ÚH: el MOPC anunció un corte de la ruta para bajar el agua que rodea Pilar; también se restaurará el desagüe hacia el arroyo Montuoso. 22/12 ABC: el 21/12 a la tarde empezaron los trabajos: cortes de terraplén y canales en dos puntos de la PY04, en Costa Medina e Isla Hú.",
+   "detalle": "21/12 ÚH: el MOPC anunció un corte de la ruta para bajar el agua que rodea Pilar; también se restaurará el desagüe hacia el arroyo Montuoso. 22/12 ABC: el 21/12 a la tarde empezaron los trabajos: cortes de terraplén y canales en dos puntos de la PY04, en Costa Medina e Isla Hú. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1622,13 +1657,13 @@
   },
   {
    "id": "ne-medina-corte",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Corte anunciado del camino a Costa Medina",
    "lugar": "Camino a Costa Medina, Pilar (Ñeembucú)",
    "aprox": true,
    "fecha": "2026-12-22",
-   "detalle": "21/12 ÚH: el MOPC anunció que abrirá un paso de agua entre la compañía, el canal de derivación y la circunvalación. 22/12 ABC: los trabajos empezaron el 21/12 a la tarde.",
+   "detalle": "21/12 ÚH: el MOPC anunció que abrirá un paso de agua entre la compañía, el canal de derivación y la circunvalación. 22/12 ABC: los trabajos empezaron el 21/12 a la tarde. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1686,12 +1721,12 @@
   },
   {
    "id": "nac-mopc-precaucion-py03-d005-py11",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puentes con tránsito precautorio en la PY03, la D005 y la PY11",
    "lugar": "PY03 (Santaní – Salto del Guairá), D005 (General Resquín – Ko'ẽ Porã) y PY11 (Santa Rosa del Aguaray – Capitán Bado)",
    "fecha": "2026-12-22",
-   "detalle": "22/12 MOPC: pasar con precaución, según una primera inspección de daños; siguen las evaluaciones.",
+   "detalle": "22/12 MOPC: pasar con precaución, según una primera inspección de daños; siguen las evaluaciones. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
    "fuentes": [
     {
      "medio": "MOPC",
@@ -1703,12 +1738,12 @@
   },
   {
    "id": "co-sanjoseolero",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San José Olero: piden evacuación preventiva",
    "lugar": "Concepción",
    "fecha": "2026-12-22",
-   "detalle": "22/12 COE: San José Olero está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "detalle": "22/12 COE: San José Olero está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
    "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
    "fuentes": [
     {
@@ -1720,12 +1755,12 @@
   },
   {
    "id": "co-calaverita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Calaverita: piden evacuación preventiva",
    "lugar": "Concepción",
    "fecha": "2026-12-22",
-   "detalle": "22/12 COE: Calaverita está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "detalle": "22/12 COE: Calaverita está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
    "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
    "fuentes": [
     {
@@ -1737,12 +1772,12 @@
   },
   {
    "id": "co-sanroque",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San Roque: piden evacuación preventiva",
    "lugar": "Concepción",
    "fecha": "2026-12-22",
-   "detalle": "22/12 COE: parte de San Roque está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "detalle": "22/12 COE: parte de San Roque está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
    "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
    "fuentes": [
     {
@@ -1754,12 +1789,12 @@
   },
   {
    "id": "co-sanantonio",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San Antonio: piden evacuación preventiva",
    "lugar": "Concepción",
    "fecha": "2026-12-22",
-   "detalle": "22/12 COE: San Antonio está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "detalle": "22/12 COE: San Antonio está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
    "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
    "fuentes": [
     {
@@ -1771,12 +1806,12 @@
   },
   {
    "id": "co-fatima",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Fátima: piden evacuación preventiva",
    "lugar": "Concepción",
    "fecha": "2026-12-22",
-   "detalle": "22/12 COE: Fátima está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m.",
+   "detalle": "22/12 COE: Fátima está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
    "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
    "fuentes": [
     {
@@ -1831,14 +1866,19 @@
    "tipo": "barrio",
    "titulo": "Valle Apu'a inundada",
    "lugar": "Compañía Valle Apu'a, Pilar (Ñeembucú)",
-   "fecha": "2026-12-23",
-   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú.",
+   "fecha": "2026-12-24",
+   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm).",
    "falta": "Valle Apu'a no figura en Overture",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/23/inundaciones-obligan-a-suspender-la-fiesta-hawaiana-de-pilar/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/24/pilar-habilitan-centro-de-mando-para-monitorear-la-crecida-y-coordinar-evacuaciones-las-24-horas/",
+     "fecha": "2026-12-24"
     }
    ]
   },
@@ -1931,16 +1971,55 @@
    "id": "ph-py05-concepcion-km7",
    "estado": "vigente",
    "tipo": "ruta",
-   "titulo": "Ruta PY05 cerca de Concepción: el agua está a centímetros de la calzada",
+   "titulo": "Ruta PY05 cerca de Concepción: el agua alcanzó media calzada",
    "lugar": "Ruta PY05, Pozo Colorado – Concepción, a unos 7 km de Concepción",
-   "fecha": "2026-12-23",
-   "detalle": "23/12 ABC: el río Paraguay está a menos de 10 cm de superar un tramo sin asfaltar de unos 100 m. La nota no informa corte del tránsito.",
-   "falta": "todavía no hay desborde ni corte confirmado; falta el km exacto",
+   "fecha": "2026-12-24",
+   "detalle": "23/12 ABC: el río Paraguay está a menos de 10 cm de superar un tramo sin asfaltar de unos 100 m. La nota no informa corte del tránsito. 24/12 ABC: el agua empezó a sobrepasar un sector de la ruta y llegó a media calzada. Ganaderos sacaron el agua y levantan el nivel con maquinaria. La nota no confirma un corte total.",
+   "falta": "falta el km exacto: \"a unos 7 km de Concepción\" puede quedar entre 1 y 7 km al oeste del puente Nanawa",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/23/temen-que-el-agua-sobrepase-sectores-del-tramo-pozo-colorado-concepcion/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/24/concepcion-rio-paraguay-presenta-lento-avance-y-ganaderos-evitan-que-agua-corte-ruta-py05/",
+     "fecha": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "ph-nuevaasuncion",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Nueva Asunción entre las localidades más afectadas",
+   "lugar": "Nueva Asunción (Presidente Hayes)",
+   "fecha": "2026-12-24",
+   "detalle": "24/12 La Nación: figura entre las localidades del Bajo Chaco más afectadas por la crecida.",
+   "falta": "la nota no dice qué parte está inundada",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/24/armada-paraguaya-continua-con-la-evacuacion-de-familias-afectadas-por-la-crecida-del-pilcomayo/",
+     "fecha": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "as-planta-asfaltica",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Planta asfáltica municipal inundada",
+   "lugar": "Planta asfáltica municipal, Asunción",
+   "fecha": "2026-12-24",
+   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria.",
+   "falta": "ubicación exacta de la planta",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/24/hay-familias-que-aun-no-tienen-un-colchon-seco-soledad-nunez-destaca-la-solidaridad-frente-a-la-catastrofe/",
+     "fecha": "2026-12-24"
     }
    ]
   }
