@@ -350,7 +350,7 @@
    "titulo": "Barrio Manga Ita inundado por el Tebicuary",
    "lugar": "Barrio Manga Ita, Villa Florida (Misiones)",
    "fecha": "2026-12-24",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente. 25/12 ABC: el Tebicuary bajó a 5,74 m (-7 cm); la nota no nombra barrios.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -362,6 +362,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/24/villa-florida-familias-pasaran-la-nochebuena-fuera-de-sus-casas-por-la-crecida-del-rio-tebicuary/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/25/villa-florida-el-nivel-del-rio-tebicuary-baja-pero-la-amenaza-sigue-latente/",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -372,7 +377,7 @@
    "titulo": "Barrio Manga Yvyra inundado por el Tebicuary",
    "lugar": "Barrio Manga Yvyra, Villa Florida (Misiones)",
    "fecha": "2026-12-24",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente. 25/12 ABC: el Tebicuary bajó a 5,74 m (-7 cm); la nota no nombra barrios.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -384,6 +389,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/24/villa-florida-familias-pasaran-la-nochebuena-fuera-de-sus-casas-por-la-crecida-del-rio-tebicuary/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/25/villa-florida-el-nivel-del-rio-tebicuary-baja-pero-la-amenaza-sigue-latente/",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -394,7 +404,7 @@
    "titulo": "Barrio San Francisco inundado por el Tebicuary",
    "lugar": "Barrio San Francisco, Villa Florida (Misiones)",
    "fecha": "2026-12-24",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente. 25/12 ABC: el Tebicuary bajó a 5,74 m (-7 cm); la nota no nombra barrios.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -406,6 +416,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/24/villa-florida-familias-pasaran-la-nochebuena-fuera-de-sus-casas-por-la-crecida-del-rio-tebicuary/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/25/villa-florida-el-nivel-del-rio-tebicuary-baja-pero-la-amenaza-sigue-latente/",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -1418,12 +1433,12 @@
   },
   {
    "id": "ce-villeta",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Villeta inundada: más de 500 familias asistidas",
    "lugar": "Villeta (Central)",
-   "fecha": "2026-12-22",
-   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
+   "fecha": "2026-12-25",
+   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: siguen unas 575 familias afectadas y el agua avanza. Río a 8,90 m. Vuelve a vigente.",
    "falta": "la nota no nombra barrios ni calles",
    "fuentes": [
     {
@@ -1435,6 +1450,11 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/22/crecida-del-rio-paraguay-pone-en-riesgo-el-suministro-de-agua-potable-en-concepcio",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/25/villeta-registran-575-familias-afectadas-por-las-inundaciones-y-refuerzan-la-asistencia-municipal/",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -2042,14 +2062,19 @@
    "tipo": "ruta",
    "titulo": "Planta asfáltica municipal inundada",
    "lugar": "Planta asfáltica municipal, Asunción",
-   "fecha": "2026-12-24",
-   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria.",
+   "fecha": "2026-12-25",
+   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla.",
    "falta": "ubicación exacta de la planta",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/24/hay-familias-que-aun-no-tienen-un-colchon-seco-soledad-nunez-destaca-la-solidaridad-frente-a-la-catastrofe/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/crecida-del-rio-paraguay-inunda-el-90-de-la-planta-asfaltica-y-paraliza-la-produccion-de-mezcla-en-asuncion",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -2076,14 +2101,36 @@
    "tipo": "puente",
    "titulo": "Puente Seco sobre el río Acaray: evalúan clausura preventiva",
    "lugar": "Av. Perú, entre Ciudad del Este y Hernandarias (Alto Paraná)",
-   "fecha": "2026-12-24",
-   "detalle": "24/12 ABC: alerta preventiva de la Municipalidad; el agua podría sobrepasar el puente. Todavía no está cerrado. Cruce de Av. República del Perú con el río Acaray según Overture: -25.46827, -54.62613 (sin confirmar que sea el Puente Seco).",
-   "falta": "confirmar el cierre o que el agua haya llegado al puente",
+   "fecha": "2026-12-25",
+   "detalle": "24/12 ABC: alerta preventiva de la Municipalidad; el agua podría sobrepasar el puente. Todavía no está cerrado. Cruce de Av. República del Perú con el río Acaray según Overture: -25.46827, -54.62613 (sin confirmar que sea el Puente Seco). 25/12: clausurado (ÚH); publicado en el mapa (ap-puenteseco).",
+   "falta": "ya está en el mapa como ap-puenteseco",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/este/2026/12/24/alertan-sobre-posible-clausura-del-puente-sobre-el-rio-acaray/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/video-clausuran-puente-seco-por-crecida-del-rio-acaray-y-piden-evacuar-zonas-bajas",
+     "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "ne-cambacua",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Camba Cuá con acceso difícil por la inundación",
+   "lugar": "Camba Cuá (Ñeembucú)",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ABC: la inundación dificulta el acceso a la comunidad.",
+   "falta": "no figura en Overture en Ñeembucú; la nota no indica el distrito",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/25/una-nochebuena-bajo-el-agua-la-solidaridad-intento-devolver-la-esperanza-a-las-familias-damnificadas/",
+     "fecha": "2026-12-25"
     }
    ]
   }
