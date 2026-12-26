@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T01:43:42-03:00",
+ "actualizado": "2026-12-26T05:42:34-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -2853,8 +2853,8 @@
    "lon": -57.64082,
    "aprox": true,
    "ubicacion": "dentro del límite del barrio Itá Enramada (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
-   "fecha": "2026-12-24",
-   "detalle": "24/12 ÚH y La Nación: Itá Enramada está entre los barrios de Asunción afectados por la crecida del río Paraguay. Las notas no precisan las calles.",
+   "fecha": "2026-12-26",
+   "detalle": "24/12 ÚH y La Nación: Itá Enramada está entre los barrios de Asunción afectados por la crecida del río Paraguay. Las notas no precisan las calles. 26/12 ABC (01:50): el río avanza en el barrio y corta el paso sobre la avenida Perón. Río a 9,03 m en Asunción el 25/12, nuevo récord.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -2870,6 +2870,11 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/24/armada-paraguaya-continua-con-la-evacuacion-de-familias-afectadas-por-la-crecida-del-pilcomayo/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/26/el-rio-avanza-sobre-la-avenida-peron-agua-viboras-y-cables-acechan-en-ita-enramada/",
+     "fecha": "2026-12-26"
     }
    ]
   },
@@ -3017,24 +3022,29 @@
   },
   {
    "id": "as-peron-itaenramada",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
-   "titulo": "Av. Perón: agua sobre parte de la calzada cerca del puerto Itá Enramada",
+   "titulo": "Av. Perón cortada por el agua en Itá Enramada: solo cruzan vehículos altos",
    "lugar": "Av. Juan Domingo Perón, final de la vía, junto al puerto Itá Enramada (Lambaré)",
    "lat": -25.36105,
    "lon": -57.64673,
    "aprox": true,
    "ubicacion": "extremo de Av. Perón junto al puerto Itá Enramada (Overture)",
-   "fecha": "2026-12-23",
-   "detalle": "23/12 ABC (17:59): el río Paraguay cubre parte del asfalto y los conductores deben frenar; la nota no informa corte. 25/12: se carga como previo porque el reporte ya tiene más de 48 h. No se informó que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-26",
+   "detalle": "23/12 ABC (17:59): el río Paraguay cubre parte del asfalto y los conductores deben frenar; la nota no informa corte. 25/12: se carga como previo porque el reporte ya tiene más de 48 h. No se informó que haya bajado el agua: confirmar antes de ir. 26/12 ABC (01:50): el agua ya corta el paso sobre la avenida; algunos vehículos altos todavía cruzan, los bajos no. Hay cables y víboras en el agua: no cruzar a pie ni en vehículo y buscar otro camino. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/23/rio-paraguay-ya-inundo-el-club-de-caza-y-pesca-y-llega-a-la-avenida-peron/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/26/el-rio-avanza-sobre-la-avenida-peron-agua-viboras-y-cables-acechan-en-ita-enramada/",
+     "fecha": "2026-12-26"
     }
    ],
-   "corte": "precaución"
+   "corte": "parcial"
   },
   {
    "id": "co-museo-cuartel",
