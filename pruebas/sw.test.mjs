@@ -6,7 +6,35 @@ import { createHash, webcrypto } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 const fuente = readFileSync(new URL('../cloudflare/sw.js', import.meta.url), 'utf8');
+const registro = readFileSync(new URL('../cloudflare/sw-registro.js', import.meta.url), 'utf8');
 const sha256 = texto => createHash('sha256').update(texto).digest('hex');
+
+test('en el teléfono solo una pestaña ya controlada y sin tocar activa y recarga la versión nueva', async () => {
+  for (const [control, ahorro, tocar] of [[false, false, false], [true, false, false], [true, true, false],
+    [true, false, true], [false, true, false]]) {
+    const eventos = {}, mensajes = [], acciones = [];
+    const addEventListener = (evento, fn) => { eventos[evento] = fn; };
+    const nueva = {state: 'installing', addEventListener, postMessage: m => mensajes.push(m)};
+    const sw = {controller: control ? {} : null, addEventListener,
+      async register() { acciones.push('registrar'); return {installing: nueva}; },
+      async getRegistration() { acciones.push('consultar'); return {installing: nueva}; }};
+    vm.runInNewContext(registro, {navigator: {serviceWorker: sw}, ahorrarDatos: ahorro,
+      addEventListener, location: {reload: () => acciones.push('recargar')}});
+    if (ahorro && !control) {
+      assert.equal(eventos.load, undefined);
+      continue;
+    }
+    await eventos.load();
+    if (tocar) eventos.pointerdown();
+    nueva.state = 'installed';
+    eventos.statechange();
+    eventos.controllerchange();
+    eventos.controllerchange();
+    const cambiar = control && !tocar;
+    assert.deepEqual(mensajes, cambiar ? ['activar'] : []);
+    assert.deepEqual(acciones, [ahorro ? 'consultar' : 'registrar', ...(cambiar ? ['recargar'] : [])]);
+  }
+});
 
 // Lo que arma preparar.py: los archivos, cada página con su marca, y sw.js con la lista y los hashes.
 function publicar(version, textos, comentario = '') {

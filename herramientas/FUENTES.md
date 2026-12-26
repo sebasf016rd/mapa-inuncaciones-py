@@ -5,9 +5,10 @@ vecinales ni decide si un camino está habilitado. Los caudales se muestran apar
 
 ## Abrir el mapa
 
-En el teléfono, abrí [la revisión en la demo](https://demo.mapainundacionespy.org/demo/?fuentes=revision#fuentes).
-El enlace es público. Podés volver desde **Avisos → Revisar fuentes externas** mientras conserves
-`?fuentes=revision`. La demo habitual y las muestras ficticias no cargan esta vista.
+En el teléfono, abrí [la revisión en la demo](https://demo.mapainundacionespy.org/demo/revisar-fuentes).
+El enlace es público y funciona aunque tengas una copia anterior de la portada en el navegador.
+Podés volver desde **Avisos → Revisar fuentes externas** en esa misma página. También funciona
+`/demo/?fuentes=revision#fuentes`. La demo habitual y las muestras ficticias no cargan esta vista.
 
 Para una copia local, desde la raíz del proyecto, con Python 3.13 y Node.js 22.24, ejecutá
 

@@ -92,6 +92,9 @@ if (produccion) {
   assert.match(html, /Publicidad de ejemplo/);
   assert.match(html, /floodhub\/visor\.js/);
   assert.match(html, /externos\/visor\.js/);
+  const entradaFuentes = await pedir('/demo/revisar-fuentes');
+  assert.equal(entradaFuentes.redirected, false);
+  assert.match(await entradaFuentes.text(), /id="irFuentes"/);
   const muestra = await (await pedir('/demo/floodhub/ejemplo.json')).json();
   assert.equal(muestra.ejemplo, true);
   assert.equal(muestra.alertas.length, 2);

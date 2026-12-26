@@ -27,7 +27,7 @@ Los mosaicos WebP se siguen publicando por compatibilidad con versiones anterior
 Los avisos y los reportes vecinales se consultan por separado.
 
 Para contrastar noticias de rutas, reportes de inundación y pronósticos de caudal, abrí
-[Fuentes externas en la demo](https://demo.mapainundacionespy.org/demo/?fuentes=revision#fuentes).
+[Fuentes externas en la demo](https://demo.mapainundacionespy.org/demo/revisar-fuentes).
 La [revisión](herramientas/FUENTES.md) no cambia los avisos ni el ruteo.
 
 ## Agregar o actualizar una zona

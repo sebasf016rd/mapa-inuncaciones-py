@@ -136,7 +136,7 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
   solo al abrir esa prueba en la demo. Su descarga no condiciona la instalación
   de la aplicación sin conexión.
 - La [revisión de fuentes externas](../herramientas/FUENTES.md) se abre con
-  `/demo/?fuentes=revision#fuentes`. Solo el Worker de la demo incluye
+  `/demo/revisar-fuentes`. Solo el Worker de la demo incluye
   `/api/fuentes/` y su respaldo de lectura. La instalación sin conexión no guarda esta vista.
 - La lista y la versión salen de lo que se publica. Al publicar otra versión, la
   página abre con la copia anterior, baja la nueva completa y se recarga sola si

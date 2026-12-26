@@ -484,10 +484,13 @@ let externos;
 const parametrosFuentes = new URLSearchParams(location.search);
 const fuentesLocales = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
   parametrosFuentes.get('fuentes') === 'local';
+// El enlace directo pasa por la red incluso con una versión anterior de la portada en sw.js.
+const entradaFuentes = location.pathname === '/demo/revisar-fuentes';
 const fuentesDemo = location.origin === 'https://demo.mapainundacionespy.org' &&
-  parametrosFuentes.get('fuentes') === 'revision';
+  (entradaFuentes || parametrosFuentes.get('fuentes') === 'revision');
 if (conCamino && !parametrosFuentes.has('floodhub') && (fuentesLocales || fuentesDemo)) {
   VISTAS.fuentes = 'externos';
+  if (entradaFuentes && !location.hash) history.replaceState(history.state, '', '#fuentes');
   $('irFuentes').hidden = false;
   const estilos = document.createElement('link');
   estilos.rel = 'stylesheet';

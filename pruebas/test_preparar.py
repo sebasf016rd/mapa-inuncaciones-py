@@ -44,6 +44,17 @@ class ArchivosPublicosTest(unittest.TestCase):
         for marca in ("irFuentes", "externos/", "tituloExternos", "GloFAS", "VISTAS.fuentes"):
             self.assertNotIn(marca, pagina)
 
+    def test_el_enlace_directo_no_reutiliza_la_portada_guardada_y_solo_existe_en_la_demo(self):
+        with tempfile.TemporaryDirectory() as carpeta:
+            sitio = Path(carpeta)
+            preparar.reglas(sitio, False)
+            reglas = (sitio / "_redirects").read_text(encoding="utf8")
+            self.assertRegex(reglas, r"(?m)^/demo/revisar-fuentes\s+/demo/\s+200$")
+            preparar.reglas(sitio, True)
+            publicas = (sitio / "_redirects").read_text(encoding="utf8")
+            self.assertNotIn("revisar-fuentes", publicas)
+            self.assertNotIn("/demo/", publicas)
+
 
 class GuardarAplicacionTest(unittest.TestCase):
     def armar(self, textos, base="demo"):
