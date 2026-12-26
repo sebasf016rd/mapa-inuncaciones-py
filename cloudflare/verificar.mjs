@@ -79,7 +79,7 @@ if (produccion) {
   assert.equal((await vendedores.text()).trim(), 'google.com, pub-7832295076323576, DIRECT, f08c47fec0942fa0');
   assert.doesNotMatch(robots, /noindex/i);
   assert.match(html, /id="reportar"/);
-  assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org|floodhub|irFuentes|externos\//i);
+  assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org|floodhub|irFuentes|accesoFuentes|externos\//i);
   for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg']) {
     await pedir(ruta, 404);
   }
@@ -92,6 +92,8 @@ if (produccion) {
   assert.match(html, /Publicidad de ejemplo/);
   assert.match(html, /floodhub\/visor\.js/);
   assert.match(html, /externos\/visor\.js/);
+  assert.match(html, /id="accesoFuentes" href="#fuentes"/);
+  assert.match(html, /id="irFuentes"[^>]*href="#fuentes"/);
   const entradaFuentes = await pedir('/demo/revisar-fuentes');
   assert.equal(entradaFuentes.redirected, false);
   assert.match(await entradaFuentes.text(), /id="irFuentes"/);

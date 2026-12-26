@@ -1,7 +1,19 @@
 #avisoDemo{grid-area:aviso;display:flex;align-items:center;gap:8px;padding:3px 12px;background:#fff0ca;color:#573413;font-size:13px;line-height:1.25}
-#avisoDemo>:first-child{flex:none}
+#avisoDemo>div{margin-right:auto;text-wrap:balance}
+#avisoDemo b{margin-right:3px}
+#accesoFuentes{display:flex;align-items:center;flex:none;min-height:36px;padding:4px 10px;border-radius:8px;background:var(--verde);color:#fff;font-weight:600;text-decoration:none}
+#accesoFuentes:hover{background:#00504c}
+body:not([data-vista=mapa]) #accesoFuentes{display:none}
+#avisos #irFuentes{padding:10px 16px;border:0;border-bottom:1px solid var(--line);background:#f2f8f6}
 #ejemplo{display:flex;align-items:center;color:inherit;text-decoration:none}
-#reiniciar,#ejemplo{margin-left:auto;flex:none;min-height:32px;padding:3px 8px;background:transparent;border:1px solid #a88a57;border-radius:8px;font-size:12px;font-weight:600}
+#reiniciar,#ejemplo{flex:none;min-height:32px;padding:3px 8px;background:transparent;border:1px solid #a88a57;border-radius:8px;font-size:12px;font-weight:600}
+@media(max-width:399px){
+  #avisoDemo{padding-inline:8px;gap:6px}
+  #accesoFuentes,#ejemplo{padding-inline:7px}
+}
+@media(max-width:350px){
+  #avisoDemo{font-size:12px;gap:4px}
+}
 
 .publicidad {
   container-type:inline-size;display:flex;align-items:center;justify-content:center;

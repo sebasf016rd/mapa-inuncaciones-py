@@ -91,7 +91,12 @@ if (!conexionLenta && !puntoInicial) {
 </head>
 <body data-vista="mapa">
 <!-- solo-demo -->
-<div id="avisoDemo"><b>DEMO</b><span>Los reportes que enviás son públicos</span><a id="ejemplo" href="?ejemplo">Ver ejemplo</a><button id="reiniciar" type="button" hidden>Borrar pruebas</button></div>
+<div id="avisoDemo">
+  <div><b>DEMO</b> <span>Tus reportes son públicos</span></div>
+  <a id="accesoFuentes" href="#fuentes" hidden>Fuentes externas</a>
+  <a id="ejemplo" href="?ejemplo">Ver ejemplo</a>
+  <button id="reiniciar" type="button" hidden>Borrar pruebas</button>
+</div>
 <!-- Muestra local, sin solicitudes a redes publicitarias. -->
 <aside class="publicidad" id="anuncio" aria-label="Publicidad de ejemplo">
   <small>Publicidad de ejemplo</small>
@@ -293,7 +298,7 @@ if (!conexionLenta && !puntoInicial) {
 <!-- solo-demo -->
 <section id="externos" aria-labelledby="tituloExternos" hidden>
   <header>
-    <a href="#avisos" aria-label="Volver a Avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <a id="volverFuentes" href="#avisos" aria-label="Volver a Avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
     <h2 id="tituloExternos" tabindex="-1">Fuentes externas</h2>
     <button type="button" id="releerExternos" aria-label="Actualizar fuentes" title="Actualizar fuentes" disabled>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6m10-2a8 8 0 0 0-14-5M4 13a8 8 0 0 0 14 5"/></svg>
@@ -487,15 +492,18 @@ const fuentesLocales = ['localhost', '127.0.0.1', '[::1]'].includes(location.hos
 // El enlace directo pasa por la red incluso con una versión anterior de la portada en sw.js.
 const entradaFuentes = location.pathname === '/demo/revisar-fuentes';
 const fuentesDemo = location.origin === 'https://demo.mapainundacionespy.org' &&
-  (entradaFuentes || parametrosFuentes.get('fuentes') === 'revision');
+  parametrosFuentes.get('fuentes') !== 'local';
 if (conCamino && !parametrosFuentes.has('floodhub') && (fuentesLocales || fuentesDemo)) {
   VISTAS.fuentes = 'externos';
   if (entradaFuentes && !location.hash) history.replaceState(history.state, '', '#fuentes');
-  $('irFuentes').hidden = false;
-  const estilos = document.createElement('link');
-  estilos.rel = 'stylesheet';
-  estilos.href = 'externos/visor.css';
-  document.head.append(estilos);
+  for (const id of ['accesoFuentes', 'irFuentes']) {
+    $(id).hidden = false;
+    $(id).onclick = () => {
+      const mapa = id === 'accesoFuentes';
+      $('volverFuentes').href = mapa ? '#mapa' : '#avisos';
+      $('volverFuentes').setAttribute('aria-label', mapa ? 'Volver al mapa' : 'Volver a Avisos');
+    };
+  }
 }
 /* /solo-demo */
 let electricidad;
@@ -622,6 +630,13 @@ async function cambiarVista() {
   /* solo-demo */
   if (vista === 'fuentes') {
     document.querySelector('.pestanas a[href="#avisos"]').setAttribute('aria-current', 'page');
+    if (!$('estilosFuentes')) {
+      const estilos = document.createElement('link');
+      estilos.id = 'estilosFuentes';
+      estilos.rel = 'stylesheet';
+      estilos.href = 'externos/visor.css';
+      document.head.append(estilos);
+    }
     try {
       const modulo = await import('./externos/visor.js');
       if (vista !== 'fuentes') return;

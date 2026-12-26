@@ -1,6 +1,46 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
 import {filtrar, preparar} from '../demo/externos/datos.js';
+
+// Probar el bloque de entrada de la página real, con y sin el parámetro de la primera versión.
+const pagina = readFileSync(new URL('../demo/index.html', import.meta.url), 'utf8');
+const inicio = pagina.indexOf('/* solo-demo */', pagina.indexOf('let conLuz ='));
+const entrada = pagina.slice(inicio, pagina.indexOf('/* /solo-demo */', inicio));
+const demo = 'https://demo.mapainundacionespy.org/demo/';
+function abrir(url) {
+  const location = new URL(url), VISTAS = {}, enlaces = {}, cargas = [];
+  const $ = id => enlaces[id] ??= {hidden: true};
+  const history = {replaceState(_estado, _titulo, hash) { location.hash = hash; }};
+  const document = {createElement: () => ({}), head: {append: n => cargas.push(n.href)}};
+  vm.runInNewContext(entrada, {location, history, document, URLSearchParams, $, VISTAS, conCamino: true, conLuz: true});
+  return {vista: VISTAS.fuentes, mapa: !$('accesoFuentes').hidden, avisos: !$('irFuentes').hidden,
+    hash: location.hash, cargas};
+}
+
+test('la demo habitual permite entrar desde Mapa y Avisos sin activar las descargas de revisión', () => {
+  for (const sufijo of ['', '#avisos', '#fuentes', '?fuentes=revision#fuentes']) {
+    const estado = abrir(demo + sufijo);
+    assert.equal(estado.avisos, true, 'Falta la entrada en Avisos de ' + demo + sufijo);
+    assert.equal(estado.mapa, true, 'Falta la entrada en Mapa de ' + demo + sufijo);
+    assert.equal(estado.vista, 'externos');
+    assert.deepEqual(estado.cargas, []);
+  }
+  for (const id of ['accesoFuentes', 'irFuentes']) assert.match(pagina, new RegExp('<a id="' + id + '"[^>]*href="#fuentes"'));
+  assert.equal(abrir(demo + 'revisar-fuentes').hash, '#fuentes');
+  assert.equal(abrir(demo + 'revisar-fuentes#avisos').hash, '#avisos');
+});
+
+test('la revisión sigue separada de las simulaciones, de producción y de la copia local', () => {
+  for (const url of [demo + '?ejemplo', demo + '?floodhub=ejemplo', demo + '?fuentes=local',
+    'https://mapainundacionespy.org/', 'http://127.0.0.1:8794/demo/']) {
+    const estado = abrir(url);
+    assert.equal(estado.vista, undefined);
+    assert.ok(!estado.mapa && !estado.avisos);
+  }
+  assert.equal(abrir('http://127.0.0.1:8794/demo/?fuentes=local').vista, 'externos');
+});
 
 const intento = '2026-12-26T01:00:00Z', ahora = Date.parse(intento), hora = 3600000;
 const item = {id: 'APY-1', titulo: 'Puente en Concepción', fecha: '2026-12-24', lugar: 'Concepción',

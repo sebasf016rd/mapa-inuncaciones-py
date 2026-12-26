@@ -41,7 +41,7 @@ class ArchivosPublicosTest(unittest.TestCase):
 
     def test_la_revision_de_fuentes_se_quita_entera_en_produccion(self):
         pagina = preparar.para_produccion(preparar.RAIZ / "demo/index.html").decode()
-        for marca in ("irFuentes", "externos/", "tituloExternos", "GloFAS", "VISTAS.fuentes"):
+        for marca in ("irFuentes", "accesoFuentes", "externos/", "tituloExternos", "GloFAS", "VISTAS.fuentes"):
             self.assertNotIn(marca, pagina)
 
     def test_el_enlace_directo_no_reutiliza_la_portada_guardada_y_solo_existe_en_la_demo(self):

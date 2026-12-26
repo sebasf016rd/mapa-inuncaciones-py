@@ -135,7 +135,7 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
 - Los archivos del [ejemplo fluvial](../herramientas/FLOODHUB.md) se piden
   solo al abrir esa prueba en la demo. Su descarga no condiciona la instalación
   de la aplicación sin conexión.
-- La [revisión de fuentes externas](../herramientas/FUENTES.md) se abre con
+- La [revisión de fuentes externas](../herramientas/FUENTES.md) se abre desde Mapa, Avisos o
   `/demo/revisar-fuentes`. Solo el Worker de la demo incluye
   `/api/fuentes/` y su respaldo de lectura. La instalación sin conexión no guarda esta vista.
 - La lista y la versión salen de lo que se publica. Al publicar otra versión, la
