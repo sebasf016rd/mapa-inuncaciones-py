@@ -1891,18 +1891,23 @@
   },
   {
    "id": "co-fatima",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Barrio Fátima: piden evacuación preventiva",
    "lugar": "Concepción",
-   "fecha": "2026-12-22",
-   "detalle": "22/12 COE: Fátima está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
-   "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
+   "fecha": "2026-12-25",
+   "detalle": "22/12 COE: Fátima está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ÚH: hay al menos una vivienda inundada. 26/12: publicado en el mapa (co-fatima-barrio).",
+   "falta": "ya está en el mapa como co-fatima-barrio",
    "fuentes": [
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/23/coe-pide-evacuar-tres-zonas-de-concepcion-ante-crecida-record-del-rio-paraguay-a-964-m/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/video-rescatan-a-un-joven-atrapado-en-el-techo-de-una-casa-inundada-en-concepcion",
+     "fecha": "2026-12-26"
     }
    ]
   },
@@ -2393,6 +2398,23 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/ventana-para-evacuar-alberdi-es-de-solo-dos-dias-y-advierten-sobre-aislamiento-total",
+     "fecha": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "ne-humaita",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Humaitá: más de 300 familias evacuadas",
+   "lugar": "Humaitá (Ñeembucú)",
+   "fecha": "2026-12-26",
+   "detalle": "26/12 La Nación (15:30): más de 300 familias evacuadas por el avance del río Paraguay, con apoyo de la EBY. Río a 8,58 m en Humaitá (+10 cm).",
+   "falta": "la nota no nombra barrios, compañías ni caminos",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://lanacion.com.py/pais/2026/12/26/inundaciones-evacuan-a-mas-de-300-familias-de-humaita-con-apoyo-de-yacyreta",
      "fecha": "2026-12-26"
     }
    ]
