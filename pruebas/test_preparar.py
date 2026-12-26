@@ -32,7 +32,7 @@ class ArchivosPublicosTest(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "Faltan"):
                     preparar.archivos_publicos(not produccion)
             locales = {"demo/floodhub/datos.local.json", "demo/externos/datos.local.json", "demo/externos/datos.tmp"}
-            for nombre in ("visor.css", "visor.js", "datos.js"):
+            for nombre in ("visor.css", "visor.js", "mapa.js", "datos.js"):
                 self.assertIn("demo/externos/" + nombre, demo)
                 self.assertNotIn("demo/externos/" + nombre, principal)
             git.return_value = "\0".join(principal | demo | locales).encode()

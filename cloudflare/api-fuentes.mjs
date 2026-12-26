@@ -14,7 +14,7 @@ export async function atenderFuente(request, ctx, respaldo, cache = globalThis.c
   if ((origen && origen !== url.origin) || request.headers.get('Sec-Fetch-Site') === 'cross-site')
     return new Response(null, {status: 403, headers});
 
-  const clave = url.origin + '/.cache/fuentes-v1/' + nombre;
+  const clave = url.origin + '/.cache/fuentes-v2/' + nombre;
   const copia = await cache?.match(clave).then(r => r?.json()).catch(() => null);
   const inicial = respaldo.fuentes[nombre];
   let grupo = vigente(copia?.grupo, ahora) ? copia.grupo : null;

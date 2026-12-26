@@ -5,10 +5,19 @@ vecinales ni decide si un camino está habilitado. Los caudales se muestran apar
 
 ## Abrir el mapa
 
-En la [demo](https://demo.mapainundacionespy.org/demo/), tocá **Fuentes externas** arriba del mapa
-o **Avisos → Revisar fuentes externas**. El [enlace directo](https://demo.mapainundacionespy.org/demo/revisar-fuentes)
-también funciona si el navegador conserva una portada anterior. La consulta se inicia al abrir la vista.
-Las muestras ficticias se mantienen separadas.
+La [demo](https://demo.mapainundacionespy.org/demo/) muestra por defecto los reportes de Alerta PY y Encarnación
+que tienen día y zona conocidos. Tocá una etiqueta violeta para consultar el título, la fecha, la fuente y
+la precisión del lugar. El número cuenta referencias agrupadas, que pueden describir un mismo hecho.
+En **Capas → Reportes externos · 14 días** podés ocultarlas o volver a mostrarlas.
+
+La etiqueta representa una zona aproximada. Al acercar el mapa se retiran primero los departamentos,
+luego los distritos y las localidades. Las zonas más precisas se ocultan a escala de calle.
+Las etiquetas no cambian los recuentos de avisos y reportes vecinales, el riesgo ni los caminos.
+
+Para consultar también los comunicados sin ubicación, los casos sin día exacto y los caudales, tocá
+**Fuentes externas** arriba del mapa o **Avisos → Revisar fuentes externas**.
+El [enlace directo](https://demo.mapainundacionespy.org/demo/revisar-fuentes) también funciona si el navegador
+conserva una portada anterior. Las muestras ficticias se mantienen separadas.
 
 Para una copia local, desde la raíz del proyecto, con Python 3.13 y Node.js 22.24, ejecutá
 
@@ -45,7 +54,8 @@ La opción `?fuentes=local` solo funciona con un servidor local.
 - [Alerta PY](https://alertaspy.org/descargas) ofrece un [inventario JSON](https://alertaspy.org/api/public/datos/alerta-py.json).
   Se seleccionan inundaciones, desbordamientos, raudales, cortes, puentes dañados y comunidades aisladas.
   Se excluyen los casos resueltos. La fuente combina reportes ciudadanos, planillas y detecciones con IA.
-  Se conserva el grado de precisión que declara, sin representar un centro de distrito como sitio del hecho.
+  Las coordenadas se redondean según la precisión declarada. No se publica el punto original de quien reporta.
+  Si falta la precisión o no se reconoce, el reporte queda solo en la lista.
 - Los portales del [MOPC](https://mopc.gov.py/) y de [Asunción](https://www.asuncion.gov.py/) publican
   [noticias por WordPress](https://developer.wordpress.org/rest-api/reference/posts/). Se filtran los títulos
   y el contenido por términos de inundación o cambios en la circulación. Es una búsqueda de candidatos que
@@ -64,8 +74,8 @@ La opción `?fuentes=local` solo funciona con un servidor local.
 
 ## Actualización y publicación
 
-Cada vez que se abre la vista o se toca actualizar, la demo consulta cinco rutas de solo lectura,
-una por fuente. El Worker comparte cada lectura durante 15 minutos por centro de datos. Si un servicio
+El mapa consulta dos fuentes. Al abrir la lista se completan las que faltan y al tocar actualizar se
+consultan las cinco rutas de solo lectura. El Worker comparte cada lectura durante 15 minutos por centro de datos. Si un servicio
 falla, se indica la hora de la última lectura disponible, que puede ser el respaldo de la publicación.
 Después de 24 horas sin actualizar, esa fuente se retira. El botón no salta la caché del servidor.
 

@@ -58,6 +58,21 @@ test('los cinco contratos comparten fechas, referencias y marcas de lectura con 
   assert.notEqual((await alertas([{...alerta, titulo: 'Corrección'}])).items[0].lectura, fuentes.alerta.items[0].lectura);
 });
 
+test('Alerta PY reduce la precisión geográfica y conserva solo referencias con grado conocido en el mapa', async () => {
+  const f = {...alerta, latitud: -23.41783, longitud: -57.44821, departamento: 'Concepción', distrito: 'Belén',
+    precision_ubicacion: 'Solo se conoce el departamento (ubicación aproximada)'};
+  const zona = async cambios => (await alertas([{...f, ...cambios}])).items[0].area;
+  assert.deepEqual(await zona({}), {nivel: 'departamento', centro: [-23.4, -57.4], nombre: 'Concepción'});
+  assert.deepEqual(await zona({precision_ubicacion: 'Distrito identificado (ubicación aproximada)'}),
+    {nivel: 'distrito', nombre: 'Belén, Concepción', centro: [-23.42, -57.44]});
+  assert.deepEqual((await zona({precision_ubicacion: 'Localidad identificada (ubicación aproximada)'})).centro,
+    [-23.42, -57.45]);
+  assert.deepEqual((await zona({precision_ubicacion: 'Ubicación indicada por quien reportó, aún sin verificar'})).centro,
+    [-23.42, -57.45]);
+  for (const cambio of [{precision_ubicacion: 'nueva'}, {fecha: null}, {fecha: '2026-12'}, {latitud: null},
+    {longitud: -80}, {latitud: 30}, {departamento: ''}]) assert.equal(await zona(cambio), undefined);
+});
+
 test('Alerta PY separa fechas inciertas y no copia centroides ni repite registros', async () => {
   const g = await alertas([alerta, alerta, {...alerta, codigo: 'APY-6', fecha: '2026-12'},
     {...alerta, codigo: 'APY-7', fecha: null}, {...alerta, codigo: 'APY-8', fecha: '2026-11'},

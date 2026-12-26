@@ -311,7 +311,7 @@ if (!conexionLenta && !puntoInicial) {
       <button type="button" aria-pressed="false" aria-controls="caudalExterno">Caudal previsto</button>
     </div>
     <div id="notasExternas">
-      <p>Estas referencias no confirman cortes ni cambian los caminos sugeridos.</p>
+      <p>El mapa muestra en violeta las referencias de los últimos 14 días con fecha y zona conocidas. Al acercarte se ocultan las menos precisas. No confirman cortes ni cambian los caminos sugeridos.</p>
       <div class="filtros-fuentes">
         <select id="origenExterno" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
         <select id="fechaExterna" aria-label="Fecha">
@@ -628,8 +628,8 @@ async function cambiarVista() {
   if (anterior === 'luz' && vista !== anterior) electricidad?.cerrar();
   if (vista === 'avisos') mirarAvisos(true);
   /* solo-demo */
-  if (vista === 'fuentes') {
-    document.querySelector('.pestanas a[href="#avisos"]').setAttribute('aria-current', 'page');
+  if (VISTAS.fuentes && (vista === 'fuentes' || vista === 'mapa')) {
+    if (vista === 'fuentes') document.querySelector('.pestanas a[href="#avisos"]').setAttribute('aria-current', 'page');
     if (!$('estilosFuentes')) {
       const estilos = document.createElement('link');
       estilos.id = 'estilosFuentes';
@@ -637,15 +637,15 @@ async function cambiarVista() {
       estilos.href = 'externos/visor.css';
       document.head.append(estilos);
     }
-    try {
-      const modulo = await import('./externos/visor.js');
-      if (vista !== 'fuentes') return;
-      externos ??= modulo.iniciar({map, abrirEnMapa, margenes, local: fuentesLocales});
-      externos.abrir();
-    } catch {
+    // Las referencias son opcionales. No demorar el mapa ni la apertura de un punto compartido.
+    import('./externos/visor.js').then(modulo => {
+      if (vista !== 'fuentes' && vista !== 'mapa') return;
+      externos ??= modulo.iniciar({map, controlCapas, abrirEnMapa, margenes, local: fuentesLocales});
+      externos.abrir(vista === 'fuentes');
+    }).catch(() => {
       $('estadoExternos').textContent = 'No se pudo abrir la revisión. Recargá la página.';
-    }
-  } else if (vista !== 'mapa') externos?.cerrarZona();
+    });
+  } else externos?.ocultar();
   /* /solo-demo */
   if (punto) ubicar(...punto, 'Punto compartido');
   if (vista === 'pronostico') {

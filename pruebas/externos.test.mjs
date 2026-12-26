@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {filtrar, preparar} from '../demo/externos/datos.js';
+import {areaDe, filtrar, FUENTES_MAPA, leerDemo, preparar} from '../demo/externos/datos.js';
+import {desplazar, gruposExternos} from '../demo/externos/mapa.js';
 
 // Probar el bloque de entrada de la página real, con y sin el parámetro de la primera versión.
 const pagina = readFileSync(new URL('../demo/index.html', import.meta.url), 'utf8');
@@ -19,7 +20,7 @@ function abrir(url) {
     hash: location.hash, cargas};
 }
 
-test('la demo habitual permite entrar desde Mapa y Avisos sin activar las descargas de revisión', () => {
+test('la demo habitual permite entrar desde Mapa y Avisos sin descargar durante la detección del sitio', () => {
   for (const sufijo of ['', '#avisos', '#fuentes', '?fuentes=revision#fuentes']) {
     const estado = abrir(demo + sufijo);
     assert.equal(estado.avisos, true, 'Falta la entrada en Avisos de ' + demo + sufijo);
@@ -57,6 +58,51 @@ function datos() {
       fechas: ['2026-12-26', '2026-12-27', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-01']}
   }};
 }
+
+test('solo dos fuentes se necesitan para el mapa y se reutilizan al cargar las demás', async () => {
+  const llamadas = [], d = datos();
+  const pedir = async url => {
+    const fuente = url.split('/').pop();
+    llamadas.push(fuente);
+    return Response.json({version: 1, fuente, intento: '2025-12-26T00:00:00Z',
+      grupo: {...d.fuentes[fuente], consulta: '2025-12-26T00:00:00Z'}});
+  };
+  const mapa = await leerDemo(null, pedir, FUENTES_MAPA);
+  assert.deepEqual(llamadas, ['alerta', 'encarnacion']);
+  const lista = await leerDemo(mapa, pedir, ['mopc', 'asuncion', 'glofas']);
+  assert.deepEqual(Object.keys(lista.fuentes), llamadas);
+  assert.equal(lista.fuentes.alerta, mapa.fuentes.alerta);
+});
+
+test('solo se sitúan reportes fechados con una precisión admitida para su fuente', () => {
+  const area = {nivel: 'distrito', centro: [-23.4, -57.44], nombre: 'Concepción'};
+  const x = {...item, fuente: 'alerta', area};
+  assert.deepEqual(areaDe(x), {...area, zoom: 10});
+  for (const cambio of [{fuente: 'asuncion'}, {fuente: 'mopc'}, {fuente: 'glofas'}, {fecha: null},
+    {area: null}, {area: {...area, nivel: 'calle'}}, {area: {...area, nivel: 'constructor'}},
+    {area: {...area, centro: [31, -57]}}, {area: {...area, nombre: ''}}]) assert.equal(areaDe({...x, ...cambio}), null);
+  const municipal = {...item, fuente: 'encarnacion', zona: [-27.315, -55.9]};
+  assert.equal(areaDe(municipal).nivel, 'zona');
+  assert.equal(areaDe({...municipal, fecha: null}), null);
+  const fichas = ['departamento', 'distrito', 'localidad'].map(nivel => ({...x, area: {...area, nivel}}));
+  fichas.push(municipal, {...municipal, id: '2'}, {...municipal, fecha: null});
+  const grupos = z => gruposExternos(fichas, z, ([x, y]) => ({x: x * 300, y: y * 300})).map(g => g.length);
+  assert.deepEqual(grupos(7), [3, 2]);
+  assert.deepEqual(grupos(8), [2, 2]);
+  assert.deepEqual(grupos(11), [1, 2]);
+  assert.deepEqual(grupos(13), [2]);
+  assert.deepEqual(grupos(14), []);
+});
+
+test('las etiquetas ceden el lugar a las marcas de avisos sin mover las coordenadas', () => {
+  const p = {x: 200, y: 300};
+  assert.deepEqual(desplazar(p, []), [0, 0]);
+  const [dx, dy] = desplazar(p, [p, {x: 200, y: 256}]);
+  assert.ok(dy >= 41 && Math.abs(dx) <= 22, 'debe quedar libre por debajo de los dos avisos');
+  const [a, b] = desplazar(p, [], [{left: 150, right: 240, top: 290, bottom: 360}], {x: 390, y: 600});
+  assert.ok(p.y + b <= 269 && Math.abs(a) < 50, 'debe evitar el botón que tapa el centro');
+  assert.deepEqual(p, {x: 200, y: 300});
+});
 
 test('separar caudal, noticias con fecha en Paraguay y casos sin día exacto', () => {
   const {fichas, caudal, estados} = preparar(datos(), ahora);

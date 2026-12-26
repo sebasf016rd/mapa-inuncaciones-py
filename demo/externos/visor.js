@@ -1,4 +1,5 @@
-import {FUENTES, filtrar, leerDemo, normalizar, preparar} from './datos.js';
+import {areaDe, FUENTES, FUENTES_MAPA, filtrar, leerDemo, normalizar, preparar} from './datos.js';
+import {iniciarMapa} from './mapa.js';
 
 const $ = id => document.getElementById(id);
 const estado = new Intl.DateTimeFormat('es-PY', {timeZone: 'America/Asuncion', day: 'numeric', month: 'numeric',
@@ -22,45 +23,83 @@ function boton(texto, accion) {
   return b;
 }
 
+const precision = {departamento: 'Solo departamento', distrito: 'Solo distrito',
+  localidad: 'Localidad aproximada', zona: 'Zona aproximada'};
+
+function resumenMapa(grupo, titulo, estados, mostrar) {
+  const contenido = crear('div', null, 'pop reportes-externos');
+  contenido.append(crear('h3', titulo), crear('p', 'Últimos 14 días · Sin confirmación de corte.'));
+  for (const {ficha: x, area} of grupo) {
+    const nota = crear('article');
+    nota.append(crear('small', [FUENTES[x.fuente], dia(x.fecha), estados[x.fuente]].filter(Boolean).join(' · ')),
+      crear('strong', x.titulo), crear('span', precision[area.nivel] + ' · ' + area.nombre));
+    const enlaces = crear('div');
+    enlaces.append(boton('Ver ' + area.nivel, () => mostrar(x, true)));
+    if (x.enlaces.length) {
+      const enlace = crear('a', 'Fuente ↗');
+      enlace.href = x.enlaces[0];
+      enlace.target = '_blank';
+      enlace.rel = 'noopener noreferrer';
+      enlaces.append(enlace);
+    }
+    nota.append(enlaces);
+    contenido.append(nota);
+  }
+  return contenido;
+}
+
 function zonaExterna({map, abrirEnMapa, margenes}) {
   let globo;
-  function mostrar(x) {
+  function mostrar(x, desdeMapa = false) {
     const celda = Boolean(x.celda);
-    const [lat, lon] = x.celda || x.zona;
+    const area = areaDe(x);
+    const [lat, lon] = x.celda || area.centro;
     const contenido = crear('div', null, 'pop');
     contenido.append(crear('b', celda ? 'GloFAS · ' + x.ciudad : x.titulo),
       crear('p', celda ? 'Celda del modelo de caudal. No es una zona inundada.'
-        : 'Encarnación · ' + dia(x.fecha) + ' · Zona aproximada para revisar. No confirma un corte.'));
-    const volver = crear('a', 'Volver a fuentes');
+        : FUENTES[x.fuente] + ' · ' + dia(x.fecha) + ' · ' + precision[area.nivel] + ' · ' + area.nombre +
+          '. No confirma un corte.'));
+    const volver = crear('a', desdeMapa ? 'Ver todas las fuentes' : 'Volver a fuentes');
     volver.href = '#fuentes';
-    volver.onclick = cerrar;
+    volver.onclick = () => {
+      cerrar();
+      if (desdeMapa) {
+        $('volverFuentes').href = '#mapa';
+        $('volverFuentes').setAttribute('aria-label', 'Volver al mapa');
+      }
+    };
     contenido.append(volver);
     abrirEnMapa(() => {
       cerrar();
       const estilo = {interactive: false, color: '#694399', dashArray: '6 5', weight: 3, fillOpacity: 0.12};
       const capa = celda
         ? L.rectangle([[lat - .025, lon - .025], [lat + .025, lon + .025]], estilo)
-        : L.circle([lat, lon], {...estilo, radius: 600});
-      map.setView([lat, lon], celda ? 11 : 13, {animate: false});
-      capa.addTo(map);
-      // La punta en el borde deja ver el área sin señalar su centro como sitio del hecho.
-      globo = L.popup({...margenes, maxWidth: 240}).setLatLng([capa.getBounds().getNorth(), lon]).setContent(contenido);
-      globo.once('remove', () => { capa.remove(); globo = null; });
+        : area.nivel === 'zona' ? L.circle([lat, lon], {...estilo, radius: 600}) : null;
+      map.setView([lat, lon], celda ? 11 : area.zoom, {animate: false});
+      capa?.addTo(map);
+      // Ningún centro de distrito o departamento se señala como punto del hecho.
+      const ancla = capa ? [capa.getBounds().getNorth(), lon] : area.centro;
+      globo = L.popup({...margenes, maxWidth: 240, className: capa ? '' : 'area-administrativa'})
+        .setLatLng(ancla).setContent(contenido);
+      globo.once('remove', () => { capa?.remove(); globo = null; });
       globo.openOn(map);
     });
   }
   function cerrar() { globo?.remove(); }
+  map.on('zoomstart', cerrar);
   return {mostrar, cerrar};
 }
 
 export function iniciar(opciones) {
   const zona = zonaExterna(opciones);
+  const mapa = iniciarMapa(opciones, (grupo, titulo, estados) => resumenMapa(grupo, titulo, estados, zona.mostrar));
   const origen = $('origenExterno'), fecha = $('fechaExterna'), buscar = $('buscarExterno');
   const total = $('totalExternos'), lista = $('listaExternos'), mas = $('masExternos');
   const rio = $('rioExterno'), serie = $('serieExterna'), estadoVista = $('estadoExternos');
   const actualizar = $('releerExternos'), sinLeer = $('ocultarLeidos');
   const botones = document.querySelectorAll('#externos [aria-controls]');
-  let copia, vista, ocupada = false, tope = PAGINA, leidas = new Set(), ultimaConsulta = 0;
+  let copia, vista, ocupada = false, tope = PAGINA, leidas = new Set();
+  let activa = false, listaAbierta = false, listaPendiente = true, ultimaMapa = 0, ultimaLista = 0;
   try { leidas = new Set(JSON.parse(localStorage.getItem(LEIDAS) || '[]')); } catch {}
   for (const [id, nombre] of Object.entries(FUENTES))
     if (id !== 'glofas') origen.add(new Option(nombre, id));
@@ -113,7 +152,8 @@ export function iniciar(opciones) {
       pie.append(enlace);
     }
     if (!x.enlaces.length) caja.append(crear('small', 'Sin enlace a la fuente original.'));
-    if (x.zona) pie.append(boton('Ver zona', () => zona.mostrar(x)));
+    const area = areaDe(x);
+    if (area) pie.append(boton('Ver ' + area.nivel, () => zona.mostrar(x)));
     for (const ruta of x.rutas) {
       if (!vista.fichas.some(otra => otra.fuente !== x.fuente && otra.rutas.includes(ruta)) ||
           (!origen.value && fecha.value === 'todas' && consulta === ruta.toLowerCase() && !sinLeer.checked)) continue;
@@ -195,8 +235,11 @@ export function iniciar(opciones) {
     }
   };
 
-  function pintar() {
+  function pintar(completa = true) {
     vista = preparar(copia, Date.now());
+    mapa.actualizar(vista);
+    listaPendiente = !listaAbierta || !completa;
+    if (listaPendiente) return;
     const problemas = Object.entries(vista.estados).filter(([, aviso]) => aviso);
     const resumen = problemas.map(([id, aviso]) => {
       const fechaCopia = copia.fuentes[id]?.consulta;
@@ -221,8 +264,13 @@ export function iniciar(opciones) {
     listar();
   }
 
-  async function cargar() {
+  const reciente = t => t > 0 && Date.now() - t < 15 * 60000;
+  async function cargar(manual = false) {
     if (ocupada) return;
+    // Reutilizar las dos consultas del mapa al pasar a la lista, incluso si aún estaban en curso.
+    const completa = opciones.local || listaAbierta;
+    const ids = completa ? Object.keys(FUENTES).filter(id => manual || !reciente(ultimaMapa) || !FUENTES_MAPA.includes(id))
+      : FUENTES_MAPA;
     ocupada = actualizar.disabled = true;
     estadoVista.textContent = 'Leyendo las fuentes…';
     zona.cerrar();
@@ -232,12 +280,16 @@ export function iniciar(opciones) {
         const res = await fetch('externos/datos.local.json', {cache: 'no-store', signal: AbortSignal.timeout(45000)});
         if (!res.ok) throw new Error();
         datos = await res.json();
-      } else datos = await leerDemo(copia);
+      } else datos = await leerDemo(copia, fetch, ids);
       if (vista && Date.parse(datos.intento) < vista.intento) throw new Error();
       copia = datos;
-      pintar();
-      ultimaConsulta = Date.now();
+      pintar(completa);
+      if (opciones.local || ids.includes('alerta')) ultimaMapa = Date.now();
+      if (completa) ultimaLista = Date.now();
     } catch {
+      if (!completa && listaAbierta) return;
+      mapa.actualizar(null);
+      ultimaLista = ultimaMapa = 0;
       $('datosExternos').hidden = true;
       estadoVista.classList.add('advertencia');
       estadoVista.textContent = opciones.local
@@ -245,17 +297,27 @@ export function iniciar(opciones) {
         : 'No se pudieron consultar las fuentes. Revisá tu conexión y tocá actualizar.';
     } finally {
       ocupada = actualizar.disabled = false;
+      if (!completa && listaAbierta) cargar();
     }
   }
-  actualizar.onclick = cargar;
-  function abrir() {
+  actualizar.onclick = () => cargar(true);
+  function abrir(lista) {
+    activa = true;
+    listaAbierta = lista;
+    mapa.mostrar(true);
+    if (lista) zona.cerrar();
+    revisar();
+    if (!reciente(lista ? ultimaLista : ultimaMapa)) cargar();
+    else if (lista && listaPendiente) pintar();
+  }
+  function ocultar() {
+    activa = listaAbierta = false;
+    mapa.mostrar(false);
     zona.cerrar();
-    if (!vista || $('datosExternos').hidden || Date.now() - ultimaConsulta > 15 * 60000) cargar();
-    else revisar();
   }
   // Retirar la copia si se venció mientras la pestaña seguía abierta, incluso al volver del reposo.
   function revisar() {
-    if (!vista || ocupada || $('externos').hidden || document.hidden || $('datosExternos').hidden) return;
+    if (!vista || ocupada || !activa || document.hidden) return;
     const nueva = preparar(copia, Date.now());
     if (nueva.fichas.length !== vista.fichas.length || Boolean(nueva.caudal) !== Boolean(vista.caudal) ||
         JSON.stringify(nueva.estados) !== JSON.stringify(vista.estados)) {
@@ -265,5 +327,5 @@ export function iniciar(opciones) {
   }
   document.addEventListener('visibilitychange', revisar);
   setInterval(revisar, 60000);
-  return {abrir, cerrarZona: zona.cerrar};
+  return {abrir, ocultar};
 }

@@ -11,9 +11,22 @@ export const normalizar = texto => texto.toLowerCase().normalize('NFD').replace(
   .replace(/\b(py|d)[ -]?(\d{1,3})\b/g, (_, prefijo, n) => prefijo + n.padStart(prefijo === 'py' ? 2 : 3, '0'));
 const fechaPY = new Intl.DateTimeFormat('sv-SE', {timeZone: 'America/Asuncion'});
 
-export async function leerDemo(anterior, pedir = fetch) {
+export const FUENTES_MAPA = ['alerta', 'encarnacion'];
+// El zoom limita la escala de lectura. Un centro administrativo nunca ubica una calle.
+const ESCALAS = {departamento: 7, distrito: 10, localidad: 12, zona: 13};
+export function areaDe(x) {
+  if (!dia(x.fecha)) return null;
+  if (x.fuente === 'encarnacion' && enParaguay(x.zona))
+    return {nivel: 'zona', centro: x.zona, nombre: 'Encarnación', zoom: ESCALAS.zona};
+  const a = x.area;
+  if (x.fuente !== 'alerta' || !a || !Object.hasOwn(ESCALAS, a.nivel) || !enParaguay(a.centro) ||
+      typeof a.nombre !== 'string' || !a.nombre.trim()) return null;
+  return {...a, zoom: ESCALAS[a.nivel]};
+}
+
+export async function leerDemo(anterior, pedir = fetch, ids = Object.keys(FUENTES)) {
   const intentos = [];
-  const fuentes = await Promise.all(Object.keys(FUENTES).map(async id => {
+  const fuentes = await Promise.all(ids.map(async id => {
     const previa = anterior?.fuentes[id];
     try {
       const r = await pedir('/api/fuentes/' + id, {cache: 'no-store', signal: AbortSignal.timeout(22000)});
@@ -30,7 +43,8 @@ export async function leerDemo(anterior, pedir = fetch) {
   }));
   if (!intentos.length && !anterior) throw new Error('Sin conexión con la demo');
   const intento = Math.max(...intentos, Date.parse(anterior?.intento) || 0);
-  return {version: 1, intento: new Date(intento).toISOString(), fuentes: Object.fromEntries(fuentes)};
+  return {version: 1, intento: new Date(intento).toISOString(),
+    fuentes: {...anterior?.fuentes, ...Object.fromEntries(fuentes)}};
 }
 
 function enlaceSeguro(url) {

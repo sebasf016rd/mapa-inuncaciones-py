@@ -8,8 +8,9 @@ async page => {
   const grupo = (...items) => ({consulta: ahora, items});
   const caudal = {ciudad: 'Encarnación', rio: 'Paraná', celda: [-27.375, -55.925], valores: [0, 12, null, 13, 9, 8, 8]};
   const originales = {version: 1, intento: ahora, fuentes: {
-    alerta: grupo(nota('1', 'Puente en Concepción', {rutas: ['PY05']}),
-      nota('2', '<b>Sin fecha</b>', {fecha: null})),
+    alerta: grupo(nota('1', 'Puente en Concepción', {rutas: ['PY05'],
+      area: {nivel: 'distrito', centro: [-23.4, -57.44], nombre: 'Concepción'}}),
+      nota('2', '<b>Sin fecha</b>', {fecha: null, area: {nivel: 'distrito', centro: [-23.4, -57.44], nombre: 'Concepción'}})),
     mopc: grupo(nota('3', 'Reapertura de la PY05', {rutas: ['PY05'], citada: ['avisos']})),
     asuncion: grupo(...Array.from({length: 22}, (_, i) => nota(String(i + 10), 'Calle ' + i))),
     encarnacion: grupo(nota('4', 'Barrio San Pedro', {zona: [-27.31, -55.87]})),
@@ -47,7 +48,25 @@ async page => {
   comprobar(!pedidos.length && !await page.locator('#irFuentes').isVisible(), 'El servidor local exige la opción local');
   await page.goto(base + '/demo/?fuentes=local', {waitUntil: 'domcontentloaded'});
   await ver('#accesoFuentes');
-  comprobar(!pedidos.length, 'No pedir las fuentes antes de abrir la revisión');
+  await page.locator('.marca-externa').first().waitFor();
+  const externas = page.locator('.marca-externa');
+  comprobar(pedidos.length === 1 && await externas.count() === 2, 'Faltan los dos reportes con fecha y ubicación');
+  await page.locator('.marca-externa[title*="Concepción"]').click();
+  const globo = page.locator('.reportes-externos');
+  await globo.waitFor();
+  comprobar((await globo.innerText()).includes('Solo distrito') && (await globo.innerText()).includes('Alerta PY') &&
+    (await globo.innerText()).includes(ayer.split('-').reverse().join('/')), 'Faltan precisión, fuente o fecha');
+  await page.locator('.leaflet-popup-close-button').click();
+  const capas = page.locator('#map .leaflet-control-layers-toggle');
+  const casilla = page.locator('#map .leaflet-control-layers label').filter({hasText: 'Reportes externos'}).locator('input');
+  if (!await casilla.isVisible()) await capas.hover({force: true});
+  if (!await casilla.isVisible()) await capas.press('Enter');
+  comprobar(await casilla.isChecked(), 'La capa debe estar habilitada por defecto');
+  await casilla.press('Space');
+  await externas.first().waitFor({state: 'detached'});
+  comprobar(!await casilla.isChecked(), 'No se ocultaron los reportes');
+  await casilla.press('Space');
+  await externas.first().waitFor();
   await page.click('#accesoFuentes');
   await visibles(20);
   await page.locator('#volverFuentes[href="#mapa"]').click();
@@ -68,6 +87,7 @@ async page => {
   await page.selectOption('#fechaExterna', 'dia');
   await page.fill('#buscarExterno', 'concePcion');
   await lista.locator('summary').click();
+  comprobar(await boton('Ver distrito').isVisible(), 'Falta el acceso al distrito');
   await boton('Comparar PY05').click();
   await visibles(2);
   comprobar((await lista.innerText()).includes('Fuente ya citada en avisos'), 'Falta la referencia previa');

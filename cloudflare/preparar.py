@@ -22,7 +22,7 @@ CALLES = "demo/calles/"
 LOTE = 4
 # Lista cerrada para que nunca se publique una descarga local del importador.
 FLOODHUB = {"demo/floodhub/" + nombre for nombre in ("datos.js", "visor.js", "visor.css", "ejemplo.json")}
-EXTERNOS = {"demo/externos/" + nombre for nombre in ("datos.js", "visor.js", "visor.css")}
+EXTERNOS = {"demo/externos/" + nombre for nombre in ("datos.js", "mapa.js", "visor.js", "visor.css")}
 OPCIONALES = FLOODHUB | EXTERNOS
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
              "demo/comunidad/index.html", *OPCIONALES}

@@ -93,6 +93,24 @@ function fechaPY(s, utc = false) {
   return diaPY(Date.parse(s));
 }
 
+// La referencia solo se dibuja a la escala indicada por la fuente. No publicar el punto original.
+const PRECISIONES = new Map([
+  ['Solo se conoce el departamento (ubicación aproximada)', ['departamento', 10]],
+  ['Distrito identificado (ubicación aproximada)', ['distrito', 50]],
+  ['Localidad identificada (ubicación aproximada)', ['localidad', 100]],
+  ['Ubicación indicada por quien reportó, aún sin verificar', ['zona', 200]]
+]);
+function areaAlerta(f, lugar) {
+  const precision = PRECISIONES.get(f.precision_ubicacion);
+  const lat = f.latitud, lon = f.longitud;
+  if (!precision || !valido(f.fecha) || !Number.isFinite(lat) || !Number.isFinite(lon) ||
+      lat < -28 || lat > -19 || lon < -63 || lon > -54) return;
+  const [nivel, escala] = precision;
+  const nombre = nivel === 'departamento' ? texto(f.departamento || '', 70) : lugar;
+  if (!nombre) return;
+  return {nivel, nombre, centro: [lat, lon].map(v => Math.round(v * escala) / escala)};
+}
+
 function alerta(f) {
   if (typeof f.categoria !== 'string') throw new Error('Categoría ausente');
   if (!CATEGORIAS.has(f.categoria) || f.estado_operativo === 'resuelto' || f.resuelto_el) return null;
@@ -103,6 +121,7 @@ function alerta(f) {
   const detalle = [f.precision_ubicacion, f.ingreso, f.verificacion].filter(Boolean).map(v => texto(v, 90)).join(' · ');
   const titulo = texto(f.titulo);
   return {id: f.codigo, titulo, fecha: mes ? null : f.fecha, mes, tipo: f.categoria, lugar, detalle,
+    area: areaAlerta(f, lugar),
     rutas: rutas(titulo + ' ' + texto(f.descripcion || '', 2500)),
     enlaces: [...new Set((f.fuentes || '').split(' | ').filter(u => enlace(u)))].slice(0, 5)};
 }
