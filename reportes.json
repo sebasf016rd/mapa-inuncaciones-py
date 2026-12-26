@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-25T17:55:00-03:00",
+ "actualizado": "2026-12-25T21:43:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -876,7 +876,7 @@
   },
   {
    "id": "co-tagatiya-py22",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente sobre el arroyo Tagatiyá Guasu (PY22 km 80) clausurado",
    "lugar": "Ruta PY22 km 80, tramo Concepción–Vallemí, San Alfredo (Concepción)",
@@ -885,7 +885,7 @@
    "aprox": false,
    "ubicacion": "cruce PY22 – arroyo Tagatiyá (Overture 2026-12-16)",
    "fecha": "2026-12-23",
-   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado. 22/12 MOPC: sigue restringido; trabajan en un desvío paralelo con alcantarillas para un paso provisorio. 23/12 ABC (MOPC): el tránsito sigue interrumpido; trabajan en un camino auxiliar aguas abajo del puente.",
+   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado. 22/12 MOPC: sigue restringido; trabajan en un desvío paralelo con alcantarillas para un paso provisorio. 23/12 ABC (MOPC): el tránsito sigue interrumpido; trabajan en un camino auxiliar aguas abajo del puente. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "MOPC",
@@ -1345,7 +1345,7 @@
   },
   {
    "id": "ap-toropampa-d095",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Toro Pampa: tramo a Bahía Negra y Puerto Casado cerrado",
@@ -1355,7 +1355,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la D095 en Toro Pampa (OSM)",
    "fecha": "2026-12-23",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. A Fuerte Olimpo se llega por otro camino, que está transitable.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. A Fuerte Olimpo se llega por otro camino, que está transitable. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1660,7 +1660,7 @@
   },
   {
    "id": "as-costanera-gralsantos",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Av. General Santos cerrada en el acceso a la Costanera",
    "lugar": "Av. General Santos entre Artigas y Costanera Norte, Asunción",
@@ -1669,7 +1669,7 @@
    "aprox": false,
    "ubicacion": "cruce Av. General Máximo Santos – Av. Costanera (OSM)",
    "fecha": "2026-12-23",
-   "detalle": "21/12: acceso cerrado, entrada y salida, por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00).",
+   "detalle": "21/12: acceso cerrado, entrada y salida, por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00). 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -1696,7 +1696,7 @@
   },
   {
    "id": "as-costanera-montevideo",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Calle Montevideo cerrada en el acceso a la Costanera",
    "lugar": "Calle Montevideo y Costanera José Asunción Flores, Asunción",
@@ -1705,7 +1705,7 @@
    "aprox": false,
    "ubicacion": "extremo de la calle Montevideo en la Costanera (OSM)",
    "fecha": "2026-12-23",
-   "detalle": "21/12: bloqueada, entrada y salida, por el avance del agua del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue inhabilitado por inundación. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00).",
+   "detalle": "21/12: bloqueada, entrada y salida, por el avance del agua del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue inhabilitado por inundación. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00). 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -2053,7 +2053,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
    "fecha": "2026-12-24",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más.",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2093,6 +2093,11 @@
     {
      "medio": "ABC Color (ANNP)",
      "url": "https://www.abc.com.py/clima/2026/12/25/inundaciones-rio-paraguay-supera-su-record-historico-en-asuncion/",
+     "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/25/alberdi-en-maxima-alerta-temen-que-el-rio-paraguay-desborde-el-muro-construido-tras-la-tragedia-de-1983/",
      "fecha": "2026-12-25"
     }
    ]
@@ -2607,7 +2612,7 @@
   },
   {
    "id": "am-aquidabannigui-py05-km35",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "parcial",
    "titulo": "Puente sobre el Aquidabán Nigüí (PY05 km 35): hundimiento, un solo carril",
@@ -2617,7 +2622,7 @@
    "aprox": true,
    "ubicacion": "puente de la PY05 a unos 35 km de Pedro Juan Caballero (Overture/OSM); el arroyo figura sin nombre en el mapa",
    "fecha": "2026-12-23",
-   "detalle": "22/12 ABC (21:16): se hundió parte de la calzada y la estructura está deteriorada; tránsito limitado a un solo carril. El intendente de Cerro Corá pidió al MOPC una verificación urgente y evaluar la clausura total. Circular con extrema precaución. 23/12 ABC: el MOPC interviene el puente; sigue el paso por un solo carril.",
+   "detalle": "22/12 ABC (21:16): se hundió parte de la calzada y la estructura está deteriorada; tránsito limitado a un solo carril. El intendente de Cerro Corá pidió al MOPC una verificación urgente y evaluar la clausura total. Circular con extrema precaución. 23/12 ABC: el MOPC interviene el puente; sigue el paso por un solo carril. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2653,7 +2658,7 @@
   },
   {
    "id": "co-aquidaban-pasombutu",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Ruta a Paso Mbutú y Hugua Ñandú cortada por el río Aquidabán",
@@ -2663,7 +2668,7 @@
    "aprox": false,
    "ubicacion": "cruce de la ruta asfaltada a Paso Mbutú y Hugua Ñandú con el río Aquidabán (Overture 2026-12-16); el daño está al norte del puente",
    "fecha": "2026-12-23",
-   "detalle": "23/12 ABC (MOPC): la crecida del Aquidabán pasó sobre el pavimento al norte del puente y dañó el asfalto; el paso entre la PY05 y Hugua Ñandú está interrumpido.",
+   "detalle": "23/12 ABC (MOPC): la crecida del Aquidabán pasó sobre el pavimento al norte del puente y dañó el asfalto; el paso entre la PY05 y Hugua Ñandú está interrumpido. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color (MOPC)",
@@ -2699,7 +2704,7 @@
   },
   {
    "id": "sp-puertorosario",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Puerto Rosario: entre 95 % y 99 % bajo agua",
    "lugar": "Puerto Rosario, Villa del Rosario (San Pedro)",
@@ -2708,7 +2713,7 @@
    "aprox": true,
    "ubicacion": "punto de Puerto Rosario (Overture), dentro del límite de Villa del Rosario",
    "fecha": "2026-12-23",
-   "detalle": "23/12 HOY (intendente): el agua cubre entre el 95 % y el 99 % de Puerto Rosario, incluidos el Puerto de la Amistad y el barrio San José.",
+   "detalle": "23/12 HOY (intendente): el agua cubre entre el 95 % y el 99 % de Puerto Rosario, incluidos el Puerto de la Amistad y el barrio San José. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -2948,6 +2953,73 @@
      "fecha": "2026-12-25"
     }
    ]
+  },
+  {
+   "id": "ne-py04-km12",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Ruta PY04 km 12: corte total programado, sábado 26/12 de 06:00 a 21:00",
+   "lugar": "Ruta PY04 km 12, tramo Pilar – San Ignacio (Ñeembucú)",
+   "lat": -26.8606,
+   "lon": -58.1715,
+   "aprox": true,
+   "ubicacion": "sobre la PY04, a unos 12 km de Pilar medidos por la ruta (Overture); puede variar 1 o 2 km",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ABC (17:47): el MOPC interrumpirá el tránsito en ambos sentidos el sábado 26/12, de 06:00 a 21:00, para abrir un canal que desagüe la inundación de Pilar hacia los arroyos Isla Hú y Montuoso. Antecedente: 21/12, el MOPC había anunciado cortes en la zona.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/politica/2026/12/25/villalba-califica-de-criminal-la-demora-del-mopc-para-abrir-la-ruta-cuarta-y-facilitar-el-desague/",
+     "fecha": "2026-12-25"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/mopc-anuncia-cortes-en-rutas-de-neembucu-para-aliviar-la-crecida-del-rio-paraguay-en-pilar",
+     "fecha": "2026-12-21"
+    }
+   ],
+   "corte": "total"
+  },
+  {
+   "id": "as-damasargentinas-dublin",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Av. Damas Argentinas casi Dublín bajo agua",
+   "lugar": "Av. Damas Argentinas casi Dublín, zona Tablada, Asunción",
+   "lat": -25.26581,
+   "lon": -57.60066,
+   "aprox": true,
+   "ubicacion": "extremo de Damas Argentinas más cercano a la calle Dublín (Overture)",
+   "fecha": "2026-12-24",
+   "detalle": "24/12, según ABC (nota del 25/12): la zona está bajo agua por la crecida del río Paraguay. No entrar al área anegada.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/policiales/2026/12/25/victima-fatal-numero-27-del-temporal-en-paraguay-un-cuerpo-floto-en-el-barrio-tablada/",
+     "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "as-peron-itaenramada",
+   "estado": "previo",
+   "tipo": "ruta",
+   "titulo": "Av. Perón: agua sobre parte de la calzada cerca del puerto Itá Enramada",
+   "lugar": "Av. Juan Domingo Perón, final de la vía, junto al puerto Itá Enramada (Lambaré)",
+   "lat": -25.36105,
+   "lon": -57.64673,
+   "aprox": true,
+   "ubicacion": "extremo de Av. Perón junto al puerto Itá Enramada (Overture)",
+   "fecha": "2026-12-23",
+   "detalle": "23/12 ABC (17:59): el río Paraguay cubre parte del asfalto y los conductores deben frenar; la nota no informa corte. 25/12: se carga como previo porque el reporte ya tiene más de 48 h. No se informó que haya bajado el agua: confirmar antes de ir.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/23/rio-paraguay-ya-inundo-el-club-de-caza-y-pesca-y-llega-a-la-avenida-peron/",
+     "fecha": "2026-12-23"
+    }
+   ],
+   "corte": "precaución"
   }
  ]
 }

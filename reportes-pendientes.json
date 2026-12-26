@@ -1567,12 +1567,12 @@
   },
   {
    "id": "ap-casado-riachomosquito",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Riacho Mosquito evacuada",
    "lugar": "Comunidad maskoy Riacho Mosquito, Puerto Casado (Alto Paraguay)",
    "fecha": "2026-12-23",
-   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí.",
+   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Puerto Casado",
    "fuentes": [
     {
@@ -1589,12 +1589,12 @@
   },
   {
    "id": "ap-casado-boqueronkue",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Boquerón Kué evacuada",
    "lugar": "Comunidad maskoy Boquerón Kué, Puerto Casado (Alto Paraguay)",
    "fecha": "2026-12-23",
-   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí.",
+   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Puerto Casado",
    "fuentes": [
     {
@@ -1695,7 +1695,7 @@
    "lugar": "Ruta PY04, tramo Pilar – San Ignacio (Ñeembucú)",
    "aprox": true,
    "fecha": "2026-12-22",
-   "detalle": "21/12 ÚH: el MOPC anunció un corte de la ruta para bajar el agua que rodea Pilar; también se restaurará el desagüe hacia el arroyo Montuoso. 22/12 ABC: el 21/12 a la tarde empezaron los trabajos: cortes de terraplén y canales en dos puntos de la PY04, en Costa Medina e Isla Hú. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
+   "detalle": "21/12 ÚH: el MOPC anunció un corte de la ruta para bajar el agua que rodea Pilar; también se restaurará el desagüe hacia el arroyo Montuoso. 22/12 ABC: el 21/12 a la tarde empezaron los trabajos: cortes de terraplén y canales en dos puntos de la PY04, en Costa Medina e Isla Hú. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: corte anunciado en el km 12 para el sábado 26/12, de 06:00 a 21:00; publicado en el mapa (ne-py04-km12).",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1706,9 +1706,14 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/22/tras-reclamos-de-pobladores-abriran-canales-para-aliviar-inundaciones-en-pilar/",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/politica/2026/12/25/villalba-califica-de-criminal-la-demora-del-mopc-para-abrir-la-ruta-cuarta-y-facilitar-el-desague/",
+     "fecha": "2026-12-25"
     }
    ],
-   "falta": "la nota no da el km de los dos puntos ni dice si se corta el tránsito"
+   "falta": "el corte del km 12 ya está en el mapa como ne-py04-km12; falta el punto de Isla Hú"
   },
   {
    "id": "ne-medina-corte",
@@ -1939,12 +1944,12 @@
   },
   {
    "id": "ne-mayormartinez-trescoronas",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Tres Coronas inundada por el Paraná",
    "lugar": "Asentamiento Tres Coronas, Mayor Martínez (Ñeembucú)",
    "fecha": "2026-12-23",
-   "detalle": "23/12 ABC: el Paraná entró hace unos 15 días; casi todas las familias dejaron sus casas y la comunidad está aislada.",
+   "detalle": "23/12 ABC: el Paraná entró hace unos 15 días; casi todas las familias dejaron sus casas y la comunidad está aislada. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Tres Coronas no figura en Overture",
    "fuentes": [
     {
@@ -1956,12 +1961,12 @@
   },
   {
    "id": "am-cerrocora-mariaauxiliadora-1",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente a la colonia María Auxiliadora (1 de 2): solo peatones y motos",
    "lugar": "Camino entre la colonia María Auxiliadora y la PY05, Cerro Corá (Amambay)",
    "fecha": "2026-12-23",
-   "detalle": "23/12 ABC: uno de los dos puentes que unen la colonia con la PY05; habilitado solo para peatones y motocicletas.",
+   "detalle": "23/12 ABC: uno de los dos puentes que unen la colonia con la PY05; habilitado solo para peatones y motocicletas. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no nombra el arroyo ni el km de cada puente",
    "fuentes": [
     {
@@ -1973,12 +1978,12 @@
   },
   {
    "id": "am-cerrocora-mariaauxiliadora-2",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente a la colonia María Auxiliadora (2 de 2): solo peatones y motos",
    "lugar": "Camino entre la colonia María Auxiliadora y la PY05, Cerro Corá (Amambay)",
    "fecha": "2026-12-23",
-   "detalle": "23/12 ABC: uno de los dos puentes que unen la colonia con la PY05; habilitado solo para peatones y motocicletas.",
+   "detalle": "23/12 ABC: uno de los dos puentes que unen la colonia con la PY05; habilitado solo para peatones y motocicletas. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no nombra el arroyo ni el km de cada puente",
    "fuentes": [
     {
@@ -1990,12 +1995,12 @@
   },
   {
    "id": "am-zanjapyta-fortunaguazu",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente en el camino a Fortuna Guazú con paso restringido",
    "lugar": "Camino a Fortuna Guazú, Zanja Pytã (Amambay)",
    "fecha": "2026-12-23",
-   "detalle": "23/12 ABC: puente deteriorado por las lluvias; el MOPC trabaja en su recuperación.",
+   "detalle": "23/12 ABC: puente deteriorado por las lluvias; el MOPC trabaja en su recuperación. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no nombra el arroyo ni el punto del puente",
    "fuentes": [
     {
@@ -2007,12 +2012,12 @@
   },
   {
    "id": "sp-rosario-sanjose",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San José bajo agua",
    "lugar": "Barrio San José, Villa del Rosario (San Pedro)",
    "fecha": "2026-12-23",
-   "detalle": "23/12 HOY: el agua cubre el barrio, en la zona de Puerto Rosario.",
+   "detalle": "23/12 HOY: el agua cubre el barrio, en la zona de Puerto Rosario. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Overture no tiene el barrio San José de Villa del Rosario",
    "fuentes": [
     {
@@ -2223,6 +2228,42 @@
      "fecha": "2026-12-25"
     }
    ]
+  },
+  {
+   "id": "cd-primerodemarzo-caaguycupe",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Caaguycupé inundada por el río Yhaguy",
+   "lugar": "Comunidad Caaguycupé, Primero de Marzo (Cordillera)",
+   "aprox": true,
+   "fecha": "2026-12-22",
+   "detalle": "22/12 La Nación: unas 50 viviendas inundadas y más de 200 familias afectadas; el agua también llegó a la Escuela Básica 2245, usada como refugio. 25/12: se carga como previo porque el reporte ya tiene más de 48 h.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/22/primero-de-marzo-damnificados-se-encuentran-desamparados-sin-casa-sin-viveres-y-sin-asistencia/",
+     "fecha": "2026-12-22"
+    }
+   ],
+   "falta": "Caaguycupé no figura en Overture"
+  },
+  {
+   "id": "as-palaciolopez",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "El agua rodea los alrededores del Palacio de López",
+   "lugar": "Alrededores del Palacio de López, Asunción",
+   "aprox": true,
+   "fecha": "2026-12-25",
+   "detalle": "25/12 HOY: el agua del río Paraguay rodea los alrededores del Palacio.",
+   "fuentes": [
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/25/crecida-historica-en-asuncion-el-rio-paraguay-supera-la-marca-de-1983",
+     "fecha": "2026-12-25"
+    }
+   ],
+   "falta": "la nota no nombra las calles alcanzadas"
   }
  ]
 }
