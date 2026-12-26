@@ -1142,12 +1142,12 @@
   },
   {
    "id": "mi-yabebyry-panchitolopez",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "titulo": "Caminos a Panchito López bajo agua",
    "lugar": "Panchito López, Yabebyry (Misiones)",
-   "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: caminos prácticamente intransitables y cubiertos de agua; la ayuda entra solo en tractor. El arroyo de la zona y el Paraná superaron marcas históricas. 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-25",
+   "detalle": "20/12 ABC: caminos prácticamente intransitables y cubiertos de agua; la ayuda entra solo en tractor. El arroyo de la zona y el Paraná superaron marcas históricas. 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: sigue aislada por un nuevo repunte del Paraná; cerca de 100 de sus 300 familias dejaron sus casas. Vuelve a vigente.",
    "falta": "la nota no nombra el camino ni el arroyo; Overture solo tiene un punto de Panchito López",
    "fuentes": [
     {
@@ -1159,23 +1159,33 @@
      "medio": "Migraciones",
      "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/25/yabebyry-asisten-con-alimentos-a-familias-golpeadas-por-inundaciones/",
+     "fecha": "2026-12-25"
     }
    ]
   },
   {
    "id": "mi-yabebyry-baules",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Zona de Baúles afectada por la crecida",
    "lugar": "Baúles, Yabebyry (Misiones)",
-   "fecha": "2026-12-20",
-   "detalle": "20/12 ABC: zona afectada por el desborde del arroyo y la crecida del Paraná. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
+   "fecha": "2026-12-25",
+   "detalle": "20/12 ABC: zona afectada por el desborde del arroyo y la crecida del Paraná. 22/12: sin reportes nuevos en 48 h, pasa a previo. 25/12 ABC: sigue entre las zonas afectadas de Yabebyry. Vuelve a vigente.",
    "falta": "Baúles no figura en Overture",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/20/caminos-bajo-agua-obligan-a-usar-tractores-para-asistir-a-damnificados-en-yabebyry/",
      "fecha": "2026-12-20"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/25/yabebyry-asisten-con-alimentos-a-familias-golpeadas-por-inundaciones/",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -1186,7 +1196,7 @@
    "titulo": "Comunidad Monte Alto bajo agua",
    "lugar": "Monte Alto, Puerto Antequera (San Pedro)",
    "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Monte Alto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Monte Alto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua.",
    "falta": "Monte Alto no figura en Overture",
    "fuentes": [
     {
@@ -1198,6 +1208,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/21/puerto-antequera-el-rio-paraguay-alcanzo-857-m-y-la-ciudad-se-rinde-ante-la-naturaleza/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/25/puerto-antequera-134-anos-de-historia-y-la-peor-inundacion-el-80-de-su-poblacion-se-ve-obligada-a-evacuar/",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -1208,7 +1223,7 @@
    "titulo": "Comunidad Poroto bajo agua",
    "lugar": "Poroto, Puerto Antequera (San Pedro)",
    "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Poroto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Poroto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua.",
    "falta": "Poroto no figura en Overture",
    "fuentes": [
     {
@@ -1220,6 +1235,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/21/puerto-antequera-el-rio-paraguay-alcanzo-857-m-y-la-ciudad-se-rinde-ante-la-naturaleza/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/25/puerto-antequera-134-anos-de-historia-y-la-peor-inundacion-el-80-de-su-poblacion-se-ve-obligada-a-evacuar/",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -1230,7 +1250,7 @@
    "titulo": "Comunidad Barranquerita bajo agua",
    "lugar": "Barranquerita, Puerto Antequera (San Pedro)",
    "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua.",
    "falta": "Barranquerita no figura en Overture",
    "fuentes": [
     {
@@ -1242,6 +1262,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/21/puerto-antequera-el-rio-paraguay-alcanzo-857-m-y-la-ciudad-se-rinde-ante-la-naturaleza/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/25/puerto-antequera-134-anos-de-historia-y-la-peor-inundacion-el-80-de-su-poblacion-se-ve-obligada-a-evacuar/",
+     "fecha": "2026-12-25"
     }
    ]
   },
@@ -2264,6 +2289,57 @@
     }
    ],
    "falta": "la nota no nombra las calles alcanzadas"
+  },
+  {
+   "id": "mi-yabebyry-islalapachal",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Isla Lapachal: más de 25 familias evacuadas",
+   "lugar": "Isla Lapachal, Yabebyry (Misiones)",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ABC: más de 25 familias evacuadas y viviendas derrumbadas por la crecida del Paraná.",
+   "falta": "Isla Lapachal no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/25/yabebyry-asisten-con-alimentos-a-familias-golpeadas-por-inundaciones/",
+     "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "mi-yabebyry-tavai",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Tavaí (Yabebyry) afectada por la crecida",
+   "lugar": "Tavaí, Yabebyry (Misiones)",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ABC: está entre las zonas de Yabebyry afectadas por la crecida.",
+   "falta": "no figura en Overture cerca de Yabebyry; no confundir con Tava'i (Caazapá)",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/25/yabebyry-asisten-con-alimentos-a-familias-golpeadas-por-inundaciones/",
+     "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "as-tacumbu-velasco-santalibrada",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Ursicino Velasco y Santa Librada bajo agua",
+   "lugar": "Ursicino Velasco y Santa Librada, barrio Tacumbú, Asunción",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ABC: zona inundada; un hombre entró caminando y murió ahogado.",
+   "falta": "en Overture las dos calles no se cruzan (quedan a cerca de 1 km)",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/policiales/2026/12/25/sube-a-28-cifra-de-fallecidos-por-el-temporal-ingreso-caminando-a-zona-inundada-y-termino-ahogado/",
+     "fecha": "2026-12-25"
+    }
+   ]
   }
  ]
 }
