@@ -22,8 +22,10 @@ CALLES = "demo/calles/"
 LOTE = 4
 # Lista cerrada para que nunca se publique una descarga local del importador.
 FLOODHUB = {"demo/floodhub/" + nombre for nombre in ("datos.js", "visor.js", "visor.css", "ejemplo.json")}
+EXTERNOS = {"demo/externos/" + nombre for nombre in ("datos.js", "visor.js", "visor.css")}
+OPCIONALES = FLOODHUB | EXTERNOS
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
-             "demo/comunidad/index.html", *FLOODHUB}
+             "demo/comunidad/index.html", *OPCIONALES}
 
 # Identificador público del titular. La verificación no necesita el script de Google.
 PUBLICADOR = "pub-7832295076323576"
@@ -63,7 +65,7 @@ def archivos_publicos(produccion=False):
     archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
                 "demo/revision/index.html", "demo/crecidas/index.html",
                 "demo/acerca/index.html", "demo/privacidad/index.html", "demo/informacion.css",
-                *FLOODHUB, *teselas(indice, sin_zmax=True)}
+                *OPCIONALES, *teselas(indice, sin_zmax=True)}
     # Visor de crecidas: sus teselas y datos, si ya se generaron (herramientas/CRECIDAS.md).
     if (RAIZ / CRECIDAS).exists():
         crecidas = json.loads((RAIZ / CRECIDAS).read_bytes())
@@ -194,10 +196,10 @@ def aislar_revision(sitio):
 
 
 def guardar_aplicacion(sitio, publicados, base):
-    """Guardar la aplicación sin las imágenes del mapa, calles, revisión ni la muestra fluvial opcional."""
+    """Guardar la aplicación sin las imágenes del mapa, calles, revisión ni las vistas opcionales."""
     rutas = {}
     for ruta in sorted(publicados):
-        if ruta in FLOODHUB or re.search(r"(^|/)(teselas/\d+|calles|revision)/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
+        if ruta in OPCIONALES or re.search(r"(^|/)(teselas/\d+|calles|revision)/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
             continue
         # El mosaico sigue publicado para copias anteriores. La vista nacional no lo usa.
         if re.search(r"(^|/)teselas/inicio-\d+\.webp$", ruta):

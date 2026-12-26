@@ -31,9 +31,18 @@ class ArchivosPublicosTest(unittest.TestCase):
                 self.assertEqual(preparar.archivos_publicos(produccion), archivos)
                 with self.assertRaisesRegex(ValueError, "Faltan"):
                     preparar.archivos_publicos(not produccion)
-            git.return_value = "\0".join(principal | demo | {"demo/floodhub/datos.local.json"}).encode()
+            locales = {"demo/floodhub/datos.local.json", "demo/externos/datos.local.json", "demo/externos/datos.tmp"}
+            for nombre in ("visor.css", "visor.js", "datos.js"):
+                self.assertIn("demo/externos/" + nombre, demo)
+                self.assertNotIn("demo/externos/" + nombre, principal)
+            git.return_value = "\0".join(principal | demo | locales).encode()
             self.assertEqual(preparar.archivos_publicos(True), principal)
             self.assertEqual(preparar.archivos_publicos(False), demo)
+
+    def test_la_revision_de_fuentes_se_quita_entera_en_produccion(self):
+        pagina = preparar.para_produccion(preparar.RAIZ / "demo/index.html").decode()
+        for marca in ("irFuentes", "externos/", "tituloExternos", "GloFAS", "VISTAS.fuentes"):
+            self.assertNotIn(marca, pagina)
 
 
 class GuardarAplicacionTest(unittest.TestCase):
@@ -67,12 +76,12 @@ class GuardarAplicacionTest(unittest.TestCase):
         self.assertNotEqual(self.armar({**textos, "demo/app.js": "2"})[0], version)
         self.assertNotEqual(self.armar({**textos, "demo/index.html": "<html> </html>"})[0], version)
 
-    def test_abrir_la_demo_normal_no_descarga_la_muestra_fluvial(self):
+    def test_abrir_la_demo_normal_no_descarga_las_vistas_opcionales(self):
         portada = {"demo/index.html": "<html></html>", "demo/app.js": "1"}
-        version, hashes, escritos = self.armar({**portada, **dict.fromkeys(preparar.FLOODHUB, "muestra")})
+        version, hashes, escritos = self.armar({**portada, **dict.fromkeys(preparar.OPCIONALES, "muestra")})
         self.assertEqual(set(hashes), {"/demo/", "/demo/app.js"})
         self.assertEqual(version, self.armar(portada)[0])
-        self.assertTrue(preparar.FLOODHUB.issubset(escritos))
+        self.assertTrue(preparar.OPCIONALES.issubset(escritos))
 
     def test_los_mosaicos_se_publican_sin_condicionar_la_instalacion(self):
         for base, inicio in (("demo", "demo/"), ("", "")):

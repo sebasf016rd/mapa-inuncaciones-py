@@ -79,7 +79,7 @@ if (produccion) {
   assert.equal((await vendedores.text()).trim(), 'google.com, pub-7832295076323576, DIRECT, f08c47fec0942fa0');
   assert.doesNotMatch(robots, /noindex/i);
   assert.match(html, /id="reportar"/);
-  assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org|floodhub/i);
+  assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org|floodhub|irFuentes|externos\//i);
   for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg']) {
     await pedir(ruta, 404);
   }
@@ -91,6 +91,7 @@ if (produccion) {
   assert.match(html, /id="avisoDemo"/);
   assert.match(html, /Publicidad de ejemplo/);
   assert.match(html, /floodhub\/visor\.js/);
+  assert.match(html, /externos\/visor\.js/);
   const muestra = await (await pedir('/demo/floodhub/ejemplo.json')).json();
   assert.equal(muestra.ejemplo, true);
   assert.equal(muestra.alertas.length, 2);
@@ -99,6 +100,22 @@ if (produccion) {
 for (const nombre of ['datos.local.json', 'ejemplo.local.json']) await pedir(base + '/floodhub/' + nombre, 404);
 for (const nombre of ['datos.js', 'visor.js', 'visor.css']) await pedir(base + '/floodhub/' + nombre, produccion ? 404 : 200);
 if (produccion) await pedir('/floodhub/ejemplo.json', 404);
+await pedir(base + '/externos/datos.local.json', 404);
+for (const nombre of ['datos.js', 'visor.js', 'visor.css']) await pedir(base + '/externos/' + nombre, produccion ? 404 : 200);
+await pedir('/api/fuentes/desconocida', 404);
+if (produccion) await pedir('/api/fuentes/alerta', 404);
+else {
+  // El despliegue debe responder por cada fuente aun cuando falle un proveedor externo.
+  await comprobarPorLotes(['alerta', 'mopc', 'asuncion', 'encarnacion', 'glofas'], async nombre => {
+    const r = await pedir('/api/fuentes/' + nombre);
+    assert.equal(r.headers.get('cache-control'), 'no-store');
+    const datos = await r.json();
+    assert.equal(datos.version, 1);
+    assert.equal(datos.fuente, nombre);
+    assert.ok(Array.isArray(datos.grupo.items));
+    assert.ok(datos.grupo.fallo || Number.isFinite(Date.parse(datos.grupo.consulta)));
+  });
+}
 assert.match(html, /id="llegar"/);
 assert.match(html, /href="#llegar"/);
 for (const ruta of ['llegar.js', 'llegar.css', 'limite.js', 'tramos.js', 'ruteo.js', 'ruteo-worker.js']) {
@@ -190,6 +207,7 @@ const hashes = JSON.parse(guardado.match(/const HASHES = (\{[^}]*\});/)[1]);
 const guardados = JSON.parse(guardado.match(/const ARCHIVOS = (\[[^\]]*\]);/)[1]);
 assert.ok(!guardados.includes('/ads.txt'));
 assert.ok(!guardados.some(ruta => ruta.includes('/floodhub/')), 'La muestra fluvial solo debe descargarse al abrirla');
+assert.ok(!guardados.some(ruta => ruta.includes('/externos/')), 'Las referencias solo deben descargarse al abrirlas');
 for (const ruta of ['/acerca/', '/privacidad/', '/informacion.css']) assert.ok(guardados.includes(base + ruta));
 for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/comunidad/zonas.js', '/comunidad/luz.js']) {
   assert.ok(guardados.includes(base + ruta), 'sw.js no guarda ' + ruta);

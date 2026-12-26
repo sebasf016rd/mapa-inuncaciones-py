@@ -3,6 +3,7 @@
 /.env*
 /cloudflare/node_modules/
 /cloudflare/.wrangler/
+/cloudflare/.fuentes-demo.json
 /cloudflare/dist/
 /cloudflare/dist-produccion/
 /cloudflare/.dist-*/

@@ -277,12 +277,68 @@ if (!conexionLenta && !puntoInicial) {
       <button type="button" data-estado="vecinal" aria-pressed="false">Vecinales</button>
     </div>
   </div>
+  <!-- solo-demo -->
+  <a id="irFuentes" class="fila" href="#fuentes" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H4v18h16V9L14 3v6h6M8 13h8m-8 4h5"/></svg>
+    <span><b>Revisar fuentes externas</b><small>Noticias, reportes y caudal previsto</small></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <!-- /solo-demo -->
   <ul id="listaAvisos"></ul>
   <p class="nota">Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.<br>
     <span class="creditos"></span> · <a href="acerca/">Acerca del mapa</a> · <a href="privacidad/">Privacidad</a> · <a class="contacto" href="contacto/">Contacto</a></p>
   <p class="nota credito">Ríos y embalses: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.</p>
 </section>
 
+<!-- solo-demo -->
+<section id="externos" aria-labelledby="tituloExternos" hidden>
+  <header>
+    <a href="#avisos" aria-label="Volver a Avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <h2 id="tituloExternos" tabindex="-1">Fuentes externas</h2>
+    <button type="button" id="releerExternos" aria-label="Actualizar fuentes" title="Actualizar fuentes" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6m10-2a8 8 0 0 0-14-5M4 13a8 8 0 0 0 14 5"/></svg>
+    </button>
+  </header>
+  <p id="estadoExternos" role="status">Cargando las fuentes…</p>
+  <div id="datosExternos" hidden>
+    <div class="segmentos" role="group" aria-label="Información externa">
+      <button type="button" aria-pressed="true" aria-controls="notasExternas">Para revisar</button>
+      <button type="button" aria-pressed="false" aria-controls="caudalExterno">Caudal previsto</button>
+    </div>
+    <div id="notasExternas">
+      <p>Estas referencias no confirman cortes ni cambian los caminos sugeridos.</p>
+      <div class="filtros-fuentes">
+        <select id="origenExterno" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
+        <select id="fechaExterna" aria-label="Fecha">
+          <option value="dia">Últimos 14 días</option>
+          <option value="duda">Sin día exacto</option>
+          <option value="todas">Todas las fechas</option>
+        </select>
+        <input type="search" id="buscarExterno" aria-label="Buscar en las referencias" placeholder="Buscar ruta, lugar o tema">
+      </div>
+      <div class="resumen-fuentes">
+        <b id="totalExternos" role="status" tabindex="-1"></b>
+        <label><input id="ocultarLeidos" type="checkbox"> Solo sin leer</label>
+      </div>
+      <p id="lecturaExterna" role="status" hidden></p>
+      <ul id="listaExternos"></ul>
+      <button type="button" id="masExternos" class="boton" hidden>Ver más</button>
+      <p>Fuentes · <a href="https://alertaspy.org/descargas" target="_blank" rel="noopener noreferrer">Alerta PY</a>,
+        <a href="https://mopc.gov.py/" target="_blank" rel="noopener noreferrer">MOPC</a>,
+        <a href="https://www.asuncion.gov.py/" target="_blank" rel="noopener noreferrer">Asunción</a> y
+        <a href="https://encarnacionnosune.com/emergencias" target="_blank" rel="noopener noreferrer">Encarnación</a>.</p>
+    </div>
+    <div id="caudalExterno" hidden>
+      <p>Caudal diario modelado en una celda de unos 5 km. No indica la altura del río ni confirma inundaciones.</p>
+      <select id="rioExterno" aria-label="Zona del río"></select>
+      <div id="serieExterna"></div>
+      <p>Datos de <a href="https://open-meteo.com/en/docs/flood-api" target="_blank" rel="noopener noreferrer">Open-Meteo</a> y
+        <a href="https://www.globalfloods.eu/" target="_blank" rel="noopener noreferrer">GloFAS</a> ·
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Valores redondeados.</p>
+    </div>
+  </div>
+</section>
+<!-- /solo-demo -->
 <section id="reportar" aria-labelledby="tituloReportar" hidden>
   <h2 id="tituloReportar">Reportar inundación</h2>
   <p id="privacidad" role="status">Cargando el formulario…</p>
@@ -424,6 +480,20 @@ let conLuz = sitioPropio;
 /* solo-demo */
 // No combinar reportes inventados con la electricidad ni usarlos para revisar caminos reales.
 if (new URLSearchParams(location.search).has('ejemplo')) conLuz = conCamino = false;
+let externos;
+const parametrosFuentes = new URLSearchParams(location.search);
+const fuentesLocales = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
+  parametrosFuentes.get('fuentes') === 'local';
+const fuentesDemo = location.origin === 'https://demo.mapainundacionespy.org' &&
+  parametrosFuentes.get('fuentes') === 'revision';
+if (conCamino && !parametrosFuentes.has('floodhub') && (fuentesLocales || fuentesDemo)) {
+  VISTAS.fuentes = 'externos';
+  $('irFuentes').hidden = false;
+  const estilos = document.createElement('link');
+  estilos.rel = 'stylesheet';
+  estilos.href = 'externos/visor.css';
+  document.head.append(estilos);
+}
 /* /solo-demo */
 let electricidad;
 async function mapaElectricidad() {
@@ -546,6 +616,19 @@ async function cambiarVista() {
   if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
   if (anterior === 'luz' && vista !== anterior) electricidad?.cerrar();
   if (vista === 'avisos') mirarAvisos(true);
+  /* solo-demo */
+  if (vista === 'fuentes') {
+    document.querySelector('.pestanas a[href="#avisos"]').setAttribute('aria-current', 'page');
+    try {
+      const modulo = await import('./externos/visor.js');
+      if (vista !== 'fuentes') return;
+      externos ??= modulo.iniciar({map, abrirEnMapa, margenes, local: fuentesLocales});
+      externos.abrir();
+    } catch {
+      $('estadoExternos').textContent = 'No se pudo abrir la revisión. Recargá la página.';
+    }
+  } else if (vista !== 'mapa') externos?.cerrarZona();
+  /* /solo-demo */
   if (punto) ubicar(...punto, 'Punto compartido');
   if (vista === 'pronostico') {
     try {

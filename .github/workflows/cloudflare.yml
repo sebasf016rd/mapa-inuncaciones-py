@@ -34,6 +34,11 @@ on:
       - 'pruebas/floodhub.test.mjs'
       - 'pruebas/test_floodhub.py'
       - 'herramientas/floodhub.py'
+      - 'herramientas/fuentes.mjs'
+      - 'herramientas/fuentes.py'
+      - 'pruebas/externos.test.mjs'
+      - 'pruebas/worker-fuentes.test.mjs'
+      - 'pruebas/test_fuentes.py'
 
 permissions:
   contents: read
@@ -60,8 +65,8 @@ jobs:
       # Pillow arma los lotes de z13 y NumPy permite probar la reducción de las teselas de crecidas.
       - run: python -m pip install --user 'pillow~=13.0' 'numpy~=2.0'
       - run: node --test pruebas/worker.test.mjs pruebas/worker-luz.test.mjs pruebas/agrupar.test.mjs pruebas/luz.test.mjs pruebas/llegar.test.mjs pruebas/tramos.test.mjs pruebas/ruteo.test.mjs pruebas/avisos.test.mjs pruebas/datos.test.mjs pruebas/tendencia.test.mjs pruebas/pronostico.test.mjs pruebas/sw.test.mjs pruebas/contacto.test.mjs pruebas/revision.test.mjs
-      - run: node --test pruebas/floodhub.test.mjs pruebas/crecidas.test.mjs
-      - run: python -m unittest pruebas.test_calles pruebas.test_preparar pruebas.test_floodhub pruebas.test_crecidas
+      - run: node --test pruebas/floodhub.test.mjs pruebas/crecidas.test.mjs pruebas/externos.test.mjs pruebas/worker-fuentes.test.mjs
+      - run: python -m unittest pruebas.test_calles pruebas.test_preparar pruebas.test_floodhub pruebas.test_crecidas pruebas.test_fuentes
       - name: Comprobar el filtro de reportes antes de publicar
         run: node cloudflare/verificar-base.mjs
       - name: Publicar y verificar la demo (con vuelta atrás si falla)

@@ -26,6 +26,10 @@ ya cargadas y el enlace compartido conserva el píxel consultado con cinco decim
 Los mosaicos WebP se siguen publicando por compatibilidad con versiones anteriores.
 Los avisos y los reportes vecinales se consultan por separado.
 
+Para contrastar noticias de rutas, reportes de inundación y pronósticos de caudal, abrí
+[Fuentes externas en la demo](https://demo.mapainundacionespy.org/demo/?fuentes=revision#fuentes).
+La [revisión](herramientas/FUENTES.md) no cambia los avisos ni el ruteo.
+
 ## Agregar o actualizar una zona
 1. Dejá la fuente en el repo: un `.geojson` (campo `riesgo` = alto / medio / bajo / agua) o una carpeta de teselas compactas (`indice.json` + `t_*.json` / `a_*.json`).
 2. Agregala en `herramientas/zonas_config.json` (el orden es el de los botones).

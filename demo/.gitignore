@@ -2,3 +2,5 @@
 /gfs.json.tmp
 /gfs/
 /floodhub/*.local.json
+/externos/*.local.json
+/externos/*.tmp
