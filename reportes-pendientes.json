@@ -2357,6 +2357,45 @@
      "fecha": "2026-12-25"
     }
    ]
+  },
+  {
+   "id": "ce-lambare-puente-yacht",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente chico de la Avenida del Yacht: agua a la altura de la baranda",
+   "lugar": "Avenida del Yacht, Lambaré",
+   "fecha": "2026-12-26",
+   "detalle": "26/12 ÚH (13:03): el agua llega a la baranda del puente y podría pasar a la calle en cualquier momento. La nota no informa corte.",
+   "falta": "confirmar qué puente es: Overture no marca ninguno sobre la Avenida del Yacht; el candidato es el del Paseo del Yacht y Golf Club (aprox. -25.3657,-57.6380)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ita-enramada-es-la-primera-vez-que-vivo-esta-experiencia-el-agua-nunca-llego-hasta-la-calle",
+     "fecha": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "ne-py19-alberdi",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
+   "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
+   "fecha": "2026-12-26",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte.",
+   "falta": "km o localidad del tramo afectado",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/26/alberdi-inicia-evacuacion-preventiva-ante-el-riesgo-de-quedar-aislada-por-la-crecida-del-rio-paraguay/",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ventana-para-evacuar-alberdi-es-de-solo-dos-dias-y-advierten-sobre-aislamiento-total",
+     "fecha": "2026-12-26"
+    }
+   ]
   }
  ]
 }

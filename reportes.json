@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T09:43:01-03:00",
+ "actualizado": "2026-12-26T13:50:00-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -1912,8 +1912,8 @@
    "lon": -57.84112,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
-   "fecha": "2026-12-24",
-   "detalle": "21/12 ÚH (intendente): el muro de contención dejó de cumplir su función y el agua entra a la ciudad. Unas 500 familias del casco urbano están afectadas y faltaría evacuar a unas 200; 4.500 familias del distrito siguen aisladas. Refugios en Itacuá; se coordinan evacuaciones a Itapucumí, Cerro Lorito y Puerto Max. La Nación (23/12): por la inundación y los caminos deteriorados, el juzgado de paz suspendió los plazos desde el 22/12. 24/12 La Nación: sigue prácticamente bajo agua.",
+   "fecha": "2026-12-26",
+   "detalle": "21/12 ÚH (intendente): el muro de contención dejó de cumplir su función y el agua entra a la ciudad. Unas 500 familias del casco urbano están afectadas y faltaría evacuar a unas 200; 4.500 familias del distrito siguen aisladas. Refugios en Itacuá; se coordinan evacuaciones a Itapucumí, Cerro Lorito y Puerto Max. La Nación (23/12): por la inundación y los caminos deteriorados, el juzgado de paz suspendió los plazos desde el 22/12. 24/12 La Nación: sigue prácticamente bajo agua. 26/12 ABC (09:25, intendente): más del 95 % del territorio sigue bajo agua; quedan pocas cuadras secas, donde acampan más de 500 familias. Los caminos están inundados y a las comunidades del interior se llega en helicóptero o, a veces, en tractor.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1929,6 +1929,11 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/24/el-rio-paraguay-iguala-en-asuncion-el-record-historico-de-1983-al-alcanzar-los-901-metros/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/26/puerto-pinasco-95-del-territorio-bajo-agua-y-mas-de-500-familias-evacuadas/",
+     "fecha": "2026-12-26"
     }
    ]
   },
@@ -2063,7 +2068,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
    "fecha": "2026-12-24",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro.",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2118,6 +2123,16 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/26/gobierno-activa-evacuacion-en-alberdi-hacia-villeta-ante-inundaciones/",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/26/alberdi-inicia-evacuacion-preventiva-ante-el-riesgo-de-quedar-aislada-por-la-crecida-del-rio-paraguay/",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ventana-para-evacuar-alberdi-es-de-solo-dos-dias-y-advierten-sobre-aislamiento-total",
      "fecha": "2026-12-26"
     }
    ]
@@ -2864,7 +2879,7 @@
    "aprox": true,
    "ubicacion": "dentro del límite del barrio Itá Enramada (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
    "fecha": "2026-12-26",
-   "detalle": "24/12 ÚH y La Nación: Itá Enramada está entre los barrios de Asunción afectados por la crecida del río Paraguay. Las notas no precisan las calles. 26/12 ABC (01:50): el río avanza en el barrio y corta el paso sobre la avenida Perón. Río a 9,03 m en Asunción el 25/12, nuevo récord.",
+   "detalle": "24/12 ÚH y La Nación: Itá Enramada está entre los barrios de Asunción afectados por la crecida del río Paraguay. Las notas no precisan las calles. 26/12 ABC (01:50): el río avanza en el barrio y corta el paso sobre la avenida Perón. Río a 9,03 m en Asunción el 25/12, nuevo récord. 26/12 ÚH (13:03): hay viviendas y comercios inundados por dentro sobre la avenida Perón y cerca de ella. Río a 9,09 m en Asunción (ANNP, 07:00).",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -2884,6 +2899,16 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/26/el-rio-avanza-sobre-la-avenida-peron-agua-viboras-y-cables-acechan-en-ita-enramada/",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ita-enramada-es-la-primera-vez-que-vivo-esta-experiencia-el-agua-nunca-llego-hasta-la-calle",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "La Nación (ANNP)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/26/el-rio-paraguay-sube-a-909-metros-en-asuncion-y-supera-registro-historico-de-hace-43-anos/",
      "fecha": "2026-12-26"
     }
    ]
@@ -3041,7 +3066,7 @@
    "aprox": true,
    "ubicacion": "extremo de Av. Perón junto al puerto Itá Enramada (Overture)",
    "fecha": "2026-12-26",
-   "detalle": "23/12 ABC (17:59): el río Paraguay cubre parte del asfalto y los conductores deben frenar; la nota no informa corte. 25/12: se carga como previo porque el reporte ya tiene más de 48 h. No se informó que haya bajado el agua: confirmar antes de ir. 26/12 ABC (01:50): el agua ya corta el paso sobre la avenida; algunos vehículos altos todavía cruzan, los bajos no. Hay cables y víboras en el agua: no cruzar a pie ni en vehículo y buscar otro camino. Vuelve a vigente.",
+   "detalle": "23/12 ABC (17:59): el río Paraguay cubre parte del asfalto y los conductores deben frenar; la nota no informa corte. 25/12: se carga como previo porque el reporte ya tiene más de 48 h. No se informó que haya bajado el agua: confirmar antes de ir. 26/12 ABC (01:50): el agua ya corta el paso sobre la avenida; algunos vehículos altos todavía cruzan, los bajos no. Hay cables y víboras en el agua: no cruzar a pie ni en vehículo y buscar otro camino. Vuelve a vigente. 26/12 ÚH (13:03): el agua ya cubre algunos tramos de la avenida, a unos 500 m del puerto, y sigue extendiéndose por la calzada.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3051,6 +3076,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/26/el-rio-avanza-sobre-la-avenida-peron-agua-viboras-y-cables-acechan-en-ita-enramada/",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ita-enramada-es-la-primera-vez-que-vivo-esta-experiencia-el-agua-nunca-llego-hasta-la-calle",
      "fecha": "2026-12-26"
     }
    ],
@@ -3093,6 +3123,26 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/25/ffaa-agotan-espacios-en-cuarteles-y-fijan-a-concepcion-como-prioridad-ante-crecida-del-rio",
      "fecha": "2026-12-25"
+    }
+   ]
+  },
+  {
+   "id": "ce-lambare-yacht-veranda",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Yacht & Golf Club Paraguayo: complejo Veranda alcanzado por el agua",
+   "lugar": "Complejo Veranda, Yacht & Golf Club Paraguayo, Lambaré",
+   "lat": -25.3682,
+   "lon": -57.63512,
+   "aprox": true,
+   "ubicacion": "punto del complejo Veranda (Overture 2026-12-16)",
+   "fecha": "2026-12-26",
+   "detalle": "26/12 ÚH (13:03): la crecida del río Paraguay afectó la parte de atrás, los salones y el frente del complejo Veranda.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ita-enramada-es-la-primera-vez-que-vivo-esta-experiencia-el-agua-nunca-llego-hasta-la-calle",
+     "fecha": "2026-12-26"
     }
    ]
   }
