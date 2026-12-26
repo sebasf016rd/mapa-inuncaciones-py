@@ -2340,6 +2340,23 @@
      "fecha": "2026-12-25"
     }
    ]
+  },
+  {
+   "id": "as-sajonia-tteprats",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Calle Teniente Prats cubierta por el agua",
+   "lugar": "Calle Teniente Prats, Sajonia, Asunción",
+   "fecha": "2026-12-25",
+   "detalle": "25/12 ÚH (12:25): la crecida del río Paraguay cubrió por completo un sector de la calle; los vecinos ofrecen paseos en canoa.",
+   "falta": "la nota no dice entre qué calles está el agua; en Overture la calle mide más de 1 km (de Capitán Bozzano a Ursicino Velasco)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/bautizan-como-la-nueva-venecia-a-calle-inundada-de-sajonia-donde-hasta-ofrecen-paseos-en-canoa",
+     "fecha": "2026-12-25"
+    }
+   ]
   }
  ]
 }
