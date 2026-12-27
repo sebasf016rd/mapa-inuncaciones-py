@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T01:43:52-03:00",
+ "actualizado": "2026-12-27T05:42:58-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -3313,6 +3313,36 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/24/evacuan-hospital-de-ips-en-concepcion-por-desborde-del-rio/",
      "fecha": "2026-12-24"
+    }
+   ]
+  },
+  {
+   "id": "as-camino-mbigua",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Zona inundada junto al acceso San Estanislao – Costanera Norte",
+   "lugar": "Camino Club Mbiguá (prolongación de San Estanislao), casi Av. Costanera, Asunción",
+   "lat": -25.26487,
+   "lon": -57.60733,
+   "aprox": true,
+   "ubicacion": "sobre el Camino Club Mbiguá, a unos 100 m de la Av. Costanera (Overture); las notas no dan el punto exacto",
+   "fecha": "2026-12-26",
+   "detalle": "26/12 ABC (17:21): zona inundada por la crecida del río Paraguay sobre San Estanislao, casi en la Av. Costanera; el agua está a cerca de 1 metro de la avenida. 26/12 ÚH (18:21) y HOY (18:44): es el acceso que une la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. Las notas no informan un corte de tránsito. No entrar al área anegada.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/policiales/2026/12/26/asuncion-buscan-a-menor-que-desaparecio-mientras-se-banaba-en-una-zona-inundada/",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/buscan-a-adolescente-desaparecido-en-una-zona-inundada-de-la-costanera-norte-de-asuncion",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/26/paraguay-supera-los-50000-evacuados-ante-una-crecida-historica-del-rio-paraguay",
+     "fecha": "2026-12-26"
     }
    ]
   }

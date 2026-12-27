@@ -2437,7 +2437,7 @@
    "lugar": "Av. Costanera Dra. Serafina Dávalos y calle San Estanislao, Asunción",
    "fecha": "2026-12-26",
    "detalle": "26/12 ÚH (18:21): zona inundada por la crecida del río Paraguay, en el acceso que une el segundo tramo de la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. No entrar al área anegada. 26/12 HOY (18:44): ubica el lugar en San Estanislao, cerca de la Costanera, donde conecta con Artigas.",
-   "falta": "en Overture las dos calles no se cruzan (quedan a unos 500 m); falta el punto exacto del acceso inundado",
+   "falta": "nada: publicado en el mapa el 27/12 como as-camino-mbigua (Camino Club Mbiguá, prolongación de San Estanislao hasta la Costanera)",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -2447,6 +2447,11 @@
     {
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/26/paraguay-supera-los-50000-evacuados-ante-una-crecida-historica-del-rio-paraguay",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/policiales/2026/12/26/asuncion-buscan-a-menor-que-desaparecio-mientras-se-banaba-en-una-zona-inundada/",
      "fecha": "2026-12-26"
     }
    ]
