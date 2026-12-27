@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T09:43:17-03:00",
+ "actualizado": "2026-12-27T13:42:59-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -1786,8 +1786,8 @@
    "lon": -57.5916,
    "aprox": true,
    "ubicacion": "extremo de la calle Cañadón Chaqueño del lado de la Costanera Norte (OSM)",
-   "fecha": "2026-12-25",
-   "detalle": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00). 25/12 ÚH (16:22): el agua tomó los alrededores del Refugio Roggio, sobre Cañadón Chaqueño y cerca del puente Héroes del Chaco, e inundó casas enteras; los damnificados se trasladaron. La nota no informa si el acceso reabrió. Río a 9,03 m en Asunción (15:30).",
+   "fecha": "2026-12-27",
+   "detalle": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00). 25/12 ÚH (16:22): el agua tomó los alrededores del Refugio Roggio, sobre Cañadón Chaqueño y cerca del puente Héroes del Chaco, e inundó casas enteras; los damnificados se trasladaron. La nota no informa si el acceso reabrió. Río a 9,03 m en Asunción (15:30). 27/12 ÚH (12:59): el refugio del predio Roggio (144 familias), sobre esta calle, amaneció con agua. La nota no informa si el acceso reabrió.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -1813,6 +1813,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/tras-un-leve-respiro-el-rio-paraguay-vuelve-a-subir-2-centimetros-en-asuncion-y-alcanza-los-9-03-metros",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/asuncion-crecida-del-rio-no-para-y-buscan-nuevos-predios-para-reubicar-a-mas-familias",
+     "fecha": "2026-12-27"
     }
    ],
    "corte": "total"
@@ -2203,8 +2208,8 @@
    "lon": -58.5417,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota no precisa el lugar de la rotura",
-   "fecha": "2026-12-25",
-   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados. 21/12 ÚH (21:43): alerta roja; se inundó gran parte del sector urbano y el paso a Corrientes está suspendido. El camino a Gral. Díaz quedó inutilizable; el de Humaitá sirve como salida. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC (epígrafe de foto): el 80 % de la ciudad está bajo agua. Vuelve a vigente.",
+   "fecha": "2026-12-26",
+   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados. 21/12 ÚH (21:43): alerta roja; se inundó gran parte del sector urbano y el paso a Corrientes está suspendido. El camino a Gral. Díaz quedó inutilizable; el de Humaitá sirve como salida. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC (epígrafe de foto): el 80 % de la ciudad está bajo agua. Vuelve a vigente. 26/12 ABC (15:00): el 80 % de la ciudad sigue bajo agua; el cementerio está inundado y clausurado, y se pide una balsa para evacuar y sacar vehículos.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2230,6 +2235,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/25/una-nochebuena-bajo-el-agua-la-solidaridad-intento-devolver-la-esperanza-a-las-familias-damnificadas/",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/politica/2026/12/26/paso-de-patria-necesita-balsa-para-evacuar-a-damnificados-por-la-riada/",
+     "fecha": "2026-12-26"
     }
    ]
   },
@@ -2914,8 +2924,8 @@
    "lon": -57.64521,
    "aprox": true,
    "ubicacion": "dentro del predio del vertedero Cateura (Overture 2026-12-16); la nota no precisa qué acceso",
-   "fecha": "2026-12-25",
-   "detalle": "24/12 ABC (intendenta): los accesos a la planta de transferencia de basura están completamente inundados y los camiones recolectores no pueden entrar. Antecedentes: 21/12, Cateura anegada; 22/12, ingreso difícil para los camiones. 25/12 ÚH: el agua cubre los alrededores del vertedero; el Mades, las Fuerzas Armadas y el MOPC refuerzan el dique de contención.",
+   "fecha": "2026-12-27",
+   "detalle": "24/12 ABC (intendenta): los accesos a la planta de transferencia de basura están completamente inundados y los camiones recolectores no pueden entrar. Antecedentes: 21/12, Cateura anegada; 22/12, ingreso difícil para los camiones. 25/12 ÚH: el agua cubre los alrededores del vertedero; el Mades, las Fuerzas Armadas y el MOPC refuerzan el dique de contención. 27/12 HOY: todos los accesos a la planta de transferencia quedaron intransitables y la basura se lleva directamente al Bajo Chaco. Río a 9,17 m en Asunción.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2936,6 +2946,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/gobierno-refuerza-dique-de-contencion-de-cateura-ante-crecida-del-rio-paraguay",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/27/crecida-del-rio-paraguay-obliga-a-trasladar-basura-directamente-al-bajo-chaco",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -2949,8 +2964,8 @@
    "lon": -57.64082,
    "aprox": true,
    "ubicacion": "dentro del límite del barrio Itá Enramada (Overture 2026-12-16, verificado con shapely); punto interior, no la calle exacta",
-   "fecha": "2026-12-26",
-   "detalle": "24/12 ÚH y La Nación: Itá Enramada está entre los barrios de Asunción afectados por la crecida del río Paraguay. Las notas no precisan las calles. 26/12 ABC (01:50): el río avanza en el barrio y corta el paso sobre la avenida Perón. Río a 9,03 m en Asunción el 25/12, nuevo récord. 26/12 ÚH (13:03): hay viviendas y comercios inundados por dentro sobre la avenida Perón y cerca de ella. Río a 9,09 m en Asunción (ANNP, 07:00).",
+   "fecha": "2026-12-27",
+   "detalle": "24/12 ÚH y La Nación: Itá Enramada está entre los barrios de Asunción afectados por la crecida del río Paraguay. Las notas no precisan las calles. 26/12 ABC (01:50): el río avanza en el barrio y corta el paso sobre la avenida Perón. Río a 9,03 m en Asunción el 25/12, nuevo récord. 26/12 ÚH (13:03): hay viviendas y comercios inundados por dentro sobre la avenida Perón y cerca de ella. Río a 9,09 m en Asunción (ANNP, 07:00). 27/12 ÚH (11:24): el agua de la zona baja ya salió a la calle; unas 20 familias vecinas dejaron sus casas y armaron refugios en las veredas de la avenida Perón.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -2981,6 +2996,11 @@
      "medio": "La Nación (ANNP)",
      "url": "https://www.lanacion.com.py/pais/2026/12/26/el-rio-paraguay-sube-a-909-metros-en-asuncion-y-supera-registro-historico-de-hace-43-anos/",
      "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/video-el-agua-avanza-en-ita-enramada-y-afectados-aseguran-que-no-reciben-asistencia",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -3378,6 +3398,26 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/crecida-del-rio-paraguay-no-da-cesa-en-asuncion-y-llega-a-los-9-17-metros",
+     "fecha": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "as-refugio-siembra",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Refugio Canchita Siembra (Cateura) con agua",
+   "lugar": "Canchita Siembra, zona Cateura, Asunción",
+   "lat": -25.32488,
+   "lon": -57.6409,
+   "aprox": true,
+   "ubicacion": "punto \"Cancha Siembra\" (Overture 2026-12-16), a unos 600 m del vertedero Cateura",
+   "fecha": "2026-12-27",
+   "detalle": "27/12 ÚH (12:59), según el jefe de gabinete municipal: el refugio, que aloja a 254 familias, amaneció con agua. La Municipalidad busca nuevos predios para reubicarlas.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/asuncion-crecida-del-rio-no-para-y-buscan-nuevos-predios-para-reubicar-a-mas-familias",
      "fecha": "2026-12-27"
     }
    ]

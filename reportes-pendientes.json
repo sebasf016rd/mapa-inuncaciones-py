@@ -2460,6 +2460,45 @@
      "fecha": "2026-12-26"
     }
    ]
+  },
+  {
+   "id": "as-refugio-casitas",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Refugio Las Casitas de Colores con agua",
+   "lugar": "Las Casitas de Colores, Costanera Norte, Asunción",
+   "fecha": "2026-12-27",
+   "detalle": "27/12 ÚH (12:59), según el jefe de gabinete municipal: el refugio, que aloja a 490 familias, amaneció con agua. Antecedente: 21/12, el agua ya había afectado viviendas precarias de la fracción A3, frente a las casitas.",
+   "falta": "ubicación exacta del refugio sobre la Costanera Norte (cruce o coordenadas)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/asuncion-crecida-del-rio-no-para-y-buscan-nuevos-predios-para-reubicar-a-mas-familias",
+     "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Prensa Mercosur",
+     "url": "https://prensamercosur.org/2026/12/21/paraguay-rio-paraguay-alcanza-la-costanera-norte-y-analizan-reevacuar-a-familias/",
+     "fecha": "2026-12-21"
+    }
+   ]
+  },
+  {
+   "id": "as-refugio-parquelineal",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Refugio del Parque Lineal de la Costanera Norte con agua",
+   "lugar": "Parque Lineal de la Costanera Norte, Asunción",
+   "fecha": "2026-12-27",
+   "detalle": "27/12 ÚH (12:59), según el jefe de gabinete municipal: el refugio, que aloja a 410 familias, amaneció con agua.",
+   "falta": "ubicación exacta del refugio sobre la Costanera Norte (cruce o coordenadas)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/asuncion-crecida-del-rio-no-para-y-buscan-nuevos-predios-para-reubicar-a-mas-familias",
+     "fecha": "2026-12-27"
+    }
+   ]
   }
  ]
 }
