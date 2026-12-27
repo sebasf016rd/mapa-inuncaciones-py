@@ -443,13 +443,13 @@
   },
   {
    "id": "sp-kokuere",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "puente",
    "titulo": "Puente San Pablo de Kokueré – San Pedro de Ycuamandyyú arrastrado",
    "lugar": "Entre San Pablo de Kokueré y San Pedro de Ycuamandyyú (San Pedro)",
-   "fecha": "2026-12-19",
-   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
-   "falta": "la nota no nombra el cauce ni el camino; cruce exacto sin verificar",
+   "fecha": "2026-12-27",
+   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 27/12 ABC (07:00): el puente de la PY22 entre San Pablo (ex Cocueré) y San Pedro de Ycuamandyyú sigue clausurado.",
+   "falta": "ya está en el mapa como sp-py22-aliviadero (PY22 sobre el río Jejuí Guazú)",
    "fuentes": [
     {
      "medio": "HOY",
@@ -465,6 +465,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/cae-un-puente-en-la-py05-y-ya-son-21-los-pasos-con-restricciones-de-circulacion",
      "fecha": "2026-12-19"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/productores-de-san-pedro-y-canindeyu-exigen-rapida-solucion-para-los-puentes-destruidos/",
+     "fecha": "2026-12-27"
     }
    ]
   },

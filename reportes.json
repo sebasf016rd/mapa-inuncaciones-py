@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T05:42:58-03:00",
+ "actualizado": "2026-12-27T09:43:17-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -188,15 +188,15 @@
   },
   {
    "id": "sp-jejui-d005",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "puente",
    "titulo": "Cruce del río Jejuí cortado (Pancholo–Maracaná)",
    "lugar": "Ruta D005, San Vicente Pancholo (San Pedro) – Maracaná (Canindeyú)",
    "lat": -24.07998,
    "lon": -56.0842,
    "aprox": true,
-   "fecha": "2026-12-24",
-   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado. 22/12 MOPC: clausura total por riesgo de colapso; hacen estudios para un puente nuevo. 23/12 ABC (MOPC): el puente de Maracaná sigue clausurado; la estructura está comprometida y no se puede habilitar. 24/12 ABC: sigue intransitable; hay pilotes y vigas de la estructura principal destruidos. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-27",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado. 22/12 MOPC: clausura total por riesgo de colapso; hacen estudios para un puente nuevo. 23/12 ABC (MOPC): el puente de Maracaná sigue clausurado; la estructura está comprometida y no se puede habilitar. 24/12 ABC: sigue intransitable; hay pilotes y vigas de la estructura principal destruidos. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (07:00): sigue clausurado para todo tipo de vehículos, con daños graves en pilotes y tirantes; productores piden repararlo al menos para livianos. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -256,9 +256,15 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/24/dos-puentes-siguen-clausurados-en-san-pedro/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/productores-de-san-pedro-y-canindeyu-exigen-rapida-solucion-para-los-puentes-destruidos/",
+     "fecha": "2026-12-27"
     }
    ],
-   "ubicacion": "cruce del camino Pancholo–Maracaná con el río Jejuí (OSM; verificar)"
+   "ubicacion": "cruce del camino Pancholo–Maracaná con el río Jejuí (OSM; verificar)",
+   "corte": "total"
   },
   {
    "id": "ce-sanantonio-puente",
@@ -690,7 +696,7 @@
   },
   {
    "id": "sp-py22-aliviadero",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "puente",
    "titulo": "Cayó el puente aliviadero de la PY22 (río Jejuí)",
    "lugar": "Ruta PY22, San Pablo (San Pedro)",
@@ -698,8 +704,8 @@
    "lon": -56.86331,
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
-   "fecha": "2026-12-24",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero. 23/12 ABC (MOPC): sigue cortado, con toda la estructura de apoyo hundida; hay una balsa en funcionamiento. 24/12 ABC: sigue clausurado. Según el intendente de San Pablo, el MOPC enviará una balsa para cruzar vehículos mientras se reconstruye. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-27",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero. 23/12 ABC (MOPC): sigue cortado, con toda la estructura de apoyo hundida; hay una balsa en funcionamiento. 24/12 ABC: sigue clausurado. Según el intendente de San Pablo, el MOPC enviará una balsa para cruzar vehículos mientras se reconstruye. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (07:00): sigue clausurado para vehículos; productores piden construir con urgencia el aliviadero de más de 75 m. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -780,6 +786,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/24/dos-puentes-siguen-clausurados-en-san-pedro/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/productores-de-san-pedro-y-canindeyu-exigen-rapida-solucion-para-los-puentes-destruidos/",
+     "fecha": "2026-12-27"
     }
    ],
    "corte": "total"
@@ -2087,8 +2098,8 @@
    "lon": -58.14249,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
-   "fecha": "2026-12-26",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación.",
+   "fecha": "2026-12-27",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación. 27/12 ÚH (09:24): el río ronda los 10,40 m, a unos 40 cm de la cota de alerta de evacuación (10,80 m); unas 450 familias ya dejaron la ciudad. El pico se espera entre el lunes 28 y el martes 29/12.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2173,6 +2184,11 @@
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/12/27/alberdi-inicio-evacuacion-de-2-mil-familias-ante-avance-de-las-aguas/",
+     "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/alberdi-a-40-centimetros-de-su-alerta-de-evacuacion-solo-450-familias-evacuaron-la-localidad",
      "fecha": "2026-12-27"
     }
    ]
@@ -3343,6 +3359,26 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/26/paraguay-supera-los-50000-evacuados-ante-una-crecida-historica-del-rio-paraguay",
      "fecha": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "as-bancosanmiguel",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Banco San Miguel inundado: el agua llegó al techo de las casas",
+   "lugar": "Banco San Miguel (Bañado Norte), Asunción",
+   "lat": -25.25932,
+   "lon": -57.61377,
+   "aprox": true,
+   "ubicacion": "dentro del límite de Banco San Miguel (Overture 2026-12-16, verificado con shapely); punto del poblado, no la calle exacta",
+   "fecha": "2026-12-26",
+   "detalle": "27/12 ÚH (09:26): los pobladores fueron evacuados el sábado 26/12 porque el agua llegó al techo de sus casas. Río a 9,17 m en Asunción (27/12, 07:00), nuevo récord.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/crecida-del-rio-paraguay-no-da-cesa-en-asuncion-y-llega-a-los-9-17-metros",
+     "fecha": "2026-12-27"
     }
    ]
   }
