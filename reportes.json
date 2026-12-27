@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-26T17:50:00-03:00",
+ "actualizado": "2026-12-26T21:44:34-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -188,7 +188,7 @@
   },
   {
    "id": "sp-jejui-d005",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Cruce del río Jejuí cortado (Pancholo–Maracaná)",
    "lugar": "Ruta D005, San Vicente Pancholo (San Pedro) – Maracaná (Canindeyú)",
@@ -196,7 +196,7 @@
    "lon": -56.0842,
    "aprox": true,
    "fecha": "2026-12-24",
-   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado. 22/12 MOPC: clausura total por riesgo de colapso; hacen estudios para un puente nuevo. 23/12 ABC (MOPC): el puente de Maracaná sigue clausurado; la estructura está comprometida y no se puede habilitar. 24/12 ABC: sigue intransitable; hay pilotes y vigas de la estructura principal destruidos.",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado. 22/12 MOPC: clausura total por riesgo de colapso; hacen estudios para un puente nuevo. 23/12 ABC (MOPC): el puente de Maracaná sigue clausurado; la estructura está comprometida y no se puede habilitar. 24/12 ABC: sigue intransitable; hay pilotes y vigas de la estructura principal destruidos. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -414,7 +414,7 @@
    "lon": -57.62217,
    "aprox": false,
    "fecha": "2026-12-26",
-   "detalle": "Zona ribereña afectada por la crecida del río Paraguay. 18/12: pasa a previo por falta de una nota nueva que nombre el barrio (más de 48 h); el río sigue subiendo en Asunción (7,70 m). 21/12 La Nación: la Chacarita está anegada. El río llegó a 8,50 m en Asunción (ÚH). Vuelve a vigente. Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ÚH/EFE: el barrio sigue inundado; en la zona baja (calle Doña Juana Aquino) hay más de un metro de agua y se circula en canoas y puentes de madera. Vuelve a vigente. 26/12 ABC (14:34): el barrio sigue inundado; los vecinos usan canoas y puentes de madera. Río a 9,11 m en Asunción a las 14:00, nuevo récord.",
+   "detalle": "Zona ribereña afectada por la crecida del río Paraguay. 18/12: pasa a previo por falta de una nota nueva que nombre el barrio (más de 48 h); el río sigue subiendo en Asunción (7,70 m). 21/12 La Nación: la Chacarita está anegada. El río llegó a 8,50 m en Asunción (ÚH). Vuelve a vigente. Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ÚH/EFE: el barrio sigue inundado; en la zona baja (calle Doña Juana Aquino) hay más de un metro de agua y se circula en canoas y puentes de madera. Vuelve a vigente. 26/12 ABC (14:34): el barrio sigue inundado; los vecinos usan canoas y puentes de madera. Río a 9,11 m en Asunción a las 14:00, nuevo récord. 25/12 ÚH (13:08): en la calle Doña Juana Aquino, la zona más baja, el agua supera el metro de altura.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -680,7 +680,7 @@
   },
   {
    "id": "sp-py22-aliviadero",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Cayó el puente aliviadero de la PY22 (río Jejuí)",
    "lugar": "Ruta PY22, San Pablo (San Pedro)",
@@ -689,7 +689,7 @@
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
    "fecha": "2026-12-24",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero. 23/12 ABC (MOPC): sigue cortado, con toda la estructura de apoyo hundida; hay una balsa en funcionamiento. 24/12 ABC: sigue clausurado. Según el intendente de San Pablo, el MOPC enviará una balsa para cruzar vehículos mientras se reconstruye.",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero. 23/12 ABC (MOPC): sigue cortado, con toda la estructura de apoyo hundida; hay una balsa en funcionamiento. 24/12 ABC: sigue clausurado. Según el intendente de San Pablo, el MOPC enviará una balsa para cruzar vehículos mientras se reconstruye. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -1143,7 +1143,7 @@
   },
   {
    "id": "am-nea-py05",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "parcial",
    "titulo": "Puente sobre el arroyo Ñe'a (PY05): paso provisorio en un solo carril",
@@ -1153,7 +1153,7 @@
    "aprox": false,
    "ubicacion": "cruce indicado por Sebastián (22°44'02.6\"S 56°17'35.5\"W), sobre el puente de la PY05 (OSM)",
    "fecha": "2026-12-24",
-   "detalle": "Corte total: el puente sobre el arroyo Ñe'a corta el tránsito entre Yby Yaú y Pedro Juan Caballero. 19/12: reporte en video (Instagram), cargado por Sebastián. 19/12 MOPC: clausura total por hundimiento de la losa (cruce Bella Vista); Amambay queda aislado por la PY05. 20/12 La Nación: el puente quedó partido a la mitad, con fuerte corriente por la abertura; la Gobernación de Amambay pide evitar viajes y confirma que el departamento sigue aislado. 21/12 ABC: MOPC y Gobernación preparan un paso provisorio con base de piedra y 20 tubos de hormigón; estaría listo en unas 48 horas. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 22/12 MOPC: se restableció el paso con alcantarillas provisorias, en un solo carril y con tránsito alternado en ambos sentidos; circular con precaución. Sigue un camino auxiliar paralelo y después la reparación definitiva. 24/12 La Nación: el MOPC sigue con el camino auxiliar de emergencia.",
+   "detalle": "Corte total: el puente sobre el arroyo Ñe'a corta el tránsito entre Yby Yaú y Pedro Juan Caballero. 19/12: reporte en video (Instagram), cargado por Sebastián. 19/12 MOPC: clausura total por hundimiento de la losa (cruce Bella Vista); Amambay queda aislado por la PY05. 20/12 La Nación: el puente quedó partido a la mitad, con fuerte corriente por la abertura; la Gobernación de Amambay pide evitar viajes y confirma que el departamento sigue aislado. 21/12 ABC: MOPC y Gobernación preparan un paso provisorio con base de piedra y 20 tubos de hormigón; estaría listo en unas 48 horas. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 22/12 MOPC: se restableció el paso con alcantarillas provisorias, en un solo carril y con tránsito alternado en ambos sentidos; circular con precaución. Sigue un camino auxiliar paralelo y después la reparación definitiva. 24/12 La Nación: el MOPC sigue con el camino auxiliar de emergencia. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Instagram (video)",
@@ -1407,7 +1407,7 @@
   },
   {
    "id": "ap-bahianegra-py14",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Bahía Negra: tramo cerrado por lluvia",
@@ -1417,7 +1417,7 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la PY14 en el acceso a Bahía Negra (OSM)",
    "fecha": "2026-12-24",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. 24/12 ABC: Bahía Negra sigue aislada por tierra; el camino principal lleva más de 30 días intransitable. Desde el 23/12 hay una alternativa por caminos privados hacia Loma Plata o Filadelfia, de 6:00 a 18:00 y con registro.",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. 24/12 ABC: Bahía Negra sigue aislada por tierra; el camino principal lleva más de 30 días intransitable. Desde el 23/12 hay una alternativa por caminos privados hacia Loma Plata o Filadelfia, de 6:00 a 18:00 y con registro. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1574,7 +1574,7 @@
   },
   {
    "id": "ap-carmeloperalta-islamargarita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Isla Margarita casi totalmente inundada",
    "lugar": "Isla Margarita, Carmelo Peralta (Alto Paraguay)",
@@ -1583,7 +1583,7 @@
    "aprox": true,
    "ubicacion": "dentro del polígono de la Isla Margarita (Overture 2026-12-16, verificado con shapely); punto interior",
    "fecha": "2026-12-24",
-   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir. 21/12 DMH: el río llegó a 7,37 m, nivel de desastre. 23/12 ABC: el río bajó unos 6 cm en dos días; parte de los pobladores sigue en Porto Murtinho (Brasil). 24/12 ABC: siguen afectadas 120 familias; río a 7,29 m (bajó 8 cm en tres días). 24/12 ÚH: numerosas familias siguen rodeadas por el agua.",
+   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir. 21/12 DMH: el río llegó a 7,37 m, nivel de desastre. 23/12 ABC: el río bajó unos 6 cm en dos días; parte de los pobladores sigue en Porto Murtinho (Brasil). 24/12 ABC: siguen afectadas 120 familias; río a 7,29 m (bajó 8 cm en tres días). 24/12 ÚH: numerosas familias siguen rodeadas por el agua. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1622,8 +1622,8 @@
    "lon": -57.72444,
    "aprox": false,
    "ubicacion": "cruce del Puente Internacional San Ignacio de Loyola con el río Pilcomayo (Overture 2026-12-16)",
-   "fecha": "2026-12-24",
-   "detalle": "20/12: Migraciones cerró temporalmente el cruce porque la crecida del río Pilcomayo inundó el puesto de control del lado paraguayo (agua hasta las rodillas). El tránsito hacia Argentina se desvía por el puente San Roque González (Encarnación–Posadas). Primer reporte: 20/12. 21/12 ABC: sigue clausurado; el tránsito va por Encarnación – Posadas. 21/12 Migraciones: puesto de Falcón cerrado por el agua en la zona primaria; el transporte internacional va por Encarnación – Posadas. 22/12 La Nación (Migraciones): sigue totalmente clausurado; el desvío es Encarnación – Posadas. 22/12 ÚH: sigue cerrado para vehículos y peatones; unos 100 camiones varados. Pilcomayo a 3,19 m. 24/12 La Nación: el puente internacional quedó bajo agua y el paso sigue cerrado desde el 21/12.",
+   "fecha": "2026-12-26",
+   "detalle": "20/12: Migraciones cerró temporalmente el cruce porque la crecida del río Pilcomayo inundó el puesto de control del lado paraguayo (agua hasta las rodillas). El tránsito hacia Argentina se desvía por el puente San Roque González (Encarnación–Posadas). Primer reporte: 20/12. 21/12 ABC: sigue clausurado; el tránsito va por Encarnación – Posadas. 21/12 Migraciones: puesto de Falcón cerrado por el agua en la zona primaria; el transporte internacional va por Encarnación – Posadas. 22/12 La Nación (Migraciones): sigue totalmente clausurado; el desvío es Encarnación – Posadas. 22/12 ÚH: sigue cerrado para vehículos y peatones; unos 100 camiones varados. Pilcomayo a 3,19 m. 24/12 La Nación: el puente internacional quedó bajo agua y el paso sigue cerrado desde el 21/12. 26/12 La Nación (15:15): el tránsito internacional sigue desviado por Encarnación – Posadas debido al cierre dispuesto desde el 21/12. La nota no informa reapertura.",
    "corte": "total",
    "fuentes": [
     {
@@ -1665,6 +1665,11 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/24/intendente-de-clorinda-pide-que-dejen-el-lugar/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/negocios/2026/12/26/casi-3000-toneladas-de-productos-vegetales-ingresaron-al-pais-por-encarnacion-posadas/",
+     "fecha": "2026-12-26"
     }
    ]
   },
@@ -1984,7 +1989,7 @@
   },
   {
    "id": "ph-nanawa-casco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Nanawa casi totalmente bajo agua",
    "lugar": "Nanawa (Presidente Hayes)",
@@ -1993,7 +1998,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
    "fecha": "2026-12-24",
-   "detalle": "20/12 ABC: toda la ciudad está tomada por el agua y solo un barrio sigue en pie; casi todos sus 6.000 habitantes fueron evacuados. Se circula en canoa. Primer reporte: 15/12. 21/12 Migraciones: el paso Nanawa – Clorinda opera, con los caminos de acceso inundados. La Nación (23/12): por la inundación y los caminos deteriorados, el juzgado de paz suspendió los plazos desde el 22/12. 24/12 La Nación: el 90 % de Puerto Elsa (Nanawa) sigue bajo agua. 24/12 La Nación: sigue casi totalmente bajo agua.",
+   "detalle": "20/12 ABC: toda la ciudad está tomada por el agua y solo un barrio sigue en pie; casi todos sus 6.000 habitantes fueron evacuados. Se circula en canoa. Primer reporte: 15/12. 21/12 Migraciones: el paso Nanawa – Clorinda opera, con los caminos de acceso inundados. La Nación (23/12): por la inundación y los caminos deteriorados, el juzgado de paz suspendió los plazos desde el 22/12. 24/12 La Nación: el 90 % de Puerto Elsa (Nanawa) sigue bajo agua. 24/12 La Nación: sigue casi totalmente bajo agua. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2029,7 +2034,7 @@
   },
   {
    "id": "ap-carmeloperalta-ciudad",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Carmelo Peralta: 70 % del casco urbano inundado",
    "lugar": "Carmelo Peralta (Alto Paraguay)",
@@ -2038,7 +2043,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota informa inundado el propio casco urbano",
    "fecha": "2026-12-24",
-   "detalle": "20/12 ABC: 65 % del casco urbano bajo agua y más de 150 familias desplazadas. 21/12 ABC: ya es el 70 %. 23/12 ABC: el río empezó a bajar muy despacio (unos 6 cm en dos días); unas 350 familias siguen en albergues. 24/12 ABC: más de 160 familias del casco urbano siguen desplazadas; el río baja despacio.",
+   "detalle": "20/12 ABC: 65 % del casco urbano bajo agua y más de 150 familias desplazadas. 21/12 ABC: ya es el 70 %. 23/12 ABC: el río empezó a bajar muy despacio (unos 6 cm en dos días); unas 350 familias siguen en albergues. 24/12 ABC: más de 160 familias del casco urbano siguen desplazadas; el río baja despacio. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2066,14 +2071,14 @@
    "id": "ne-alberdi",
    "estado": "vigente",
    "tipo": "barrio",
-   "titulo": "Alberdi: 80 % de la ciudad inundada",
+   "titulo": "Alberdi rodeada por el agua: evacuación preventiva en curso",
    "lugar": "Alberdi (Ñeembucú)",
    "lat": -26.18541,
    "lon": -58.14249,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
-   "fecha": "2026-12-24",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi.",
+   "fecha": "2026-12-26",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2143,6 +2148,16 @@
     {
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/26/rio-paraguay-no-para-de-crecer-y-llega-a-909-m-en-asuncion",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/26/las-inundaciones-en-paraguay-dan-la-vuelta-al-mundo-y-generan-alarma-por-la-evacuacion-de-alberdi/",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/hay-45-610-familias-afectadas-y-mas-de-50-000-evacuados-por-las-inundaciones-en-paraguay",
      "fecha": "2026-12-26"
     }
    ]
@@ -2224,7 +2239,7 @@
   },
   {
    "id": "co-centro-pdtefranco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Centro de Concepción inundado: calle Presidente Franco",
    "lugar": "Calle Presidente Franco, Concepción",
@@ -2233,7 +2248,7 @@
    "aprox": true,
    "ubicacion": "punto sobre la calle Presidente Franco (OSM); la nota no precisa la cuadra",
    "fecha": "2026-12-24",
-   "detalle": "21/12 Telefuturo: la calle comercial Presidente Franco está anegada; cerraron comercios y oficinas públicas. El río superó el muro de contención (9 m): 9,30 m según la DMH. También hay agua en calles al norte y al sur (ABC). Pronóstico DMH: 9,79 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,50 m en Concepción (+20 cm). 22/12 (19:30): récord de 9,64 m; el COE pide la evacuación preventiva y voluntaria del centro, la zona del puerto y los barrios junto al muro (La Nación, 23/12). 23/12 Extra: el río llegó a 9,65 m y el agua alcanzó la parroquia de la ciudad. 24/12 La Nación: el río ya pasó sobre el muro; aguas arriba (Isla Margarita, Vallemí) y en el Aquidabán el nivel está bajando. 24/12 ABC (17:00): río a 9,70 m, por encima del muro; el casco histórico sigue afectado. 25/12 ANNP (07:00): río a 9,70 m (+1 cm). 25/12 ÚH: numerosos barrios de la ciudad siguen afectados; la nota no nombra esta calle. 26/12 ÚH (17:28): el río bajó a 9,66 m a las 14:00 (4 cm menos que el pico de 9,70 m); siguen los sectores inundados. La nota no nombra esta calle.",
+   "detalle": "21/12 Telefuturo: la calle comercial Presidente Franco está anegada; cerraron comercios y oficinas públicas. El río superó el muro de contención (9 m): 9,30 m según la DMH. También hay agua en calles al norte y al sur (ABC). Pronóstico DMH: 9,79 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,50 m en Concepción (+20 cm). 22/12 (19:30): récord de 9,64 m; el COE pide la evacuación preventiva y voluntaria del centro, la zona del puerto y los barrios junto al muro (La Nación, 23/12). 23/12 Extra: el río llegó a 9,65 m y el agua alcanzó la parroquia de la ciudad. 24/12 La Nación: el río ya pasó sobre el muro; aguas arriba (Isla Margarita, Vallemí) y en el Aquidabán el nivel está bajando. 24/12 ABC (17:00): río a 9,70 m, por encima del muro; el casco histórico sigue afectado. 25/12 ANNP (07:00): río a 9,70 m (+1 cm). 25/12 ÚH: numerosos barrios de la ciudad siguen afectados; la nota no nombra esta calle. 26/12 ÚH (17:28): el río bajó a 9,66 m a las 14:00 (4 cm menos que el pico de 9,70 m); siguen los sectores inundados. La nota no nombra esta calle. 26/12 ABC (17:45): el río marcó 9,66 m por la tarde, primer descenso en un mes; la nota no nombra esta calle. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Telefuturo",
@@ -2293,6 +2308,11 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/sigue-bajando-el-rio-paraguay-y-crece-el-optimismo-de-los-damnificados-en-concepcion",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/26/concepcion-despues-de-un-mes-el-rio-paraguay-experimenta-su-primer-descenso/",
      "fecha": "2026-12-26"
     }
    ]
@@ -2742,8 +2762,8 @@
    "lon": -57.11296,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (Overture); las notas no precisan las calles",
-   "fecha": "2026-12-24",
-   "detalle": "23/12 HOY (intendente): la ciudad está casi en su totalidad bajo agua; se circula en canoa por la avenida principal. Quedan sectores elevados. 24/12 La Nación (intendente): 99 % bajo agua; unas 8.000 personas evacuadas a Itacurubí del Rosario y General Aquino. El agua también llegó a los albergues.",
+   "fecha": "2026-12-26",
+   "detalle": "23/12 HOY (intendente): la ciudad está casi en su totalidad bajo agua; se circula en canoa por la avenida principal. Quedan sectores elevados. 24/12 La Nación (intendente): 99 % bajo agua; unas 8.000 personas evacuadas a Itacurubí del Rosario y General Aquino. El agua también llegó a los albergues. 26/12 ABC (16:34): la ciudad sigue rodeada por el agua, con calles y viviendas inundadas; más de 1.800 familias evacuadas (unas 7.500 personas).",
    "fuentes": [
     {
      "medio": "HOY",
@@ -2754,6 +2774,11 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/12/24/alliana-declara-catastrofe-climatica-en-todo-el-pais-por-cuatro-meses/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/26/preocupante-situacion-por-las-familias-evacuadas-en-villa-del-rosario/",
+     "fecha": "2026-12-26"
     }
    ]
   },
@@ -2820,7 +2845,7 @@
   },
   {
    "id": "as-lomasanjeronimo",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Loma San Jerónimo: el agua alcanza la zona alta",
    "lugar": "Calle Piravevé, Loma San Jerónimo, barrio Doctor Francia, Asunción",
@@ -2829,7 +2854,7 @@
    "aprox": true,
    "ubicacion": "punto aproximado en la calle Piravevé (OSM vía 771342098), dentro del polígono del barrio Doctor Francia (OSM relación 3683445, verificado el 25/12/2026). La fuente identifica el sector como Loma San Jerónimo.",
    "fecha": "2026-12-24",
-   "detalle": "24/12 ABC (comisión vecinal): la calle Agustín Barboza está completamente inundada y el agua llega a la zona alta de la calle Piravevé. Unas 90 familias dejaron sus casas; unas 80 personas siguen en el centro comunal, que solo tiene salida por una escalera. Antecedentes: 21/12, el agua avanzaba sobre el barrio; 22/12, entró al centro comunal.",
+   "detalle": "24/12 ABC (comisión vecinal): la calle Agustín Barboza está completamente inundada y el agua llega a la zona alta de la calle Piravevé. Unas 90 familias dejaron sus casas; unas 80 personas siguen en el centro comunal, que solo tiene salida por una escalera. Antecedentes: 21/12, el agua avanzaba sobre el barrio; 22/12, entró al centro comunal. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2930,7 +2955,7 @@
   },
   {
    "id": "ne-cerrito-casco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Cerrito: la ciudad sigue bajo agua del río Paraná",
    "lugar": "Casco urbano de Cerrito (Ñeembucú)",
@@ -2939,7 +2964,7 @@
    "aprox": true,
    "ubicacion": "dentro del límite del casco urbano de Cerrito (Overture 2026-12-16); la nota habla de la ciudad, no de una calle",
    "fecha": "2026-12-24",
-   "detalle": "24/12 ABC: la ciudad permanece bajo agua del río Paraná; 68 personas están en albergues escolares (dato al 23/12). La nota no precisa qué parte está inundada. Antecedente: 20/12, 507 familias evacuadas en el distrito.",
+   "detalle": "24/12 ABC: la ciudad permanece bajo agua del río Paraná; 68 personas están en albergues escolares (dato al 23/12). La nota no precisa qué parte está inundada. Antecedente: 20/12, 507 familias evacuadas en el distrito. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2955,7 +2980,7 @@
   },
   {
    "id": "ne-humaita-tuyucue",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Tuyucué: ocho viviendas inundadas",
    "lugar": "Zona urbana de Tuyucué, Humaitá (Ñeembucú)",
@@ -2964,7 +2989,7 @@
    "aprox": true,
    "ubicacion": "dentro del límite de la localidad Tuyu Cue (Overture 2026-12-16); no son las casas exactas",
    "fecha": "2026-12-24",
-   "detalle": "24/12 ABC (COE, datos al 23/12): ocho viviendas inundadas en la zona urbana de Tuyucué.",
+   "detalle": "24/12 ABC (COE, datos al 23/12): ocho viviendas inundadas en la zona urbana de Tuyucué. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3035,7 +3060,7 @@
    "aprox": true,
    "ubicacion": "sobre la PY04, a unos 12 km de Pilar medidos por la ruta (Overture); puede variar 1 o 2 km",
    "fecha": "2026-12-25",
-   "detalle": "25/12 ABC (17:47): el MOPC interrumpirá el tránsito en ambos sentidos el sábado 26/12, de 06:00 a 21:00, para abrir un canal que desagüe la inundación de Pilar hacia los arroyos Isla Hú y Montuoso. Antecedente: 21/12, el MOPC había anunciado cortes en la zona.",
+   "detalle": "25/12 ABC (17:47): el MOPC interrumpirá el tránsito en ambos sentidos el sábado 26/12, de 06:00 a 21:00, para abrir un canal que desagüe la inundación de Pilar hacia los arroyos Isla Hú y Montuoso. Antecedente: 21/12, el MOPC había anunciado cortes en la zona. 26/12 (21:45): ya pasó el horario previsto del corte, pero no se encontró ninguna nota ni aviso del MOPC que confirme la reapertura: consultar antes de viajar.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3052,7 +3077,7 @@
   },
   {
    "id": "as-damasargentinas-dublin",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Av. Damas Argentinas casi Dublín bajo agua",
    "lugar": "Av. Damas Argentinas casi Dublín, zona Tablada, Asunción",
@@ -3061,7 +3086,7 @@
    "aprox": true,
    "ubicacion": "extremo de Damas Argentinas más cercano a la calle Dublín (Overture)",
    "fecha": "2026-12-24",
-   "detalle": "24/12, según ABC (nota del 25/12): la zona está bajo agua por la crecida del río Paraguay. No entrar al área anegada.",
+   "detalle": "24/12, según ABC (nota del 25/12): la zona está bajo agua por la crecida del río Paraguay. No entrar al área anegada. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3132,12 +3157,17 @@
    "aprox": false,
    "ubicacion": "edificio de la Cuarta División de Infantería (Overture 2026-12-16)",
    "fecha": "2026-12-25",
-   "detalle": "25/12 HOY: el río Paraguay superó el muro de contención y la sede militar está bajo agua.",
+   "detalle": "25/12 HOY: el río Paraguay superó el muro de contención y la sede militar está bajo agua. 26/12 ABC (17:45): el agua llega cerca del cuartel general; río a 9,66 m, 4 cm menos que el pico.",
    "fuentes": [
     {
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/25/ffaa-agotan-espacios-en-cuarteles-y-fijan-a-concepcion-como-prioridad-ante-crecida-del-rio",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/26/concepcion-despues-de-un-mes-el-rio-paraguay-experimenta-su-primer-descenso/",
+     "fecha": "2026-12-26"
     }
    ]
   },
@@ -3187,6 +3217,26 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/sigue-bajando-el-rio-paraguay-y-crece-el-optimismo-de-los-damnificados-en-concepcion",
+     "fecha": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "co-estadio-villalba",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Estadio Evemero Villalba inundado",
+   "lugar": "Estadio de la Federación Concepcionera de Básquetbol, Concepción",
+   "lat": -23.40643,
+   "lon": -57.44733,
+   "aprox": false,
+   "ubicacion": "edificio de la Federación Concepcionera de Básquetbol (Overture 2026-12-16)",
+   "fecha": "2026-12-26",
+   "detalle": "26/12 ABC (17:45): el estadio se encuentra inundado por la crecida del río Paraguay. Río a 9,66 m en Concepción por la tarde, 4 cm menos que el pico de 9,70 m.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/26/concepcion-despues-de-un-mes-el-rio-paraguay-experimenta-su-primer-descenso/",
      "fecha": "2026-12-26"
     }
    ]

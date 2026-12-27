@@ -345,12 +345,12 @@
   },
   {
    "id": "mi-vflorida-mangaita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Manga Ita inundado por el Tebicuary",
    "lugar": "Barrio Manga Ita, Villa Florida (Misiones)",
    "fecha": "2026-12-24",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente. 25/12 ABC: el Tebicuary bajó a 5,74 m (-7 cm); la nota no nombra barrios.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente. 25/12 ABC: el Tebicuary bajó a 5,74 m (-7 cm); la nota no nombra barrios. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -372,12 +372,12 @@
   },
   {
    "id": "mi-vflorida-mangayvyra",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Manga Yvyra inundado por el Tebicuary",
    "lugar": "Barrio Manga Yvyra, Villa Florida (Misiones)",
    "fecha": "2026-12-24",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente. 25/12 ABC: el Tebicuary bajó a 5,74 m (-7 cm); la nota no nombra barrios.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente. 25/12 ABC: el Tebicuary bajó a 5,74 m (-7 cm); la nota no nombra barrios. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -399,12 +399,12 @@
   },
   {
    "id": "mi-vflorida-sanfrancisco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San Francisco inundado por el Tebicuary",
    "lugar": "Barrio San Francisco, Villa Florida (Misiones)",
    "fecha": "2026-12-24",
-   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente. 25/12 ABC: el Tebicuary bajó a 5,74 m (-7 cm); la nota no nombra barrios.",
+   "detalle": "17/12: la crecida del río Tebicuary obligó a evacuar a 106 familias de Villa Florida; barrio afectado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 24/12 ABC: el agua entró a las viviendas del barrio; Tebicuary a 5,81 m, por encima de los 5,66 m de 2023. Vuelve a vigente. 25/12 ABC: el Tebicuary bajó a 5,74 m (-7 cm); la nota no nombra barrios. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ni Overture/OSM ni la búsqueda web tienen el límite de este barrio",
    "fuentes": [
     {
@@ -1093,12 +1093,12 @@
   },
   {
    "id": "ap-puertosastre",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Parte baja de Puerto Sastre inundada",
    "lugar": "Puerto Sastre, Carmelo Peralta (Alto Paraguay)",
    "fecha": "2026-12-24",
-   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente. 24/12 ABC: la mayoría de las familias afectadas fue trasladada a Vallemí. 24/12 ÚH: viviendas, patios y caminos internos siguen bajo agua.",
+   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente. 24/12 ABC: la mayoría de las familias afectadas fue trasladada a Vallemí. 24/12 ÚH: viviendas, patios y caminos internos siguen bajo agua. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no nombra el barrio ni el sector exacto",
    "fuentes": [
     {
@@ -1323,12 +1323,12 @@
   },
   {
    "id": "as-sanjeronimo",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "San Jerónimo alcanzado por el agua",
    "lugar": "San Jerónimo, Asunción",
    "fecha": "2026-12-24",
-   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo. 22/12 ÚH: el agua entró al Centro Comunal de San Jerónimo, que era refugio de unas 80 personas; calle Agustín Barboza inundada; unas 120 familias evacuadas de la zona baja. 24/12: publicado en el mapa (as-lomasanjeronimo).",
+   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo. 22/12 ÚH: el agua entró al Centro Comunal de San Jerónimo, que era refugio de unas 80 personas; calle Agustín Barboza inundada; unas 120 familias evacuadas de la zona baja. 24/12: publicado en el mapa (as-lomasanjeronimo). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ya está en el mapa como as-lomasanjeronimo",
    "fuentes": [
     {
@@ -1350,12 +1350,12 @@
   },
   {
    "id": "as-sajonia",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Sajonia anegada",
    "lugar": "Sajonia, Asunción",
    "fecha": "2026-12-24",
-   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación. 24/12 ABC (22:22): sigue afectada; el río llegó a 9,02 m (21:00), nuevo récord.",
+   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación. 24/12 ABC (22:22): sigue afectada; el río llegó a 9,02 m (21:00), nuevo récord. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Overture no tiene el límite del barrio Sajonia",
    "fuentes": [
     {
@@ -1387,12 +1387,12 @@
   },
   {
    "id": "as-cateura",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Cateura anegada",
    "lugar": "Cateura, Asunción",
    "fecha": "2026-12-24",
-   "detalle": "21/12 La Nación: Cateura figura entre las zonas anegadas. 22/12 ÚH: la crecida dificulta el ingreso de los camiones recolectores al vertedero. 24/12: publicado en el mapa (as-cateura-vertedero).",
+   "detalle": "21/12 La Nación: Cateura figura entre las zonas anegadas. 22/12 ÚH: la crecida dificulta el ingreso de los camiones recolectores al vertedero. 24/12: publicado en el mapa (as-cateura-vertedero). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ya está en el mapa como as-cateura-vertedero",
    "fuentes": [
     {
@@ -1431,12 +1431,12 @@
   },
   {
    "id": "ne-pilar-yataity",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Yataity bajo más de 2 m de agua",
    "lugar": "Compañía Yataity, Pilar (Ñeembucú)",
    "fecha": "2026-12-24",
-   "detalle": "21/12 ABC: zona fuera del muro de contención, con más de dos metros de agua. 23/12 ABC: la compañía sigue inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm).",
+   "detalle": "21/12 ABC: zona fuera del muro de contención, con más de dos metros de agua. 23/12 ABC: la compañía sigue inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Yataity (Pilar) no figura en Overture",
    "fuentes": [
     {
@@ -1636,12 +1636,12 @@
   },
   {
    "id": "ne-cerrito",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Cerrito: 507 familias evacuadas",
    "lugar": "Cerrito (Ñeembucú)",
    "fecha": "2026-12-24",
-   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12). 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC: la ciudad permanece bajo agua del río Paraná. Vuelve a vigente.",
+   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12). 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC: la ciudad permanece bajo agua del río Paraná. Vuelve a vigente. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ya está en el mapa como ne-cerrito-casco",
    "fuentes": [
     {
@@ -1952,12 +1952,12 @@
   },
   {
    "id": "ne-pilar-valleapua",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Valle Apu'a inundada",
    "lugar": "Compañía Valle Apu'a, Pilar (Ñeembucú)",
    "fecha": "2026-12-24",
-   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm).",
+   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Valle Apu'a no figura en Overture",
    "fuentes": [
     {
@@ -2059,12 +2059,12 @@
   },
   {
    "id": "ph-py05-concepcion-km7",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Ruta PY05 cerca de Concepción: el agua alcanzó media calzada",
    "lugar": "Ruta PY05, Pozo Colorado – Concepción, a unos 7 km de Concepción",
    "fecha": "2026-12-24",
-   "detalle": "23/12 ABC: el río Paraguay está a menos de 10 cm de superar un tramo sin asfaltar de unos 100 m. La nota no informa corte del tránsito. 24/12 ABC: el agua empezó a sobrepasar un sector de la ruta y llegó a media calzada. Ganaderos sacaron el agua y levantan el nivel con maquinaria. La nota no confirma un corte total.",
+   "detalle": "23/12 ABC: el río Paraguay está a menos de 10 cm de superar un tramo sin asfaltar de unos 100 m. La nota no informa corte del tránsito. 24/12 ABC: el agua empezó a sobrepasar un sector de la ruta y llegó a media calzada. Ganaderos sacaron el agua y levantan el nivel con maquinaria. La nota no confirma un corte total. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "falta el km exacto: \"a unos 7 km de Concepción\" puede quedar entre 1 y 7 km al oeste del puente Nanawa",
    "fuentes": [
     {
@@ -2081,12 +2081,12 @@
   },
   {
    "id": "ph-nuevaasuncion",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Nueva Asunción entre las localidades más afectadas",
    "lugar": "Nueva Asunción (Presidente Hayes)",
    "fecha": "2026-12-24",
-   "detalle": "24/12 La Nación: figura entre las localidades del Bajo Chaco más afectadas por la crecida.",
+   "detalle": "24/12 La Nación: figura entre las localidades del Bajo Chaco más afectadas por la crecida. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no dice qué parte está inundada",
    "fuentes": [
     {
@@ -2102,8 +2102,8 @@
    "tipo": "ruta",
    "titulo": "Planta asfáltica municipal inundada",
    "lugar": "Planta asfáltica municipal, Asunción",
-   "fecha": "2026-12-25",
-   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla.",
+   "fecha": "2026-12-26",
+   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla. 26/12 ABC (10:38): el agua cubrió por completo la sede de la Dirección de Vialidad municipal; la planta sigue sin producir.",
    "falta": "ubicación exacta de la planta",
    "fuentes": [
     {
@@ -2115,17 +2115,22 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/crecida-del-rio-paraguay-inunda-el-90-de-la-planta-asfaltica-y-paraliza-la-produccion-de-mezcla-en-asuncion",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/26/asuncion-direccion-de-vialidad-traslada-su-oficina-ante-inundaciones/",
+     "fecha": "2026-12-26"
     }
    ]
   },
   {
    "id": "ce-limpio-salado",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Sector Salado de Limpio: agua casi hasta el techo",
    "lugar": "Sector Salado, Limpio (Central)",
    "fecha": "2026-12-24",
-   "detalle": "24/12 HOY: el agua subió de noche y cubrió casas casi hasta el techo; unas 16 familias están en un tinglado de la zona.",
+   "detalle": "24/12 HOY: el agua subió de noche y cubrió casas casi hasta el techo; unas 16 familias están en un tinglado de la zona. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Overture no tiene el sector Salado de Limpio; solo Tarumandy del Río Salado, que es otro lugar (Luque)",
    "fuentes": [
     {
@@ -2284,13 +2289,18 @@
    "titulo": "El agua rodea los alrededores del Palacio de López",
    "lugar": "Alrededores del Palacio de López, Asunción",
    "aprox": true,
-   "fecha": "2026-12-25",
-   "detalle": "25/12 HOY: el agua del río Paraguay rodea los alrededores del Palacio.",
+   "fecha": "2026-12-26",
+   "detalle": "25/12 HOY: el agua del río Paraguay rodea los alrededores del Palacio. 26/12 La Nación (17:15): el agua ya afecta al Palacio de Gobierno; la nota no nombra calles.",
    "fuentes": [
     {
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/25/crecida-historica-en-asuncion-el-rio-paraguay-supera-la-marca-de-1983",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/26/las-inundaciones-en-paraguay-dan-la-vuelta-al-mundo-y-generan-alarma-por-la-evacuacion-de-alberdi/",
+     "fecha": "2026-12-26"
     }
    ],
    "falta": "la nota no nombra las calles alcanzadas"
@@ -2415,6 +2425,23 @@
     {
      "medio": "La Nación",
      "url": "https://lanacion.com.py/pais/2026/12/26/inundaciones-evacuan-a-mas-de-300-familias-de-humaita-con-apoyo-de-yacyreta",
+     "fecha": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "as-costanera-sanestanislao",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Zona inundada en la Costanera Norte, cerca del Club Mbiguá",
+   "lugar": "Av. Costanera Dra. Serafina Dávalos y calle San Estanislao, Asunción",
+   "fecha": "2026-12-26",
+   "detalle": "26/12 ÚH (18:21): zona inundada por la crecida del río Paraguay, en el acceso que une el segundo tramo de la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. No entrar al área anegada.",
+   "falta": "en Overture las dos calles no se cruzan (quedan a unos 500 m); falta el punto exacto del acceso inundado",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/buscan-a-adolescente-desaparecido-en-una-zona-inundada-de-la-costanera-norte-de-asuncion",
      "fecha": "2026-12-26"
     }
    ]
