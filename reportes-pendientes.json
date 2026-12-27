@@ -102,13 +102,13 @@
   },
   {
    "id": "co-concepcion",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Concepción sobre el nivel de desastre",
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
-   "fecha": "2026-12-21",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-27",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -124,6 +124,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/27/concepcion-sigue-bajo-agua-pero-el-rio-comienza-a-ceder/",
+     "fecha": "2026-12-27"
     }
    ],
    "falta": "la nota no nombra barrios"
@@ -1196,12 +1201,12 @@
   },
   {
    "id": "sp-antequera-montealto",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Comunidad Monte Alto bajo agua",
    "lugar": "Monte Alto, Puerto Antequera (San Pedro)",
-   "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Monte Alto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua.",
+   "fecha": "2026-12-27",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Monte Alto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente.",
    "falta": "Monte Alto no figura en Overture",
    "fuentes": [
     {
@@ -1218,17 +1223,22 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/25/puerto-antequera-134-anos-de-historia-y-la-peor-inundacion-el-80-de-su-poblacion-se-ve-obligada-a-evacuar/",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-llega-a-894-metros-en-puerto-antequera-la-peor-inundacion-de-su-historia-obliga-a-evacuar-a-cerca-del-80-de-la-poblacion/",
+     "fecha": "2026-12-27"
     }
    ]
   },
   {
    "id": "sp-antequera-poroto",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Comunidad Poroto bajo agua",
    "lugar": "Poroto, Puerto Antequera (San Pedro)",
-   "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Poroto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua.",
+   "fecha": "2026-12-27",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Poroto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente.",
    "falta": "Poroto no figura en Overture",
    "fuentes": [
     {
@@ -1245,17 +1255,22 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/25/puerto-antequera-134-anos-de-historia-y-la-peor-inundacion-el-80-de-su-poblacion-se-ve-obligada-a-evacuar/",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-llega-a-894-metros-en-puerto-antequera-la-peor-inundacion-de-su-historia-obliga-a-evacuar-a-cerca-del-80-de-la-poblacion/",
+     "fecha": "2026-12-27"
     }
    ]
   },
   {
    "id": "sp-antequera-barranquerita",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Comunidad Barranquerita bajo agua",
    "lugar": "Barranquerita, Puerto Antequera (San Pedro)",
-   "fecha": "2026-12-21",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua.",
+   "fecha": "2026-12-27",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente.",
    "falta": "Barranquerita no figura en Overture",
    "fuentes": [
     {
@@ -1272,6 +1287,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/25/puerto-antequera-134-anos-de-historia-y-la-peor-inundacion-el-80-de-su-poblacion-se-ve-obligada-a-evacuar/",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-llega-a-894-metros-en-puerto-antequera-la-peor-inundacion-de-su-historia-obliga-a-evacuar-a-cerca-del-80-de-la-poblacion/",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -1725,7 +1745,7 @@
    "lugar": "Ruta PY04, tramo Pilar – San Ignacio (Ñeembucú)",
    "aprox": true,
    "fecha": "2026-12-22",
-   "detalle": "21/12 ÚH: el MOPC anunció un corte de la ruta para bajar el agua que rodea Pilar; también se restaurará el desagüe hacia el arroyo Montuoso. 22/12 ABC: el 21/12 a la tarde empezaron los trabajos: cortes de terraplén y canales en dos puntos de la PY04, en Costa Medina e Isla Hú. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: corte anunciado en el km 12 para el sábado 26/12, de 06:00 a 21:00; publicado en el mapa (ne-py04-km12).",
+   "detalle": "21/12 ÚH: el MOPC anunció un corte de la ruta para bajar el agua que rodea Pilar; también se restaurará el desagüe hacia el arroyo Montuoso. 22/12 ABC: el 21/12 a la tarde empezaron los trabajos: cortes de terraplén y canales en dos puntos de la PY04, en Costa Medina e Isla Hú. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: corte anunciado en el km 12 para el sábado 26/12, de 06:00 a 21:00; publicado en el mapa (ne-py04-km12). 27/12 ÚH y La Nación: el MOPC concluyó la colocación de alcantarillas en el sector Montuoso.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1741,6 +1761,16 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/politica/2026/12/25/villalba-califica-de-criminal-la-demora-del-mopc-para-abrir-la-ruta-cuarta-y-facilitar-el-desague/",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/neembucu-mopc-repara-un-pozo-en-la-ruta-py19-y-refuerza-defensas-contra-la-crecida-del-rio-paraguay",
+     "fecha": "2026-12-27"
+    },
+    {
+     "medio": "La Nación (MOPC)",
+     "url": "https://www.lanacion.com.py/politica/2026/12/27/neembucu-instalan-alcantarillas-de-gran-capacidad-en-la-ruta-py04-para-mitigar-inundaciones/",
+     "fecha": "2026-12-27"
     }
    ],
    "falta": "el corte del km 12 ya está en el mapa como ne-py04-km12; falta el punto de Isla Hú"
@@ -1957,12 +1987,12 @@
   },
   {
    "id": "ne-pilar-valleapua",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Valle Apu'a inundada",
    "lugar": "Compañía Valle Apu'a, Pilar (Ñeembucú)",
-   "fecha": "2026-12-24",
-   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-27",
+   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (ANDE, 16:54): sector sin servicio eléctrico por la inundación y unas 450 familias evacuadas. Vuelve a vigente.",
    "falta": "Valle Apu'a no figura en Overture",
    "fuentes": [
     {
@@ -1974,6 +2004,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/24/pilar-habilitan-centro-de-mando-para-monitorear-la-crecida-y-coordinar-evacuaciones-las-24-horas/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "La Nación (ANDE)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/27/ande-desconecta-redes-en-zonas-inundadas-y-refuerza-el-suministro-electrico-en-albergues/",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -2190,14 +2225,19 @@
    "tipo": "barrio",
    "titulo": "Puerto Botánico: pobladores afectados por la crecida",
    "lugar": "Puerto Botánico, Asunción",
-   "fecha": "2026-12-25",
-   "detalle": "25/12 ÚH: personas de esta zona fueron llevadas a la Plaza Héroes del Chaco por la crecida del río Paraguay.",
+   "fecha": "2026-12-27",
+   "detalle": "25/12 ÚH: personas de esta zona fueron llevadas a la Plaza Héroes del Chaco por la crecida del río Paraguay. 27/12 ÚH (12:59): la mayoría evacuó; algunas familias siguen en sus casas por temor a robos.",
    "falta": "Overture solo tiene lugares sueltos con ese nombre, sin el límite del barrio",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/tras-un-leve-respiro-el-rio-paraguay-vuelve-a-subir-2-centimetros-en-asuncion-y-alcanza-los-9-03-metros",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/asuncion-crecida-del-rio-no-para-y-buscan-nuevos-predios-para-reubicar-a-mas-familias",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -2401,9 +2441,9 @@
    "tipo": "ruta",
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
-   "fecha": "2026-12-26",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte.",
-   "falta": "km o localidad del tramo afectado",
+   "fecha": "2026-12-27",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte.",
+   "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2414,6 +2454,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/ventana-para-evacuar-alberdi-es-de-solo-dos-dias-y-advierten-sobre-aislamiento-total",
      "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/neembucu-mopc-repara-un-pozo-en-la-ruta-py19-y-refuerza-defensas-contra-la-crecida-del-rio-paraguay",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -2423,14 +2468,19 @@
    "tipo": "barrio",
    "titulo": "Humaitá: más de 300 familias evacuadas",
    "lugar": "Humaitá (Ñeembucú)",
-   "fecha": "2026-12-26",
-   "detalle": "26/12 La Nación (15:30): más de 300 familias evacuadas por el avance del río Paraguay, con apoyo de la EBY. Río a 8,58 m en Humaitá (+10 cm).",
-   "falta": "la nota no nombra barrios, compañías ni caminos",
+   "fecha": "2026-12-27",
+   "detalle": "26/12 La Nación (15:30): más de 300 familias evacuadas por el avance del río Paraguay, con apoyo de la EBY. Río a 8,58 m en Humaitá (+10 cm). 27/12: publicado en el mapa como ne-humaita-casco.",
+   "falta": "nada: ya está en el mapa como ne-humaita-casco",
    "fuentes": [
     {
      "medio": "La Nación",
      "url": "https://lanacion.com.py/pais/2026/12/26/inundaciones-evacuan-a-mas-de-300-familias-de-humaita-con-apoyo-de-yacyreta",
      "fecha": "2026-12-26"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/humaita-bajo-agua-vecinos-cuestionan-al-intendente-y-las-inundaciones-amenazan-las-historicas-ruinas/",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -2496,6 +2546,40 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/asuncion-crecida-del-rio-no-para-y-buscan-nuevos-predios-para-reubicar-a-mas-familias",
+     "fecha": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "co-edificio-basquetbol",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Edificio de básquetbol de Concepción rodeado por el agua",
+   "lugar": "Concepción",
+   "fecha": "2026-12-27",
+   "detalle": "27/12 ABC (16:20): el agua rodea el edificio y afectó su estructura.",
+   "falta": "nombre y ubicación exacta del edificio",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/27/concepcion-sigue-bajo-agua-pero-el-rio-comienza-a-ceder/",
+     "fecha": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "as-canadon-caracara",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Cañadón Chaqueño, lado Cará Cará: sector inundado sin electricidad",
+   "lugar": "Cañadón Chaqueño, lado Cará Cará, cerca del Puente Héroes del Chaco, Asunción",
+   "fecha": "2026-12-27",
+   "detalle": "27/12 La Nación (ANDE, 16:54): la ANDE desconectó cinco transformadores en la zona inundada.",
+   "falta": "límite o punto exacto del sector; es distinto del acceso a la Costanera (as-costanera-canadon)",
+   "fuentes": [
+    {
+     "medio": "La Nación (ANDE)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/27/ande-desconecta-redes-en-zonas-inundadas-y-refuerza-el-suministro-electrico-en-albergues/",
      "fecha": "2026-12-27"
     }
    ]

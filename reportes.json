@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T13:42:59-03:00",
+ "actualizado": "2026-12-27T17:43:04-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -2104,7 +2104,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
    "fecha": "2026-12-27",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación. 27/12 ÚH (09:24): el río ronda los 10,40 m, a unos 40 cm de la cota de alerta de evacuación (10,80 m); unas 450 familias ya dejaron la ciudad. El pico se espera entre el lunes 28 y el martes 29/12.",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación. 27/12 ÚH (09:24): el río ronda los 10,40 m, a unos 40 cm de la cota de alerta de evacuación (10,80 m); unas 450 familias ya dejaron la ciudad. El pico se espera entre el lunes 28 y el martes 29/12. 27/12 ABC (15:43): sigue la evacuación, aunque muchos no quieren irse; un vecino cuenta que el agua ya alcanzó la zona baja. 27/12 ÚH (MOPC, 16:24): reparan un pozo en el km 44 de la Ruta PY19, el único acceso por tierra; el MOPC dice que el punto está controlado.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2195,6 +2195,16 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/alberdi-a-40-centimetros-de-su-alerta-de-evacuacion-solo-450-familias-evacuaron-la-localidad",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/27/alberdi-continua-la-evacuacion-ante-crecida-pero-muchos-se-niegan-a-irse/",
+     "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/neembucu-mopc-repara-un-pozo-en-la-ruta-py19-y-refuerza-defensas-contra-la-crecida-del-rio-paraguay",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -2208,8 +2218,8 @@
    "lon": -58.5417,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota no precisa el lugar de la rotura",
-   "fecha": "2026-12-26",
-   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados. 21/12 ÚH (21:43): alerta roja; se inundó gran parte del sector urbano y el paso a Corrientes está suspendido. El camino a Gral. Díaz quedó inutilizable; el de Humaitá sirve como salida. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC (epígrafe de foto): el 80 % de la ciudad está bajo agua. Vuelve a vigente. 26/12 ABC (15:00): el 80 % de la ciudad sigue bajo agua; el cementerio está inundado y clausurado, y se pide una balsa para evacuar y sacar vehículos.",
+   "fecha": "2026-12-27",
+   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados. 21/12 ÚH (21:43): alerta roja; se inundó gran parte del sector urbano y el paso a Corrientes está suspendido. El camino a Gral. Díaz quedó inutilizable; el de Humaitá sirve como salida. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC (epígrafe de foto): el 80 % de la ciudad está bajo agua. Vuelve a vigente. 26/12 ABC (15:00): el 80 % de la ciudad sigue bajo agua; el cementerio está inundado y clausurado, y se pide una balsa para evacuar y sacar vehículos. 27/12 La Nación (ANDE, 16:54): cerca del 70 % de la localidad está bajo agua y hay dos puestos de distribución eléctrica fuera de servicio.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2240,6 +2250,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/politica/2026/12/26/paso-de-patria-necesita-balsa-para-evacuar-a-damnificados-por-la-riada/",
      "fecha": "2026-12-26"
+    },
+    {
+     "medio": "La Nación (ANDE)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/27/ande-desconecta-redes-en-zonas-inundadas-y-refuerza-el-suministro-electrico-en-albergues/",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -2253,8 +2268,8 @@
    "lon": -57.20026,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota no precisa las calles",
-   "fecha": "2026-12-25",
-   "detalle": "21/12 ABC: río a 8,57 m; el agua llegó a la zona urbana y amenaza con cubrir casi toda la ciudad. Comisaría y unidad de salud comprometidas; planta de agua potable inundada. 22/12 ABC: siguen casas y árboles bajo agua en partes de Puerto Antequera. 24/12 ABC: la ciudad sigue bajo agua y sin agua potable; siguen los traslados de familias a San Pedro. 25/12 ABC (21:11): gran parte del casco urbano sigue bajo agua, solo algunos sectores elevados conservan acceso por tierra y cerca del 80 % de la población fue evacuada.",
+   "fecha": "2026-12-27",
+   "detalle": "21/12 ABC: río a 8,57 m; el agua llegó a la zona urbana y amenaza con cubrir casi toda la ciudad. Comisaría y unidad de salud comprometidas; planta de agua potable inundada. 22/12 ABC: siguen casas y árboles bajo agua en partes de Puerto Antequera. 24/12 ABC: la ciudad sigue bajo agua y sin agua potable; siguen los traslados de familias a San Pedro. 25/12 ABC (21:11): gran parte del casco urbano sigue bajo agua, solo algunos sectores elevados conservan acceso por tierra y cerca del 80 % de la población fue evacuada. 27/12 ABC (13:58): el río llegó a 8,94 m y el agua cubre casi todo el casco urbano; se circula en lancha y solo algunos sectores elevados conservan acceso por tierra. La comisaría y las unidades de salud están bajo agua.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2275,6 +2290,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/25/puerto-antequera-134-anos-de-historia-y-la-peor-inundacion-el-80-de-su-poblacion-se-ve-obligada-a-evacuar/",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-llega-a-894-metros-en-puerto-antequera-la-peor-inundacion-de-su-historia-obliga-a-evacuar-a-cerca-del-80-de-la-poblacion/",
+     "fecha": "2026-12-27"
     }
    ]
   },
@@ -3102,7 +3122,7 @@
   },
   {
    "id": "ne-py04-km12",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Ruta PY04 km 12: corte total programado, sábado 26/12 de 06:00 a 21:00",
    "lugar": "Ruta PY04 km 12, tramo Pilar – San Ignacio (Ñeembucú)",
@@ -3111,7 +3131,7 @@
    "aprox": true,
    "ubicacion": "sobre la PY04, a unos 12 km de Pilar medidos por la ruta (Overture); puede variar 1 o 2 km",
    "fecha": "2026-12-25",
-   "detalle": "25/12 ABC (17:47): el MOPC interrumpirá el tránsito en ambos sentidos el sábado 26/12, de 06:00 a 21:00, para abrir un canal que desagüe la inundación de Pilar hacia los arroyos Isla Hú y Montuoso. Antecedente: 21/12, el MOPC había anunciado cortes en la zona. 26/12 (21:45): ya pasó el horario previsto del corte, pero no se encontró ninguna nota ni aviso del MOPC que confirme la reapertura: consultar antes de viajar.",
+   "detalle": "25/12 ABC (17:47): el MOPC interrumpirá el tránsito en ambos sentidos el sábado 26/12, de 06:00 a 21:00, para abrir un canal que desagüe la inundación de Pilar hacia los arroyos Isla Hú y Montuoso. Antecedente: 21/12, el MOPC había anunciado cortes en la zona. 26/12 (21:45): ya pasó el horario previsto del corte, pero no se encontró ninguna nota ni aviso del MOPC que confirme la reapertura: consultar antes de viajar. 27/12 La Nación y ÚH: el MOPC terminó de colocar las alcantarillas de gran capacidad en la PY04 (Guazú Cuá, sector Montuoso); los trabajos cerraron en la noche del 26/12. Obra terminada y horario de corte vencido: pasa a previo. Las notas no confirman de forma expresa la reapertura del tránsito: consultar antes de viajar.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3122,6 +3142,16 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/mopc-anuncia-cortes-en-rutas-de-neembucu-para-aliviar-la-crecida-del-rio-paraguay-en-pilar",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "La Nación (MOPC)",
+     "url": "https://www.lanacion.com.py/politica/2026/12/27/neembucu-instalan-alcantarillas-de-gran-capacidad-en-la-ruta-py04-para-mitigar-inundaciones/",
+     "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/neembucu-mopc-repara-un-pozo-en-la-ruta-py19-y-refuerza-defensas-contra-la-crecida-del-rio-paraguay",
+     "fecha": "2026-12-27"
     }
    ],
    "corte": "total"
@@ -3161,8 +3191,8 @@
    "lon": -57.64673,
    "aprox": true,
    "ubicacion": "extremo de Av. Perón junto al puerto Itá Enramada (Overture)",
-   "fecha": "2026-12-26",
-   "detalle": "23/12 ABC (17:59): el río Paraguay cubre parte del asfalto y los conductores deben frenar; la nota no informa corte. 25/12: se carga como previo porque el reporte ya tiene más de 48 h. No se informó que haya bajado el agua: confirmar antes de ir. 26/12 ABC (01:50): el agua ya corta el paso sobre la avenida; algunos vehículos altos todavía cruzan, los bajos no. Hay cables y víboras en el agua: no cruzar a pie ni en vehículo y buscar otro camino. Vuelve a vigente. 26/12 ÚH (13:03): el agua ya cubre algunos tramos de la avenida, a unos 500 m del puerto, y sigue extendiéndose por la calzada.",
+   "fecha": "2026-12-27",
+   "detalle": "23/12 ABC (17:59): el río Paraguay cubre parte del asfalto y los conductores deben frenar; la nota no informa corte. 25/12: se carga como previo porque el reporte ya tiene más de 48 h. No se informó que haya bajado el agua: confirmar antes de ir. 26/12 ABC (01:50): el agua ya corta el paso sobre la avenida; algunos vehículos altos todavía cruzan, los bajos no. Hay cables y víboras en el agua: no cruzar a pie ni en vehículo y buscar otro camino. Vuelve a vigente. 26/12 ÚH (13:03): el agua ya cubre algunos tramos de la avenida, a unos 500 m del puerto, y sigue extendiéndose por la calzada. 27/12 ÚH (11:24): la crecida sigue afectando la avenida; hay refugios de vecinos en las veredas.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3178,6 +3208,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/ita-enramada-es-la-primera-vez-que-vivo-esta-experiencia-el-agua-nunca-llego-hasta-la-calle",
      "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/video-el-agua-avanza-en-ita-enramada-y-afectados-aseguran-que-no-reciben-asistencia",
+     "fecha": "2026-12-27"
     }
    ],
    "corte": "parcial"
@@ -3418,6 +3453,31 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/asuncion-crecida-del-rio-no-para-y-buscan-nuevos-predios-para-reubicar-a-mas-familias",
+     "fecha": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "ne-humaita-casco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Humaitá: el agua entró al casco urbano",
+   "lugar": "Humaitá (Ñeembucú)",
+   "lat": -27.06872,
+   "lon": -58.50877,
+   "aprox": true,
+   "ubicacion": "dentro de la zona residencial del casco urbano (Overture 2026-12-16); la nota no precisa las calles",
+   "fecha": "2026-12-27",
+   "detalle": "26/12 La Nación (15:30): más de 300 familias evacuadas; río a 8,58 m. 27/12 ABC (16:25): el río Paraguay ingresó al casco urbano y anegó distintos sectores. El agua está a escasos metros de las ruinas del templo San Carlos Borromeo, que todavía no fueron alcanzadas.",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://lanacion.com.py/pais/2026/12/26/inundaciones-evacuan-a-mas-de-300-familias-de-humaita-con-apoyo-de-yacyreta",
+     "fecha": "2026-12-26"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/humaita-bajo-agua-vecinos-cuestionan-al-intendente-y-las-inundaciones-amenazan-las-historicas-ruinas/",
      "fecha": "2026-12-27"
     }
    ]
