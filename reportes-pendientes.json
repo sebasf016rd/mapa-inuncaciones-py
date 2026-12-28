@@ -108,7 +108,7 @@
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
    "fecha": "2026-12-28",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios.",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -138,6 +138,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/28/crecida-del-rio-paraguay-ya-son-casi-50000-las-familias-damnificadas/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/nivel-del-rio-paraguay-baja-desde-el-pantanal-hasta-concepcion-y-renace-la-esperanza/",
      "fecha": "2026-12-28"
     }
    ],
@@ -1133,7 +1138,7 @@
    "titulo": "Parte baja de Puerto Sastre inundada",
    "lugar": "Puerto Sastre, Carmelo Peralta (Alto Paraguay)",
    "fecha": "2026-12-24",
-   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente. 24/12 ABC: la mayoría de las familias afectadas fue trasladada a Vallemí. 24/12 ÚH: viviendas, patios y caminos internos siguen bajo agua. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente. 24/12 ABC: la mayoría de las familias afectadas fue trasladada a Vallemí. 24/12 ÚH: viviendas, patios y caminos internos siguen bajo agua. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (12:37): figura entre las comunidades damnificadas; la nota no dice si sigue inundada.",
    "falta": "la nota no nombra el barrio ni el sector exacto",
    "fuentes": [
     {
@@ -1155,6 +1160,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/alto-paraguay-registra-leve-bajante-del-rio-pero-cientos-de-familias-siguen-afectadas-por-inundaciones",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/nivel-del-rio-paraguay-baja-desde-el-pantanal-hasta-concepcion-y-renace-la-esperanza/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -1486,7 +1496,7 @@
    "titulo": "Yataity bajo más de 2 m de agua",
    "lugar": "Compañía Yataity, Pilar (Ñeembucú)",
    "fecha": "2026-12-24",
-   "detalle": "21/12 ABC: zona fuera del muro de contención, con más de dos metros de agua. 23/12 ABC: la compañía sigue inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "21/12 ABC: zona fuera del muro de contención, con más de dos metros de agua. 23/12 ABC: la compañía sigue inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (12:46): el agua ya bajó y la ANDE repuso la luz en uno de los sectores.",
    "falta": "Yataity (Pilar) no figura en Overture",
    "fuentes": [
     {
@@ -1503,6 +1513,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/24/pilar-habilitan-centro-de-mando-para-monitorear-la-crecida-y-coordinar-evacuaciones-las-24-horas/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/valle-apua-pide-energia-electrica-y-la-ande-necesita-un-tractor-para-inspeccionar-la-zona-inundada/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -2021,8 +2036,8 @@
    "tipo": "barrio",
    "titulo": "Valle Apu'a inundada",
    "lugar": "Compañía Valle Apu'a, Pilar (Ñeembucú)",
-   "fecha": "2026-12-27",
-   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (ANDE, 16:54): sector sin servicio eléctrico por la inundación y unas 450 familias evacuadas. Vuelve a vigente.",
+   "fecha": "2026-12-28",
+   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (ANDE, 16:54): sector sin servicio eléctrico por la inundación y unas 450 familias evacuadas. Vuelve a vigente. 28/12 ABC (12:46): los caminos de la compañía siguen bajo agua; la ANDE necesita un tractor grande para revisar la zona. Según los vecinos, cerca del 70 % de las familias sigue ahí.",
    "falta": "Valle Apu'a no figura en Overture",
    "fuentes": [
     {
@@ -2039,6 +2054,11 @@
      "medio": "La Nación (ANDE)",
      "url": "https://www.lanacion.com.py/pais/2026/12/27/ande-desconecta-redes-en-zonas-inundadas-y-refuerza-el-suministro-electrico-en-albergues/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/valle-apua-pide-energia-electrica-y-la-ande-necesita-un-tractor-para-inspeccionar-la-zona-inundada/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -2239,18 +2259,23 @@
   },
   {
    "id": "ne-cambacua",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Camba Cuá con acceso difícil por la inundación",
    "lugar": "Camba Cuá (Ñeembucú)",
-   "fecha": "2026-12-25",
-   "detalle": "25/12 ABC: la inundación dificulta el acceso a la comunidad. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "25/12 ABC: la inundación dificulta el acceso a la comunidad. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (12:46): figura entre las zonas afectadas por la crecida, junto con Valle Apu'a y Yataity (Pilar). Vuelve a vigente.",
    "falta": "no figura en Overture en Ñeembucú; la nota no indica el distrito",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/25/una-nochebuena-bajo-el-agua-la-solidaridad-intento-devolver-la-esperanza-a-las-familias-damnificadas/",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/valle-apua-pide-energia-electrica-y-la-ande-necesita-un-tractor-para-inspeccionar-la-zona-inundada/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -2477,7 +2502,7 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2026-12-28",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte.",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2498,6 +2523,11 @@
     {
      "medio": "MOPC",
      "url": "https://mopc.gov.py/siguen-los-trabajos-viales-en-alberdi-para-evitar-su-aislamiento-ante-la-crecida-del-rio-paraguay/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/28/inundaciones-la-mayoria-de-los-vecinos-de-alberdi-aun-se-resiste-a-evacuar/",
      "fecha": "2026-12-28"
     }
    ]
@@ -2897,6 +2927,40 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/policiales/2026/12/28/victima-30-de-el-nino-guardia-muere-ahogada-en-el-subsuelo-inundado-del-club-mbigua/",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-sanjuan",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Compañía San Juan de Villa Oliva casi totalmente bajo agua",
+   "lugar": "Compañía San Juan, Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ABC (12:08, intendente): la compañía está casi al 100 % bajo agua. El agua también llegó a las escuelas usadas como refugio y las familias tuvieron que mudarse otra vez. Río a 10,55 m en Villa Oliva.",
+   "falta": "la compañía San Juan de Villa Oliva no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/28/desesperacion-en-villa-oliva-estan-a-50-cm-de-desplazar-a-todos-los-pobladores-segun-intendente/",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "as-hernandarias-puerto",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Calle Hernandarias con circulación restringida cerca del puerto",
+   "lugar": "Calle Hernandarias, zona del puerto, Asunción",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ABC (09:37): circulación restringida en los accesos bajos, cerca de las Oficinas de Gobierno y de la zona portuaria, por la crecida del río Paraguay.",
+   "falta": "la nota no dice en qué cuadra o esquina está la restricción",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/28/el-rio-paraguay-llega-a-colon-se-restringe-el-acceso-vehicular-y-peatonal/",
      "fecha": "2026-12-28"
     }
    ]
