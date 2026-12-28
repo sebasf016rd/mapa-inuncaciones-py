@@ -68,6 +68,10 @@ main{position:relative;z-index:0;isolation:isolate}
 #map .leaflet-bar{margin-right:12px;border:0;box-shadow:var(--sombra)}
 #map .leaflet-bar a{width:40px;height:40px;line-height:40px;color:var(--ink)}
 .leyenda{position:absolute;z-index:500;left:12px;right:12px;bottom:12px;padding:8px 14px;border-radius:10px;background:#fffffff5;box-shadow:var(--sombra);font-size:13px;line-height:1.4}
+#avisoSatelite{position:absolute;z-index:850;left:12px;right:12px;bottom:12px;max-width:400px;margin:auto;display:flex;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:#fff;border-left:4px solid var(--rojo);box-shadow:var(--sombra);font-size:14px;line-height:1.35}
+#avisoSatelite span{flex:1}
+#avisoSatelite button{flex:none;width:32px;height:32px;border:0;background:none;color:var(--gris);font-size:20px;line-height:1;border-radius:6px}
+#avisoSatelite button:hover{background:var(--suave-fondo)}
 #niveles-mapa{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-weight:600}
 #niveles-mapa span{display:flex;align-items:center;gap:5px;font-weight:400}
 #niveles-mapa i{width:14px;height:14px;border-radius:3px;border:1px solid}
@@ -191,6 +195,7 @@ body>footer{display:none}
   #map .leaflet-top{top:8px}
   #map .leaflet-control-attribution{max-width:calc(100vw - 800px);min-width:170px}
   .leyenda{left:auto}
+  #avisoSatelite{top:12px;left:12px;right:auto;bottom:auto;margin:0;max-width:min(380px,calc(100% - 210px))}
   .leyenda p{display:none}
   #niveles-mapa{gap:2px 14px}
   #inundaciones{overflow:auto;padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;pointer-events:auto}
@@ -222,6 +227,11 @@ body>footer{display:none}
   .vista-cabecera h2{font-size:20px}
   .vista-cabecera{position:static}
   #map .leaflet-control-attribution{max-width:150px;min-width:0}
+  #avisoSatelite{top:64px;bottom:auto;left:12px;right:64px;max-width:380px;gap:6px;padding:6px 6px 6px 10px;font-size:13px}
+  .creditos-encima #avisoSatelite{top:auto;bottom:12px;right:12px;max-width:none;font-size:12px;line-height:1.25}
+  .creditos-encima #avisoSatelite button{width:28px;height:28px;font-size:18px}
+  .creditos-encima:has(#avisoSatelite:not([hidden])) .leyenda{visibility:hidden}
+  body:has(#map .leaflet-control-layers-expanded) #avisoSatelite{visibility:hidden}
 }
 @media(min-width:480px) and (max-width:559px) and (max-height:520px){
   #inundaciones{padding-inline:8px;gap:8px}
@@ -253,7 +263,9 @@ body>footer{display:none}
   #map:has(.pop,.vecinales){--arriba:130px}
   body:has(#map :is(.pop,.vecinales)) :is(#yo,.leyenda){display:none}
   .con-estado .leyenda,.con-estado #yo,.con-globo #map .leaflet-top{display:none}
-  body:has(.leaflet-control-layers-expanded) #zona{visibility:hidden}
+  body:has(.leaflet-control-layers-expanded) :is(#zona,#avisoSatelite){visibility:hidden}
+  body:not(.con-estado):not(.con-globo):has(#avisoSatelite:not([hidden])) .leyenda{visibility:hidden}
+  .con-estado #avisoSatelite{bottom:calc(var(--tapado) + 12px)}
 }
 @media(max-width:479px),(max-width:559px) and (min-height:521px){
   /* La ficha deja poco mapa: solo quedan el buscador y el punto. */

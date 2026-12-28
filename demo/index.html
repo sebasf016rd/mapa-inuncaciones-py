@@ -117,6 +117,7 @@ if (!conexionLenta && !puntoInicial) {
 </nav>
 <main aria-label="Mapa de zonas inundables">
   <div id="map"></div>
+  <div id="avisoSatelite" role="alert" hidden><span></span><button type="button" aria-label="Cerrar">×</button></div>
   <div class="leyenda">
     <div id="niveles-mapa"><b>Riesgo</b></div>
     <p><a href="acerca/">Información orientativa</a>. Emergencias: <b>911</b></p>
@@ -462,7 +463,7 @@ const creditoWeb = 'Web: ' + CFG.web;
 for (const creditos of document.querySelectorAll('.creditos')) {
   creditos.append(`Autores: ${CFG.autorZonas} y ${CFG.web}`, document.createElement('br'), creditoWeb);
 }
-const map = L.map('map',{zoomControl:false,attributionControl:false,fadeAnimation:false});
+const map = L.map('map',{minZoom:0,zoomControl:false,attributionControl:false,fadeAnimation:false});
 // Ya con el tamaño real del mapa: normalmente coincide con la estimación de arriba.
 const vista0 = puntoInicial ? {centro: puntoInicial, zoom: ZOOM_PUNTO} : vistaPais(map.getSize().x, map.getSize().y);
 map.setView(vista0.centro, vista0.zoom);
@@ -705,18 +706,71 @@ async function cambiarVista() {
     }
   }
 }
-// Mapas base: OpenStreetMap o Esri World Imagery. Revisar la licencia de Esri antes de monetizar.
 const osm = L.tileLayer(mapaBase,{maxZoom:19, className:'base', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
-const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
-const satelite = L.layerGroup([
-  L.tileLayer(esri+'World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19, maxNativeZoom:18,
-    attribution:'Imágenes © Esri, Maxar, Earthstar Geographics y la comunidad GIS'}),
-  L.tileLayer(esri+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19, maxNativeZoom:18})  // nombres de ciudades y límites
-]);
+const satelite = L.layerGroup();
+const MAX_INTENTOS_SATELITE = 3, ESPERA_IMPORT_SATELITE_MS = 10000;
+let sateliteListo = null, intentosSatelite = 0, versionSatelite = 0;
+const avisoSatelite = texto => {
+  const e = $('avisoSatelite');
+  e.firstChild.textContent = texto;
+  e.hidden = !texto;
+};
+$('avisoSatelite').lastChild.onclick = () => avisoSatelite('');
+const restaurarMapaBase = texto => {
+  if (!map.hasLayer(satelite)) return;
+  map.removeLayer(satelite);
+  osm.addTo(map);
+  controlCapas.collapse();
+  avisoSatelite(texto);
+};
+const prepararSatelite = () => {
+  if (sateliteListo) return sateliteListo;
+  if (intentosSatelite >= MAX_INTENTOS_SATELITE) {
+    return Promise.resolve().then(() => {
+      restaurarMapaBase('No se pudo cargar la vista satelital. Recargá la página.');
+      return null;
+    });
+  }
+  const modulo = versionSatelite ? `./satelite.js?reintento=${versionSatelite}` : './satelite.js';
+  let reloj;
+  const carga = import(modulo);
+  carga.catch(() => {});
+  const limite = new Promise((_, mal) => {
+    reloj = setTimeout(() => mal(new Error('Tiempo agotado')), ESPERA_IMPORT_SATELITE_MS);
+  });
+  return sateliteListo = Promise.race([carga, limite]).then(m => {
+    clearTimeout(reloj);
+    avisoSatelite('');
+    return m.conectar(map, satelite, {
+      base: 'satelite/',
+      limitesIniciales: () => zonasCiudad[0] || null
+    });
+  }).catch(() => {
+    clearTimeout(reloj);
+    sateliteListo = null;
+    versionSatelite++;
+    if (!map.hasLayer(satelite)) return null;
+    intentosSatelite++;
+    restaurarMapaBase(intentosSatelite < MAX_INTENTOS_SATELITE
+      ? 'No se pudo cargar la vista satelital. Probá de nuevo.'
+      : 'No se pudo cargar la vista satelital. Recargá la página.');
+    return null;
+  });
+};
+satelite.on('add', () => {
+  avisoSatelite('');
+  prepararSatelite();
+});
 const capaVig = L.layerGroup().addTo(map), capaPrev = L.layerGroup().addTo(map);
 const controlCapas = L.control.layers({'Mapa': osm, 'Satélite': satelite},
   {'Avisos vigentes': capaVig, 'Avisos previos': capaPrev}, {position:'topright', collapsed:true}).addTo(map);
+const precargarSatelite = () => {
+  if (versionSatelite > 0) return;
+  prepararSatelite().then(s => s?.precargar());
+};
+controlCapas.getContainer().addEventListener('pointerenter', precargarSatelite);
 const botonCapas = controlCapas.getContainer().querySelector('.leaflet-control-layers-toggle');
+botonCapas.addEventListener('click', precargarSatelite);
 botonCapas.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg>Capas';
 botonCapas.removeAttribute('title');
 L.control.zoom({position:'topright', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(map);

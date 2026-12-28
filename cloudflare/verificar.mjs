@@ -214,10 +214,11 @@ assert.ok(!guardados.includes('/ads.txt'));
 assert.ok(!guardados.some(ruta => ruta.includes('/floodhub/')), 'La muestra fluvial solo debe descargarse al abrirla');
 assert.ok(!guardados.some(ruta => ruta.includes('/externos/')), 'Las referencias no deben precargarse para uso sin conexión');
 for (const ruta of ['/acerca/', '/privacidad/', '/informacion.css']) assert.ok(guardados.includes(base + ruta));
-for (const ruta of ['/', '/app.css', '/contacto/', '/teselas/indice.json', '/comunidad/zonas.js', '/comunidad/luz.js']) {
+for (const ruta of ['/', '/app.css', '/satelite.js', '/contacto/', '/teselas/indice.json', '/satelite/satelite.json', '/comunidad/zonas.js', '/comunidad/luz.js']) {
   assert.ok(guardados.includes(base + ruta), 'sw.js no guarda ' + ruta);
 }
 assert.ok(!guardados.some(ruta => /\/teselas\/inicio-\d+\.webp$/.test(ruta)), 'El mosaico no debe condicionar la instalación');
+assert.ok(!guardados.some(ruta => /\/satelite\/satelite-\d+\.webp$/.test(ruta)), 'La vista satelital no debe condicionar la instalación');
 assert.ok(guardados.includes('/vendor/leaflet-1.9.4/leaflet.min.js'));
 assert.ok(!guardados.some(ruta => /reportes|gfs|\/teselas\/\d|\/calles\/|\/api\/|\/revision\//.test(ruta)), 'sw.js no debe guardar datos, teselas sueltas, calles ni la revisión');
 // sw.js solo instala archivos iguales a los publicados. Si algo los cambia en el camino, nadie recibiría esta versión.
@@ -282,7 +283,12 @@ await comprobarPorLotes([...muestras.values()], async ruta => {
 const imagen = await pedir(base + '/teselas/inicio-13.webp');
 const hash = createHash('sha256').update(Buffer.from(await imagen.arrayBuffer())).digest('hex');
 assert.equal(hash, indice.mosaicos[13].sha256);
-console.log('Teselas de riesgo y agua disponibles en los niveles del índice. Mosaico íntegro.');
+const metaSat = await (await pedir(base + '/satelite/satelite.json')).json();
+const vistaSat = await pedir(base + `/satelite/satelite-${metaSat.z}.webp`);
+assert.equal((vistaSat.headers.get('content-type') || '').split(';')[0], 'image/webp');
+const hashSat = createHash('sha256').update(Buffer.from(await vistaSat.arrayBuffer())).digest('hex');
+assert.equal(hashSat, metaSat.sha256);
+console.log('Teselas de riesgo y agua disponibles en los niveles del índice. Mosaico y vista satelital íntegros.');
 
 const noticias = await (await pedir('/reportes.json')).json();
 assert.ok(Array.isArray(noticias.reportes));

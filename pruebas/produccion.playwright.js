@@ -8,6 +8,7 @@ async page => {
   await contexto.grantPermissions(['geolocation'], {origin: sitio});
   await contexto.setGeolocation({latitude: -27.318, longitude: -55.885, accuracy: 20});
   await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'connection', {value: undefined, configurable: true});
     const leer = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
     window.lecturasGPS = 0;
     navigator.geolocation.getCurrentPosition = (...args) => {
@@ -54,6 +55,9 @@ async page => {
     }
     if (url === sitio + '/reportes.json') return ruta.fulfill({status: 503, json: {}});
     if (req.resourceType() === 'image' && !url.startsWith(sitio + '/')) {
+      if (/World_Imagery\/MapServer\/tile\/19\/.*\?blankTile=false$/.test(url)) {
+        return ruta.fulfill({status: 404, body: ''});
+      }
       return ruta.fulfill({contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"/>'});
     }
     if (!url.startsWith(sitio + '/')) return ruta.abort();
@@ -64,6 +68,71 @@ async page => {
   comprobar(await page.locator('head meta[name="google-adsense-account"]').getAttribute('content') ===
     'ca-pub-7832295076323576', 'Falta la verificación de AdSense');
   comprobar(await page.locator('#avisoDemo, #anuncio, .adsbygoogle, .publicidad').count() === 0, 'Quedó publicidad');
+  await page.locator('#zona:enabled').waitFor();
+  let pedidosWebp = 0, z13Pedido = false, z19DetallePedido = false;
+  const esriCubiertasZ13 = [], zoomsBase = [], zoomsDetalle = [], zoomsEtiquetas = [];
+  const observarSatelite = req => {
+    const url = req.url();
+    if (/\/satelite\/satelite-13\.webp(\?|$)/.test(url)) pedidosWebp++;
+    if (url.includes('/teselas/13/')) z13Pedido = true;
+    const m = url.match(/World_Imagery\/MapServer\/tile\/(\d+)\/(\d+)\/(\d+)(\?blankTile=false)?$/);
+    if (m) {
+      const z = +m[1], y = +m[2], x = +m[3], esDetalle = Boolean(m[4]);
+      if (esDetalle) {
+        zoomsDetalle.push(z);
+        if (z === 19) z19DetallePedido = true;
+      } else {
+        zoomsBase.push(z);
+        if (z === 13 && x >= 2821 && x <= 2828 && y >= 4739 && y <= 4745) esriCubiertasZ13.push(`${x}/${y}`);
+      }
+    }
+    const mEt = url.match(/World_Boundaries_and_Places\/MapServer\/tile\/(\d+)\//);
+    if (mEt) zoomsEtiquetas.push(+mEt[1]);
+  };
+  page.on('request', observarSatelite);
+  try {
+    await page.locator('#map .leaflet-control-layers').hover();
+    await page.locator('.leaflet-control-layers-base label', {hasText: 'Satélite'}).click();
+    await page.locator('.leaflet-control-attribution').filter({hasText: /Esri/}).waitFor();
+    comprobar(pedidosWebp === 0, 'Se descargó satelite-13.webp en la vista nacional');
+    comprobar(!/Copernicus Sentinel/.test(await page.locator('.leaflet-control-attribution').innerText()),
+      'Apareció crédito de Copernicus Sentinel en la vista nacional');
+    await page.mouse.move(1, 1);
+    await page.locator('#zona').selectOption('0');
+    await page.locator('.leaflet-control-attribution').filter({hasText: /Copernicus Sentinel/}).waitFor();
+    comprobar(pedidosWebp >= 1, 'No se descargó satelite-13.webp al entrar a Encarnación');
+    for (let i = 0; i < 5 && !z13Pedido; i++) {
+      const esperaZ13 = page.waitForRequest(r => r.url().includes('/teselas/13/'), {timeout: 700}).catch(() => null);
+      await page.locator('#map .leaflet-control-zoom-in').click();
+      await esperaZ13;
+    }
+    comprobar(z13Pedido, 'No se alcanzó z13 al acercar Encarnación');
+    await page.locator('.leaflet-tile-pane .leaflet-layer:not(.riesgo) canvas.leaflet-tile').first().waitFor();
+    await page.locator('.leaflet-tile-pane .leaflet-layer:not(.riesgo) img.leaflet-tile[src^="data:image/gif"]').first().waitFor();
+    comprobar(esriCubiertasZ13.length === 0,
+      'Se pidieron teselas Esri z13 cubiertas por el mosaico: ' + esriCubiertasZ13.join(', '));
+    for (let i = 0; i < 7 && !z19DetallePedido; i++) {
+      const esperaZ19 = page.waitForRequest(r => /World_Imagery\/MapServer\/tile\/19\/.*\?blankTile=false$/.test(r.url()), {timeout: 700}).catch(() => null);
+      await page.locator('#map .leaflet-control-zoom-in').click();
+      await esperaZ19;
+    }
+    comprobar(z19DetallePedido, 'No se alcanzó z19 en Satélite');
+    await page.locator('.leaflet-tile-pane img.leaflet-tile-loaded[src*="World_Imagery/MapServer/tile/18/"][src*="blankTile=false"]').first().waitFor();
+    await page.locator('.leaflet-tile-pane img.leaflet-tile-loaded[src*="World_Imagery/MapServer/tile/17/"]').first().waitFor();
+    comprobar(zoomsBase.length > 0 && Math.max(...zoomsBase) <= 17, 'World_Imagery base superó z17: ' + zoomsBase.join(','));
+    comprobar(zoomsDetalle.includes(18) && zoomsDetalle.includes(19), 'Faltó detalle z18/z19: ' + zoomsDetalle.join(','));
+    comprobar(zoomsEtiquetas.every(z => z <= 18), 'Etiquetas superaron z18: ' + zoomsEtiquetas.join(','));
+    await page.locator('#map .leaflet-control-layers').hover();
+    await page.locator('.leaflet-control-layers-base label', {hasText: 'Mapa'}).click();
+    await page.waitForFunction(() => {
+      const texto = document.querySelector('#map .leaflet-control-attribution')?.textContent || '';
+      return /OpenStreetMap/.test(texto) && !/Copernicus Sentinel|Esri/.test(texto);
+    });
+    await page.mouse.move(1, 1);
+  } finally {
+    page.off('request', observarSatelite);
+  }
+  await page.goto(sitio + '/?ejemplo', {waitUntil: 'domcontentloaded'});
   await page.locator('#abrirLlegar').click();
   await page.locator('#llegar #formLlegar:not([inert])').waitFor();
   await page.locator('#llegar .volver-mapa').click();
@@ -140,7 +209,7 @@ async page => {
 
   await page.locator('.pestanas a[href="#avisos"]').click();
   await page.getByRole('button', {name: /Vecinales/i}).click();
-  const fila = page.getByRole('button', {name: /Corte parcial/i});
+  const fila = page.locator('#avisos').getByRole('button', {name: /Corte parcial/i});
   await fila.waitFor();
   comprobar(/sin verificar/i.test(await fila.innerText()), 'El reporte pendiente no está identificado');
   comprobar(!(await page.locator('#avisos').innerText()).includes('Detalle privado'), 'Texto privado visible');

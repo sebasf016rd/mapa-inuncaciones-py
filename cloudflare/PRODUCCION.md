@@ -44,9 +44,11 @@ el identificador ni el archivo.
   [mensajes de consentimiento](https://support.google.com/adsense/answer/11546682?hl=es)
   y una plataforma certificada cuando corresponda. El permiso de GPS solo
   autoriza esa lectura. No habilita anuncios ni personalización.
-- La capa Satélite consulta World Imagery y World Boundaries and Places.
-  No hay constancia en el repositorio de que la licencia cubra un sitio
-  con publicidad. Verificá los [términos de Esri](https://www.esri.com/en-us/legal/terms/web-site-service)
+- La capa Satélite combina una vista local de Copernicus Sentinel-2 L2A
+  en Encarnación (z13, uso comercial permitido con atribución de datos
+  modificados) con World Imagery y World Boundaries and Places de Esri.
+  No hay constancia en el repositorio de que la licencia de Esri cubra un
+  sitio con publicidad. Verificá los [términos de Esri](https://www.esri.com/en-us/legal/terms/web-site-service)
   para ambas capas o retiralas antes de monetizar.
 - Creá los bloques manuales con sus propios identificadores. Evaluá
   primero Acerca del mapa. En Mapa y Pronóstico, revisá el contenido,
@@ -76,8 +78,8 @@ las teselas, los avisos de medios y el pronóstico.
 
 ```sh
 node cloudflare/verificar.mjs --produccion
-node --test pruebas/worker.test.mjs pruebas/agrupar.test.mjs pruebas/pronostico.test.mjs pruebas/sw.test.mjs pruebas/contacto.test.mjs pruebas/revision.test.mjs
-python -m unittest pruebas.test_preparar
+node --test pruebas/worker.test.mjs pruebas/agrupar.test.mjs pruebas/pronostico.test.mjs pruebas/satelite.test.mjs pruebas/sw.test.mjs pruebas/contacto.test.mjs pruebas/revision.test.mjs
+python -m unittest pruebas.test_preparar pruebas.test_satelite
 ```
 
 Para probar el formulario sin enviar datos a terceros, usá Playwright CLI

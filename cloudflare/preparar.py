@@ -15,6 +15,7 @@ RAIZ = CARPETA.parent
 MAX_ARCHIVOS = 20_000
 MAX_BYTES = 25 * 1024 * 1024
 INDICE = "demo/teselas/indice.json"
+SATELITE = "demo/satelite/satelite.json"
 CRECIDAS = "demo/crecidas/teselas/indice.json"
 CALLES = "demo/calles/"
 # Las teselas del nivel máximo se publican en lotes de LOTE x LOTE: Workers gratis admite 20.000 archivos
@@ -62,7 +63,7 @@ def archivos_publicos(produccion=False):
     )
     versionados = set(salida.decode().split("\0"))
     indice = json.loads((RAIZ / INDICE).read_bytes())
-    archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
+    archivos = {INDICE, SATELITE, "demo/satelite.js", "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
                 "demo/revision/index.html", "demo/crecidas/index.html",
                 "demo/acerca/index.html", "demo/privacidad/index.html", "demo/informacion.css",
                 *OPCIONALES, *teselas(indice, sin_zmax=True)}
@@ -83,6 +84,11 @@ def archivos_publicos(produccion=False):
         if hashlib.sha256((RAIZ / ruta).read_bytes()).hexdigest() != info["sha256"]:
             raise ValueError(f"El mosaico no coincide con el índice: {ruta}")
         archivos.add(ruta)
+    sat = json.loads((RAIZ / SATELITE).read_bytes())
+    ruta_sat = f"demo/satelite/satelite-{sat['z']}.webp"
+    if hashlib.sha256((RAIZ / ruta_sat).read_bytes()).hexdigest() != sat["sha256"]:
+        raise ValueError(f"La vista satelital no coincide con {SATELITE}: {ruta_sat}")
+    archivos.add(ruta_sat)
     for ruta in versionados:
         p = Path(ruta)
         if p.parent.as_posix() in {"demo", "demo/comunidad", "demo/contacto", "demo/revision", "demo/crecidas", "demo/fuentes",
@@ -202,7 +208,7 @@ def guardar_aplicacion(sitio, publicados, base):
         if ruta in OPCIONALES or re.search(r"(^|/)(teselas/\d+|calles|revision)/", ruta) or Path(ruta).name in {"OFL.txt", "LICENSE"}:
             continue
         # El mosaico sigue publicado para copias anteriores. La vista nacional no lo usa.
-        if re.search(r"(^|/)teselas/inicio-\d+\.webp$", ruta):
+        if re.search(r"(^|/)(?:teselas/inicio-\d+|satelite/satelite-\d+)\.webp$", ruta):
             continue
         # Una carpeta se guarda con su dirección real: /contacto/index.html redirige a /contacto/.
         rutas["/" + ruta.removesuffix("index.html")] = hashlib.sha256((sitio / ruta).read_bytes()).hexdigest()

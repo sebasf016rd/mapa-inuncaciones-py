@@ -14,18 +14,23 @@ import preparar
 
 class ArchivosPublicosTest(unittest.TestCase):
     def test_cada_sitio_exige_solo_los_archivos_que_publica(self):
-        comunes = {preparar.INDICE, "demo/index.html", "demo/contacto/index.html", "demo/acerca/index.html",
+        comunes = {preparar.INDICE, preparar.SATELITE, "demo/satelite.js", "demo/satelite/satelite-13.webp",
+                   "demo/index.html", "demo/contacto/index.html", "demo/acerca/index.html",
                    "demo/privacidad/index.html", "demo/crecidas/index.html", "demo/informacion.css",
                    "demo/calles/indice.json", "demo/calles/LEEME.txt"}
         demo = comunes | preparar.SOLO_DEMO
         principal = comunes | {"demo/revision/index.html"}
+        webp_sat = b"webp-satelite-prueba"
+        sat_meta = {"z": 13, "sha256": hashlib.sha256(webp_sat).hexdigest()}
         with tempfile.TemporaryDirectory() as carpeta, patch.object(preparar, "RAIZ", Path(carpeta)), \
                 patch.object(preparar.subprocess, "check_output") as git:
             for nombre, contenido in [(preparar.INDICE, {"teselas": {}, "mosaicos": {}}),
-                                      ("demo/calles/indice.json", {"archivos": {}})]:
+                                      ("demo/calles/indice.json", {"archivos": {}}),
+                                      (preparar.SATELITE, sat_meta)]:
                 ruta = Path(carpeta) / nombre
-                ruta.parent.mkdir(parents=True)
+                ruta.parent.mkdir(parents=True, exist_ok=True)
                 ruta.write_text(json.dumps(contenido), encoding="utf-8")
+            (Path(carpeta) / "demo/satelite/satelite-13.webp").write_bytes(webp_sat)
             for produccion, archivos in [(True, principal), (False, demo)]:
                 git.return_value = "\0".join(archivos).encode()
                 self.assertEqual(preparar.archivos_publicos(produccion), archivos)
@@ -38,6 +43,19 @@ class ArchivosPublicosTest(unittest.TestCase):
             git.return_value = "\0".join(principal | demo | locales).encode()
             self.assertEqual(preparar.archivos_publicos(True), principal)
             self.assertEqual(preparar.archivos_publicos(False), demo)
+
+    def test_la_vista_satelital_con_hash_distinto_detiene_la_preparacion(self):
+        with tempfile.TemporaryDirectory() as carpeta, patch.object(preparar, "RAIZ", Path(carpeta)), \
+                patch.object(preparar.subprocess, "check_output", return_value=b""):
+            for nombre, contenido in [(preparar.INDICE, {"teselas": {}, "mosaicos": {}}),
+                                      ("demo/calles/indice.json", {"archivos": {}}),
+                                      (preparar.SATELITE, {"z": 13, "sha256": "0" * 64})]:
+                ruta = Path(carpeta) / nombre
+                ruta.parent.mkdir(parents=True, exist_ok=True)
+                ruta.write_text(json.dumps(contenido), encoding="utf-8")
+            (Path(carpeta) / "demo/satelite/satelite-13.webp").write_bytes(b"otro-contenido")
+            with self.assertRaisesRegex(ValueError, "vista satelital"):
+                preparar.archivos_publicos(True)
 
     def test_la_revision_de_fuentes_se_quita_entera_en_produccion(self):
         pagina = preparar.para_produccion(preparar.RAIZ / "demo/index.html").decode()
@@ -96,10 +114,13 @@ class GuardarAplicacionTest(unittest.TestCase):
 
     def test_los_mosaicos_se_publican_sin_condicionar_la_instalacion(self):
         for base, inicio in (("demo", "demo/"), ("", "")):
-            comunes = {inicio + "index.html": "<html></html>", inicio + "teselas/indice.json": "{}"}
-            imagenes = {f"{inicio}teselas/inicio-{z}.webp": "webp" for z in (10, 13)}
+            comunes = {inicio + "index.html": "<html></html>", inicio + "teselas/indice.json": "{}",
+                       inicio + "satelite.js": "export {};", inicio + "satelite/satelite.json": "{}"}
+            imagenes = {**{f"{inicio}teselas/inicio-{z}.webp": "webp" for z in (10, 13)},
+                        f"{inicio}satelite/satelite-13.webp": "webp-sat"}
             version, hashes, escritos = self.armar({**comunes, **imagenes}, base)
-            self.assertEqual(set(hashes), {"/" + inicio, "/" + inicio + "teselas/indice.json"})
+            self.assertEqual(set(hashes), {"/" + inicio, "/" + inicio + "teselas/indice.json",
+                                           "/" + inicio + "satelite.js", "/" + inicio + "satelite/satelite.json"})
             self.assertEqual(version, self.armar(comunes, base)[0])
             self.assertTrue(imagenes.keys() <= escritos.keys())
 
