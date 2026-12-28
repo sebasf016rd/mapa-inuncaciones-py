@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28T13:44:37-03:00",
+ "actualizado": "2026-12-28T17:43:43-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -37,7 +37,7 @@
    "lon": -56.50483,
    "aprox": false,
    "fecha": "2026-12-21",
-   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: sigue cerrado al tránsito. 20/12 ABC: sigue colapsado el puente del ramal Choré – Liberación. 21/12 ABC: sigue colapsado; se construye al costado un paso alternativo con tubos en el cauce. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 22/12 MOPC: habilitado el paso auxiliar con alcantarillas celulares; se restableció la conexión Liberación – Choré. ABC: pasan todo tipo de vehículos, con precaución. La reconstrucción del puente queda para más adelante. Pasa a previo. 23/12 MOPC: el camino auxiliar está en uso; sigue pendiente la solución definitiva del puente.",
+   "detalle": "Clausurado por el MOPC. Desvío por PY03 y PY22 (Santaní); camino auxiliar con alcantarillas en construcción. 15/12 MOPC: puente cerrado; desvío por Santaní, Gral. Aquino y Hugua Rey; camino auxiliar con alcantarillas celulares en construcción. 16/12 MOPC: 4.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 12/12.) 17/12 MOPC: sigue en obras; camino auxiliar con alcantarillas celulares en construcción. 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: sigue cerrado al tránsito. 20/12 ABC: sigue colapsado el puente del ramal Choré – Liberación. 21/12 ABC: sigue colapsado; se construye al costado un paso alternativo con tubos en el cauce. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 22/12 MOPC: habilitado el paso auxiliar con alcantarillas celulares; se restableció la conexión Liberación – Choré. ABC: pasan todo tipo de vehículos, con precaución. La reconstrucción del puente queda para más adelante. Pasa a previo. 23/12 MOPC: el camino auxiliar está en uso; sigue pendiente la solución definitiva del puente. 28/12 MOPC (informe de las 13:00): el camino auxiliar sobre el arroyo Mbói sigue habilitado.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -102,6 +102,11 @@
      "medio": "MOPC",
      "url": "https://mopc.gov.py/san-pedro-pobladores-usan-camino-auxiliar-y-aplauden-la-posibilidad-de-volver-a-trabajar/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ],
    "ubicacion": "cruce D032 – arroyo Mboi Acangué (OSM)",
@@ -195,8 +200,8 @@
    "lat": -24.07998,
    "lon": -56.0842,
    "aprox": true,
-   "fecha": "2026-12-27",
-   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado. 22/12 MOPC: clausura total por riesgo de colapso; hacen estudios para un puente nuevo. 23/12 ABC (MOPC): el puente de Maracaná sigue clausurado; la estructura está comprometida y no se puede habilitar. 24/12 ABC: sigue intransitable; hay pilotes y vigas de la estructura principal destruidos. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (07:00): sigue clausurado para todo tipo de vehículos, con daños graves en pilotes y tirantes; productores piden repararlo al menos para livianos. Vuelve a vigente. 27/12 La Nación (17:44, informe de la Policía Nacional): sigue entre los puentes intransitables de San Pedro.",
+   "fecha": "2026-12-28",
+   "detalle": "La lluvia cortó el terraplén de la cabecera sur. Desvío por barrio San Pedro hacia Luz Bella. Balsas gratuitas del MOPC desde el 16-dic. 15/12 MOPC: terraplén de aproximación cortado en la cabecera sur; acceso alternativo por barrio San Pedro hacia Luz Bella. 16/12 MOPC: 3.ª prioridad del Comité de Crisis Vial, sigue cortado. (Primer reporte: 13/12.) 17/12 MOPC: sigue el corte del terraplén de la cabecera sur; ruta alternativa por barrio San Pedro. 19/12: sin reportes nuevos en 48 h; no figura entre los 21 pasos con restricciones del MOPC (ÚH 19/12). Pasa a previo. 18/12 ÚH: se suspendió la habilitación provisoria anunciada para las 18:00 por fisuras en la estructura (lado San Vicente Pancholo); conductores cruzaron sin permiso y se volvió a cerrar; inspección de vigas el 19/12. 20/12 ÚH y ABC: el paso sigue totalmente clausurado; el puente se derrumbó. Vuelve a vigente. 21/12 ABC: vecinos y municipio intentan reabrirlo para livianos; la pasarela tiene fisuras y los accesos están dañados. Sigue cortado. 22/12 MOPC: clausura total por riesgo de colapso; hacen estudios para un puente nuevo. 23/12 ABC (MOPC): el puente de Maracaná sigue clausurado; la estructura está comprometida y no se puede habilitar. 24/12 ABC: sigue intransitable; hay pilotes y vigas de la estructura principal destruidos. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (07:00): sigue clausurado para todo tipo de vehículos, con daños graves en pilotes y tirantes; productores piden repararlo al menos para livianos. Vuelve a vigente. 27/12 La Nación (17:44, informe de la Policía Nacional): sigue entre los puentes intransitables de San Pedro. 28/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, en reparación.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -266,6 +271,11 @@
      "medio": "La Nación (Policía Nacional)",
      "url": "https://www.lanacion.com.py/pais/2026/12/27/policia-reporta-21-puentes-intransitables-y-18-calles-obstaculizadas-en-todo-el-pais/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ],
    "ubicacion": "cruce del camino Pancholo–Maracaná con el río Jejuí (OSM; verificar)",
@@ -626,8 +636,8 @@
    "lat": -25.5018,
    "lon": -54.61654,
    "aprox": false,
-   "fecha": "2026-12-27",
-   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): figura entre los barrios inundados por el Paraná, junto con San Rafael y Remansito; 43 familias en el albergue de la parroquia San Agustín. Vuelve a vigente. (Primer reporte: 15/12.) 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente.",
+   "fecha": "2026-12-28",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): figura entre los barrios inundados por el Paraná, junto con San Rafael y Remansito; 43 familias en el albergue de la parroquia San Agustín. Vuelve a vigente. (Primer reporte: 15/12.) 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente. 28/12 ÚH (14:18): San Agustín sigue entre los barrios afectados; son unas 174 familias desplazadas entre San Rafael, Remansito y San Agustín.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -642,6 +652,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/este/2026/12/27/unas-174-familias-afectadas-por-las-inundaciones-debido-a-la-crecida-del-rio-parana-en-ciudad-del-este/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/itaipu-preve-leve-descenso-del-rio-parana-y-se-rehabilita-el-puente-seco-en-ciudad-del-este",
+     "fecha": "2026-12-28"
     }
    ],
    "ubicacion": "dentro del barrio San Agustín (OSM)"
@@ -714,8 +729,8 @@
    "lon": -56.86331,
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
-   "fecha": "2026-12-27",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero. 23/12 ABC (MOPC): sigue cortado, con toda la estructura de apoyo hundida; hay una balsa en funcionamiento. 24/12 ABC: sigue clausurado. Según el intendente de San Pablo, el MOPC enviará una balsa para cruzar vehículos mientras se reconstruye. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (07:00): sigue clausurado para vehículos; productores piden construir con urgencia el aliviadero de más de 75 m. Vuelve a vigente. 27/12 La Nación (17:44, informe de la Policía Nacional): sigue entre los puentes intransitables de San Pedro.",
+   "fecha": "2026-12-28",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero. 23/12 ABC (MOPC): sigue cortado, con toda la estructura de apoyo hundida; hay una balsa en funcionamiento. 24/12 ABC: sigue clausurado. Según el intendente de San Pablo, el MOPC enviará una balsa para cruzar vehículos mientras se reconstruye. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (07:00): sigue clausurado para vehículos; productores piden construir con urgencia el aliviadero de más de 75 m. Vuelve a vigente. 27/12 La Nación (17:44, informe de la Policía Nacional): sigue entre los puentes intransitables de San Pedro. 28/12 MOPC (informe de las 13:00): el tramo San Pedro – San Pablo sigue inhabilitado por el derrumbe.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -806,6 +821,11 @@
      "medio": "La Nación (Policía Nacional)",
      "url": "https://www.lanacion.com.py/pais/2026/12/27/policia-reporta-21-puentes-intransitables-y-18-calles-obstaculizadas-en-todo-el-pais/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ],
    "corte": "total"
@@ -931,7 +951,7 @@
    "aprox": false,
    "ubicacion": "cruce PY22 – arroyo Tagatiyá (Overture 2026-12-16)",
    "fecha": "2026-12-28",
-   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado. 22/12 MOPC: sigue restringido; trabajan en un desvío paralelo con alcantarillas para un paso provisorio. 23/12 ABC (MOPC): el tránsito sigue interrumpido; trabajan en un camino auxiliar aguas abajo del puente. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (17:44, informe de la Policía Nacional): el puente sigue intransitable. Vuelve a vigente. 28/12 MOPC: avanza el camino auxiliar junto al puente, en el km 81,1 (220 m de largo, 30 m sobre el arroyo). Ya se compactaron 40 m y hay 65 de las 120 alcantarillas previstas en el lugar. El puente tiene grietas y hundimientos y sigue en estudio. Sin fecha de habilitación.",
+   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado. 22/12 MOPC: sigue restringido; trabajan en un desvío paralelo con alcantarillas para un paso provisorio. 23/12 ABC (MOPC): el tránsito sigue interrumpido; trabajan en un camino auxiliar aguas abajo del puente. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (17:44, informe de la Policía Nacional): el puente sigue intransitable. Vuelve a vigente. 28/12 MOPC: avanza el camino auxiliar junto al puente, en el km 81,1 (220 m de largo, 30 m sobre el arroyo). Ya se compactaron 40 m y hay 65 de las 120 alcantarillas previstas en el lugar. El puente tiene grietas y hundimientos y sigue en estudio. Sin fecha de habilitación. 28/12 MOPC (informe de las 13:00): sigue clausurado por peligro de derrumbe; se construye un paso provisorio.",
    "fuentes": [
     {
      "medio": "MOPC",
@@ -971,6 +991,11 @@
     {
      "medio": "MOPC",
      "url": "https://mopc.gov.py/ruta-py22-avanza-construccion-de-camino-alternativo-para-mantener-la-conexion-en-el-norte-del-pais/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
      "fecha": "2026-12-28"
     }
    ],
@@ -1271,7 +1296,7 @@
   },
   {
    "id": "ph-generaldiaz-py05",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "General Díaz: ruta cerrada por lluvia",
@@ -1280,8 +1305,8 @@
    "lon": -60.57548,
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la PY05 en General Díaz (OSM)",
-   "fecha": "2026-12-21",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Pozo Colorado – General Díaz). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): tramo Pozo Colorado – General Díaz cerrado para todo tipo de vehículos por las lluvias. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1292,6 +1317,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -1323,7 +1353,7 @@
   },
   {
    "id": "ph-esteban-martinez-py12",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Teniente Esteban Martínez: ruta cerrada por lluvia",
@@ -1332,8 +1362,8 @@
    "lon": -59.80365,
    "aprox": true,
    "ubicacion": "punto de control del MOPC; punto de la PY12 más cercano a Tte. Esteban Martínez (OSM, a ~2 km)",
-   "fecha": "2026-12-21",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Chaco'i – Tte. Esteban Martínez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia (tramo Chaco'i – Tte. Esteban Martínez). 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): sigue clausurado. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): tramo Chaco'i – Tte. Esteban Martínez cerrado para todo tipo de vehículos por las lluvias. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1344,6 +1374,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -1401,17 +1436,17 @@
   },
   {
    "id": "ap-toropampa-d095",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "corte": "total",
-   "titulo": "Toro Pampa: tramo a Bahía Negra y Puerto Casado cerrado",
+   "titulo": "Toro Pampa: tramo hacia la Bioceánica cerrado",
    "lugar": "Ruta D095 en Toro Pampa (Alto Paraguay)",
    "lat": -21.02318,
    "lon": -58.48267,
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la D095 en Toro Pampa (OSM)",
-   "fecha": "2026-12-23",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. A Fuerte Olimpo se llega por otro camino, que está transitable. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. A Fuerte Olimpo se llega por otro camino, que está transitable. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): cerrado por completo el tramo Bioceánica – Toro Pampa. Hacia Bahía Negra la prohibición es solo para vehículos pesados. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1427,6 +1462,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/23/rio-paraguay-comienza-a-bajar-y-renace-la-esperanza-en-el-pantanal/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -1453,17 +1493,17 @@
   },
   {
    "id": "ap-bahianegra-py14",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
-   "corte": "total",
-   "titulo": "Bahía Negra: tramo cerrado por lluvia",
+   "corte": "parcial",
+   "titulo": "Bahía Negra: tramo a Toro Pampa prohibido para pesados",
    "lugar": "Ruta PY14 en Bahía Negra (Alto Paraguay)",
    "lat": -20.23839,
    "lon": -58.17217,
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la PY14 en el acceso a Bahía Negra (OSM)",
-   "fecha": "2026-12-24",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. 24/12 ABC: Bahía Negra sigue aislada por tierra; el camino principal lleva más de 30 días intransitable. Desde el 23/12 hay una alternativa por caminos privados hacia Loma Plata o Filadelfia, de 6:00 a 18:00 y con registro. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. 24/12 ABC: Bahía Negra sigue aislada por tierra; el camino principal lleva más de 30 días intransitable. Desde el 23/12 hay una alternativa por caminos privados hacia Loma Plata o Filadelfia, de 6:00 a 18:00 y con registro. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): en el tramo Toro Pampa – Bahía Negra está prohibido el paso de vehículos pesados. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1484,6 +1524,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/24/esperanza-de-navidad-nivel-del-rio-vuelve-a-bajar-en-el-pantanal-aunque-siguen-las-inundaciones/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -1969,7 +2014,7 @@
   },
   {
    "id": "sp-py22-rosario-volendam",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "titulo": "Ruta PY22 cerrada entre Villa del Rosario y Volendam",
    "lugar": "Ruta PY22, tramo Villa del Rosario – Colonia Volendam (San Pedro)",
@@ -1977,13 +2022,18 @@
    "lon": -57.10664,
    "aprox": true,
    "ubicacion": "punto sobre la PY22 en la mitad del tramo cerrado (OSM); el MOPC no informa el km",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 MOPC (informe de las 13:00): tramo cerrado por acumulación de agua. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "21/12 MOPC (informe de las 13:00): tramo cerrado por acumulación de agua. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): el camino Villa del Rosario – Colonia Volendam está cerrado por acumulación de agua. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ],
    "corte": "total"
@@ -2528,8 +2578,8 @@
    "lon": -54.60025,
    "aprox": false,
    "ubicacion": "dentro del límite del barrio Remansito (OSM)",
-   "fecha": "2026-12-27",
-   "detalle": "21/12 ABC: unas 35 familias afectadas por la crecida del río Paraná. La Nación (23/12, balance al 21/12): sigue entre los barrios inundados; aumentaron las familias en el refugio. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente.",
+   "fecha": "2026-12-28",
+   "detalle": "21/12 ABC: unas 35 familias afectadas por la crecida del río Paraná. La Nación (23/12, balance al 21/12): sigue entre los barrios inundados; aumentaron las familias en el refugio. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente. 28/12 ÚH (14:18): Remansito sigue entre los barrios afectados; son unas 174 familias desplazadas entre San Rafael, Remansito y San Agustín.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2545,6 +2595,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/este/2026/12/27/unas-174-familias-afectadas-por-las-inundaciones-debido-a-la-crecida-del-rio-parana-en-ciudad-del-este/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/itaipu-preve-leve-descenso-del-rio-parana-y-se-rehabilita-el-puente-seco-en-ciudad-del-este",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -3076,7 +3131,7 @@
   },
   {
    "id": "as-lomasanjeronimo",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Loma San Jerónimo: el agua alcanza la zona alta",
    "lugar": "Calle Piravevé, Loma San Jerónimo, barrio Doctor Francia, Asunción",
@@ -3084,8 +3139,8 @@
    "lon": -57.64678,
    "aprox": true,
    "ubicacion": "punto aproximado en la calle Piravevé (OSM vía 771342098), dentro del polígono del barrio Doctor Francia (OSM relación 3683445, verificado el 25/12/2026). La fuente identifica el sector como Loma San Jerónimo.",
-   "fecha": "2026-12-24",
-   "detalle": "24/12 ABC (comisión vecinal): la calle Agustín Barboza está completamente inundada y el agua llega a la zona alta de la calle Piravevé. Unas 90 familias dejaron sus casas; unas 80 personas siguen en el centro comunal, que solo tiene salida por una escalera. Antecedentes: 21/12, el agua avanzaba sobre el barrio; 22/12, entró al centro comunal. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "24/12 ABC (comisión vecinal): la calle Agustín Barboza está completamente inundada y el agua llega a la zona alta de la calle Piravevé. Unas 90 familias dejaron sus casas; unas 80 personas siguen en el centro comunal, que solo tiene salida por una escalera. Antecedentes: 21/12, el agua avanzaba sobre el barrio; 22/12, entró al centro comunal. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC: el Centro Comunitario de San Jerónimo, que servía de albergue, volvió a quedar bajo agua. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3101,6 +3156,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/el-nino-acorrala-a-damnificados-refugios-en-asuncion-cerca-de-hundirse-por-crecida-del-rio",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/28/crecida-en-asuncion-deja-1000-familias-reevacuadas-y-hay-otras-1000-por-reubicar/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -3246,16 +3306,16 @@
   },
   {
    "id": "ap-puenteseco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
-   "titulo": "Puente Seco (Av. Perú) clausurado por la crecida del Acaray",
+   "titulo": "Puente Seco (Av. Perú): estuvo clausurado por la crecida del Acaray",
    "lugar": "Av. República del Perú, entre Ciudad del Este y Hernandarias (Alto Paraná)",
    "lat": -25.46828,
    "lon": -54.62613,
    "aprox": false,
    "ubicacion": "cruce exacto de la Av. República del Perú con el río Acaray (Overture/OSM)",
    "fecha": "2026-12-27",
-   "detalle": "24/12 ABC: alerta preventiva de la Municipalidad; el agua podía sobrepasar el puente. 25/12 ÚH: clausura preventiva del paso vehicular por la crecida del río Acaray, a cargo de la Policía Nacional. Piden evacuar las zonas bajas de la ribera. La nota no indica desvíos. 27/12 La Nación (17:44, informe de la Policía Nacional): sigue intransitable, con cierre preventivo.",
+   "detalle": "24/12 ABC: alerta preventiva de la Municipalidad; el agua podía sobrepasar el puente. 25/12 ÚH: clausura preventiva del paso vehicular por la crecida del río Acaray, a cargo de la Policía Nacional. Piden evacuar las zonas bajas de la ribera. La nota no indica desvíos. 27/12 La Nación (17:44, informe de la Policía Nacional): sigue intransitable, con cierre preventivo. 28/12 ÚH (14:18, Policía Nacional): rehabilitado el tránsito de vehículos y peatones desde el domingo 27/12, tras la verificación de técnicos de la ANDE. Pasa a previo.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3271,6 +3331,11 @@
      "medio": "La Nación (Policía Nacional)",
      "url": "https://www.lanacion.com.py/pais/2026/12/27/policia-reporta-21-puentes-intransitables-y-18-calles-obstaculizadas-en-todo-el-pais/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/itaipu-preve-leve-descenso-del-rio-parana-y-se-rehabilita-el-puente-seco-en-ciudad-del-este",
+     "fecha": "2026-12-28"
     }
    ],
    "corte": "total"
@@ -3677,8 +3742,8 @@
    "lon": -58.50877,
    "aprox": true,
    "ubicacion": "dentro de la zona residencial del casco urbano (Overture 2026-12-16); la nota no precisa las calles",
-   "fecha": "2026-12-27",
-   "detalle": "26/12 La Nación (15:30): más de 300 familias evacuadas; río a 8,58 m. 27/12 ABC (16:25): el río Paraguay ingresó al casco urbano y anegó distintos sectores. El agua está a escasos metros de las ruinas del templo San Carlos Borromeo, que todavía no fueron alcanzadas.",
+   "fecha": "2026-12-28",
+   "detalle": "26/12 La Nación (15:30): más de 300 familias evacuadas; río a 8,58 m. 27/12 ABC (16:25): el río Paraguay ingresó al casco urbano y anegó distintos sectores. El agua está a escasos metros de las ruinas del templo San Carlos Borromeo, que todavía no fueron alcanzadas. 28/12 ABC: el agua ya ingresó al casco urbano y al predio del templo San Carlos Borromeo. Los barrios más afectados son Acosta Ñu y Arroyo Hondo, con más de 50 familias perjudicadas.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -3689,6 +3754,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/27/humaita-bajo-agua-vecinos-cuestionan-al-intendente-y-las-inundaciones-amenazan-las-historicas-ruinas/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/crecida-del-rio-paraguay-inunda-barrios-de-humaita-y-se-acerca-a-su-record-historico/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -3813,6 +3883,27 @@
      "fecha": "2026-12-28"
     }
    ]
+  },
+  {
+   "id": "ap-puertocasado-ruta",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Puerto Casado: tramo hacia la Bioceánica cerrado",
+   "lugar": "Ruta a Puerto Casado (Alto Paraguay)",
+   "lat": -22.2864,
+   "lon": -58.0441,
+   "aprox": true,
+   "ubicacion": "punto sobre la \"Ruta a Puerto Casado\" (Overture 2026-12-16), al oeste de la localidad. El informe da el tramo, no el km",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 MOPC (informe de las 13:00): cerrado por completo el tramo Bioceánica – Puerto Casado por las lluvias. Antecedente: el 21/12 el MOPC ya informaba cerrado el tramo Toro Pampa – Bahía Negra – Puerto Casado.",
+   "fuentes": [
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
+    }
+   ],
+   "corte": "total"
   }
  ]
 }

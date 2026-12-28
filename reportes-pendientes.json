@@ -276,8 +276,8 @@
    "titulo": "Evacuación por crecida del Paraná",
    "lugar": "Barrios San Agustín y San Rafael, Ciudad del Este",
    "aprox": true,
-   "fecha": "2026-12-27",
-   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): barrio San Rafael inundado; 76 familias en el puesto San Rafael. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): San Rafael es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente.",
+   "fecha": "2026-12-28",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): barrio San Rafael inundado; 76 familias en el puesto San Rafael. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): San Rafael es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente. 28/12 ÚH (14:18): San Rafael sigue entre los barrios afectados de Ciudad del Este.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -292,6 +292,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/este/2026/12/27/unas-174-familias-afectadas-por-las-inundaciones-debido-a-la-crecida-del-rio-parana-en-ciudad-del-este/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/itaipu-preve-leve-descenso-del-rio-parana-y-se-rehabilita-el-puente-seco-en-ciudad-del-este",
+     "fecha": "2026-12-28"
     }
    ],
    "falta": "barrio San Rafael de Ciudad del Este sin ubicar: el San Rafael de Overture está en Presidente Franco (homónimo); San Agustín ya está publicado"
@@ -933,19 +938,24 @@
   },
   {
    "id": "ph-pozocolorado-concepcion",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "corte": "precaución",
    "titulo": "Tramo Pozo Colorado – Concepción con máquinas en la pista",
    "lugar": "Ruta PY05, Pozo Colorado – Concepción",
-   "fecha": "2026-12-18",
-   "detalle": "Habilitado con precaución por máquinas en la pista; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 22/12: sin reportes nuevos en 48 h, pasa a previo.",
+   "fecha": "2026-12-28",
+   "detalle": "Habilitado con precaución por máquinas en la pista; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 22/12: sin reportes nuevos en 48 h, pasa a previo. 28/12 MOPC (informe de las 13:00): circular con precaución por máquinas en la pista. Vuelve a vigente.",
    "falta": "la nota no dice en qué km están las máquinas",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -1366,29 +1376,34 @@
   },
   {
    "id": "sp-py22-kokuere-santani",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "titulo": "Ruta PY22 prohibida para pesados",
    "lugar": "Ruta PY22, Aguaray Seco – Kokuere – Santaní (San Pedro)",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 MOPC (informe de las 13:00): prohibido el paso de vehículos pesados. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "21/12 MOPC (informe de las 13:00): prohibido el paso de vehículos pesados. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): sigue prohibido el paso de vehículos pesados. Vuelve a vigente.",
    "falta": "el informe no indica el punto exacto de la restricción",
    "fuentes": [
     {
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/suben-a-siete-los-tramos-inhabilitados-con-el-cierre-de-la-ruta-py22-en-villa-del-rosario",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
     }
    ]
   },
   {
    "id": "as-sanjeronimo",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "San Jerónimo alcanzado por el agua",
    "lugar": "San Jerónimo, Asunción",
-   "fecha": "2026-12-24",
-   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo. 22/12 ÚH: el agua entró al Centro Comunal de San Jerónimo, que era refugio de unas 80 personas; calle Agustín Barboza inundada; unas 120 familias evacuadas de la zona baja. 24/12: publicado en el mapa (as-lomasanjeronimo). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo. 22/12 ÚH: el agua entró al Centro Comunal de San Jerónimo, que era refugio de unas 80 personas; calle Agustín Barboza inundada; unas 120 familias evacuadas de la zona baja. 24/12: publicado en el mapa (as-lomasanjeronimo). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC: el Centro Comunitario de San Jerónimo volvió a quedar bajo agua. Vuelve a vigente.",
    "falta": "ya está en el mapa como as-lomasanjeronimo",
    "fuentes": [
     {
@@ -1405,17 +1420,22 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/24/crecida-del-rio-paraguay-inundaciones-en-asuncion-ya-alcanzan-loma-san-jeronimo/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/28/crecida-en-asuncion-deja-1000-familias-reevacuadas-y-hay-otras-1000-por-reubicar/",
+     "fecha": "2026-12-28"
     }
    ]
   },
   {
    "id": "as-sajonia",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Sajonia anegada",
    "lugar": "Sajonia, Asunción",
-   "fecha": "2026-12-24",
-   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación. 24/12 ABC (22:22): sigue afectada; el río llegó a 9,02 m (21:00), nuevo récord. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación. 24/12 ABC (22:22): sigue afectada; el río llegó a 9,02 m (21:00), nuevo récord. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC: hay familias que dejan sus casas por la inundación; la nota no nombra calles. Vuelve a vigente.",
    "falta": "Overture no tiene el límite del barrio Sajonia",
    "fuentes": [
     {
@@ -1442,6 +1462,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/24/record-historico-rio-paraguay-supera-la-marca-de-1983-y-asuncion-esta-bajo-agua/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/28/en-sajonia-asi-resisten-algunos-ciudadanos-ante-el-avance-del-agua/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -2961,6 +2986,57 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/28/el-rio-paraguay-llega-a-colon-se-restringe-el-acceso-vehicular-y-peatonal/",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ne-humaita-acostanu",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Acosta Ñu de Humaitá inundado",
+   "lugar": "Acosta Ñu, Humaitá (Ñeembucú)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ABC: es uno de los dos barrios más afectados por la crecida, junto con Arroyo Hondo. El casco urbano ya está en el mapa (ne-humaita-casco).",
+   "falta": "no figura en Overture en Humaitá",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/crecida-del-rio-paraguay-inunda-barrios-de-humaita-y-se-acerca-a-su-record-historico/",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ne-humaita-arroyohondo",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Arroyo Hondo de Humaitá inundado",
+   "lugar": "Arroyo Hondo, Humaitá (Ñeembucú)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ABC: es uno de los dos barrios más afectados por la crecida, junto con Acosta Ñu. El casco urbano ya está en el mapa (ne-humaita-casco).",
+   "falta": "no figura en Overture en Humaitá",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/crecida-del-rio-paraguay-inunda-barrios-de-humaita-y-se-acerca-a-su-record-historico/",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "co-loreto-ramal",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Ramal de Loreto cerrado por caída de puente",
+   "lugar": "Loreto (Concepción)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 MOPC (informe de las 13:00): clausurado por caída de puente. Podría ser el tramo Loreto – Paso Barreto, que ya está en el mapa como previo.",
+   "falta": "la nota no indica el tramo ni el puente",
+   "fuentes": [
+    {
+     "medio": "Última Hora (MOPC)",
+     "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
      "fecha": "2026-12-28"
     }
    ]
