@@ -2510,8 +2510,8 @@
    "tipo": "ruta",
    "titulo": "Zona inundada en la Costanera Norte, cerca del Club Mbiguá",
    "lugar": "Av. Costanera Dra. Serafina Dávalos y calle San Estanislao, Asunción",
-   "fecha": "2026-12-26",
-   "detalle": "26/12 ÚH (18:21): zona inundada por la crecida del río Paraguay, en el acceso que une el segundo tramo de la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. No entrar al área anegada. 26/12 HOY (18:44): ubica el lugar en San Estanislao, cerca de la Costanera, donde conecta con Artigas.",
+   "fecha": "2026-12-27",
+   "detalle": "26/12 ÚH (18:21): zona inundada por la crecida del río Paraguay, en el acceso que une el segundo tramo de la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. No entrar al área anegada. 26/12 HOY (18:44): ubica el lugar en San Estanislao, cerca de la Costanera, donde conecta con Artigas. 27/12 ABC (19:47): hallaron sin vida al adolescente (cerca de las 11:30) en la zona inundada, cerca de la entrada San Estanislao. La nota no informa un corte de tránsito.",
    "falta": "nada: publicado en el mapa el 27/12 como as-camino-mbigua (Camino Club Mbiguá, prolongación de San Estanislao hasta la Costanera)",
    "fuentes": [
     {
@@ -2528,6 +2528,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/policiales/2026/12/26/asuncion-buscan-a-menor-que-desaparecio-mientras-se-banaba-en-una-zona-inundada/",
      "fecha": "2026-12-26"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/policiales/2026/12/27/hallan-sin-vida-a-adolescente-desaparecido-en-la-costanera-victima-29-de-el-nino/",
+     "fecha": "2026-12-27"
     }
    ]
   },

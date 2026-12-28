@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27T21:43:45-03:00",
+ "actualizado": "2026-12-28T01:42:26-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -2128,8 +2128,8 @@
    "lon": -58.14249,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
-   "fecha": "2026-12-27",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación. 27/12 ÚH (09:24): el río ronda los 10,40 m, a unos 40 cm de la cota de alerta de evacuación (10,80 m); unas 450 familias ya dejaron la ciudad. El pico se espera entre el lunes 28 y el martes 29/12. 27/12 ABC (15:43): sigue la evacuación, aunque muchos no quieren irse; un vecino cuenta que el agua ya alcanzó la zona baja. 27/12 ÚH (MOPC, 16:24): reparan un pozo en el km 44 de la Ruta PY19, el único acceso por tierra; el MOPC dice que el punto está controlado.",
+   "fecha": "2026-12-28",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación. 27/12 ÚH (09:24): el río ronda los 10,40 m, a unos 40 cm de la cota de alerta de evacuación (10,80 m); unas 450 familias ya dejaron la ciudad. El pico se espera entre el lunes 28 y el martes 29/12. 27/12 ABC (15:43): sigue la evacuación, aunque muchos no quieren irse; un vecino cuenta que el agua ya alcanzó la zona baja. 27/12 ÚH (MOPC, 16:24): reparan un pozo en el km 44 de la Ruta PY19, el único acceso por tierra; el MOPC dice que el punto está controlado. 27/12 ABC (15:07): el río llegó a 10,37 m (+23 cm); el récord de 1983 es de 10,73 m. 28/12 La Nación (00:05): ya son 1.200 las familias trasladadas y sigue la evacuación preventiva.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2230,6 +2230,16 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/neembucu-mopc-repara-un-pozo-en-la-ruta-py19-y-refuerza-defensas-contra-la-crecida-del-rio-paraguay",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/27/alberdi-se-acerca-a-la-historica-marca-de-1983-el-rio-paraguay-ya-alcanzo-los-1037-metros/",
+     "fecha": "2026-12-27"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/politica_edicion_impresa/2026/12/28/intensifican-asistencia-en-alberdi-ya-son-1200-familias-trasladadas/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -2609,12 +2619,17 @@
    "aprox": false,
    "ubicacion": "embarcadero del lado paraguayo (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "21/12 Migraciones: servicio de balsa o lancha suspendido temporalmente por inundaciones y desbordes. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC (Migraciones): el paso fue habilitado de forma temporal. Confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
      "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color (Migraciones)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/24/migraciones-reorganiza-controles-y-refuerza-la-atencion-en-cruces-habilitados/",
+     "fecha": "2026-12-24"
     }
    ],
    "corte": "total"
@@ -2735,7 +2750,7 @@
    "aprox": false,
    "ubicacion": "Pontón de Alberdi (OSM)",
    "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: clausurado temporalmente. 21/12 ABC: la Prefectura argentina suspendió el cruce fluvial; el pontón de control quedó sin electricidad ni agua potable, con el río a 9,10 m. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 22/12 ABC (20:02): el paso figura entre los habilitados, de lunes a viernes de 07:00 a 19:00. Confirmar antes de ir.",
+   "detalle": "21/12 Migraciones: clausurado temporalmente. 21/12 ABC: la Prefectura argentina suspendió el cruce fluvial; el pontón de control quedó sin electricidad ni agua potable, con el río a 9,10 m. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 22/12 ABC (20:02): el paso figura entre los habilitados, de lunes a viernes de 07:00 a 19:00. Confirmar antes de ir. 24/12 ABC (Migraciones): el paso fue habilitado de forma temporal. Confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Migraciones",
@@ -2751,6 +2766,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/22/estos-son-los-pasos-fronterizos-habilitados-y-horarios-para-viajar-a-la-argentina/",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color (Migraciones)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/24/migraciones-reorganiza-controles-y-refuerza-la-atencion-en-cruces-habilitados/",
+     "fecha": "2026-12-24"
     }
    ],
    "corte": "total"
@@ -3437,8 +3457,8 @@
    "lon": -57.60733,
    "aprox": true,
    "ubicacion": "sobre el Camino Club Mbiguá, a unos 100 m de la Av. Costanera (Overture); las notas no dan el punto exacto",
-   "fecha": "2026-12-26",
-   "detalle": "26/12 ABC (17:21): zona inundada por la crecida del río Paraguay sobre San Estanislao, casi en la Av. Costanera; el agua está a cerca de 1 metro de la avenida. 26/12 ÚH (18:21) y HOY (18:44): es el acceso que une la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. Las notas no informan un corte de tránsito. No entrar al área anegada.",
+   "fecha": "2026-12-27",
+   "detalle": "26/12 ABC (17:21): zona inundada por la crecida del río Paraguay sobre San Estanislao, casi en la Av. Costanera; el agua está a cerca de 1 metro de la avenida. 26/12 ÚH (18:21) y HOY (18:44): es el acceso que une la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. Las notas no informan un corte de tránsito. No entrar al área anegada. 27/12 ABC (19:47): hallaron sin vida al adolescente (cerca de las 11:30) en la zona inundada, cerca de la entrada San Estanislao. La nota no informa un corte de tránsito.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3454,6 +3474,11 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/26/paraguay-supera-los-50000-evacuados-ante-una-crecida-historica-del-rio-paraguay",
      "fecha": "2026-12-26"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/policiales/2026/12/27/hallan-sin-vida-a-adolescente-desaparecido-en-la-costanera-victima-29-de-el-nino/",
+     "fecha": "2026-12-27"
     }
    ]
   },
