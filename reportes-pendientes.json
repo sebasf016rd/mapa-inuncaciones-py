@@ -107,8 +107,8 @@
    "titulo": "Concepción sobre el nivel de desastre",
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
-   "fecha": "2026-12-27",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente.",
+   "fecha": "2026-12-28",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -129,6 +129,16 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/27/concepcion-sigue-bajo-agua-pero-el-rio-comienza-a-ceder/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "ABC Color (Armada)",
+     "url": "https://www.abc.com.py/clima/2026/12/28/rio-paraguay-sigue-creciendo-y-rompiendo-records-historicos-este-lunes/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/crecida-del-rio-paraguay-ya-son-casi-50000-las-familias-damnificadas/",
+     "fecha": "2026-12-28"
     }
    ],
    "falta": "la nota no nombra barrios"
@@ -1737,18 +1747,23 @@
   },
   {
    "id": "co-puesto-migraciones",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "titulo": "Puesto de control migratorio de Concepción cerrado",
    "lugar": "Puesto terrestre intrafrontera, Concepción",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: cerrado temporalmente por el avance del agua. No es un cruce fronterizo. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "21/12 Migraciones: cerrado temporalmente por el avance del agua. No es un cruce fronterizo. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 HOY (Migraciones): la oficina regional y un puesto de control siguen clausurados por el agua. Vuelve a vigente.",
    "falta": "el comunicado no da la dirección del puesto",
    "fuentes": [
     {
      "medio": "Migraciones",
      "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/28/crecida-obliga-a-cerrar-23-puestos-migratorios-y-complica-el-cruce-a-posadas",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -2461,8 +2476,8 @@
    "tipo": "ruta",
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
-   "fecha": "2026-12-27",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte.",
+   "fecha": "2026-12-28",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2479,6 +2494,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/neembucu-mopc-repara-un-pozo-en-la-ruta-py19-y-refuerza-defensas-contra-la-crecida-del-rio-paraguay",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/siguen-los-trabajos-viales-en-alberdi-para-evitar-su-aislamiento-ante-la-crecida-del-rio-paraguay/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -2861,6 +2881,23 @@
      "medio": "La Nación (Policía Nacional)",
      "url": "https://www.lanacion.com.py/pais/2026/12/27/policia-reporta-21-puentes-intransitables-y-18-calles-obstaculizadas-en-todo-el-pais/",
      "fecha": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "as-club-mbigua",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Club Mbiguá: estacionamiento subterráneo inundado",
+   "lugar": "Club Mbiguá, Av. Dra. Serafina Dávalos, Costanera Norte, Asunción",
+   "fecha": "2026-12-27",
+   "detalle": "28/12 ABC: el subsuelo del club está anegado; el domingo 27/12 una trabajadora murió ahogada allí. No entrar a subsuelos inundados.",
+   "falta": "ubicación exacta de la sede: Overture tiene dos puntos distintos con ese nombre",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/policiales/2026/12/28/victima-30-de-el-nino-guardia-muere-ahogada-en-el-subsuelo-inundado-del-club-mbigua/",
+     "fecha": "2026-12-28"
     }
    ]
   }
