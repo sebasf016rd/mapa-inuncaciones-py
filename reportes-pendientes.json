@@ -2218,12 +2218,12 @@
   },
   {
    "id": "as-planta-asfaltica",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Planta asfáltica municipal inundada",
    "lugar": "Planta asfáltica municipal, Asunción",
    "fecha": "2026-12-26",
-   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla. 26/12 ABC (10:38): el agua cubrió por completo la sede de la Dirección de Vialidad municipal; la planta sigue sin producir.",
+   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla. 26/12 ABC (10:38): el agua cubrió por completo la sede de la Dirección de Vialidad municipal; la planta sigue sin producir. 28/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ubicación exacta de la planta",
    "fuentes": [
     {
@@ -2414,13 +2414,13 @@
   },
   {
    "id": "as-palaciolopez",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "El agua rodea los alrededores del Palacio de López",
    "lugar": "Alrededores del Palacio de López, Asunción",
    "aprox": true,
    "fecha": "2026-12-26",
-   "detalle": "25/12 HOY: el agua del río Paraguay rodea los alrededores del Palacio. 26/12 La Nación (17:15): el agua ya afecta al Palacio de Gobierno; la nota no nombra calles.",
+   "detalle": "25/12 HOY: el agua del río Paraguay rodea los alrededores del Palacio. 26/12 La Nación (17:15): el agua ya afecta al Palacio de Gobierno; la nota no nombra calles. 28/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -2505,12 +2505,12 @@
   },
   {
    "id": "ce-lambare-puente-yacht",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente chico de la Avenida del Yacht: agua a la altura de la baranda",
    "lugar": "Avenida del Yacht, Lambaré",
    "fecha": "2026-12-26",
-   "detalle": "26/12 ÚH (13:03): el agua llega a la baranda del puente y podría pasar a la calle en cualquier momento. La nota no informa corte.",
+   "detalle": "26/12 ÚH (13:03): el agua llega a la baranda del puente y podría pasar a la calle en cualquier momento. La nota no informa corte. 28/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "confirmar qué puente es: Overture no marca ninguno sobre la Avenida del Yacht; el candidato es el del Paseo del Yacht y Golf Club (aprox. -25.3657,-57.6380)",
    "fuentes": [
     {
@@ -3037,6 +3037,28 @@
     {
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-casco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Villa Oliva: el agua habría empezado a entrar al casco urbano",
+   "lugar": "Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso.",
+   "falta": "confirmar que el agua entró al casco urbano y en qué calles: el dato es indirecto y el intendente no lo menciona",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/politica/2026/12/28/ever-villalba-plantea-una-ley-de-defensa-costera-para-proteger-a-ciudades-riberenas/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/28/desesperacion-en-villa-oliva-estan-a-50-cm-de-desplazar-a-todos-los-pobladores-segun-intendente/",
      "fecha": "2026-12-28"
     }
    ]
