@@ -487,8 +487,8 @@
    "tipo": "puente",
    "titulo": "Puente San Pablo de Kokueré – San Pedro de Ycuamandyyú arrastrado",
    "lugar": "Entre San Pablo de Kokueré y San Pedro de Ycuamandyyú (San Pedro)",
-   "fecha": "2026-12-27",
-   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 27/12 ABC (07:00): el puente de la PY22 entre San Pablo (ex Cocueré) y San Pedro de Ycuamandyyú sigue clausurado.",
+   "fecha": "2026-12-29",
+   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 27/12 ABC (07:00): el puente de la PY22 entre San Pablo (ex Cocueré) y San Pedro de Ycuamandyyú sigue clausurado. 29/12 ABC (06:51): sigue sin paso; esperan la balsa del MOPC.",
    "falta": "ya está en el mapa como sp-py22-aliviadero (PY22 sobre el río Jejuí Guazú)",
    "fuentes": [
     {
@@ -510,6 +510,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/27/productores-de-san-pedro-y-canindeyu-exigen-rapida-solucion-para-los-puentes-destruidos/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/puente-caido-sobre-el-rio-jejui-san-pablo-continua-sin-conexion-con-san-pedro/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -1449,8 +1454,8 @@
    "tipo": "barrio",
    "titulo": "Sajonia anegada",
    "lugar": "Sajonia, Asunción",
-   "fecha": "2026-12-28",
-   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación. 24/12 ABC (22:22): sigue afectada; el río llegó a 9,02 m (21:00), nuevo récord. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC: hay familias que dejan sus casas por la inundación; la nota no nombra calles. Vuelve a vigente.",
+   "fecha": "2026-12-29",
+   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación. 24/12 ABC (22:22): sigue afectada; el río llegó a 9,02 m (21:00), nuevo récord. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC: hay familias que dejan sus casas por la inundación; la nota no nombra calles. Vuelve a vigente. 29/12 ABC (07:40): el barrio sigue entre las zonas inundadas; río a 9,29 m en Asunción.",
    "falta": "Overture no tiene el límite del barrio Sajonia",
    "fuentes": [
     {
@@ -1482,6 +1487,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/28/en-sajonia-asi-resisten-algunos-ciudadanos-ante-el-avance-del-agua/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/29/rio-paraguay-sigue-batiendo-su-record-en-asuncion-y-alcanza-los-929-metros/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -2552,7 +2562,7 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte.",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2583,6 +2593,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/29/inundaciones-alberdi-sigue-en-peligro-de-quedar-aislada-y-evacuacion-continua/",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color (ANNP)",
+     "url": "https://www.abc.com.py/clima/2026/12/29/el-agua-podria-ingresar-con-fuerza-en-alberdi-esto-dice-la-annp/",
      "fecha": "2026-12-29"
     }
    ]
@@ -3231,6 +3246,23 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/28/caminos-destrozados-puentes-caidos-y-familias-evacuadas-en-varias-zonas-de-san-pedro/",
      "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ce-lambare-carretera-lopez",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Final de Carretera de López inundado: no pasan vehículos",
+   "lugar": "Calle Carretera de López, Lambaré (Central)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 Extra (12:02): donde termina Carretera de López ya no pasan vehículos porque está inundado. Es el relato de un taxista.",
+   "falta": "saber cuál de los dos extremos de la calle es: el norte, junto al arroyo Lambaré (aprox. -25.3441,-57.6192), o el sur (aprox. -25.3817,-57.6199)",
+   "fuentes": [
+    {
+     "medio": "Extra",
+     "url": "https://www.extra.com.py/actualidad/moteles-de-lambare-ya-no-abren-por-la-crecida",
+     "fecha": "2026-12-29"
     }
    ]
   }
