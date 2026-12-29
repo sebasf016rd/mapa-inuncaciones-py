@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T13:43:15-03:00",
+ "actualizado": "2026-12-29T17:43:12-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -1480,8 +1480,8 @@
    "lon": -58.48267,
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la D095 en Toro Pampa (OSM)",
-   "fecha": "2026-12-28",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. A Fuerte Olimpo se llega por otro camino, que está transitable. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): cerrado por completo el tramo Bioceánica – Toro Pampa. Hacia Bahía Negra la prohibición es solo para vehículos pesados. Vuelve a vigente.",
+   "fecha": "2026-12-29",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC (informe de las 13:00): el tramo cerrado figura ahora como Toro Pampa – Bahía Negra – Puerto Casado. Vuelve a vigente. 23/12 ABC: el camino a Bahía Negra sigue inundado en varios kilómetros e intransitable. A Fuerte Olimpo se llega por otro camino, que está transitable. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): cerrado por completo el tramo Bioceánica – Toro Pampa. Hacia Bahía Negra la prohibición es solo para vehículos pesados. Vuelve a vigente. 29/12 ABC: la ruta D095, entre la Bioceánica y Fuerte Olimpo y Bahía Negra, sigue intransitable por tramos inundados y la caída de un puente. El MOPC espera que baje el agua para intervenir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -1502,6 +1502,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/29/el-rio-paraguay-retrocede-59-centimetros-en-la-cuenca-del-apa/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -1517,12 +1522,17 @@
    "aprox": true,
    "ubicacion": "punto de control del MOPC; sobre la D096 en el acceso a Fuerte Olimpo (OSM)",
    "fecha": "2026-12-18",
-   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC: Fuerte Olimpo ya no figura en el tramo cerrado (ahora Toro Pampa – Bahía Negra – Puerto Casado).",
+   "detalle": "Corte total para todo tipo de vehículos por lluvia en el tramo Toro Pampa – Fuerte Olimpo – Bahía Negra. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 20/12: sin reportes nuevos en 48 h; pasa a previo. 21/12 MOPC: Fuerte Olimpo ya no figura en el tramo cerrado (ahora Toro Pampa – Bahía Negra – Puerto Casado). 29/12 ABC: el tramo Toro Pampa – Fuerte Olimpo de la D096 está transitable, con mantenimiento de la Gobernación.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/a-una-semana-de-navidad-veinte-puentes-y-seis-rutas-permanecen-inhabilitados-o-con-restricciones",
      "fecha": "2026-12-18"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/29/el-rio-paraguay-retrocede-59-centimetros-en-la-cuenca-del-apa/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -1713,8 +1723,8 @@
    "lon": -57.88839,
    "aprox": true,
    "ubicacion": "dentro del polígono de la Isla Margarita (Overture 2026-12-16, verificado con shapely); punto interior",
-   "fecha": "2026-12-28",
-   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir. 21/12 DMH: el río llegó a 7,37 m, nivel de desastre. 23/12 ABC: el río bajó unos 6 cm en dos días; parte de los pobladores sigue en Porto Murtinho (Brasil). 24/12 ABC: siguen afectadas 120 familias; río a 7,29 m (bajó 8 cm en tres días). 24/12 ÚH: numerosas familias siguen rodeadas por el agua. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (12:37): la isla sigue entre las zonas damnificadas; el río bajó 31 cm, a 7,06 m. Vuelve a vigente.",
+   "fecha": "2026-12-29",
+   "detalle": "20/12 ABC: casi el 100 % de la isla bajo agua; unas 120 familias, muchas se fueron a Porto Murtinho (Brasil); quienes siguen en casas sobre pilotes necesitan canoa para salir. 21/12 DMH: el río llegó a 7,37 m, nivel de desastre. 23/12 ABC: el río bajó unos 6 cm en dos días; parte de los pobladores sigue en Porto Murtinho (Brasil). 24/12 ABC: siguen afectadas 120 familias; río a 7,29 m (bajó 8 cm en tres días). 24/12 ÚH: numerosas familias siguen rodeadas por el agua. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (12:37): la isla sigue entre las zonas damnificadas; el río bajó 31 cm, a 7,06 m. Vuelve a vigente. 29/12 ABC: gran parte de la población sigue bajo agua, aunque el río bajó 39 cm en una semana.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1745,6 +1755,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/28/nivel-del-rio-paraguay-baja-desde-el-pantanal-hasta-concepcion-y-renace-la-esperanza/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/29/el-rio-paraguay-retrocede-59-centimetros-en-la-cuenca-del-apa/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -2685,21 +2700,26 @@
   },
   {
    "id": "as-santaana",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
-   "titulo": "Barrio Santa Ana: más de 1.000 familias desplazadas",
+   "titulo": "Barrio Santa Ana inundado",
    "lugar": "Barrio Santa Ana, Asunción",
    "lat": -25.31539,
    "lon": -57.65848,
    "aprox": false,
    "ubicacion": "dentro del límite del barrio Santa Ana (OSM)",
-   "fecha": "2026-12-17",
-   "detalle": "17/12 NPY: muchas viviendas completamente inundadas por la crecida del río Paraguay. 21/12: sin nota nueva que nombre el barrio en 48 h; queda como previo, aunque el río sigue subiendo.",
+   "fecha": "2026-12-29",
+   "detalle": "17/12 NPY: muchas viviendas completamente inundadas por la crecida del río Paraguay. 21/12: sin nota nueva que nombre el barrio en 48 h; queda como previo, aunque el río sigue subiendo. 29/12 ÚH (11:10): una pobladora desplazada cuenta que el barrio está todo inundado. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "NPY",
      "url": "https://www.npy.com.py/noticias/nacionales/entre-el-agua-y-la-incertidumbre-mas-de-1-000-familias-abandonan-sus-hogares-en-el-barrio-santa-ana",
      "fecha": "2026-12-17"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/salimos-con-la-ropa-puesta-la-odisea-de-las-familias-que-huyen-de-la-crecida",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -3244,8 +3264,8 @@
    "lon": -57.64521,
    "aprox": true,
    "ubicacion": "dentro del predio del vertedero Cateura (Overture 2026-12-16); la nota no precisa qué acceso",
-   "fecha": "2026-12-28",
-   "detalle": "24/12 ABC (intendenta): los accesos a la planta de transferencia de basura están completamente inundados y los camiones recolectores no pueden entrar. Antecedentes: 21/12, Cateura anegada; 22/12, ingreso difícil para los camiones. 25/12 ÚH: el agua cubre los alrededores del vertedero; el Mades, las Fuerzas Armadas y el MOPC refuerzan el dique de contención. 27/12 HOY: todos los accesos a la planta de transferencia quedaron intransitables y la basura se lleva directamente al Bajo Chaco. Río a 9,17 m en Asunción. 28/12 ABC: el acceso al relleno sigue afectado por la crecida y la basura se deriva al Chaco. Se refuerza la defensa de la pileta de lixiviados.",
+   "fecha": "2026-12-29",
+   "detalle": "24/12 ABC (intendenta): los accesos a la planta de transferencia de basura están completamente inundados y los camiones recolectores no pueden entrar. Antecedentes: 21/12, Cateura anegada; 22/12, ingreso difícil para los camiones. 25/12 ÚH: el agua cubre los alrededores del vertedero; el Mades, las Fuerzas Armadas y el MOPC refuerzan el dique de contención. 27/12 HOY: todos los accesos a la planta de transferencia quedaron intransitables y la basura se lleva directamente al Bajo Chaco. Río a 9,17 m en Asunción. 28/12 ABC: el acceso al relleno sigue afectado por la crecida y la basura se deriva al Chaco. Se refuerza la defensa de la pileta de lixiviados. 29/12 La Nación (edición impresa): el vertedero sigue inundado, los recolectores no pueden descargar y la basura se lleva al Bajo Chaco. Elevan el muro de la pileta de lixiviados.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3276,6 +3296,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/28/21-proyectadas-sole-nunez-anuncia-operativos-para-identificar-a-quienes-arrojan-basura/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/29/refuerzan-cateura-elevan-muro-que-rodea-la-pileta/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -4014,6 +4039,46 @@
     }
    ],
    "corte": "total"
+  },
+  {
+   "id": "ne-villaoliva-casco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Villa Oliva: el agua entró al casco urbano",
+   "lugar": "Villa Oliva (Ñeembucú)",
+   "lat": -26.01615,
+   "lon": -57.85756,
+   "aprox": true,
+   "ubicacion": "punto en el casco urbano (Overture 2026-12-16); las notas no precisan las calles",
+   "fecha": "2026-12-29",
+   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12 ABC (11:27, concejal): las defensas de bolsas cedieron durante la mañana y el agua ya llega a la zona céntrica. 29/12 La Nación (16:20): el río rompió la barrera de contención e inundó calles, viviendas, comercios, escuelas y albergues del casco urbano.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/politica/2026/12/28/ever-villalba-plantea-una-ley-de-defensa-costera-para-proteger-a-ciudades-riberenas/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/28/desesperacion-en-villa-oliva-estan-a-50-cm-de-desplazar-a-todos-los-pobladores-segun-intendente/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/villa-oliva-clama-por-asistencia-ante-la-crecida-del-rio-y-denuncia-abandono-del-estado/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/concejal-de-villa-oliva-denuncia-falta-de-ayuda-y-familias-aisladas/",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/29/rio-paraguay-rompe-la-barrera-de-contencion-en-villa-oliva-y-viviendas-se-inundan/",
+     "fecha": "2026-12-29"
+    }
+   ]
   }
  ]
 }

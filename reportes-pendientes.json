@@ -3007,14 +3007,19 @@
    "tipo": "barrio",
    "titulo": "Compañía San Juan de Villa Oliva casi totalmente bajo agua",
    "lugar": "Compañía San Juan, Villa Oliva (Ñeembucú)",
-   "fecha": "2026-12-28",
-   "detalle": "28/12 ABC (12:08, intendente): la compañía está casi al 100 % bajo agua. El agua también llegó a las escuelas usadas como refugio y las familias tuvieron que mudarse otra vez. Río a 10,55 m en Villa Oliva.",
+   "fecha": "2026-12-29",
+   "detalle": "28/12 ABC (12:08, intendente): la compañía está casi al 100 % bajo agua. El agua también llegó a las escuelas usadas como refugio y las familias tuvieron que mudarse otra vez. Río a 10,55 m en Villa Oliva. 29/12 ABC (11:27, concejal): no quedan pisos secos y el agua entró a las aulas de la escuela que servía de albergue.",
    "falta": "la compañía San Juan de Villa Oliva no figura en Overture",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/28/desesperacion-en-villa-oliva-estan-a-50-cm-de-desplazar-a-todos-los-pobladores-segun-intendente/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/concejal-de-villa-oliva-denuncia-falta-de-ayuda-y-familias-aisladas/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -3092,9 +3097,9 @@
    "tipo": "barrio",
    "titulo": "Villa Oliva: el agua habría empezado a entrar al casco urbano",
    "lugar": "Villa Oliva (Ñeembucú)",
-   "fecha": "2026-12-28",
-   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano.",
-   "falta": "confirmar que el agua entró al casco urbano y en qué calles: el dato es indirecto y el intendente no lo menciona",
+   "fecha": "2026-12-29",
+   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12: confirmado por ABC y La Nación; publicado en el mapa con el mismo id.",
+   "falta": "nada: ya está publicado en reportes.json",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3110,6 +3115,16 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/28/villa-oliva-clama-por-asistencia-ante-la-crecida-del-rio-y-denuncia-abandono-del-estado/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/concejal-de-villa-oliva-denuncia-falta-de-ayuda-y-familias-aisladas/",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/29/rio-paraguay-rompe-la-barrera-de-contencion-en-villa-oliva-y-viviendas-se-inundan/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -3119,14 +3134,19 @@
    "tipo": "barrio",
    "titulo": "Costa Azul (Limpio) afectado por la crecida",
    "lugar": "Costa Azul, Limpio (Central)",
-   "fecha": "2026-12-28",
-   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida.",
+   "fecha": "2026-12-29",
+   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. 29/12 ÚH (10:46): el agua avanza lento y la casa de un vecino está a punto de quedar anegada.",
    "falta": "límite del barrio: Overture solo tiene una iglesia sobre la Av. Costa Azul (-25.16477,-57.49889)",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/limpio-registra-mas-de-1-530-afectados-por-riada-y-comuna-refuerza-los-albergues",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/si-dejamos-nuestra-casa-nos-roban-todo-el-drama-de-los-desplazados-por-el-nino-en-limpio",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -3136,14 +3156,19 @@
    "tipo": "barrio",
    "titulo": "San Marcos (Limpio) afectado por la crecida",
    "lugar": "San Marcos, Limpio (Central)",
-   "fecha": "2026-12-28",
-   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida.",
+   "fecha": "2026-12-29",
+   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. 29/12 ÚH (10:46): en San Marcos 3 el agua del río y de los arroyos Itay y Damián está a tres cuadras de la casa de un vecino.",
    "falta": "límite del barrio: Overture solo tiene la Plaza San Marcos (-25.17909,-57.49741) y la escuela Fracción San Marcos",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/limpio-registra-mas-de-1-530-afectados-por-riada-y-comuna-refuerza-los-albergues",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/si-dejamos-nuestra-casa-nos-roban-todo-el-drama-de-los-desplazados-por-el-nino-en-limpio",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -3262,6 +3287,57 @@
     {
      "medio": "Extra",
      "url": "https://www.extra.com.py/actualidad/moteles-de-lambare-ya-no-abren-por-la-crecida",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-ybypohyi",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Ybypohýi (Villa Oliva): más de 100 familias evacuadas",
+   "lugar": "Ybypohýi, Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 ABC (11:27, concejal): más de 100 familias de Rincón, Para'y y Puerto Paraíso son evacuadas hacia el borde de la ruta; una capilla sirve de refugio nocturno.",
+   "falta": "la zona no figura en Overture cerca de Villa Oliva",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/concejal-de-villa-oliva-denuncia-falta-de-ayuda-y-familias-aisladas/",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-estanzuela",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Estanzuela (Villa Oliva) aislada: unos 7 km de camino inundados",
+   "lugar": "Estanzuela, Ybypohýi, Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 ABC (11:27, concejal): más de 100 habitantes están aislados; unos 7 km de camino están inundados y solo se llega en bote.",
+   "falta": "el lugar y el camino no figuran con nombre en Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/concejal-de-villa-oliva-denuncia-falta-de-ayuda-y-familias-aisladas/",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "as-sancayetano",
+   "estado": "previo",
+   "tipo": "barrio",
+   "titulo": "Barrio San Cayetano (Bañado Sur): familias desplazadas",
+   "lugar": "San Cayetano, Bañado Sur, Asunción",
+   "fecha": "2026-12-14",
+   "detalle": "29/12 ÚH (11:10): una familia cuenta que el agua subió muy rápido y que lleva 15 días en un refugio (fecha del evento estimada a partir de ese dato). La nota no dice cómo está hoy el barrio.",
+   "falta": "límite del barrio: Overture solo tiene un punto (-25.32371,-57.65668)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/salimos-con-la-ropa-puesta-la-odisea-de-las-familias-que-huyen-de-la-crecida",
      "fecha": "2026-12-29"
     }
    ]
