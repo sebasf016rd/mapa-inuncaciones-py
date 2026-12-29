@@ -46,16 +46,18 @@ def mosaico(carpeta, z, nivel, zona):
     return {'x': x0, 'y': y0, 'sha256': hashlib.sha256(contenido).hexdigest()}
 
 
-def escribir_indice(carpeta, indice):
+def escribir_indice(carpeta, indice, vistas=VISTAS):
+    """Arma los mosaicos de los niveles pedidos. La carpeta debe tener las teselas de esos niveles."""
     carpeta = Path(carpeta)
     indice['mosaicos'] = {}
     if indice['zonas'] and features.check('webp'):
-        for z in VISTAS:
+        for z in vistas:
             nivel = indice['teselas'].get(str(z))
-            if nivel:
-                info = mosaico(carpeta, z, nivel, indice['zonas'][0]['b'])
-                if info:
-                    indice['mosaicos'][str(z)] = info
+            info = mosaico(carpeta, z, nivel, indice['zonas'][0]['b']) if nivel else None
+            if info:
+                indice['mosaicos'][str(z)] = info
+            else:
+                (carpeta / f'inicio-{z}.webp').unlink(missing_ok=True)
     (carpeta / 'indice.json').write_text(
         json.dumps(indice, separators=(',', ':'), ensure_ascii=False), encoding='utf-8')
 

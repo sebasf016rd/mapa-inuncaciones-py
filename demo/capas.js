@@ -1,4 +1,4 @@
-import {color, escalas} from './campo.js';
+import {color, escalas, mismaRejilla} from './campo.js';
 
 // Muestras por celda de la grilla en la imagen de colores. La grilla es de 0,25°: más detalle no agrega datos.
 const DETALLE = 6;
@@ -8,6 +8,7 @@ const PASO = 6;
 // (décimas de m/s, décimas de mm, W/m², décimas de °C). La lluvia lleva más porque su transparencia cambia rápido.
 const ESCALONES = {viento:[8, 2.88], mm:[200, 20], sol:[1, 1], t:[10, 1]};
 const TRAZO = '#ffffffde', CONTORNO = '#0b294e52';
+const CALENTAMIENTO = [4, 4, 3, 3];
 const tablas = {};
 
 // Para cada valor posible, su color ya armado como píxel. Así pintar un punto es interpolar y leer la tabla.
@@ -44,7 +45,7 @@ export function crearCapas(mapa) {
   const flujo = L.DomUtil.create('canvas','leaflet-zoom-hide',mapa.getPane('overlayPane'));
   const trazos = flujo.getContext('2d');
   let malla, imagen, frente = 0, pintado = {};
-  let viento, vista, estelas = {}, puntos = [], cuadro;
+  let viento, estelas = {}, puntos = [], cuadro;
 
   // La imagen tiene las filas espaciadas como el mapa (Mercator), para que Leaflet pueda estirarla sin deformarla.
   function preparar(g) {
@@ -78,7 +79,7 @@ export function crearCapas(mapa) {
       campo.capa = L.svgOverlay(campo.lienzo, [[sur, g.oeste], [g.norte, este]], {className:'campo'}).addTo(mapa);
     }
     // Las estelas van encima de los colores.
-    flujo.parentNode.append(flujo);
+    flujo.parentNode?.append(flujo);
     imagen = campos[0].ctx.createImageData(ancho,alto);
     malla = {g, ancho, alto, columnas, pesosX, filas, pesosY};
     pintado = {};
@@ -147,7 +148,6 @@ export function crearCapas(mapa) {
   }
 
   // Línea clara con un contorno oscuro por detrás, para que se lea sobre cualquier color.
-  // El contorno se dibuja debajo de lo que ya hay: una sombra difusa cuesta mucho más en cada cuadro.
   function trazar() {
     trazos.lineWidth = 1.6;
     trazos.strokeStyle = TRAZO;
@@ -172,6 +172,20 @@ export function crearCapas(mapa) {
     pintado = {};
   }
 
+  function destruir() {
+    detener();
+    for (const campo of campos) {
+      campo.capa?.remove();
+      campo.capa = null;
+      campo.lienzo.width = campo.lienzo.height = 0;
+    }
+    flujo.remove();
+    flujo.width = flujo.height = 0;
+    malla = imagen = viento = null;
+    puntos = [];
+    pintado = {};
+  }
+
   // Flechas fijas cuando el dispositivo pide menos movimiento.
   function flechas() {
     const {ancho, alto, fw, u, v} = viento;
@@ -191,7 +205,12 @@ export function crearCapas(mapa) {
     trazar();
   }
 
-  const nuevo = () => ({x:Math.random()*viento.ancho, y:Math.random()*viento.alto, vida:15+Math.random()*55});
+  const reiniciar = p => {
+    p.x = Math.random() * viento.ancho;
+    p.y = Math.random() * viento.alto;
+    p.vida = 15 + Math.random() * 55;
+    return p;
+  };
 
   // Avanza cada trazo dt milisegundos por el viento del lugar. Las estelas se desvanecen unas 30 veces por segundo.
   function avanzar(dt, borrar) {
@@ -203,10 +222,10 @@ export function crearCapas(mapa) {
       trazos.globalCompositeOperation = 'source-over';
     }
     trazos.beginPath();
-    for (let i=0; i<puntos.length; i++) {
+    for (let i = 0; i < puntos.length; i++) {
       const p = puntos[i];
-      if ((p.vida -= edad) <= 0 || p.x<0 || p.y<0 || p.x>=ancho || p.y>=alto) {
-        puntos[i] = nuevo();
+      if ((p.vida -= edad) <= 0 || p.x < 0 || p.y < 0 || p.x >= ancho || p.y >= alto) {
+        reiniciar(p);
         continue;
       }
       const k = Math.floor(p.y/PASO)*fw + Math.floor(p.x/PASO);
@@ -221,16 +240,18 @@ export function crearCapas(mapa) {
 
   function animar() {
     const {ancho, alto} = viento;
-    puntos = Array.from({length:Math.min(1800, Math.ceil(ancho*alto/850))}, nuevo);
+    const cantidad = Math.min(1800, Math.ceil(ancho*alto/850));
+    puntos = Array.from({length:cantidad}, () => reiniciar({x:0, y:0, vida:0}));
     trazos.clearRect(0,0,ancho,alto);
+    // Repartir el arranque en 4 cuadros para evitar un tirón largo tras arrastrar o acercar.
     // Hasta 60 pasos por segundo, aunque la pantalla refresque más rápido. Si el equipo no llega,
     // se baja a 30, que alcanza para que el flujo se vea continuo.
-    let ultimo = 0, borrado = 0, intervalo = 13, atrasos = 0;
+    let ultimo = 0, borrado = 0, intervalo = 13, atrasos = 0, fase = 0;
     const mover = ahora => {
       cuadro = requestAnimationFrame(mover);
-      if (!ultimo) {
-        // Unos pasos de entrada para que el flujo no arranque desde puntos sueltos.
-        for (let i = 0; i < 14; i++) avanzar(32, true);
+      if (fase < CALENTAMIENTO.length) {
+        for (let i = 0; i < CALENTAMIENTO[fase]; i++) avanzar(32, true);
+        fase++;
         ultimo = borrado = ahora;
         return;
       }
@@ -247,23 +268,34 @@ export function crearCapas(mapa) {
   }
 
   // Pinta la hora y la variable pedidas. Si ya están a la vista no repite nada, y las estelas siguen su camino.
-  function pintar(g, hora, variable, mostrarFlujo, reducirMovimiento) {
+  function pintar(g, hora, variable, mostrarFlujo, reducirMovimiento, instantaneo = false) {
     const {x:ancho, y:alto} = mapa.getSize();
     if (!ancho || !alto) return;
-    if (malla?.g !== g) preparar(g);
+    if (!malla || !mismaRejilla(malla.g, g)) preparar(g);
     if (pintado.hora !== hora || pintado.variable !== variable) {
-      const atras = campos[1 - frente];
-      pintarCampo(atras.ctx, hora, variable);
-      atras.lienzo.style.opacity = 1;
-      campos[frente].lienzo.style.opacity = 0;
-      frente = 1 - frente;
+      if (instantaneo) {
+        const activo = campos[frente];
+        activo.lienzo.classList.add('sin-transicion');
+        campos[1 - frente].lienzo.classList.add('sin-transicion');
+        pintarCampo(activo.ctx, hora, variable);
+        activo.lienzo.style.opacity = 1;
+        campos[1 - frente].lienzo.style.opacity = 0;
+      } else {
+        const atras = campos[1 - frente];
+        atras.lienzo.classList.remove('sin-transicion');
+        campos[frente].lienzo.classList.remove('sin-transicion');
+        pintarCampo(atras.ctx, hora, variable);
+        atras.lienzo.style.opacity = 1;
+        campos[frente].lienzo.style.opacity = 0;
+        frente = 1 - frente;
+      }
       pintado = {hora, variable};
     }
     const modo = !mostrarFlujo ? 'oculto' : reducirMovimiento ? 'fijo' : 'animado';
     const centro = mapa.getCenter(), encuadre = [ancho, alto, mapa.getZoom(), centro.lat, centro.lng].join();
-    if (estelas.modo === modo && estelas.encuadre === encuadre && viento.hora === hora) return;
+    if (estelas.modo === modo && estelas.encuadre === encuadre && viento?.hora === hora) return;
     if (modo === 'oculto') return detener();
-    const mismaVista = estelas.modo === modo && estelas.encuadre === encuadre && viento.g === g;
+    const mismaVista = estelas.modo === modo && estelas.encuadre === encuadre && viento && mismaRejilla(viento.g, g);
     if (!mismaVista) {
       detener();
       encuadrar(g);
@@ -273,5 +305,5 @@ export function crearCapas(mapa) {
     if (modo === 'fijo') flechas();
     else if (!cuadro) animar();
   }
-  return {pintar, detener, limpiar};
+  return {pintar, detener, limpiar, destruir};
 }

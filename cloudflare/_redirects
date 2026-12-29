@@ -1,4 +1,5 @@
 /               /demo/                                                                    302
+/demo/revisar-fuentes  /demo/                                                             200
 /demo/gfs.json  https://raw.githubusercontent.com/sebasf016rd/mapa-inuncaciones-py/datos-gfs/gfs.json  302
 /reportes.json  https://raw.githubusercontent.com/sebasf016rd/mapa-inuncaciones-py/main/reportes.json   302
 /demo/gfs/*     https://raw.githubusercontent.com/sebasf016rd/mapa-inuncaciones-py/datos-gfs/gfs/:splat  302

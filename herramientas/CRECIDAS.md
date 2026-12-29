@@ -10,6 +10,31 @@ el agua de cada día con la tabla `niveles.json`. Sumar un día nuevo es sumar
 un escenario a esa tabla, sin regenerar teselas, siempre que no supere en ningún
 punto al escenario más alto (ver «Recorte» abajo); si lo supera, hay que regenerarlas.
 
+Los [pronósticos de Google Flood Hub](FLOODHUB.md) tienen una prueba independiente con datos ficticios en la demo.
+
+## Lecturas automáticas del gráfico de tendencias
+
+El flujo [Lecturas de los ríos](../.github/workflows/rios.yml) consulta la
+[tabla de la DMH](https://www.meteorologia.gov.py/nivel-rio/indexconvencional.php)
+a las 08:17, 12:17 y 18:17 de Paraguay (horarios programados). También se puede
+ejecutar desde Actions. Verifica el código, nombre, fecha y nivel de cada estación.
+La primera vez pide los históricos. Después vuelve a pedirlos si detecta un salto
+entre días. Una estación atrasada conserva su última lectura y fecha.
+
+El flujo publica hasta 30 observaciones por estación en `lecturas.json` de la rama
+`datos-rios`. La primera publicación con `revision` empieza en 1. Después solo
+aumenta al cambiar las lecturas, incluidas las correcciones del mismo día.
+El visor verifica la revisión y las fechas de cada estación antes de reemplazar
+la copia compartida entre pestañas. Si falla la descarga del índice o la
+validación, queda el archivo anterior. Para reproducir una actualización local,
+usá Python 3.13 y `python herramientas/rios.py nuevas.json --anterior lecturas.json`.
+Omití `--anterior lecturas.json` para reconstruir las series desde la fuente.
+
+El gráfico consulta ese archivo al abrir Crecidas y cada 30 minutos con la pestaña
+visible. Si falla, señala que muestra la copia guardada o, a falta de ella, las
+lecturas históricas de los escenarios. Los saltos entre días quedan en blanco.
+El flujo no calcula el área inundada ni las cotas del agua de la simulación.
+
 ## Teselas: `demo/crecidas/teselas/{z}/{x}/{y}.png` (z6–z12) e `indice.json`
 
 PNG RGBA de 256 px en Web Mercator. z12 ≈ 35 m por píxel (la resolución del
@@ -23,7 +48,9 @@ cálculo. Con alfa 255, los 24 bits `v = R<<16 | G<<8 | B` son:
 `F` es la cota mínima que tiene que alcanzar el agua para que el píxel quede
 inundado **y conectado al río** (relleno desde el cauce: el máximo entre el
 terreno y la cota de paso más baja). Así el navegador no tiene que calcular la
-conexión: profundidad = cota del agua en `c` − `F`.
+conexión. En cada escenario, la capa y la ficha comparan la cota del agua en
+`c` con `F` en centímetros enteros. Solo una diferencia positiva indica agua
+fuera del cauce. Si falta el nivel de la posición, la ficha indica que faltan datos.
 
 `indice.json`: `{f0, fpaso, spaso, zmin, zmax, limites:[[s,o],[n,e]], teselas:{z:{x:[y…]}}}`.
 
@@ -34,16 +61,15 @@ python herramientas/crecidas_teselas.py --f F.tif --cadena C.tif --permanente P.
 ```
 
 Los tres GeoTIFF van alineados (p. ej. EPSG:32721 a 30 m) y cubren todos los
-tramos juntos.
+tramos juntos. En los zooms bajos, cada píxel toma el segundo `F` más bajo de
+sus cuatro hijos con cota y posición válidas. Con menos de dos hijos válidos
+queda transparente. Dos o más hijos válidos de cauce permanente conservan el cauce.
 
 **Recorte (desde v6b, 29-dic-2026):** antes de generar las teselas, `F` se deja en nodata donde el píxel
 no se inunda en ningún escenario de `niveles.json` (`F ≥` cota máxima del agua en su posición + 0,05 m)
 y no es cauce permanente (`simulaciones/crecidas/visor_web_v6b/w4_recortar_F.py`). Lo que se ve no cambia
 (áreas idénticas), pero el área de cálculo v6b llega a 100 km del río y sin recorte serían 1.325 teselas
-en vez de 1.141. Al tocar un píxel sin dato dentro de una tesela, el visor dice «No se inunda en ningún escenario».
-
-En los zooms bajos, cada píxel toma el segundo `F` más bajo de
-sus cuatro hijos (se pinta si al menos la mitad se inunda).
+en vez de 1.141. Al tocar un píxel sin dato dentro de una tesela, el visor dice «Fuera del área simulada o sin agua en ningún escenario».
 
 ## Eje global
 

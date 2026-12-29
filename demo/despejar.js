@@ -26,4 +26,5 @@ export function despejar(mapa) {
     volver = setTimeout(mostrar, ESPERA);
   });
   mapa.on('unload', mostrar);
+  return mostrar;
 }

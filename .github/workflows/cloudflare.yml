@@ -11,6 +11,34 @@ on:
       - 'teselas/**'
       - 'vendor/leaflet-1.9.4/**'
       - 'pruebas/worker.test.mjs'
+      - 'pruebas/worker-luz.test.mjs'
+      - 'pruebas/agrupar.test.mjs'
+      - 'pruebas/luz.test.mjs'
+      - 'pruebas/llegar.test.mjs'
+      - 'pruebas/tramos.test.mjs'
+      - 'pruebas/ruteo.test.mjs'
+      - 'pruebas/test_calles.py'
+      - 'herramientas/calles.py'
+      - 'pruebas/avisos.test.mjs'
+      - 'pruebas/sw.test.mjs'
+      - 'pruebas/contacto.test.mjs'
+      - 'pruebas/revision.test.mjs'
+      - 'pruebas/dom-falso.mjs'
+      - 'pruebas/test_preparar.py'
+      - 'pruebas/datos.test.mjs'
+      - 'pruebas/tendencia.test.mjs'
+      - 'pruebas/crecidas.test.mjs'
+      - 'pruebas/test_crecidas.py'
+      - 'herramientas/crecidas_teselas.py'
+      - 'pruebas/pronostico.test.mjs'
+      - 'pruebas/floodhub.test.mjs'
+      - 'pruebas/test_floodhub.py'
+      - 'herramientas/floodhub.py'
+      - 'herramientas/fuentes.mjs'
+      - 'herramientas/fuentes.py'
+      - 'pruebas/externos.test.mjs'
+      - 'pruebas/worker-fuentes.test.mjs'
+      - 'pruebas/test_fuentes.py'
 
 permissions:
   contents: read
@@ -30,13 +58,18 @@ jobs:
       - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: '22.24.0'
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
       - run: npm ci --prefix cloudflare --ignore-scripts --no-audit --no-fund
-      # preparar.py arma los lotes de z13 con Pillow.
-      - run: python -m pip install --user 'pillow~=13.0'
-      - run: node --test pruebas/worker.test.mjs pruebas/agrupar.test.mjs pruebas/pronostico.test.mjs
+      # Pillow arma los lotes de z13 y NumPy permite probar la reducción de las teselas de crecidas.
+      - run: python -m pip install --user 'pillow~=13.0' 'numpy~=2.0'
+      - run: node --test pruebas/worker.test.mjs pruebas/worker-luz.test.mjs pruebas/agrupar.test.mjs pruebas/luz.test.mjs pruebas/llegar.test.mjs pruebas/tramos.test.mjs pruebas/ruteo.test.mjs pruebas/avisos.test.mjs pruebas/datos.test.mjs pruebas/tendencia.test.mjs pruebas/pronostico.test.mjs pruebas/sw.test.mjs pruebas/contacto.test.mjs pruebas/revision.test.mjs
+      - run: node --test pruebas/floodhub.test.mjs pruebas/crecidas.test.mjs pruebas/externos.test.mjs pruebas/worker-fuentes.test.mjs
+      - run: python -m unittest pruebas.test_calles pruebas.test_preparar pruebas.test_floodhub pruebas.test_crecidas pruebas.test_fuentes
       - name: Comprobar el filtro de reportes antes de publicar
         run: node cloudflare/verificar-base.mjs
-      - name: Publicar la versión sin modificar dominios ni rutas
+      - name: Publicar y verificar la demo (con vuelta atrás si falla)
         env:
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -45,7 +78,22 @@ jobs:
           set -euo pipefail
           tag="gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
           wrangler=cloudflare/node_modules/.bin/wrangler
+          anterior=$("$wrangler" deployments list --json | node -e "const d = JSON.parse(require('fs').readFileSync(0,'utf8')); console.log(d.at(-1)?.versions?.[0]?.version_id || '');")
           "$wrangler" versions upload --tag "$tag" --message "$GITHUB_SHA"
           "$wrangler" versions deploy --version-tag "$tag" --yes --message "$GITHUB_SHA"
-      - name: Verificar la demo publicada
-        run: node cloudflare/verificar.mjs https://demo.mapainundacionespy.org "gh-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          # Una regla nueva de _headers o _redirects tarda unos segundos en llegar a todo Cloudflare:
+          # se prueba hasta tres veces antes de dar la versión por mala.
+          verificada=no
+          for intento in 1 2 3; do
+            if node cloudflare/verificar.mjs https://demo.mapainundacionespy.org "$tag"; then
+              verificada=si
+              break
+            fi
+            if [[ $intento -lt 3 ]]; then sleep 30; fi
+          done
+          if [[ $verificada != si ]]; then
+            if [[ -n "$anterior" ]]; then
+              "$wrangler" versions deploy "${anterior}@100%" --yes --message "Revertir $tag tras fallo en verificar.mjs"
+            fi
+            exit 1
+          fi

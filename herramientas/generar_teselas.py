@@ -63,7 +63,9 @@ def archivos(fuente, riesgo=None):
     """Archivos de una zona. Con 'riesgo' (un .tif), la carpeta aporta solo el agua y el ráster, el riesgo."""
     ruta = os.path.join(RAIZ, fuente)
     if os.path.isdir(ruta):
-        for e in json.load(open(os.path.join(ruta, 'indice.json'))):
+        with open(os.path.join(ruta, 'indice.json'), encoding='utf-8') as f:
+            entradas = json.load(f)
+        for e in entradas:
             for k in ('a',) if riesgo else ('a', 't'):  # agua primero; las zonas se imponen por máximo
                 if e.get(k): yield os.path.join(ruta, e[k])
     else:
@@ -74,8 +76,10 @@ def archivos(fuente, riesgo=None):
 def recuadro(gj):
     xs, ys = [], []
     def recorrer(c):
+        if not c: return
         if isinstance(c[0], (int, float)): xs.append(c[0]); ys.append(c[1])
-        else: [recorrer(s) for s in c]
+        else:
+            for s in c: recorrer(s)
     for f in gj['features']:
         if f.get('geometry'): recorrer(f['geometry']['coordinates'])
     return (min(xs), min(ys), max(xs), max(ys)) if xs else None
@@ -128,7 +132,8 @@ def main():
                 b = recuadro_raster(a)
                 if b: capas.append(('raster:' + a, b)); cajas.append(b)
                 continue
-            gj = compacto_a_geo(json.load(open(a, encoding='utf-8')))
+            with open(a, encoding='utf-8') as f:
+                gj = compacto_a_geo(json.load(f))
             b = recuadro(gj)
             if b: capas.append((gj, b)); cajas.append(b)
         if not cajas: continue
@@ -153,10 +158,13 @@ def main():
         c0 = max(int((x0 - W) / PASO) - 1, 0); c1 = min(int((x1 - W) / PASO) + 2, ancho)
         f0 = max(int((N - y1) / PASO) - 1, 0); f1 = min(int((N - y0) / PASO) + 2, alto)
         tr = from_origin(W + c0 * PASO, N - f0 * PASO, PASO, PASO)
-        formas = [(f['geometry'], CODIGO[str(f['properties'].get('riesgo', '')).lower().strip()])
-                  for f in gj['features'] if f.get('geometry') and str(f['properties'].get('riesgo', '')).lower().strip() in CODIGO]
-        for geom, cod in formas:
-            m = rasterize([(geom, cod)], out_shape=(f1 - f0, c1 - c0), transform=tr, fill=0, dtype='uint8')
+        formas = sorted(
+            ((f['geometry'], CODIGO[str(f['properties'].get('riesgo', '')).lower().strip()])
+             for f in gj['features'] if f.get('geometry') and str(f['properties'].get('riesgo', '')).lower().strip() in CODIGO),
+            key=lambda par: par[1],
+        )
+        if formas:
+            m = rasterize(formas, out_shape=(f1 - f0, c1 - c0), transform=tr, fill=0, dtype='uint8')
             np.maximum(G[f0:f1, c0:c1], m, out=G[f0:f1, c0:c1])
 
     def lon2x(lon, z): return (lon + 180) / 360 * 2 ** z
@@ -170,12 +178,16 @@ def main():
     ty0, ty1 = int(lat2y(N, z)), int(lat2y(S, z))
     sub = (np.arange(256) + 0.5) / 256
     act = {}
+    filas_por_ty = {}
+    for ty in range(ty0, ty1 + 1):
+        filas = np.floor((N - np.array([y2lat(ty + s, z) for s in sub])) / PASO).astype(int)
+        fv = (filas >= 0) & (filas < alto)
+        filas_por_ty[ty] = (np.clip(filas, 0, alto - 1), fv)
     for tx in range(tx0, tx1 + 1):
-        cols = ((np.array([x2lon(tx + s, z) for s in sub]) - W) / PASO).astype(int)
+        cols = np.floor((np.array([x2lon(tx + s, z) for s in sub]) - W) / PASO).astype(int)
         cv = (cols >= 0) & (cols < ancho); cols = np.clip(cols, 0, ancho - 1)
         for ty in range(ty0, ty1 + 1):
-            filas = ((N - np.array([y2lat(ty + s, z) for s in sub])) / PASO).astype(int)
-            fv = (filas >= 0) & (filas < alto); filas = np.clip(filas, 0, alto - 1)
+            filas, fv = filas_por_ty[ty]
             t = G[np.ix_(filas, cols)] * (fv[:, None] & cv[None, :])
             if t.any(): act[(tx, ty)] = t.astype(np.uint8)
     niveles[z] = act
@@ -190,7 +202,11 @@ def main():
             t = reducir_2x2(big)
             if t.any(): act[(x, y)] = t
         niveles[z] = act
-    if os.path.isdir(SALIDA): shutil.rmtree(SALIDA)
+    temporal = SALIDA + '.tmp'
+    respaldo = SALIDA + '.anterior'
+    for carpeta in (temporal, respaldo):
+        if os.path.isdir(carpeta): shutil.rmtree(carpeta)
+    os.makedirs(temporal, exist_ok=True)
     pal = sum([list(c[:3]) for c in PALETA], [])
     trans = bytes(c[3] for c in PALETA)
     indice = {'zmin': ZMIN, 'zmax': ZMAX, 'zonas': zonas, 'teselas': {}}
@@ -198,14 +214,21 @@ def main():
     for z, act in niveles.items():
         porx = {}
         for (x, y), t in act.items():
-            d = os.path.join(SALIDA, str(z), str(x)); os.makedirs(d, exist_ok=True)
+            d = os.path.join(temporal, str(z), str(x)); os.makedirs(d, exist_ok=True)
             im = Image.fromarray(t, 'P'); im.putpalette(pal)
             im.save(os.path.join(d, f'{y}.png'), transparency=trans, bits=4)
             porx.setdefault(str(x), []).append(y)
         indice['teselas'][str(z)] = {x: sorted(v) for x, v in porx.items()}
         total += len(act)
         print('z', z, len(act), 'teselas')
-    escribir_indice(SALIDA, indice)
+    escribir_indice(temporal, indice)
+    if os.path.isdir(SALIDA): os.rename(SALIDA, respaldo)
+    try:
+        os.rename(temporal, SALIDA)
+    except Exception:
+        if os.path.isdir(respaldo) and not os.path.isdir(SALIDA): os.rename(respaldo, SALIDA)
+        raise
+    if os.path.isdir(respaldo): shutil.rmtree(respaldo)
     print('total', total)
 
 if __name__ == '__main__':

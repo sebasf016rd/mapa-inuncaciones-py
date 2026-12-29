@@ -13,6 +13,7 @@
 /* Dos imágenes de colores se alternan para pasar de una hora a otra de a poco. Leaflet anima el acercamiento. */
 #mapaTiempo .campo {transition:opacity .25s linear}
 #mapaTiempo .leaflet-zoom-anim .campo {transition:opacity .25s linear,transform .25s cubic-bezier(0,0,.25,1)}
+#mapaTiempo .campo.sin-transicion {transition:none}
 #flujo:not([hidden]), #escala, #lectura {
   position:absolute;box-shadow:0 2px 10px #10223a38;background:white;border-radius:8px;
   font:600 13px/1.3 var(--texto);
@@ -54,7 +55,7 @@
 #graficoTiempo {height:44px;gap:2px;border-bottom:1px solid #d6e3ed}
 #graficoTiempo span {display:flex;align-items:end;border-radius:3px 3px 0 0;background:#f1f6fa}
 #graficoTiempo span::after {content:"";width:100%;height:var(--nivel);background:var(--suave);border-radius:3px 3px 0 0}
-#graficoTiempo .actual {background:color-mix(in srgb,var(--suave) 52%,white);outline:2px solid var(--acento)}
+#graficoTiempo .actual {background:#d6eae7;background:color-mix(in srgb,var(--suave) 52%,white);outline:2px solid var(--acento)}
 #graficoTiempo .actual::after {background:var(--acento)}
 /* Mientras llegan las 24 horas, las barras quedan vacías y laten. */
 #graficoTiempo.cargando span {animation:latir 1.2s ease-in-out infinite alternate}
@@ -62,11 +63,11 @@
 @keyframes latir {to {background:#dbe6ee}}
 #reproducir:disabled {opacity:.55}
 @media(prefers-reduced-motion:reduce) {
-  #mapaTiempo .campo {transition:none}
+  #mapaTiempo .campo, #mapaTiempo .leaflet-zoom-anim .campo {transition:none}
   #graficoTiempo.cargando span {animation:none}
 }
 #graficoTiempo.sin-lluvia::after {
-  content:"Sin lluvia prevista en 24 h";position:absolute;top:10px;left:50%;transform:translateX(-50%);
+  content:"Sin lluvia prevista en 24 h";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
   padding:3px 8px;border-radius:6px;white-space:nowrap;font-size:12px;color:#364e67;background:#fff;
 }
 #marcasTiempo {padding-top:3px;font-size:11px;color:#465b71}
@@ -90,7 +91,7 @@
   #niveles {width:157px}
 }
 /* En el celular el panel es bajo para dejarle más lugar al mapa. */
-@media(max-width:599px) {
+@media(max-width:559px) {
   .tiempo-panel {padding:10px 12px 4px}
   .tiempo-capas {margin:5px 0 7px;padding:2px}
   .tiempo-capas button {min-height:44px;padding:2px;line-height:1.2}
@@ -106,7 +107,7 @@
   .tiempo-nota {font-size:10px}
 }
 /* Con panel lateral, el mapa del tiempo reemplaza al de riesgo y los datos van en el panel. */
-@media(min-width:900px),(min-width:600px) and (max-height:520px) {
+@media(min-width:900px),(min-width:480px) and (max-height:520px) {
   #pronostico:not([hidden]) {display:contents}
   .tiempo-vista {grid-area:cuerpo;z-index:2}
   .tiempo-panel {grid-area:panel;margin:0;border-radius:0;box-shadow:none;overflow:auto}
@@ -120,4 +121,11 @@
   #mapaTiempo .leaflet-control-zoom-in {border-bottom:none;border-right:1px solid #ccc}
   .tiempo-capas {margin-block:5px}
   #graficoTiempo {height:30px}
+}
+@media(min-width:480px) and (max-width:559px) and (max-height:520px) {
+  #flujo:not([hidden]) {padding-inline:8px;right:8px}
+  #flujo svg {display:none}
+  #escala {max-width:calc(100% - 16px);left:8px;padding-inline:6px}
+  #escala>div,#niveles {gap:3px}
+  #unidad {flex:none}
 }

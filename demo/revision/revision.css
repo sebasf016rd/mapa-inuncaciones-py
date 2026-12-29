@@ -1,0 +1,39 @@
+/* Se suma a contacto.css, que define los colores, los campos y los botones. */
+#revision{display:block;padding:20px var(--margen) max(32px,env(safe-area-inset-bottom))}
+#revision button{width:auto;padding:0 16px}
+.encabezado{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.encabezado h1{font-size:25px}
+.encabezado div{display:flex;gap:8px}
+#revision .encabezado button{padding:0 11px;font-size:15px}
+.ayuda{margin-top:10px;color:var(--gris);font-size:15px;max-width:70ch;text-wrap:pretty}
+#filtros{display:flex;gap:6px;margin-top:16px}
+#filtros button{flex:1;min-width:0;padding:0 6px;font-size:15px;flex-wrap:wrap;gap:0 5px}
+#filtros button[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:white}
+#estado{min-height:24px;margin:8px 0;font-weight:600}
+#estado.fallo{color:#a5292e}
+#mapa{height:34vh;min-height:210px;border:1px solid var(--line);border-radius:14px;z-index:0}
+#lista{display:grid;gap:14px;margin:14px 0 0;padding:0;list-style:none}
+#lista li{background:white;border:1px solid var(--line);border-radius:14px;padding:16px;scroll-margin-top:12px}
+#lista li:focus{outline:3px solid #f28c28}
+#lista h2{display:flex;align-items:center;gap:10px;font-size:22px}
+.numero{display:block;min-width:30px;padding:0 6px;border:2px solid white;border-radius:99px;background:var(--verde);color:white;box-shadow:0 1px 4px #0005;font:700 15px/26px Barlow,system-ui,sans-serif;text-align:center;white-space:nowrap}
+.marca-reporte{display:grid;place-items:center}
+.datos{margin-top:6px;color:var(--gris);font-size:15px}
+#lista blockquote{margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--fondo);white-space:pre-wrap;overflow-wrap:anywhere}
+.ver-foto{margin-top:12px}
+.foto{display:block;min-height:0;margin-top:12px}
+.foto img{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:#14282b}
+.enlaces{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:6px}
+.enlaces button{min-height:44px;padding:0!important;border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.acciones{display:flex;gap:10px;margin-top:8px}
+.acciones button{flex:1;min-height:48px}
+.acciones .aprobado{background:var(--verde);border-color:var(--verde);color:white}
+.acciones .rechazado{border-color:#a5292e;color:#a5292e}
+.acciones button:disabled{opacity:.55;cursor:default}
+
+@media(min-width:880px){
+  .encabezado h1{font-size:38px}
+  .columnas{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+  #mapa{position:sticky;top:16px;height:calc(100vh - 32px);max-height:720px}
+  #lista{margin-top:0}
+}

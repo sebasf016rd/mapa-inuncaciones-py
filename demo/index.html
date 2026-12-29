@@ -18,17 +18,20 @@
 <link rel="modulepreload" href="comunidad/datos.js">
 <link rel="modulepreload" href="comunidad/config.js">
 <script>
-// En paralelo con Leaflet. Si la vista real difiere, se usan los PNG normales.
+// Las descargas opcionales esperan en conexiones lentas.
 const red = navigator.connection;
 const ahorrarDatos = red?.saveData || ['slow-2g','2g','3g'].includes(red?.effectiveType);
-// En una conexión lenta el mosaico le quita lugar a Leaflet y al mapa base: alcanzan las teselas de la vista.
 const conexionLenta = ahorrarDatos || red?.downlink < 5;
-// En Cloudflare la aplicación queda guardada en el navegador (sw.js) y el mosaico ya no se baja.
-const guardada = !!navigator.serviceWorker?.controller;
+function puntoCompartido(hash) {
+  const punto = hash.match(/^#punto=(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
+  if (!punto || Math.abs(+punto[1]) > 90 || Math.abs(+punto[2]) > 180) return null;
+  return [+punto[1], +punto[2]];
+}
+const hashInicial = location.hash, puntoInicial = puntoCompartido(hashInicial), ZOOM_PUNTO = 16;
 // El mapa abre con todo Paraguay a la vista, en la franja que dejan libre los controles.
 // Si al nivel siguiente falta poco, se usa ese y se recorta el norte del Chaco: el sur (Encarnación, Ñeembucú) queda siempre a la vista.
 const PARAGUAY = [[-27.61, -62.65], [-19.29, -54.26]];
-const dosColumnasInicio = matchMedia('(min-width:900px),(min-width:600px) and (max-height:520px)');
+const dosColumnasInicio = matchMedia('(min-width:900px),(min-width:480px) and (max-height:520px)');
 function vistaPais(ancho, alto){
   // Alto libre arriba y abajo: buscador y leyenda en el celular; en pantallas anchas, la leyenda abajo a la derecha, junto a Encarnación.
   const [arriba, abajo] = dosColumnasInicio.matches ? [16, 75] : [125, 150];
@@ -42,33 +45,23 @@ function vistaPais(ancho, alto){
   const lat = Math.atan(Math.sinh(Math.PI * (1 - cy / k / 128))) * 180 / Math.PI;
   return {zoom, centro: [lat, (o + e) / 2]};
 }
-// Antes de Leaflet se estima el tamaño del mapa: el panel lateral ocupa 400 px (app.css) y en el celular
-// la barra de pestañas y el aviso de arriba, unos 110 px.
-const inicial = dosColumnasInicio.matches ? vistaPais(innerWidth - 400, innerHeight - 38) : vistaPais(innerWidth, innerHeight - 110);
-const zoomInicial = inicial.zoom, centroInicial = inicial.centro;
 const mapaBase = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-async function pedirMosaico(z, prioridad){
-  if (!crypto.subtle || !window.createImageBitmap) return null;
-  try {
-    const r = await fetch('teselas/inicio-' + z + '.webp', {priority:prioridad});
-    if (!r.ok) return null;
-    const blob = await r.blob();
-    const [hash, imagen] = await Promise.all([
-      crypto.subtle.digest('SHA-256', await blob.arrayBuffer()), createImageBitmap(blob)
-    ]);
-    const sha256 = Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2,'0')).join('');
-    return {imagen, sha256};
-  } catch { return null; } // Sin WebP, se conservan las teselas individuales.
-}
-// Los mosaicos existen solo para vistas de ciudad (z10 a z13, herramientas/mosaicos.py).
-const inicio = window.INDICE || (conexionLenta && !guardada) || zoomInicial < 10 ? null : pedirMosaico(zoomInicial, 'high');
-// Rutas, puentes y barrios afectados según medios (lo actualiza el agente). Se piden junto con Leaflet.
-const pedidoAvisos = window.REPORTES ? null : fetch('../reportes.json', {cache:'no-cache'});
+const sitioPropio = location.hostname === 'mapainundacionespy.org' || location.hostname.endsWith('.mapainundacionespy.org');
+// Rutas, puentes y barrios afectados según medios. En Cloudflare se pide directo a GitHub para evitar un salto 302.
+const urlAvisos = sitioPropio ? 'https://raw.githubusercontent.com/sebasf016rd/mapa-inuncaciones-py/main/reportes.json' : '../reportes.json';
+const pedidoAvisos = window.REPORTES ? null : fetch(urlAvisos, sitioPropio ? undefined : {cache:'no-cache'});
 pedidoAvisos?.catch(() => {}); // El error se muestra más abajo, donde se usan.
+// Arrancar la lectura de reportes vecinales mientras baja Leaflet.
+const moduloReloj = import('./comunidad/zonas.js').catch(() => null);
+import('./comunidad/datos.js').then(m => m.precargar?.()).catch(() => {});
 // Las teselas del mapa base del medio de la pantalla también se piden ya: Leaflet las toma después de la caché.
 // Solo el medio, porque acá todavía no se sabe el tamaño del mapa y una tesela de más sería un pedido perdido.
 // En una conexión lenta no: le quitarían lugar a Leaflet y el mapa tardaría más en responder.
-if (!conexionLenta) {
+if (!conexionLenta && !puntoInicial) {
+  // Antes de Leaflet se estima el tamaño del mapa con el ancho del panel lateral de app.css.
+  const anchoPanel = innerHeight <= 520 ? Math.min(320, Math.max(288, innerWidth - 240)) : 400;
+  const inicial = dosColumnasInicio.matches ? vistaPais(innerWidth - anchoPanel, innerHeight - 38) : vistaPais(innerWidth, innerHeight - 110);
+  const zoomInicial = inicial.zoom, centroInicial = inicial.centro;
   const mundo = 2 ** zoomInicial * 256, r = centroInicial[0] * Math.PI / 180;
   const cx = Math.floor((centroInicial[1] + 180) / 360 * mundo);
   const cy = Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * mundo);
@@ -86,8 +79,9 @@ if (!conexionLenta) {
 <link rel="preload" href="fuentes/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="comunidad/mapa.css">
-<link rel="stylesheet" href="comunidad/formulario.css">
-<link rel="stylesheet" href="pronostico.css">
+<link rel="stylesheet" href="comunidad/formulario.css" media="print" data-diferido>
+<link rel="stylesheet" href="pronostico.css" media="print" data-diferido>
+<link rel="stylesheet" href="llegar.css">
 <!-- solo-demo -->
 <link rel="stylesheet" href="publicidad.css">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -97,7 +91,12 @@ if (!conexionLenta) {
 </head>
 <body data-vista="mapa">
 <!-- solo-demo -->
-<div id="avisoDemo"><b>DEMO</b><span>Los reportes que enviás son públicos</span><a id="ejemplo" href="?ejemplo">Ver ejemplo</a><button id="reiniciar" type="button" hidden>Borrar pruebas</button></div>
+<div id="avisoDemo">
+  <div><b>DEMO</b> <span>Tus reportes son públicos</span></div>
+  <a id="accesoFuentes" href="#fuentes" hidden>Fuentes externas</a>
+  <a id="ejemplo" href="?ejemplo">Ver ejemplo</a>
+  <button id="reiniciar" type="button" hidden>Borrar pruebas</button>
+</div>
 <!-- Muestra local, sin solicitudes a redes publicitarias. -->
 <aside class="publicidad" id="anuncio" aria-label="Publicidad de ejemplo">
   <small>Publicidad de ejemplo</small>
@@ -110,6 +109,7 @@ if (!conexionLenta) {
 <header class="marca"><h1>Mapa de inundaciones</h1></header>
 <nav class="pestanas" aria-label="Secciones">
   <a href="#mapa" aria-current="page"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg></span>Mapa</a>
+  <a href="#luz" id="pestanaLuz" aria-label="Luz · Electricidad" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg></span>Luz</a>
   <a href="#pronostico"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg></span>Pronóstico</a>
   <a href="#avisos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><b id="numAvisos" hidden></b></span>Avisos</a>
   <a href="#reportar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Reportar</a>
@@ -119,10 +119,12 @@ if (!conexionLenta) {
   <div id="map"></div>
   <div class="leyenda">
     <div id="niveles-mapa"><b>Riesgo</b></div>
-    <p>Información orientativa. Emergencias: <b>911</b></p>
+    <p><a href="acerca/">Información orientativa</a>. Emergencias: <b>911</b></p>
   </div>
 </main>
 
+<!-- Fuera de lo que se esconde con una ficha o un globo abiertos: si no, el cambio no se anuncia. -->
+<p id="cambioCamino" role="status"></p>
 <section id="inundaciones" aria-label="Buscar y consultar">
   <form id="busca" autocomplete="off">
     <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
@@ -133,17 +135,82 @@ if (!conexionLenta) {
   <button id="yo" class="boton prim" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg>Mi ubicación</button>
   <p id="ayuda">Buscá una dirección, usá tu ubicación o tocá un punto del mapa para ver su riesgo.</p>
   <a class="boton" id="crecidas" href="crecidas/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2.5-2 4.5-2 2.5 2 4.5 2M3 20c2 0 2-2 4.5-2s2.5 2 4.5 2 2.5-2 4.5-2 2.5 2 4.5 2M12 3v7m-3-3 3 3 3-3"/></svg>Crecidas de los ríos</a>
+  <div id="accesoCamino" hidden>
+    <a class="boton" id="abrirLlegar" href="#llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg><span id="textoLlegar">¿Puedo llegar?</span></a>
+    <button class="boton" type="button" id="quitarCamino" aria-label="Quitar el camino del mapa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Quitar</button>
+  </div>
   <div id="estado" hidden>
     <button type="button" aria-label="Cerrar" id="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <div id="estadoTxt" role="status"></div>
     <div id="estadoMas" hidden>
       <button type="button" class="fila" id="avisoCerca" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
       <a class="fila" id="tiempoCerca" href="#pronostico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg><span><b></b><small></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
+      <a class="fila" id="irPunto" href="#llegar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg><span><b>¿Puedo llegar?</b><small>Avisos en el camino</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></a>
       <div class="acciones">
         <a class="boton prim" id="reportarPunto" href="#reportar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Reportar</a>
         <button class="boton" type="button" id="compartir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.3 10.8 7.4-4.5m-7.4 6.9 7.4 4.5"/></svg><span>Compartir</span></button>
       </div>
       <small>Información orientativa. No reemplaza los avisos oficiales. Emergencias: <b>911</b></small>
+    </div>
+  </div>
+</section>
+
+<section id="panelLuz" aria-labelledby="tituloLuz" hidden>
+  <div class="vista-luz">
+    <div id="mapaLuz" aria-label="Mapa de reportes de electricidad"></div>
+    <div class="acciones-mapa-luz">
+      <button type="button" id="centrarLuz" aria-label="Centrar los reportes" title="Centrar los reportes" disabled>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg>
+      </button>
+      <button type="button" id="ampliarLuz" aria-label="Ampliar el mapa" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+      </button>
+    </div>
+    <div id="leyendaLuz" hidden>
+      <div id="escalaBarrios" class="colores-luz"><b>Sin luz</b><span>0–24%</span><span>25–49%</span><span>50–74%</span><span>75–100%</span></div>
+      <div class="notas-luz"><span id="sinDatosLuz"><i></i>Menos de 3 reportes</span><span id="clavesLuz" hidden><i></i>sin luz <i></i>con luz</span></div>
+      <div id="edadLuz"><i></i><i></i><i></i>Más claro: reporte más antiguo</div>
+    </div>
+    <p id="vacioLuz">Cargando barrios…</p>
+  </div>
+  <div class="contenido-luz">
+    <header class="titulo-luz">
+      <div><h2 id="tituloLuz">Electricidad</h2><small>Reportes sin verificar</small></div>
+    </header>
+    <div id="periodosLuz" role="group" aria-label="Período de electricidad">
+      <button type="button" data-horas="2" aria-pressed="false">2 h</button>
+      <button type="button" data-horas="6" aria-pressed="false">6 h</button>
+      <button type="button" data-horas="12" aria-pressed="false">12 h</button>
+      <button type="button" data-horas="24" aria-pressed="true">24 h</button>
+      <button type="button" data-horas="0" aria-pressed="false">Histórico</button>
+    </div>
+    <div id="diasLuz" hidden>
+      <div class="dia-luz">
+        <button type="button" data-dia="-1" aria-label="Día anterior">‹</button>
+        <label for="diaLuz" id="fechaLuz"></label>
+        <button type="button" data-dia="1" aria-label="Día siguiente">›</button>
+      </div>
+      <input type="range" min="0" max="0" value="0" id="diaLuz">
+      <div><small id="inicioLuz"></small><small id="finLuz"></small></div>
+    </div>
+    <p id="estadoLuz" role="status">Consultando los reportes…</p>
+    <h3 id="tituloResumenLuz" hidden></h3>
+    <div class="resumen-luz" id="resumenLuz" hidden>
+      <div><span>Sin luz</span><strong id="sinLuz">—</strong></div>
+      <div><span>Con luz</span><strong id="conLuz">—</strong></div>
+    </div>
+    <div id="proporcionLuz" aria-hidden="true" hidden></div>
+    <details id="detalleLuz">
+      <summary>Fuentes y criterios</summary>
+      <p id="criterioLuz"></p>
+      <p class="origen-luz">Gran Asunción · <a href="https://mapaemergencia.org/" target="_blank" rel="noopener">mapaemergencia.org</a><br><span id="creditoLuz">Mapa de Emergencia · Guido Boselli y colaboradores · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</span> Electricidad agrupada por zona y período. Barrios del INE, Censo 2022.</p>
+    </details>
+    <h3 id="tituloListaLuz" hidden></h3>
+    <ul id="listaBarrios" aria-labelledby="tituloListaLuz"></ul>
+    <div id="otrosLuz" hidden>
+      <h3 id="tituloZonasLuz">Otros reportes</h3>
+      <p>Reportes que no se cuentan en un barrio coloreado. Zonas de ≈500 m.</p>
+      <ul id="zonasLuz" aria-labelledby="tituloZonasLuz"></ul>
     </div>
   </div>
 </section>
@@ -215,15 +282,72 @@ if (!conexionLenta) {
       <button type="button" data-estado="vecinal" aria-pressed="false">Vecinales</button>
     </div>
   </div>
+  <!-- solo-demo -->
+  <a id="irFuentes" class="fila" href="#fuentes" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H4v18h16V9L14 3v6h6M8 13h8m-8 4h5"/></svg>
+    <span><b>Revisar fuentes externas</b><small>Noticias, reportes y caudal previsto</small></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+  </a>
+  <!-- /solo-demo -->
   <ul id="listaAvisos"></ul>
   <p class="nota">Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.<br>
-    <span class="creditos"></span> · <a class="contacto" href="contacto/">Contacto</a></p>
+    <span class="creditos"></span> · <a href="acerca/">Acerca del mapa</a> · <a href="privacidad/">Privacidad</a> · <a class="contacto" href="contacto/">Contacto</a></p>
   <p class="nota credito">Ríos y embalses: © ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.</p>
 </section>
 
+<!-- solo-demo -->
+<section id="externos" aria-labelledby="tituloExternos" hidden>
+  <header>
+    <a id="volverFuentes" href="#avisos" aria-label="Volver a Avisos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></a>
+    <h2 id="tituloExternos" tabindex="-1">Fuentes externas</h2>
+    <button type="button" id="releerExternos" aria-label="Actualizar fuentes" title="Actualizar fuentes" disabled>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 5v6h-6M4 19v-6h6m10-2a8 8 0 0 0-14-5M4 13a8 8 0 0 0 14 5"/></svg>
+    </button>
+  </header>
+  <p id="estadoExternos" role="status">Cargando las fuentes…</p>
+  <div id="datosExternos" hidden>
+    <div class="segmentos" role="group" aria-label="Información externa">
+      <button type="button" aria-pressed="true" aria-controls="notasExternas">Para revisar</button>
+      <button type="button" aria-pressed="false" aria-controls="caudalExterno">Caudal previsto</button>
+    </div>
+    <div id="notasExternas">
+      <p>El mapa muestra en violeta las referencias de los últimos 14 días con fecha y zona conocidas. Al acercarte se ocultan las menos precisas. No confirman cortes ni cambian los caminos sugeridos.</p>
+      <div class="filtros-fuentes">
+        <select id="origenExterno" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
+        <select id="fechaExterna" aria-label="Fecha">
+          <option value="dia">Últimos 14 días</option>
+          <option value="duda">Sin día exacto</option>
+          <option value="todas">Todas las fechas</option>
+        </select>
+        <input type="search" id="buscarExterno" aria-label="Buscar en las referencias" placeholder="Buscar ruta, lugar o tema">
+      </div>
+      <div class="resumen-fuentes">
+        <b id="totalExternos" role="status" tabindex="-1"></b>
+        <label><input id="ocultarLeidos" type="checkbox"> Solo sin leer</label>
+      </div>
+      <p id="lecturaExterna" role="status" hidden></p>
+      <ul id="listaExternos"></ul>
+      <button type="button" id="masExternos" class="boton" hidden>Ver más</button>
+      <p>Fuentes · <a href="https://alertaspy.org/descargas" target="_blank" rel="noopener noreferrer">Alerta PY</a>,
+        <a href="https://mopc.gov.py/" target="_blank" rel="noopener noreferrer">MOPC</a>,
+        <a href="https://www.asuncion.gov.py/" target="_blank" rel="noopener noreferrer">Asunción</a> y
+        <a href="https://encarnacionnosune.com/emergencias" target="_blank" rel="noopener noreferrer">Encarnación</a>.</p>
+    </div>
+    <div id="caudalExterno" hidden>
+      <p>Caudal diario modelado en una celda de unos 5 km. No indica la altura del río ni confirma inundaciones.</p>
+      <select id="rioExterno" aria-label="Zona del río"></select>
+      <div id="serieExterna"></div>
+      <p>Datos de <a href="https://open-meteo.com/en/docs/flood-api" target="_blank" rel="noopener noreferrer">Open-Meteo</a> y
+        <a href="https://www.globalfloods.eu/" target="_blank" rel="noopener noreferrer">GloFAS</a> ·
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Valores redondeados.</p>
+    </div>
+  </div>
+</section>
+<!-- /solo-demo -->
 <section id="reportar" aria-labelledby="tituloReportar" hidden>
   <h2 id="tituloReportar">Reportar inundación</h2>
   <p id="privacidad" role="status">Cargando el formulario…</p>
+  <p class="info-reporte"><a href="privacidad/#reportes" target="_blank" rel="noopener">Privacidad de los reportes</a></p>
   <form id="reporte" hidden>
     <div class="ubicacion">
       <p><b id="gps" role="status">¿Dónde es la inundación?</b>
@@ -266,10 +390,47 @@ if (!conexionLenta) {
   </div>
 </section>
 
+<section id="llegar" aria-labelledby="tituloLlegar" hidden>
+  <a class="volver-mapa" href="#mapa">← Volver al mapa</a>
+  <h2 id="tituloLlegar" tabindex="-1">¿Puedo llegar?</h2>
+  <p>Buscamos caminos en auto y los comparamos con los avisos y reportes del mapa.</p>
+  <form id="formLlegar" autocomplete="off" inert>
+    <div class="campo-llegar">
+      <label for="desde">Desde</label>
+      <div><input id="desde" type="search" placeholder="Calle, barrio o ciudad" autocomplete="off"><button type="button" id="desdeBuscar" aria-label="Buscar desde"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button></div>
+      <ul id="desdeRes" aria-label="Resultados de desde" hidden></ul>
+    </div>
+    <button class="boton" type="button" id="salidaGPS"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg>Salir desde mi ubicación</button>
+    <div class="campo-llegar">
+      <label for="hasta">Hasta</label>
+      <div><input id="hasta" type="search" placeholder="Calle, barrio o ciudad" autocomplete="off"><button type="button" id="hastaBuscar" aria-label="Buscar hasta"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button></div>
+      <ul id="hastaRes" aria-label="Resultados de hasta" hidden></ul>
+    </div>
+    <div class="acciones-llegar">
+      <button class="boton prim" type="submit" id="calcular">Revisar camino</button>
+      <button class="boton" type="button" id="borrarCamino">Borrar</button>
+    </div>
+  </form>
+  <p id="estadoLlegar" role="status">Cargando…</p>
+  <div id="resultadoLlegar" hidden></div>
+  <p><small>Lo que escribís se busca en OpenStreetMap. El camino se calcula en tu dispositivo. <a href="privacidad/#ubicacion">Privacidad</a>. No reemplaza los avisos oficiales. Emergencias: <b>911</b></small></p>
+</section>
+
 <footer>
   Análisis hidrológico básico con fines informativos; no reemplaza los avisos oficiales. Emergencias: <b>911</b>.
-  <br><span class="creditos"></span> · <a class="contacto" href="contacto/">Contacto</a>
+  <br><span class="creditos"></span> · <a href="acerca/">Acerca del mapa</a> · <a href="privacidad/">Privacidad</a> · <a class="contacto" href="contacto/">Contacto</a>
 </footer>
+
+<dialog id="permisoGPS" aria-labelledby="tituloGPS" aria-describedby="usoGPS datosGPS">
+  <h2 id="tituloGPS">¿Usar tu ubicación?</h2>
+  <p id="usoGPS"></p>
+  <p id="datosGPS">El dispositivo obtiene tu posición precisa. Los proveedores del mapa pueden deducir la zona por las imágenes que pedimos. No usamos tu GPS para publicidad.</p>
+  <a href="privacidad/#ubicacion" target="_blank" rel="noopener">Cómo cuidamos tu ubicación</a>
+  <div>
+    <button class="boton" type="button" id="omitirGPS" autofocus>Cancelar</button>
+    <button class="boton prim" type="button" id="aceptarGPS">Usar ubicación</button>
+  </div>
+</dialog>
 
 <script src="../vendor/leaflet-1.9.4/leaflet.min.js"></script>
 <script>
@@ -289,7 +450,6 @@ const CFG = {
     "bajo":  {color:"#ffffbf", op:.51, txt:"Riesgo bajo"},
     "agua":  {color:"#2b83ba", op:.6, txt:"Ríos y espejos de agua"}
   },
-  colorDefecto: "#2b83ba",
   pais: "py"                      // limita el buscador a Paraguay
 };
 // ========================================
@@ -297,43 +457,165 @@ const CFG = {
 const $ = id => document.getElementById(id);
 const principal = document.querySelector('main');
 // Panel lateral en pantallas anchas o apaisadas. La misma condición está en app.css.
-const dosColumnas = matchMedia('(min-width:900px),(min-width:600px) and (max-height:520px)');
+const dosColumnas = dosColumnasInicio;
 const creditoWeb = 'Web: ' + CFG.web;
 for (const creditos of document.querySelectorAll('.creditos')) {
   creditos.append(`Autores: ${CFG.autorZonas} y ${CFG.web}`, document.createElement('br'), creditoWeb);
 }
 const map = L.map('map',{zoomControl:false,attributionControl:false,fadeAnimation:false});
 // Ya con el tamaño real del mapa: normalmente coincide con la estimación de arriba.
-const vista0 = vistaPais(map.getSize().x, map.getSize().y);
+const vista0 = puntoInicial ? {centro: puntoInicial, zoom: ZOOM_PUNTO} : vistaPais(map.getSize().x, map.getSize().y);
 map.setView(vista0.centro, vista0.zoom);
 L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autorZonas)
   .addAttribution(creditoWeb)
   .addAttribution('Agua: <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a>').addTo(map);
 
+// Activar las hojas de las pestañas secundarias sin bloquear el primer pintado del mapa.
+const activarEstilosDiferidos = () => {
+  for (const hoja of document.querySelectorAll('link[data-diferido]')) hoja.media = 'all';
+};
+if (['#pronostico', '#reportar'].includes(location.hash)) activarEstilosDiferidos();
+else requestAnimationFrame(activarEstilosDiferidos);
+
 // Cada vista tiene su enlace (#avisos), así el botón Atrás del celular vuelve al mapa.
 const VISTAS = {mapa:'inundaciones', pronostico:'pronostico', avisos:'avisos', reportar:'reportar'};
-let vista = 'mapa', tiempo, formulario;
+let conCamino = true;
+// Electricidad, solo lectura. Usa las rutas /api/luz del Worker: GitHub Pages y una copia local no las tienen.
+let conLuz = sitioPropio;
+/* solo-demo */
+// No combinar reportes inventados con la electricidad ni usarlos para revisar caminos reales.
+if (new URLSearchParams(location.search).has('ejemplo')) conLuz = conCamino = false;
+let externos;
+const parametrosFuentes = new URLSearchParams(location.search);
+const fuentesLocales = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
+  parametrosFuentes.get('fuentes') === 'local';
+// El enlace directo pasa por la red incluso con una versión anterior de la portada en sw.js.
+const entradaFuentes = location.pathname === '/demo/revisar-fuentes';
+const fuentesDemo = location.origin === 'https://demo.mapainundacionespy.org' &&
+  parametrosFuentes.get('fuentes') !== 'local';
+if (conCamino && !parametrosFuentes.has('floodhub') && (fuentesLocales || fuentesDemo)) {
+  VISTAS.fuentes = 'externos';
+  if (entradaFuentes && !location.hash) history.replaceState(history.state, '', '#fuentes');
+  for (const id of ['accesoFuentes', 'irFuentes']) {
+    $(id).hidden = false;
+    $(id).onclick = () => {
+      const mapa = id === 'accesoFuentes';
+      $('volverFuentes').href = mapa ? '#mapa' : '#avisos';
+      $('volverFuentes').setAttribute('aria-label', mapa ? 'Volver al mapa' : 'Volver a Avisos');
+    };
+  }
+}
+/* /solo-demo */
+let electricidad;
+async function mapaElectricidad() {
+  const modulo = await import('./comunidad/luz.js');
+  electricidad ??= modulo.iniciar(mapaBase, PARAGUAY);
+  return electricidad;
+}
+if (conLuz) {
+  VISTAS.luz = 'panelLuz';
+  $('pestanaLuz').hidden = false;
+  const estilos = document.createElement('link');
+  estilos.rel = 'stylesheet';
+  estilos.href = 'comunidad/luz.css';
+  document.head.append(estilos);
+}
+let vecinalesLeidos = null, vecinalesFallo = false, vecinalesCompletos = false, precisionGPS = 0, camino;
+if (conCamino) {
+  VISTAS.llegar = 'llegar';
+  $('accesoCamino').hidden = $('irPunto').hidden = false;
+  // Con la página ya cargada se pide el código, para que el panel abra sin esperarlo.
+  if (!ahorrarDatos) addEventListener('load', () => setTimeout(() => import('./llegar.js').catch(() => {}), 1500));
+}
+const abrirCamino = () => camino ??= import('./llegar.js').then(m => {
+  // El navegador puede tener una copia de otra versión: no se usa a medias.
+  if (m.VERSION !== 8) throw new Error('Otra versión');
+  return m.iniciar({
+    version: 8, adelantar: !ahorrarDatos, map, verAviso, abrirEnMapa, confirmarGPS, esperarBusqueda, iconos: ICONOS, fecha: fFecha, activa: () => vista === 'llegar',
+    fuentes: () => ({avisos: avisosLeidos ? reportes : null, avisosEdad: hace(avisosLeidos), avisosFecha, avisosFallo: avisosFallas > 0 || !!avisosLeidos?.incierto, avisosDuda: dudaAvisos(avisosFecha, avisosMalos, horaServidor()),
+      /* solo-demo */
+      fluvial,
+      /* /solo-demo */
+      vecinales, vecinalesLeidos: vecinalesLeidos?.servidor, vecinalesEdad: hace(vecinalesLeidos),
+      vecinalesFallo: vecinalesFallo || !!vecinalesLeidos?.incierto, vecinalesCompletos}),
+    // Sin `maximo` lo pidió alguien al buscar un camino. Con `maximo` es la revisión de cada minuto.
+    refrescar: maximo => Promise.all([maximo ? mirarAvisos() : releerAvisos(), releerVecinales(maximo)])
+  });
+}).then(c => {
+  // El formulario se habilita acá y no en el módulo: si no se pudo preparar, queda el mensaje de abajo.
+  if (!c) throw new Error('Otra versión');
+  $('estadoLlegar').textContent = '';
+  $('formLlegar').inert = false;
+  return c;
+}).catch(() => {
+  camino = null;
+  $('formLlegar').inert = true;
+  $('estadoLlegar').textContent = 'No se pudo abrir la búsqueda de caminos. Recargá la página.';
+});
+// Antes de revisar un camino se vuelven a leer los avisos y los reportes, con un tiempo límite.
+function releerVecinales(maximo = 60000) {
+  if (!vecinalesFallo && !vecinalesLeidos?.incierto && hace(vecinalesLeidos) < maximo) return;
+  const limite = new Promise(ok => setTimeout(ok, 10000, 'tarde'));
+  return Promise.race([comunidad.then(c => c ? c.actualizar() : 'tarde'), limite])
+    .then(r => { if (r === 'tarde') vecinalesFallo = true; });
+}
+// En el celular, el mapa y el panel del camino se tapan uno al otro, y lo que tenía el foco queda escondido. Con teclado o lector
+// de pantalla se volvía al principio de la página: en el mapa sigue en el botón que abre el panel y, al volver, en lo último que se
+// usó del resultado. Nunca en un campo, que abriría el teclado. Si quedó más abajo de lo que se ve, se baja hasta ahí.
+let ultimoFoco;
+function seguirFoco(anterior, foco) {
+  if (anterior === vista || (foco !== document.body && !foco.closest('[hidden],[inert]'))) return;
+  if (anterior === 'llegar') ultimoFoco = foco.closest('#resultadoLlegar') && foco;
+  const nuevo = vista === 'llegar' ? ultimoFoco?.isConnected ? ultimoFoco : $('resultadoLlegar').querySelector('h3') || $('tituloLlegar')
+    : vista === 'mapa' && anterior === 'llegar' ? $('abrirLlegar') : null;
+  nuevo?.focus({preventScroll: true});
+  nuevo?.scrollIntoView({block: 'nearest'});
+}
+// La ficha se cierra al cambiar de vista en el celular: el punto se toma al tocar el enlace.
+$('irPunto').onclick = () => {
+  const punto = {...consultado}, nombre = $('estadoTxt').querySelector('.lugar')?.textContent || 'Punto elegido';
+  abrirCamino().then(c => c?.usar({...punto, precision: punto.tipo === 'gps' ? precisionGPS : 0}, nombre));
+};
+let vista = 'mapa', tiempo, formulario, limpiarDespejar;
 // Punto de la ficha. Uno tocado en el mapa pasa solo a Reportar la próxima vez que se abre; el botón de la ficha lo pasa siempre.
 let consultado = null, pasarPunto = false, lugarReporte = null;
 // Lugar que ocupan los controles. Los globos leen estos márgenes cada vez que se abren.
 const margenArriba = [12, 130], margenAbajo = [12, 90];
 const margenes = {autoPanPaddingTopLeft: margenArriba, autoPanPaddingBottomRight: margenAbajo};
+const leyenda = document.querySelector('.leyenda');
+let ultimoTapado = -1, ultimoTamanoMapa = '';
 function acomodar() {
   principal.inert = vista === 'pronostico' || (vista !== 'mapa' && !dosColumnas.matches);
+  // Al lado del panel, los créditos van a la izquierda de la leyenda. Si ahí no entran, van encima de ella y a lo ancho.
+  const encima = dosColumnas.matches && leyenda.offsetWidth > 0 && principal.clientWidth - leyenda.offsetWidth < 190;
+  document.body.classList.toggle('creditos-encima', encima);
   // Alto tapado por la ficha o la leyenda. Ubica el crédito y el botón de ubicación.
-  const tapado = dosColumnas.matches ? 0
-    : $('estado').offsetHeight || document.querySelector('.leyenda').offsetHeight + 12;
-  document.body.style.setProperty('--tapado', tapado + 'px');
+  const tapado = dosColumnas.matches ? (encima ? leyenda.offsetHeight + 12 : 0)
+    : $('estado').offsetHeight || leyenda.offsetHeight + 12;
+  if (tapado !== ultimoTapado) {
+    ultimoTapado = tapado;
+    document.body.style.setProperty('--tapado', tapado + 'px');
+  }
   const baja = innerHeight <= 620;  // pantalla chica: el globo reemplaza a la leyenda y los botones
   margenArriba[1] = dosColumnas.matches ? 12 : baja ? 76 : 130;
   margenAbajo[1] = baja ? 12 : 90;
-  map.invalidateSize();
+  // Con un camino dibujado, su estado queda a la vista encima del globo.
+  if (baja && !dosColumnas.matches && !$('quitarCamino').hidden) margenArriba[1] = innerHeight <= 420 ? 60 : 122;
+  const tam = principal.clientWidth + 'x' + principal.clientHeight;
+  if (tam !== ultimoTamanoMapa) {
+    ultimoTamanoMapa = tam;
+    map.invalidateSize();
+  }
 }
 async function cambiarVista() {
-  const punto = location.hash.match(/^#punto=(-?\d{1,2}(?:\.\d+)?),(-?\d{1,3}(?:\.\d+)?)$/);
+  if ($('permisoGPS').open) $('permisoGPS').close('cancelar');
+  const punto = location.hash === hashInicial ? puntoInicial : puntoCompartido(location.hash);
   const clave = location.hash.slice(1);
   const anterior = vista;
+  const foco = document.activeElement || document.body;
   vista = Object.hasOwn(VISTAS, clave) ? clave : 'mapa';
+  if (vista === 'pronostico' || vista === 'reportar') activarEstilosDiferidos();
+  limpiarDespejar?.();
   for (const [v, id] of Object.entries(VISTAS)) $(id).hidden = v !== vista;
   for (const a of document.querySelectorAll('.pestanas a')) {
     if (a.hash === '#' + vista) a.setAttribute('aria-current', 'page');
@@ -343,7 +625,29 @@ async function cambiarVista() {
   acomodar();
   mostrarMarcas();
   if (anterior === 'pronostico' && vista !== anterior) tiempo?.cerrar();
-  if (punto) ubicar(+punto[1], +punto[2], 'Punto compartido');
+  if (anterior === 'luz' && vista !== anterior) electricidad?.cerrar();
+  if (vista === 'avisos') mirarAvisos(true);
+  /* solo-demo */
+  if (VISTAS.fuentes && (vista === 'fuentes' || vista === 'mapa')) {
+    if (vista === 'fuentes') document.querySelector('.pestanas a[href="#avisos"]').setAttribute('aria-current', 'page');
+    if (!$('estilosFuentes')) {
+      const estilos = document.createElement('link');
+      estilos.id = 'estilosFuentes';
+      estilos.rel = 'stylesheet';
+      estilos.href = 'externos/visor.css';
+      document.head.append(estilos);
+    }
+    // Las referencias son opcionales. No demorar el mapa ni la apertura de un punto compartido.
+    import('./externos/visor.js').then(modulo => {
+      if (vista !== 'fuentes' && vista !== 'mapa') return;
+      externos ??= modulo.iniciar({map, controlCapas, abrirEnMapa, margenes, local: fuentesLocales});
+      externos.abrir(vista === 'fuentes');
+    }).catch(() => {
+      $('estadoExternos').textContent = 'No se pudo abrir la revisión. Recargá la página.';
+    });
+  } else externos?.ocultar();
+  /* /solo-demo */
+  if (punto) ubicar(...punto, 'Punto compartido');
   if (vista === 'pronostico') {
     try {
       const modulo = await import('./pronostico.js');
@@ -354,27 +658,54 @@ async function cambiarVista() {
       $('mensajeTiempo').textContent = 'No se pudo abrir el pronóstico. Recargá la página.';
     }
   }
+  seguirFoco(anterior, foco);
+  if (vista === 'llegar') abrirCamino();
+  if (vista === 'mapa') {
+    // Al volver en el celular se mira el camino: la ficha del punto de donde se salió lo taparía.
+    // En el panel la ficha entra, pero quedaba bajado hasta el botón que se tocó y el estado del camino no se veía.
+    if (anterior === 'llegar' && !punto && !$('quitarCamino').hidden) {
+      if (dosColumnas.matches) $('inundaciones').scrollTop = 0;
+      else {
+        cerrarEstado();
+        acomodar();
+      }
+    }
+    camino?.then(c => c?.alVerMapa());
+  }
+  if (vista === 'luz') {
+    try {
+      const luz = await mapaElectricidad();
+      if (vista !== 'luz') return;
+      luz.abrir();
+    } catch {
+      $('vacioLuz').textContent = 'No se pudo abrir el mapa de electricidad. Recargá la página.';
+    }
+  }
   if (vista === 'reportar') {
-    formulario ??= import('./comunidad/formulario.js').then(m => m.iniciar(async zona => {
-      cerrarEstado();
-      if (!dosColumnas.matches) location.hash = 'mapa';
-      (await comunidad)?.ver(zona);
+    formulario ??= import('./comunidad/formulario.js').then(m => m.iniciar(zona => {
+      abrirEnMapa(() => { comunidad.then(c => c?.ver(zona)); });
     // Para marcar a mano, empieza en el punto consultado o en lo que se estaba mirando.
     }, () => ({punto: consultado || map.getCenter(), nivel: map.getZoom()}),
     punto => { lugarReporte = punto; mostrarMarcas(); },
     // La ficha del punto ya cumplió su función y podría tapar el reporte nuevo.
-    () => { cerrarEstado(); comunidad.then(c => c?.actualizar()); }));
+    () => {
+      cerrarEstado();
+      vecinalesFallo = true;  // Hasta leer el reporte nuevo, los que hay no alcanzan para revisar un camino.
+      comunidad.then(c => c?.actualizar());
+    }, confirmarGPS));
     const elegido = pasarPunto && consultado;
     pasarPunto = false;
     try {
       const reporte = await formulario;
+      if (vista !== 'reportar') return;
       if (elegido) reporte.usar(elegido);
     } catch {
+      formulario = null;
       $('privacidad').textContent = 'No se pudo abrir el formulario. Recargá la página.';
     }
   }
 }
-// Mapas base: OpenStreetMap (por defecto) o satelital de Esri World Imagery (gratis, sin clave; requiere el crédito)
+// Mapas base: OpenStreetMap o Esri World Imagery. Revisar la licencia de Esri antes de monetizar.
 const osm = L.tileLayer(mapaBase,{maxZoom:19, className:'base', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
 const satelite = L.layerGroup([
@@ -389,9 +720,15 @@ const botonCapas = controlCapas.getContainer().querySelector('.leaflet-control-l
 botonCapas.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg>Capas';
 botonCapas.removeAttribute('title');
 L.control.zoom({position:'topright', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(map);
-import('./despejar.js').then(m => m.despejar(map));
+import('./despejar.js').then(m => { limpiarDespejar = m.despejar(map); });
 
 const esc = s => String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+function urlSegura(url) {
+  try {
+    const u = new URL(url);
+    return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : null;
+  } catch { return null; }
+}
 
 // Zonas de riesgo: teselas PNG pre-generadas por nivel de zoom (de lejos se ven simplificadas, de cerca a 30 m).
 // Solo se bajan las teselas de la parte del mapa que se está mirando.
@@ -405,50 +742,34 @@ function lote(z, x, y){
   if (!n || z !== IDX.zmax) return null;
   return {url:`${CFG.teselasAgua}${z}/lote-${Math.floor(x / n)}-${Math.floor(y / n)}.png`, sx:(x % n) * 256, sy:(y % n) * 256};
 }
-const mosaicos = new Map();
-function guardarMosaico(z, datos){
-  const info = IDX.mosaicos?.[z];
-  if (!datos) return;
-  // Si la caché aún tiene la versión anterior, volver a los PNG.
-  if (datos.sha256 !== info?.sha256) return datos.imagen.close();
-  mosaicos.set(z, {...info, imagen:datos.imagen});
-}
-function recorte(z, x, y){
-  const m = mosaicos.get(z);
-  if (!m) return;
-  const sx = (x - m.x) * 256, sy = (y - m.y) * 256;
-  if (sx >= 0 && sy >= 0 && sx < m.imagen.width && sy < m.imagen.height)
-    return {imagen:m.imagen, sx, sy};
-}
 
 const Riesgo = L.TileLayer.extend({
   getTileUrl({z,x,y}){
     return existe(z,x,y) ? tesela(z,x,y) : VACIO;
   },
   createTile(coords, done){
-    const c = recorte(coords.z, coords.x, coords.y);
-    const l = !c && existe(coords.z, coords.x, coords.y) && lote(coords.z, coords.x, coords.y);
-    if (!c && !l) return L.TileLayer.prototype.createTile.call(this, coords, done);
+    const l = existe(coords.z, coords.x, coords.y) && lote(coords.z, coords.x, coords.y);
+    if (!l) return L.TileLayer.prototype.createTile.call(this, coords, done);
     const tile = document.createElement('canvas');
     tile.width = tile.height = 256;
-    const pintar = (imagen, sx, sy) => tile.getContext('2d').drawImage(imagen, sx, sy, 256, 256, 0, 0, 256, 256);
-    if (c) {
-      pintar(c.imagen, c.sx, c.sy);
-      queueMicrotask(() => done(null, tile));
-    } else {
-      cargarImg(l.url).then(im => { pintar(im, l.sx, l.sy); done(null, tile); }, e => done(e, tile));
-    }
+    cargarImg(l.url).then(im => {
+      tile.getContext('2d').drawImage(im, l.sx, l.sy, 256, 256, 0, 0, 256, 256);
+      done(null, tile);
+    }, e => done(e, tile));
     return tile;
   }
 });
 const riesgo = new Riesgo('', {minZoom:3, maxZoom:19, minNativeZoom:6, maxNativeZoom:13, className:'riesgo', zIndex:5});
 const zona = $('zona');
-zona.onchange = () => { cerrarEstado(); map.closePopup(); map.fitBounds(zonasCiudad[zona.value]); };
+zona.onchange = () => { if (zona.value === '') return; cerrarEstado(); map.closePopup(); map.fitBounds(zonasCiudad[zona.value]); };
 map.on('moveend', () => {
   if (zona.value !== '' && !zonasCiudad[zona.value].contains(map.getCenter())) zona.value = '';
 });
-const indice = window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselasAgua + 'indice.json').then(r => r.json());
-indice.then(async idx => {
+const indice = window.INDICE ? Promise.resolve(window.INDICE) : fetch(CFG.teselasAgua + 'indice.json').then(r => {
+  if (!r.ok) throw new Error('Error ' + r.status);
+  return r.json();
+});
+indice.then(idx => {
   IDX = idx; riesgo.options.minNativeZoom = idx.zmin; riesgo.options.maxNativeZoom = idx.zmax;
   idx.zonas.forEach((z, i) => {
     const b = L.latLngBounds([z.b[0], z.b[1]], [z.b[2], z.b[3]]);
@@ -457,10 +778,6 @@ indice.then(async idx => {
   });
   if (zonasCiudad[0]?.contains(map.getCenter())) zona.value = '0';
   zona.disabled = false;
-  if (inicio && idx.mosaicos?.[zoomInicial]) {
-    const guardado = inicio.then(m => guardarMosaico(zoomInicial, m));
-    await Promise.race([guardado, new Promise(ok => setTimeout(ok, 250))]);
-  }
   riesgo.addTo(map);
 }).catch(() => {
   mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.');
@@ -471,37 +788,71 @@ const PALETA = {agua:[43,131,186], bajo:[255,255,191], medio:[253,174,97], alto:
 const muestra = document.createElement('canvas');
 muestra.width = muestra.height = 1;
 const pincel = muestra.getContext('2d', {willReadFrequently:true});
-const imagenes = new Map();
+const imagenes = new Map(), fallidas = new Set();
 function cargarImg(clave){
   const anterior = imagenes.get(clave);
-  if (anterior) return anterior;
+  if (anterior) {
+    // Promover a más reciente (LRU).
+    imagenes.delete(clave);
+    imagenes.set(clave, anterior);
+    return anterior;
+  }
+  const reintento = fallidas.delete(clave);
   const im = new Image();
   im.fetchPriority = 'high';
   const carga = new Promise((ok, mal) => {
     im.onload = () => ok(im);
     im.onerror = () => {
-      // No repetir un error HTTP guardado en la caché al reintentar el punto.
-      if (imagenes.get(clave) === carga) imagenes.set(clave, null);
+      // No ocupar lugar en la caché LRU con errores; marcar para reintentar sin caché HTTP.
+      if (imagenes.get(clave) === carga) imagenes.delete(clave);
+      fallidas.add(clave);
       mal(new Error('No se pudo leer la tesela'));
     };
-    im.src = clave + (anterior === null ? '?reintento=' + Date.now() : '');
+    im.src = clave + (reintento ? '?reintento=' + Date.now() : '');
   });
   // Una vista de z13 en pantalla grande usa hasta 9 lotes.
   if (imagenes.size >= 16) imagenes.delete(imagenes.keys().next().value);
   imagenes.set(clave, carga);
   return carga;
 }
+function pixelRiesgo(lat, lng, z) {
+  const n = 256 * 2 ** z, r = lat * Math.PI / 180;
+  return [Math.floor((lng + 180) / 360 * n),
+    Math.floor((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n)];
+}
+function fueraDelModelo(lat, lng) {
+  return zonasCiudad.length > 0 && !zonasCiudad.some(b => b.contains([lat, lng]));
+}
+// Redondear a cinco decimales puede cruzar el borde del píxel. Elegir el par
+// más cercano que conserve el resultado, sin publicar más precisión.
+function coordenadasEnlace(lat, lng, z) {
+  const fuera = fueraDelModelo(lat, lng), [x, y] = pixelRiesgo(lat, lng, z);
+  const vecinos = v => [Math.floor(v * 1e5) / 1e5, Math.ceil(v * 1e5) / 1e5];
+  let mejor, distancia = Infinity;
+  for (const a of vecinos(lat)) for (const b of vecinos(lng)) {
+    if (fueraDelModelo(a, b) !== fuera) continue;
+    const [px, py] = pixelRiesgo(a, b, z);
+    if (!fuera && (px !== x || py !== y)) continue;
+    const d = (a - lat) ** 2 + ((b - lng) * Math.cos(lat * Math.PI / 180)) ** 2;
+    if (d < distancia) {
+      mejor = a.toFixed(5) + ',' + b.toFixed(5);
+      distancia = d;
+    }
+  }
+  return mejor;
+}
 async function consultar(lat, lng){
   if (!IDX) await indice;
-  const z = IDX.zmax, n = 2 ** z, r = lat * Math.PI / 180;
-  const fx = (lng + 180) / 360 * n, fy = (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n;
-  const x = Math.floor(fx), y = Math.floor(fy);
+  const z = IDX.zmax, [columna, fila] = pixelRiesgo(lat, lng, z);
+  const x = Math.floor(columna / 256), y = Math.floor(fila / 256);
   if (!existe(z, x, y)) return null;
   const l = lote(z, x, y);
-  const c = recorte(z, x, y) || (l && {imagen: await cargarImg(l.url), sx:l.sx, sy:l.sy});
-  const im = c ? c.imagen : await cargarImg(tesela(z, x, y));
-  const px = (c?.sx || 0) + Math.floor((fx - x) * 256);
-  const py = (c?.sy || 0) + Math.floor((fy - y) * 256);
+  // Si Leaflet ya dibujó esa tesela de máxima resolución en pantalla, reutilizarla sin otra descarga.
+  const enMapa = !l && riesgo._tiles?.[`${x}:${y}:${z}`]?.el;
+  const lista = enMapa && enMapa.tagName === 'IMG' && enMapa.complete && enMapa.naturalWidth > 0;
+  const im = lista ? enMapa : await cargarImg(l?.url ?? tesela(z, x, y));
+  const px = (l?.sx ?? 0) + columna - x * 256;
+  const py = (l?.sy ?? 0) + fila - y * 256;
   pincel.clearRect(0, 0, 1, 1);
   pincel.drawImage(im, px, py, 1, 1, 0, 0, 1, 1);
   const [R, G, B, A] = pincel.getImageData(0, 0, 1, 1).data;
@@ -521,7 +872,7 @@ for (const [k, nombre] of [['bajo','Bajo'],['medio','Medio'],['alto','Alto'],['a
   $('niveles-mapa').append(item);
 }
 const medidas = new ResizeObserver(acomodar);
-for (const e of [principal, $('estado'), document.querySelector('.leyenda')]) medidas.observe(e);
+for (const e of [principal, $('estado'), leyenda]) medidas.observe(e);
 dosColumnas.addEventListener('change', acomodar);
 
 // Avisos de medios: rutas o puentes cortados y barrios inundados. Rojo = vigente, amarillo = previo.
@@ -533,70 +884,319 @@ const ICONOS = {
   vecinal: dibujo('M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0'),
   aviso: dibujo('M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1')
 };
-const fFecha = f => { const [a,m,d] = f.split('-'); return `${+d}/${+m}/${a}`; };
+const fFecha = f => {
+  const m = typeof f === 'string' && f.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  return m ? `${+m[3]}/${+m[2]}/${+m[1]}` : '';
+};
+const estadoAviso = x => x.estado === 'vigente' ? 'vigente' : 'previo';
 const numero = new Intl.NumberFormat('es-PY', {maximumFractionDigits:1});
+let avisosLeidos = null, avisosFecha = 0, avisosMalos = 0, relectura = null, inicioServidor = -Infinity;
+// Cuántas veces seguidas no se pudo leer la lista, y cuándo se pidió por última vez.
+let turnoAvisos = 1, turnoAceptado = 0;
+let avisosFallas = 0, avisosPedidos = relojAvisos();
+let actualizarCerca = () => {};  // Rehace el aviso cercano de la ficha abierta.
 let reportes = [], vecinales = [], filtro = 'vigente';
 const filtros = document.querySelectorAll('#avisos [data-estado]');
-for (const b of filtros) b.onclick = () => listar(b.dataset.estado);
+for (const b of filtros) b.onclick = () => {
+  listar(b.dataset.estado);
+  $('avisos').scrollTop = 0;
+};
 // Las capas solo guardan qué se quiere ver. Los marcadores los dibuja agrupar.js, juntos o separados según el zoom.
 const grupos = import('./agrupar.js').then(m => m.iniciar(map, margenArriba, margenAbajo));
-const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAvisos.then(r => {
+const avisos = (window.REPORTES ? Promise.resolve(window.REPORTES) : pedidoAvisos.then(leerAvisos)).then(R => recibirAvisos(R, 1));
+// Con el reloj del teléfono atrasado, un aviso recién publicado parece del futuro. La hora sale de la respuesta: GitHub no
+// deja leer «Date», pero sí cuándo vence la copia. Una copia guardada da una hora más vieja, nunca más nueva: se queda la
+// más nueva de todas, que sigue avanzando con el contador de la página.
+function leerAvisos(r) {
   if (!r.ok) throw new Error('Error ' + r.status);
+  const dura = r.headers.get('cache-control')?.match(/max-age=(\d+)/)?.[1];
+  const hora = Date.parse(r.headers.get('date')) || Date.parse(r.headers.get('expires')) - dura * 1000;
+  if (hora) inicioServidor = Math.max(inicioServidor, hora - performance.now());
   return r.json();
-})).then(R => {
-  R.reportes.forEach(x => {
-    const ic = L.divIcon({className:'', html:`<div class="aviso ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
+}
+const horaServidor = () => Math.max(Date.now(), inicioServidor + performance.now());
+// Date.parse normaliza fechas imposibles (por ejemplo, 30 de febrero) y, sin zona, usa el reloj local.
+function fechaAvisos(texto) {
+  if (typeof texto !== 'string' || !/^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):\d\d(?::\d\d(?:\.\d+)?)?(?:Z|[+-]\d\d:\d\d)$/.test(texto)) return 0;
+  const dia = texto.slice(0, 10), fecha = Date.parse(texto);
+  return Number.isFinite(fecha) && new Date(dia).toISOString().startsWith(dia) ? fecha : 0;
+}
+// Todas las lecturas pasan por acá. Una copia más vieja que la actual, o con fecha futura, puede no tener un corte nuevo:
+// no la reemplaza. La primera se muestra igual. Los cinco minutos son por los relojes mal puestos.
+function recibirAvisos(R, turno) {
+  const fecha = fechaAvisos(R.actualizado), tope = horaServidor() + 5 * 60000;
+  if (avisosLeidos && (fecha > tope || (fecha < avisosFecha && avisosFecha <= tope))) return false;
+  // La primera descarga puede venir de una copia de GitHub más reciente. El turno solo desempata fechas iguales.
+  aplicarAvisos(R, fecha, turno < turnoAceptado && fecha === avisosFecha);
+  turnoAceptado = Math.max(turnoAceptado, turno);
+  return true;
+}
+// Mapa y caminos usan la misma edad. Cambiar el reloj puede adelantar una
+// consulta, pero nunca suma ni resta horas a lo que ya se leyó.
+function hace(lectura) {
+  return lectura?.edad ?? Infinity;
+}
+// El mapa y los avisos deben abrir aunque no cargue el módulo vecinal.
+// Tomar los dos tiempos ahora y usar la misma referencia cuando llegue el módulo.
+function relojAvisos() {
+  const reloj = Date.now(), contador = performance.now();
+  let lectura;
+  moduloReloj.then(m => { lectura = m?.relojLectura(undefined, {reloj, contador}); });
+  return {
+    get edad() { return lectura?.edad ?? Math.max(performance.now() - contador, Date.now() - reloj); },
+    get incierto() { return lectura?.incierto ?? false; }
+  };
+}
+// El límite incluye la lectura del cuerpo, también en navegadores sin AbortSignal.timeout.
+function releerAvisos(maximo = 60000) {
+  if (window.REPORTES || (!avisosFallas && !avisosLeidos?.incierto && hace(avisosLeidos) < maximo)) return;
+  if (relectura) return relectura;
+  const turno = ++turnoAvisos, control = new AbortController();
+  avisosPedidos = relojAvisos();
+  const limite = setTimeout(() => control.abort(), 10000);
+  relectura = fetch(urlAvisos, {cache: 'no-cache', signal: control.signal}).then(leerAvisos).then(R => {
+    if (!recibirAvisos(R, turno)) throw new Error('Copia vieja');
+    avisosFallas = 0;
+  }).catch(() => { avisosFallas++; }).finally(() => {
+    clearTimeout(limite);
+    relectura = null;
+    revisarAvisos();
+  });
+  return relectura;
+}
+const zonaAvisos = L.latLngBounds(PARAGUAY).pad(.05);
+
+// Una versión de cada aviso. Si viene repetido y las copias no dicen lo mismo, hasta que se corrija vale la más grave de las
+// que están bien cargadas. Si son iguales de graves, la que tiene todos sus datos y bien escritos y, si no, la última. Lo que se
+// sabía antes solo le gana a una copia que lo da por previo. Es una función aparte para probarla sin la página:
+// pruebas/avisos.test.mjs.
+function unaPorAviso(recibidos, anteriores) {
+  const porId = new Map();
+  let malos = 0;
+  for (const recibido of recibidos) {
+    const x = {...recibido}, id = x.id, anterior = anteriores.get(id), otro = porId.get(id), firma = JSON.stringify(recibido);
+    // Lo que tiene que ser texto y no lo es queda vacío: así no falla lo que lo muestra o lo compara.
+    const rotos = ['lugar', 'detalle', 'ubicacion', 'fecha', 'tipo', 'corte'].filter(k => x[k] != null && typeof x[k] !== 'string');
+    for (const k of rotos) x[k] = '';
+    // Si falta o está mal escrito, no se sabe si el lugar es exacto. Se toma como aproximado: así el corte cuenta también más lejos.
+    if (typeof x.aprox !== 'boolean') { rotos.push('aprox'); x.aprox = true; }
+    if (x.fuentes != null && !Array.isArray(x.fuentes)) { rotos.push('fuentes'); x.fuentes = []; }
+    // Que falte otro dato no es un error, pero entre dos copias vale más la completa. `corte` falta en muchos.
+    const completo = !rotos.length && ['lugar', 'detalle', 'ubicacion', 'fecha', 'tipo', 'fuentes'].every(k => x[k] != null);
+    let nuevo = anterior?.firma === firma ? anterior
+      : {...x, firma, clave: 'aviso ' + id + (anterior ? ' ' + Date.now() : ''), marca: null}, peso;
+    // Un aviso mal cargado no se lleva a los demás. Si antes estaba bien, queda como estaba.
+    if (typeof id !== 'string' || typeof x.titulo !== 'string' || !Number.isFinite(x.lat) || !Number.isFinite(x.lon) || !zonaAvisos.contains([x.lat, x.lon])) {
+      malos++;
+      nuevo = anterior;
+      peso = nuevo?.estado === 'vigente' && x.estado !== 'previo' ? 2 : 0;
+    } else if (x.estado !== 'vigente' && x.estado !== 'previo') {
+      // Con el estado mal escrito no se sabe si sigue: queda como estaba o, si es nuevo, como vigente.
+      malos++;
+      nuevo = anterior || {...nuevo, estado: 'vigente'};
+      peso = nuevo.estado === 'vigente' ? 2 : 0;
+    } else {
+      if (rotos.length) malos++;
+      peso = (x.estado === 'previo' ? 1 : 3 + ({total: 2, parcial: 0, 'precaución': 0}[x.corte] ?? 1)) - (completo ? 0 : .5);
+    }
+    if (!nuevo) continue;
+    if (otro && otro.nuevo.firma !== nuevo.firma) malos++;
+    // Se comparan los pesos aunque el contenido sea igual: lo que se recordaba puede venir después, bien cargado, y vale más.
+    if (!otro || peso >= otro.peso) porId.set(id, {nuevo, peso});
+  }
+  return {lista: [...porId.values()].map(v => v.nuevo), malos};
+}
+
+// Por qué puede faltar un aviso, o '' si la lista está completa y al día. También se prueba en pruebas/avisos.test.mjs.
+function dudaAvisos(fecha, malos, ahora, sinLeer) {
+  const dudas = [];
+  if (malos) dudas.push('algunos avisos no se pudieron leer');
+  if (sinLeer) dudas.push('no pudimos volver a leer la lista');
+  if (!fecha) dudas.push('no sabemos de cuándo es la lista');
+  else if (fecha > ahora + 5 * 60000) dudas.push('la fecha de la lista no es válida');
+  else if (ahora - fecha > 48 * 3600000) dudas.push('la lista no se actualiza desde hace más de 48 h');
+  const ultima = dudas.pop() || '';
+  return dudas.length ? dudas.join(', ') + ' y ' + ultima : ultima;
+}
+// Lo que se dice arriba de la lista. Se lee cada 5 minutos: con más de 12 sin poder, puede haber un aviso nuevo.
+let duda = '';
+function revisarAvisos() {
+  let texto = '';
+  if (avisosLeidos) {
+    duda = dudaAvisos(avisosFecha, avisosMalos, horaServidor(), avisosLeidos.incierto || avisosLeidos.edad > 12 * 60000);
+    texto = 'Según medios.' + (avisosFecha ? ' Actualizado el ' + new Date(avisosFecha).toLocaleString('es-PY',
+      {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '') +
+      (duda && ` ${duda[0].toUpperCase() + duda.slice(1)}: puede faltar alguno.`);
+  } else if (avisosFallas) texto = 'No se pudieron cargar los avisos. Revisá tu conexión: seguimos intentando.';
+  if (texto && $('actRep').textContent !== texto) $('actRep').textContent = texto;
+  const vacio = $('listaAvisos').querySelector('.vacio');
+  if (vacio) vacio.textContent = sinAvisos(filtro);
+}
+// La lista también se pone vieja con la página abierta: se mira cada minuto, y con `alVolver` al abrir Avisos o al volver a la
+// pestaña. Se pide cada 5 minutos. Si falla se prueba al minuto y después cada vez más espaciado: GitHub limita los pedidos de
+// cada dirección, y en la red celular muchos teléfonos comparten una. Los 5 segundos son porque el reloj de la página no es exacto.
+function mirarAvisos(alVolver) {
+  if (document.hidden) return;
+  const minutos = avisosLeidos && !avisosFallas ? 5 : alVolver ? 1 : Math.min(avisosFallas || 1, 5);
+  const renovar = avisosPedidos.incierto || avisosPedidos.edad > minutos * 60000 - 5000;
+  const lectura = renovar ? releerAvisos(0) : relectura;
+  revisarAvisos();
+  return lectura;
+}
+setInterval(mirarAvisos, 60000);
+addEventListener('online', () => { avisosFallas &&= 1; });  // Volvió la conexión: se prueba en el próximo minuto.
+// Nunca se afirma que no hay avisos: la lista la carga una persona. Sin vigentes se dice dónde están los anteriores.
+const sinAvisos = estado => (duda ? `No vemos avisos ${estado}s, pero la lista puede estar incompleta.` : `No figuran avisos ${estado}s en esta lista.`) +
+  (estado === 'vigente' ? ' Los anteriores están en Previos.' : '');
+
+let porConfirmar = new Set();
+// Se puede llamar otra vez con una lista más nueva: los avisos que no cambiaron conservan su marca y su globo.
+function aplicarAvisos(R, fecha, tardia) {
+  // La lista nunca está vacía: los avisos resueltos pasan a previos.
+  if (!R.reportes.length) throw new Error('Sin avisos');
+  const anteriores = new Map(reportes.map(x => [x.id, x]));
+  let {lista, malos} = unaPorAviso(R.reportes, anteriores);
+  // Dos copias con la misma fecha pueden discrepar. Una respuesta atrasada puede aportar cortes,
+  // pero nunca quitar los que ya vimos, reemplazar su texto a igual gravedad ni confirmar una reapertura.
+  const pendientes = new Set();
+  const gravedad = x => x?.estado !== 'vigente' ? 0 : x.corte === 'total' ? 3
+    : ['parcial', 'precaución'].includes(x.corte) ? 1 : 2;
+  if (tardia) {
+    const union = new Map(anteriores);
+    malos += avisosMalos;
+    for (const x of lista) {
+      const antes = anteriores.get(x.id);
+      if (antes === x) continue;
+      if (antes || gravedad(x)) malos++;
+      if (gravedad(x) > gravedad(antes)) union.set(x.id, x);
+    }
+    lista = [...union.values()];
+  } else if (fecha === avisosFecha) {
+    // Para rebajar un corte esperamos una segunda lectura igual o una edición con fecha nueva.
+    lista = lista.map(x => {
+      const antes = anteriores.get(x.id);
+      if (gravedad(x) >= gravedad(antes) || porConfirmar.has(x.firma)) return x;
+      pendientes.add(x.firma);
+      malos++;
+      return antes;
+    });
+  }
+  const estan = new Set(lista.map(x => x.id));
+  // Uno vigente que desaparece sin pasar a previo puede ser una copia incompleta: se conserva hasta recargar la página.
+  for (const x of reportes) if (x.estado === 'vigente' && !estan.has(x.id)) {
+    malos++;
+    lista.push(x);
+  }
+  if (!lista.length) throw new Error('Avisos mal cargados');
+  const igual = avisosLeidos && lista.length === reportes.length && lista.every((x, i) => x === reportes[i]);
+  lista.forEach(x => {
+    if (x.marca) return;
+    const anterior = anteriores.get(x.id);
+    const est = estadoAviso(x);
+    const ic = L.divIcon({className:'', html:`<div class="aviso ${est}">${ICONOS.aviso}</div>`, iconSize:[32,32], iconAnchor:[16,16], popupAnchor:[0,-14]});
     const tipo = {ruta:'Ruta cortada o afectada', puente:'Puente', barrio:'Barrio o zona inundada'}[x.tipo] || '';
-    const html = `<div class="pop"><span class="et ${x.estado === 'vigente' ? 'vigente' : 'previo'}">${x.estado === 'vigente' ? 'Vigente' : 'Previo'} · ${fFecha(x.fecha)}</span>
+    const fuentes = (Array.isArray(x.fuentes) ? x.fuentes : []).filter(f => f?.medio).map(f => {
+      const etiqueta = esc(f.medio) + (f.fecha && fFecha(f.fecha) ? ' (' + fFecha(f.fecha) + ')' : '');
+      const href = urlSegura(f.url);
+      return href ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer">${etiqueta}</a>` : etiqueta;
+    }).join(' · ');
+    const html = `<div class="pop"><span class="et ${est}">${est === 'vigente' ? 'Vigente' : 'Previo'}${fFecha(x.fecha) ? ' · ' + fFecha(x.fecha) : ''}</span>
       <h3>${esc(x.titulo)}</h3><p><b>${esc(x.lugar)}</b><br><small>${esc(tipo)}${x.aprox ? ' · ubicación aproximada' : ''}${x.ubicacion ? '<br>' + esc(x.ubicacion) : ''}</small></p>
       ${x.detalle ? `<p>${esc(x.detalle)}</p>` : ''}
-      <p><small>Fuentes: ${x.fuentes.map(f => `<a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.medio)}${f.fecha ? ' (' + fFecha(f.fecha) + ')' : ''}</a>`).join(' · ')}</small></p></div>`;
-    x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: x.estado === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
-      .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes});
+      ${fuentes ? `<p><small>Fuentes: ${fuentes}</small></p>` : ''}</div>`;
+    // Al corregir el texto conservamos la marca y su globo, incluso si se está leyendo.
+    if (anterior && anterior.lat === x.lat && anterior.lon === x.lon && anterior.estado === x.estado) {
+      x.clave = anterior.clave;
+      x.marca = anterior.marca;
+      x.marca.options.title = x.titulo;
+      const icono = x.marca.getElement();
+      if (icono) icono.title = x.titulo;
+      x.marca.setPopupContent(html);
+      return;
+    }
+    x.marca = L.marker([x.lat, x.lon], {icon: ic, zIndexOffset: est === 'vigente' ? 1000 : 0, title: x.titulo, alt: x.titulo})
+      .bindPopup(html, {maxWidth: 300, maxHeight: 260, ...margenes})
+      .on('popupopen', ({popup}) => {
+        const ajustar = () => popup.update();
+        map.on('resize', ajustar);
+        popup.once('remove', () => map.off('resize', ajustar));
+      });
   });
-  reportes = R.reportes;
+  // Recién acá se da por leída la lista: si un aviso está mal armado, queda la anterior y se avisa.
+  if (!igual) reportes = lista;
+  if (!tardia) avisosLeidos = relojAvisos();
+  avisosFecha = fecha;
+  avisosMalos = malos;
+  porConfirmar = pendientes;
   grupos.then(g => {
     for (const [estado, capa] of [['vigente', capaVig], ['previo', capaPrev]]) {
-      g.poner(capa, reportes.filter(x => (x.estado === 'vigente' ? 'vigente' : 'previo') === estado)
-        .map(x => ({clave: 'aviso ' + x.id, posicion: x.marca.getLatLng(), tipo: estado, cantidad: 1, dibujo: x.marca})));
+      g.poner(capa, reportes.filter(x => estadoAviso(x) === estado)
+        .map(x => ({clave: x.clave, posicion: x.marca.getLatLng(), tipo: estado, cantidad: 1, dibujo: x.marca})));
     }
   });
   for (const b of filtros) {
     if (b.dataset.estado === 'vecinal') continue;
-    const n = reportes.filter(x => x.estado === b.dataset.estado).length;
-    b.textContent += ' · ' + n;
-    if (b.dataset.estado === 'vigente' && n) {
+    const n = reportes.filter(x => estadoAviso(x) === b.dataset.estado).length;
+    b.textContent = (b.dataset.nombre ??= b.textContent) + ' · ' + n;
+    if (b.dataset.estado === 'vigente') {
       $('numAvisos').textContent = n;
-      $('numAvisos').hidden = false;
+      $('numAvisos').hidden = !n;
     }
   }
-  $('actRep').textContent = 'Según medios.' + (R.actualizado ? ' Actualizado el ' + new Date(R.actualizado).toLocaleString('es-PY',
-    {timeZone:'America/Asuncion', day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23'}) + '.' : '');
-  if (filtro !== 'vecinal') listar(filtro);
+  revisarAvisos();
+  if (filtro !== 'vecinal' && !igual) listar(filtro, true);
+  if (!igual) actualizarCerca();
+  camino?.then(c => c?.revisarDeNuevo());
+}
+avisos.catch(() => {
+  if (!avisosLeidos) avisosFallas++;  // Si tardó tanto que ya se leyó otra vez, no importa.
+  revisarAvisos();
 });
-avisos.catch(() => { $('actRep').textContent = 'No se pudieron cargar los avisos. Recargá la página.'; });
 
-function listar(estado) {
+function listar(estado, conservar = false) {
+  const panel = $('avisos'), foco = document.activeElement;
+  let ancla, distancia;
+  if (conservar && !panel.hidden) {
+    const cabecera = panel.querySelector('.vista-cabecera');
+    const limites = panel.getBoundingClientRect(), inicio = Math.max(limites.top, cabecera.getBoundingClientRect().bottom);
+    const rect = foco?.matches('.fila[data-aviso]') && panel.contains(foco) && foco.getBoundingClientRect();
+    if (rect && rect.bottom > inicio && rect.top < limites.bottom) ancla = foco;
+    else if (panel.scrollTop) ancla = [...panel.querySelectorAll('.fila')].find(e => e.getBoundingClientRect().bottom > inicio);
+    if (ancla) distancia = ancla.getBoundingClientRect().top - inicio;
+  }
   filtro = estado;
   for (const b of filtros) b.setAttribute('aria-pressed', String(b.dataset.estado === estado));
   $('actRep').hidden = estado === 'vecinal';
   $('actVecinal').hidden = estado !== 'vecinal';
-  $('avisos').scrollTop = 0;
-  if (estado === 'vecinal') return listarVecinales();
-  const lista = reportes.filter(x => x.estado === estado);
+  if (estado === 'vecinal') listarVecinales();
+  else listarMedios(estado);
+  if (conservar && !panel.hidden) {
+    const filas = new Map([...panel.querySelectorAll('.fila')].map(e => [e.dataset.aviso, e]));
+    const misma = ancla && filas.get(ancla.dataset.aviso);
+    if (misma) {
+      const inicio = Math.max(panel.getBoundingClientRect().top, panel.querySelector('.vista-cabecera').getBoundingClientRect().bottom);
+      panel.scrollTop += misma.getBoundingClientRect().top - inicio - distancia;
+    }
+    if (foco?.dataset.aviso != null) (filas.get(foco.dataset.aviso) || misma || panel.querySelector('[aria-pressed=true]')).focus({preventScroll:true});
+  }
+}
+
+function listarMedios(estado) {
+  revisarAvisos();
+  const lista = reportes.filter(x => estadoAviso(x) === estado);
   $('listaAvisos').replaceChildren(...lista.map(x => {
     const li = document.createElement('li');
     li.className = estado;
     li.innerHTML = `<button type="button" class="fila"><i>${ICONOS[x.tipo] || ICONOS.aviso}</i><span><b>${esc(x.titulo)}</b>
-      <small>${esc(x.lugar)}</small><small>${fFecha(x.fecha)}${x.fuentes[0] ? ' · ' + esc(x.fuentes[0].medio) : ''}</small></span></button>`;
+      <small>${esc(x.lugar)}</small><small>${fFecha(x.fecha)}${x.fuentes?.[0]?.medio ? ' · ' + esc(x.fuentes[0].medio) : ''}</small></span></button>`;
+    li.firstChild.dataset.aviso = x.id;
     li.firstChild.onclick = () => verAviso(x);
     return li;
   }));
-  // Sin avisos recientes, la lista de vigentes queda vacía: se dice dónde están los anteriores.
   if (reportes.length && !lista.length) {
     const li = document.createElement('li');
     li.className = 'vacio';
-    li.textContent = estado === 'vigente' ? 'No hay avisos vigentes. Los anteriores están en Previos.' : 'No hay avisos previos.';
+    li.textContent = sinAvisos(estado);
     $('listaAvisos').append(li);
   }
   /* solo-demo */
@@ -607,27 +1207,32 @@ function listar(estado) {
   /* /solo-demo */
 }
 
-function actualizarVecinales(zonas) {
-  if (!zonas) {
-    $('actVecinal').textContent = vecinales.length
-      ? 'Sin conexión. Se muestran los últimos reportes disponibles.'
-      : 'No se pudieron cargar los reportes vecinales. Revisá tu conexión.';
-    return;
-  }
-  vecinales = zonas;
-  $('actVecinal').textContent = zonas.length
-    ? `${zonas.length} ${zonas.length === 1 ? 'zona' : 'zonas'} · Radio aprox. de 100 m · Hora de Paraguay`
+function actualizarVecinales(zonas, {completo, lectura, fallo = true} = {}) {
+  const anteriores = vecinales, cambioEstado = vecinalesFallo !== fallo;
+  vecinalesFallo = fallo;
+  vecinalesLeidos = lectura ?? null;
+  vecinalesCompletos = completo === true;
+  vecinales = zonas ?? [];
+  const cantidad = `${vecinales.length} ${vecinales.length === 1 ? 'zona' : 'zonas'}`;
+  $('actVecinal').textContent = lectura?.incierto ? 'Sin actualizar. No pudimos confirmar la hora de los reportes.'
+    : fallo ? (vecinales.length ? 'Sin actualizar. Pueden faltar reportes vecinales.' : 'No se pudieron cargar los reportes vecinales. Revisá tu conexión.')
+    : !completo ? (vecinales.length ? cantidad + ' · ' : '') + 'Lectura parcial. Pueden faltar reportes.'
+    : vecinales.length ? cantidad + ' · Radio aprox. de 100 m · Hora de Paraguay'
     : 'No hay reportes vecinales en las últimas 48 h.';
-  if (filtro === 'vecinal') listarVecinales();
+  if (filtro === 'vecinal' && (cambioEstado || anteriores.length !== vecinales.length || vecinales.some((z, i) => {
+    const a = anteriores[i];
+    return z.clave !== a.clave || z.titulo !== a.titulo || z.detalle !== a.detalle || z.cantidad !== a.cantidad;
+  }))) listar(filtro, true);
+  queueMicrotask(() => camino?.then(c => c?.revisarDeNuevo()));
 }
-
 function listarVecinales() {
   $('listaAvisos').replaceChildren(...vecinales.map(z => {
     const li = document.createElement('li');
     li.className = 'vecinal';
     li.innerHTML = `<button type="button" class="fila"><i>${ICONOS.vecinal}</i>
       <span><b>${esc(z.titulo)}</b><small>${esc(z.detalle)}</small>
-      <small>${z.cantidad} ${z.cantidad === 1 ? 'reporte' : 'reportes'} en 48 h</small><small class="distancia"></small></span></button>`;
+      <small>${z.cantidad} ${z.cantidad === 1 ? 'reporte' : 'reportes'}${vecinalesFallo ? '' : ' en 48 h'}</small><small class="distancia"></small></span></button>`;
+    li.firstChild.dataset.aviso = z.clave;
     li.firstChild.onclick = () => abrirEnMapa(z.abrir);
     return li;
   }));
@@ -655,7 +1260,7 @@ async function verAviso(x) {
   abrirEnMapa(() => {
     const capa = x.estado === 'vigente' ? capaVig : capaPrev;
     if (!map.hasLayer(capa)) capa.addTo(map);
-    map.setView([x.lat, x.lon], g.nivelSolo('aviso ' + x.id, 13), {animate:false});
+    map.setView([x.lat, x.lon], g.nivelSolo(x.clave, 13), {animate:false});
     x.marca.openPopup();
   });
 }
@@ -663,32 +1268,48 @@ map.on('popupopen', () => { document.body.classList.add('con-globo'); if (!dosCo
 map.on('popupclose', () => document.body.classList.remove('con-globo'));
 
 let marca, consultaActual = 0;
+// Pide otra vez el pronóstico de la ficha abierta, si el que muestra empezaba en otra hora.
+let renovarTiempo = () => {}, relojTiempo;
 const crearMarca = punto => L.marker(punto, {interactive:false, keyboard:false, zIndexOffset:2000, icon: L.divIcon({className:'punto', iconSize:[40,50], iconAnchor:[20,48],
   html:'<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 48S37 29 37 18A17 17 0 0 0 3 18c0 11 17 30 17 30Z"/><circle cx="20" cy="18" r="6" style="fill:#fff"/></svg>'})});
 // En Reportar se ve el lugar del reporte. En las otras vistas, el punto consultado.
 function mostrarMarcas() {
+  if (vista === 'llegar') return void marca?.remove();
   const punto = vista === 'reportar' ? lugarReporte : consultado;
   if (!punto) return void marca?.remove();
   marca ??= crearMarca(punto);
   marca.setLatLng(punto).addTo(map);
 }
+// Al reemplazar o cerrar la ficha, quitar solo el punto anterior. La nueva
+// consulta, en particular la del GPS, no se escribe en el historial.
+function quitarEnlacePunto() {
+  if (puntoCompartido(location.hash)) history.replaceState(history.state, '', '#mapa');
+}
 // Tipo: 'toque' en el mapa, 'gps' o 'lugar' (búsqueda o enlace).
 // Al tocar el mapa, la vista queda quieta. Los otros sí llevan el mapa hasta el punto.
 async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
-  const turno = ++consultaActual, quieto = tipo === 'toque';
+  const enlace = puntoCompartido(location.hash);
+  if (enlace && (enlace[0] !== lat || enlace[1] !== lng)) quitarEnlacePunto();
+  const turno = ++consultaActual, quieto = tipo === 'toque', lugar = `<p class="lugar">${esc(etiqueta)}</p>`;
   map.closePopup();
+  // La ficha anterior se saca ya, con sus botones: si no, mientras se consulta este punto, Compartir mandaría el otro.
+  mostrar(lugar + '<p>Consultando el riesgo de este punto…</p>', true);
   if (!IDX) {
-    try { await indice; } catch { return mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.'); }
+    try { await indice; }
+    catch {
+      if (turno === consultaActual) mostrar('No se pudo cargar el mapa de zonas. Probá recargar la página.');
+      return;
+    }
     if (turno !== consultaActual) return;
   }
-  const fuera = zonasCiudad.length && !zonasCiudad.some(b=>b.contains([lat,lng]));
+  const fuera = fueraDelModelo(lat, lng);
   const respuesta = fuera ? null : consultar(lat, lng);
-  if (!quieto) map.setView([lat,lng], 16, {animate:false});
+  if (!quieto) map.setView([lat,lng], ZOOM_PUNTO, {animate:false});
   consultado = {lat, lng, tipo, nivel: map.getZoom()};
   pasarPunto = quieto;
   mostrarMarcas();
   const ficha = (titulo, texto, nivel) => {
-    mostrar(`<p class="lugar">${esc(etiqueta)}</p><h2>${titulo}</h2>` + (nivel ? '<ul class="escala">' + ['bajo','medio','alto'].map(k =>
+    mostrar(lugar + `<h2>${titulo}</h2>` + (nivel ? '<ul class="escala">' + ['bajo','medio','alto'].map(k =>
       `<li style="--nivel:${CFG.clases[k].color}"${k === nivel ? ' class="actual" aria-current="true"' : ''}>${k[0].toUpperCase() + k.slice(1)}</li>`).join('') + '</ul>' : '') + `<p>${texto}</p>`);
     completar(lat, lng, turno, quieto);
   };
@@ -696,7 +1317,7 @@ async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
   let k;
   try { k = await respuesta; }
   catch {
-    if (turno === consultaActual) mostrar('No se pudo consultar el riesgo. Probá de nuevo.');
+    if (turno === consultaActual) mostrar(lugar + '<p>No se pudo consultar el riesgo. Probá de nuevo.</p>');
     return;
   }
   if (turno !== consultaActual) return;
@@ -709,12 +1330,16 @@ async function ubicar(lat, lng, etiqueta, tipo = 'lugar'){
 function completar(lat, lng, turno, quieto) {
   const vigente = () => turno === consultaActual;
   $('estadoMas').hidden = false;
+  /* solo-demo */
+  fluvial?.actualizarPunto();
+  /* /solo-demo */
   const [tituloTiempo, detalleTiempo] = $('tiempoCerca').querySelectorAll('b,small');
-  tituloTiempo.textContent = 'Pronóstico de 24 h';
-  detalleTiempo.textContent = 'Lluvia, viento, sol y temperatura';
+  const ponerTiempo = (titulo, detalle) => { tituloTiempo.textContent = titulo; detalleTiempo.textContent = detalle; };
+  ponerTiempo('Pronóstico de 24 h', 'Lluvia, viento, sol y temperatura');
   $('avisoCerca').hidden = true;
-  avisos.then(() => {
+  actualizarCerca = () => {
     if (!vigente()) return;
+    $('avisoCerca').hidden = true;
     const [cerca] = reportes.map(x => ({x, d: map.distance([lat,lng], [x.lat,x.lon])})).filter(c => c.d < 3000)
       .sort((a, b) => (b.x.estado === 'vigente') - (a.x.estado === 'vigente') || a.d - b.d);
     if (!cerca) return;
@@ -723,22 +1348,45 @@ function completar(lat, lng, turno, quieto) {
     detalle.textContent = `Aviso ${x.estado} · ${fFecha(x.fecha)} · ` + (d < 500 ? 'a menos de 500 m' : `a unos ${numero.format(d / 1000)} km`) + (x.aprox ? ' (ubicación aproximada)' : '');
     $('avisoCerca').onclick = () => verAviso(x);
     $('avisoCerca').hidden = false;
-  }).catch(() => {});
-  // La grilla pesa unos 0,6 MB comprimida y se reutiliza en la pestaña Pronóstico.
-  if (!ahorrarDatos) import('./pronostico.js').then(m => m.resumen(lat, lng)).then(p => {
-    if (!p || !vigente()) return;
-    tituloTiempo.textContent = p.mm < .05 ? 'Sin lluvia prevista en 24 h' : `${numero.format(p.mm)} mm de lluvia en 24 h`;
-    detalleTiempo.textContent = `Entre ${Math.round(p.min)} y ${Math.round(p.max)} °C`;
-  }).catch(() => {});
+  };
+  actualizarCerca();  // Si los avisos todavía no llegaron, aplicarAvisos la vuelve a llamar.
+  // La grilla completa pesa ~388 kB comprimida y se reutiliza en Pronóstico: no se baja con ahorro de datos.
+  // Las 24 h empiezan en la hora en curso: con la ficha abierta se piden de nuevo cuando cambia y al volver a la pestaña.
+  let horaMostrada, horaPedida, pedidos = 0;
+  renovarTiempo = async alVolver => {
+    clearTimeout(relojTiempo);
+    if (ahorrarDatos || document.hidden || !vigente()) return;
+    const hora = Math.floor(Date.now() / 3600000) * 3600000;
+    // Se mira cada minuto: si el equipo estuvo suspendido, un solo plazo hasta la hora siguiente llegaría tarde.
+    relojTiempo = setTimeout(renovarTiempo, Math.min(60000, hora + 3600500 - Date.now()));
+    // Si no se pudo, se prueba otra vez recién en la hora siguiente o al volver.
+    if (hora === horaMostrada || (hora === horaPedida && !alVolver)) return;
+    const pedido = ++pedidos;
+    horaPedida = hora;
+    if (horaMostrada) ponerTiempo('Pronóstico de 24 h', 'Actualizando…');
+    horaMostrada = undefined;
+    const p = await import('./pronostico.js').then(m => m.resumen(lat, lng)).catch(() => null);
+    if (pedido !== pedidos || !vigente()) return;
+    if (!p) return ponerTiempo('Pronóstico de 24 h', 'No disponible en este momento');
+    horaMostrada = p.inicio;
+    ponerTiempo(p.mm < .05 ? 'Sin lluvia prevista en 24 h' : `${numero.format(p.mm)} mm de lluvia en 24 h`,
+      `Entre ${Math.round(p.min)} y ${Math.round(p.max)} °C`);
+  };
+  renovarTiempo();
   comunidad.then(c => { if (vigente()) c?.contar(lat, lng, $('estadoTxt')); });
   const textoCompartir = $('compartir').querySelector('span');
   textoCompartir.textContent = 'Compartir';
   $('compartir').onclick = async () => {
-    const url = location.href.split('#')[0] + `#punto=${lat.toFixed(5)},${lng.toFixed(5)}`;
+    const punto = coordenadasEnlace(lat, lng, IDX.zmax);
+    if (!punto) {
+      textoCompartir.textContent = 'No se pudo compartir este punto';
+      return;
+    }
+    const url = location.href.split('#')[0] + '#punto=' + punto;
     try {
       if (navigator.share) await navigator.share({title:'Mapa de inundaciones', url});
-      else { await navigator.clipboard.writeText(url); textoCompartir.textContent = 'Enlace copiado'; }
-    } catch (e) { if (e.name !== 'AbortError') textoCompartir.textContent = 'No se pudo compartir'; }
+      else { await navigator.clipboard.writeText(url); if (vigente()) textoCompartir.textContent = 'Enlace copiado'; }
+    } catch (e) { if (e.name !== 'AbortError' && vigente()) textoCompartir.textContent = 'No se pudo compartir'; }
   };
   acomodar();
   if (dosColumnas.matches) return;
@@ -747,20 +1395,22 @@ function completar(lat, lng, turno, quieto) {
   // Con la ficha completa, deslizar lo mínimo y una sola vez si la ficha o el buscador tapan el punto.
   const lista = Promise.allSettled([avisos, comunidad]);
   Promise.race([lista, new Promise(ok => setTimeout(ok, 500))]).then(() => {
-    if (!vigente()) return;
+    if (!vigente() || vista !== 'mapa') return;
     const y = map.latLngToContainerPoint([lat, lng]).y;
     const abajo = map.getSize().y - $('estado').offsetHeight - 12, arriba = $('busca').offsetTop + $('busca').offsetHeight + 56;
     const falta = y > abajo ? y - abajo : Math.min(0, y - arriba);
     if (falta) map.panBy([0, falta], {duration:.3, animate:!matchMedia('(prefers-reduced-motion:reduce)').matches});
   });
 }
-function mostrar(html){
+function mostrar(html, consultando = false){
+  $('estado').classList.toggle('consultando', consultando);
   $('estadoTxt').innerHTML = html;
   $('estadoMas').hidden = true;
   $('estado').hidden = false;
   document.body.classList.add('con-estado');
 }
 function cerrarEstado(){
+  quitarEnlacePunto();
   ++consultaActual;
   $('estado').hidden = true;
   document.body.classList.remove('con-estado');
@@ -771,20 +1421,55 @@ $('cerrar').onclick = cerrarEstado;
 
 // Buscador (Nominatim / OpenStreetMap)
 const res = $('res');
+let busquedaActual = null, buscado = '', proximaBusqueda = 0;
+// Nominatim acepta una consulta por segundo, sumando todos los buscadores de la página. Salen en fila: el segundo se cuenta
+// desde que salió la anterior, y la que ya se canceló no ocupa lugar.
+let filaBusqueda = Promise.resolve();
+function esperarBusqueda(sigue) {
+  return filaBusqueda = filaBusqueda.then(async () => {
+    const falta = proximaBusqueda - performance.now();
+    if (falta > 0 && sigue()) await new Promise(ok => setTimeout(ok, falta));
+    if (sigue()) proximaBusqueda = performance.now() + 1100;
+  });
+}
 function mensajeBusqueda(texto) {
-  res.innerHTML = `<li><p role="status">${texto}</p></li>`;
+  const li = document.createElement('li'), p = document.createElement('p');
+  p.setAttribute('role', 'status');
+  p.textContent = texto;
+  li.append(p);
+  res.replaceChildren(li);
   res.hidden = false;
 }
+// Los resultados son de `buscado`. Con otro texto en el buscador ya no valen, ni los que se ven ni los que están por llegar.
+function cerrarBusqueda() {
+  busquedaActual?.abort();
+  busquedaActual = null;
+  buscado = '';
+  res.hidden = true;
+}
+$('q').addEventListener('input', () => { if ($('q').value.trim() !== buscado) cerrarBusqueda(); });
 $('busca').addEventListener('submit', async e => {
   e.preventDefault();
   const q = $('q').value.trim(); if(!q) return;
+  if (busquedaActual && q === buscado) return;  // Ya se está buscando lo mismo.
+  busquedaActual?.abort();
+  const control = busquedaActual = new AbortController();
+  buscado = q;
   mensajeBusqueda('Buscando…');
+  let limite;
   try{
+    await esperarBusqueda(() => control === busquedaActual);
+    if (control !== busquedaActual) return;
+    limite = setTimeout(() => control.abort(), 12000);
     const b = todo.isValid() ? todo.pad(0.3) : null;
     let url = `https://nominatim.openstreetmap.org/search?format=json&limit=6&countrycodes=${CFG.pais}&accept-language=es&q=${encodeURIComponent(q)}`;
     if (b) url += `&viewbox=${b.getWest()},${b.getNorth()},${b.getEast()},${b.getSouth()}`;
-    const r = await (await fetch(url)).json();
-    if(!r.length) return mensajeBusqueda('Sin resultados. Probá con calle y ciudad, o tocá el mapa.');
+    const resp = await fetch(url, {signal: control.signal});
+    if (!resp.ok) throw new Error('Error ' + resp.status);
+    const r = await resp.json();
+    if (control !== busquedaActual) return;
+    if (!Array.isArray(r)) throw new Error('Respuesta inválida');
+    if (!r.length) return mensajeBusqueda('Sin resultados. Probá con calle y ciudad, o tocá el mapa.');
     res.replaceChildren(...r.map(x => {
       const li = document.createElement('li'), b = document.createElement('button');
       b.type = 'button';
@@ -793,20 +1478,41 @@ $('busca').addEventListener('submit', async e => {
       li.append(b);
       return li;
     }));
-  }catch{ mensajeBusqueda('El buscador no respondió. Intentá de nuevo o tocá el mapa.'); }
+  }catch{
+    if (control === busquedaActual) mensajeBusqueda('El buscador no respondió. Intentá de nuevo o tocá el mapa.');
+  }finally{
+    clearTimeout(limite);
+    if (control === busquedaActual) busquedaActual = null;
+  }
 });
-document.addEventListener('click', e => { if(!e.target.closest('#busca')) res.hidden = true; });
-$('busca').addEventListener('keydown', e => { if (e.key === 'Escape') res.hidden = true; });
+document.addEventListener('click', e => { if(!e.target.closest('#busca')) cerrarBusqueda(); });
+$('busca').addEventListener('keydown', e => { if (e.key === 'Escape') cerrarBusqueda(); });
 
-// Mi ubicación
-$('yo').onclick = () => {
+// El permiso previo del navegador no sustituye el aviso sobre el uso de esta lectura.
+function confirmarGPS(uso) {
+  const dialogo = $('permisoGPS');
+  if (dialogo.open || !dialogo.showModal) return Promise.resolve(false);
+  $('usoGPS').textContent = uso;
+  dialogo.returnValue = 'cancelar';
+  $('omitirGPS').onclick = () => dialogo.close('cancelar');
+  $('aceptarGPS').onclick = () => dialogo.close('aceptar');
+  dialogo.showModal();
+  return new Promise(resolve => {
+    dialogo.addEventListener('close', () => resolve(dialogo.returnValue === 'aceptar'), {once:true});
+  });
+}
+
+$('yo').onclick = async () => {
   if(!navigator.geolocation) return mostrar('Tu navegador no permite obtener la ubicación.');
+  if (!await confirmarGPS('Usamos tu ubicación para consultar el riesgo y mostrarte tu zona aproximada. También podés tocar un punto del mapa.')) return;
+  quitarEnlacePunto();
   const turno = ++consultaActual;
   mostrar('Buscando tu ubicación…');
   navigator.geolocation.getCurrentPosition(
     p => {
       if (turno === consultaActual) {
         const lat = Math.round(p.coords.latitude*800)/800, lon = Math.round(p.coords.longitude*750)/750;
+        precisionGPS = p.coords.accuracy;
         ubicar(lat, lon, 'Tu zona aproximada', 'gps');
       }
     },
@@ -815,6 +1521,7 @@ $('yo').onclick = () => {
 };
 // Tocar el mapa consulta el punto. Con Reportar abierto al lado, marca el lugar del reporte.
 map.on('click', ({latlng: {lat, lng}}) => {
+  if (vista === 'llegar') return void abrirCamino().then(c => c?.tocar(lat, lng));
   if (vista !== 'reportar') return ubicar(lat, lng, 'Punto elegido en el mapa', 'toque');
   const nivel = map.getZoom();
   formulario?.then(f => f.usar({lat, lng, tipo: 'toque', nivel})).catch(() => {});
@@ -822,10 +1529,26 @@ map.on('click', ({latlng: {lat, lng}}) => {
 $('reportarPunto').onclick = () => { pasarPunto = true; };
 
 /* solo-demo */
+// En el dominio de la demo solo se admite la muestra ficticia. Los archivos locales nunca se publican.
+let fluvial;
+const modoFluvial = new URLSearchParams(location.search).get('floodhub');
+const muestraPublica = location.origin === 'https://demo.mapainundacionespy.org' && modoFluvial === 'ejemplo';
+const pruebaLocal = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname) &&
+  ['ejemplo', 'local'].includes(modoFluvial);
+if (conCamino && (muestraPublica || pruebaLocal)) {
+  const hoja = document.createElement('link');
+  hoja.rel = 'stylesheet';
+  hoja.href = 'floodhub/visor.css';
+  document.head.append(hoja);
+  import('./floodhub/visor.js').then(m => {
+    fluvial = m.iniciar({map, controlCapas, margenes, abrirEnMapa, modo: modoFluvial, muestraPublica,
+      punto: () => consultado, cambio: () => camino?.then(c => c?.revisarDeNuevo())});
+  }).catch(() => { document.querySelector('#avisoDemo span').textContent = 'Pronóstico fluvial no disponible'; });
+}
 import('./comunidad/datos.js').then(({local, envioConfigurado}) => {
   const aviso = document.querySelector('#avisoDemo span');
   if (!local) {
-    if (!envioConfigurado) aviso.textContent = 'Envío de reportes no disponible';
+    if (!envioConfigurado && !fluvial) aviso.textContent = 'Envío de reportes no disponible';
     return;
   }
   aviso.textContent = 'Reportes inventados, no son reales';
@@ -837,7 +1560,7 @@ import('./comunidad/datos.js').then(({local, envioConfigurado}) => {
     local.borrar();
     location.reload();
   };
-});
+}).catch(() => { document.querySelector('#avisoDemo span').textContent = 'Reportes vecinales no disponibles'; });
 /* /solo-demo */
 const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos])
   .then(([m, g]) => m.iniciar(map, controlCapas, margenes, g, actualizarVecinales))
@@ -845,6 +1568,14 @@ const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos])
 
 addEventListener('hashchange', cambiarVista);
 cambiarVista();
+// Al volver a la página se revisa si lo que quedó abierto ya es viejo.
+const alVolver = () => {
+  if (document.hidden) return;
+  renovarTiempo(true);
+  mirarAvisos(true);
+};
+document.addEventListener('visibilitychange', alVolver);
+addEventListener('pageshow', e => { if (e.persisted) alVolver(); });
 // El código del pronóstico se pide con la página ya cargada, para que la pestaña abra sin esperarlo.
 if (!ahorrarDatos) addEventListener('load', () => setTimeout(() => import('./pronostico.js').catch(() => {}), 1500));
 }

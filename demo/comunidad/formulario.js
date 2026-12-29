@@ -11,7 +11,7 @@ const ICONOS = {
   vivienda: 'm4 11 8-7 8 7v9H4zM10 20v-6h4v6'
 };
 const ZOOM_MINIMO = 15; // Para marcar un lugar hay que distinguir las calles.
-let verificacion, desafio;
+let verificacion, desafio, confirmarGPS;
 let zona, origen, fijada, foto, mapa, circulo, zoom, ultima, inicioMapa, alMover, alGuardar, intento = 0, preparando = false, enviando = false;
 
 function opciones(contenedor, nombre, valores) {
@@ -104,7 +104,10 @@ function usar({ lat, lng, tipo, nivel }) {
   $('resultado').hidden = true;
   form.hidden = false;
   if (nuevo) verificacion?.iniciar();
-  if (tipo === 'gps') return void localizar();
+  if (tipo === 'gps') {
+    elegirUbicacion();
+    return void localizar();
+  }
   ++intento;
   zona = null;
   $('localizar').disabled = false;
@@ -145,8 +148,17 @@ function revisarLugar() {
   $('confirmar').disabled = !dentro || !cerca;
 }
 
-function localizar() {
+async function localizar(renovar = false) {
   const turno = ++intento;
+  const motivo = renovar ? 'Pasaron más de dos minutos. Volvé a confirmar tu ubicación antes de enviar. ' : '';
+  const uso = local ? 'Usamos el GPS para ubicar tu prueba en este dispositivo.'
+    : 'Calculamos una zona de unos 100 m de radio. Solo si enviás el reporte se publica esa zona durante 48 horas.';
+  const acepta = await confirmarGPS(motivo + uso + ' También podés marcar el lugar a mano.');
+  if (turno !== intento) return false;
+  if (!acepta) {
+    if (renovar) elegirUbicacion();
+    return false;
+  }
   zona = null;
   actualizar();
   $('gps').textContent = 'Buscando tu ubicación…';
@@ -177,17 +189,22 @@ function localizar() {
 
 // Al dibujar los píxeles en un lienzo nuevo se descartan el EXIF y el nombre original.
 async function prepararFoto(archivo) {
-  if (!archivo.type.startsWith('image/') || archivo.size > 16 * 1024 * 1024) throw new Error();
+  if ((archivo.type && !archivo.type.startsWith('image/')) || archivo.size > 16 * 1024 * 1024) throw new Error();
   const imagen = await createImageBitmap(archivo);
-  const lienzo = document.createElement('canvas');
-  const escala = Math.min(1, 1280 / Math.max(imagen.width, imagen.height));
-  lienzo.width = Math.round(imagen.width * escala);
-  lienzo.height = Math.round(imagen.height * escala);
-  lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-  imagen.close();
-  const jpeg = await new Promise(ok => lienzo.toBlob(ok, 'image/jpeg', 0.78));
-  if (!jpeg || jpeg.size > 1048576) throw new Error();
-  return jpeg;
+  try {
+    const lienzo = document.createElement('canvas');
+    for (const [maxLado, calidad] of [[1280, 0.78], [1280, 0.62], [960, 0.65]]) {
+      const escala = Math.min(1, maxLado / Math.max(imagen.width, imagen.height));
+      lienzo.width = Math.round(imagen.width * escala);
+      lienzo.height = Math.round(imagen.height * escala);
+      lienzo.getContext('2d').drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
+      const jpeg = await new Promise(ok => lienzo.toBlob(ok, 'image/jpeg', calidad));
+      if (jpeg && jpeg.size <= 1048576) return jpeg;
+    }
+    throw new Error();
+  } finally {
+    imagen.close();
+  }
 }
 
 function quitarFoto() {
@@ -213,12 +230,13 @@ async function enviar(e) {
   actualizar();
   $('error').textContent = '';
   try {
+    form.inert = true;
     // Una lectura del GPS vence a los dos minutos. Un lugar marcado no depende de dónde está el dispositivo.
-    if (origen === 'gps' && Date.now() - fijada > 120000 && !await localizar()) {
+    if (origen === 'gps' && Date.now() - fijada > 120000 && !await localizar(true)) {
+      form.inert = false;
       $('localizar').focus();
       return;
     }
-    form.inert = true;
     const conFoto = await guardar({ ...zona, origen, incidente: form.elements.incidente.value, via: form.elements.via.value,
       descripcion: $('descripcion').value.trim() }, foto, desafio);
     verificacion?.quitar();
@@ -247,7 +265,8 @@ async function enviar(e) {
 
 // `desde` indica el punto y el zoom donde empieza el mapa para marcar. `mover` recibe el lugar marcado, o null.
 // `guardado` avisa que hay un reporte nuevo para dibujar en el mapa.
-export function iniciar(alVer, desde, mover, guardado) {
+export function iniciar(alVer, desde, mover, guardado, pedirPermiso) {
+  confirmarGPS = pedirPermiso;
   inicioMapa = desde;
   alMover = mover;
   alGuardar = guardado;
@@ -269,6 +288,7 @@ export function iniciar(alVer, desde, mover, guardado) {
   $('confirmar').onclick = () => {
     mapa.stop();
     const { lat, lng } = mapa.getCenter();
+    if (!enArea(lat, lng) || mapa.getZoom() < ZOOM_MINIMO) return revisarLugar();
     fijar(celda(lat, lng), 'manual');
     $('cambiar').focus({ preventScroll: true });
   };

@@ -1,6 +1,6 @@
 {
   "name": "mapa-inundaciones-demo",
-  "main": "./cloudflare/worker.mjs",
+  "main": "./cloudflare/demo.mjs",
   "compatibility_date": "2026-12-17",
   "secrets": { "required": ["TURNSTILE_SECRET", "REPORTES_CLAVE"] },
   "version_metadata": { "binding": "CF_VERSION_METADATA" },
@@ -15,7 +15,7 @@
     { "pattern": "demo.mapainundacionespy.org", "custom_domain": true }
   ],
   "build": {
-    "command": "python cloudflare/preparar.py",
+    "command": "python cloudflare/preparar.py && node herramientas/fuentes.mjs --demo",
     "watch_dir": "demo"
   },
   "assets": {

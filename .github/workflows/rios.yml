@@ -1,0 +1,64 @@
+name: Lecturas de los ríos
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:17, 12:17 y 18:17 de Paraguay (UTC−3).
+    - cron: '17 11,15,21 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/rios.yml'
+      - 'herramientas/rios.py'
+      - 'pruebas/test_rios.py'
+
+concurrency: datos-rios
+permissions:
+  contents: read
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /herramientas/rios.py
+            /pruebas/test_rios.py
+            /demo/crecidas/niveles.json
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - run: python -m unittest pruebas.test_rios
+      - name: Actualizar las 19 reglas sin desplegar el sitio
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/datos-rios
+          remoto=$(git ls-remote --refs origin "$ref")
+          anterior=$(cut -f1 <<<"$remoto")
+          datos="$RUNNER_TEMP/lecturas.json"
+          previo="$RUNNER_TEMP/anterior.json"
+          opciones=()
+          padres=()
+          if [[ -n "$anterior" ]]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            [[ "$(git ls-tree --name-only "$anterior")" == "lecturas.json" ]]
+            git show "$anterior:lecturas.json" > "$previo"
+            opciones=(--anterior "$previo")
+            padres=(-p "$anterior")
+          fi
+          python herramientas/rios.py "$datos" "${opciones[@]}"
+          if [[ -n "$anterior" ]] && cmp -s "$previo" "$datos"; then
+            echo "No cambiaron las lecturas."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          archivo=$(git hash-object -w "$datos")
+          arbol=$(printf '100644 blob %s\tlecturas.json\n' "$archivo" | git mktree)
+          commit=$(git commit-tree "$arbol" "${padres[@]}" -m "Lecturas de las reglas de la DMH")
+          git push origin "$commit:$ref"

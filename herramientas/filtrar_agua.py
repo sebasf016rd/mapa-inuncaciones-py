@@ -19,8 +19,12 @@ from rasterio.features import sieve
 from rasterio.transform import from_origin
 from rasterio.vrt import WarpedVRT
 
-from generar_teselas import PALETA, reducir_2x2
-from mosaicos import escribir_indice
+if __package__:
+    from .generar_teselas import PALETA, reducir_2x2
+    from .mosaicos import escribir_indice, limites
+else:
+    from generar_teselas import PALETA, reducir_2x2
+    from mosaicos import escribir_indice, limites
 
 RAIZ = Path(__file__).resolve().parents[1]
 ORIGEN, SALIDA = RAIZ / 'teselas', RAIZ / 'demo' / 'teselas'
@@ -61,14 +65,23 @@ def descargar():
                 agua[f, c] |= r.read(1, window=v) == 80   # 80 = agua permanente
         print(cuadro, flush=True)
     agua &= sieve(agua, MINIMO, connectivity=8)
-    with rasterio.open(MASCARA, 'w', driver='GTiff', width=ancho, height=alto, count=1, dtype='uint8', nbits=1,
+    MASCARA.parent.mkdir(parents=True, exist_ok=True)
+    temporal = MASCARA.with_suffix('.tmp.tif')
+    with rasterio.open(temporal, 'w', driver='GTiff', width=ancho, height=alto, count=1, dtype='uint8', nbits=1,
                        crs='EPSG:3857', transform=tr, compress='deflate', tiled=True) as w:
         w.write(agua, 1)
+    temporal.replace(MASCARA)
 
 
 def vecinos(m, funcion):
+    # Relleno con False para que los bordes del área no se envuelvan al lado opuesto.
     for eje in (0, 1):
-        m = funcion.reduce([np.roll(m, d, eje) for d in range(-2, 3)])
+        pad = np.pad(m, ((2, 2), (0, 0)) if eje == 0 else ((0, 0), (2, 2)), constant_values=False)
+        h, w = m.shape
+        if eje == 0:
+            m = funcion.reduce([pad[2 + d:2 + d + h, :] for d in range(-2, 3)])
+        else:
+            m = funcion.reduce([pad[:, 2 + d:2 + d + w] for d in range(-2, 3)])
     return m
 
 
@@ -86,7 +99,12 @@ def main():
     for nombre in SIN_RIOS:
         s, o, n, e = zonas[nombre]
         (x0, y0), (x1, y1) = pixel(n, o), pixel(s, e)
-        reemplaza[y0 - Y0 * 256:y1 - Y0 * 256 + 1, x0 - X0 * 256:x1 - X0 * 256 + 1] = True
+        f0 = max(0, min(agua.shape[0], y0 - Y0 * 256))
+        f1 = max(0, min(agua.shape[0], y1 - Y0 * 256 + 1))
+        c0 = max(0, min(agua.shape[1], x0 - X0 * 256))
+        c1 = max(0, min(agua.shape[1], x1 - X0 * 256 + 1))
+        if f0 < f1 and c0 < c1:
+            reemplaza[f0:f1, c0:c1] = True
 
     def leer(z, x, y):
         if y not in indice['teselas'][str(z)].get(str(x), []):
@@ -118,30 +136,57 @@ def main():
 
     paleta = sum([list(c[:3]) for c in PALETA], [])
     indice['propias'] = {}
-    if SALIDA.exists():
-        shutil.rmtree(SALIDA)
-    with tempfile.TemporaryDirectory() as tmp:
-        completa = Path(tmp) / 'teselas'
-        shutil.copytree(ORIGEN, completa)
+    with tempfile.TemporaryDirectory(dir=SALIDA.parent, prefix='.teselas-') as tmp:
+        nueva_salida = Path(tmp) / 'salida'
+        completa = Path(tmp) / 'mosaico'
+        nueva_salida.mkdir()
+        completa.mkdir()
         for z, nivel in cambios.items():
             for (x, y), t in sorted(nivel.items()):
-                for carpeta in (completa, SALIDA):
-                    ruta = carpeta / f'{z}/{x}/{y}.png'
-                    ruta.parent.mkdir(parents=True, exist_ok=True)
-                    im = Image.fromarray(t)
-                    im.putpalette(paleta)
-                    im.save(ruta, transparency=bytes(c[3] for c in PALETA), bits=4)
+                ruta = nueva_salida / f'{z}/{x}/{y}.png'
+                ruta.parent.mkdir(parents=True, exist_ok=True)
+                im = Image.fromarray(t)
+                im.putpalette(paleta)
+                im.save(ruta, transparency=bytes(c[3] for c in PALETA), bits=4)
                 indice['propias'].setdefault(str(z), {}).setdefault(str(x), []).append(y)
                 filas = indice['teselas'][str(z)].setdefault(str(x), [])
                 if y not in filas:
                     filas.append(y)
                     filas.sort()
             print('z', z, len(nivel), 'teselas')
-        escribir_indice(completa, indice)
+        # Copiar solo las teselas de z13 que entran en el mosaico inicial en lugar de todo teselas/.
+        if indice['zonas']:
+            mx0, my0, mx1, my1 = limites(Z, indice['zonas'][0]['b'])
+            nivel_z = indice['teselas'].get(str(Z), {})
+            for x in range(mx0, mx1 + 1):
+                for y in range(my0, my1 + 1):
+                    if y not in nivel_z.get(str(x), []):
+                        continue
+                    rel = Path(f'{Z}/{x}/{y}.png')
+                    src = nueva_salida / rel if (nueva_salida / rel).exists() else ORIGEN / rel
+                    if src.exists():
+                        dst = completa / rel
+                        dst.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(src, dst)
         # La demo abre en z13 y solo usa ese mosaico.
-        indice['mosaicos'] = {k: m for k, m in indice['mosaicos'].items() if k == str(Z)}
-        shutil.copy(completa / f'inicio-{Z}.webp', SALIDA)
-    (SALIDA / 'indice.json').write_text(json.dumps(indice, separators=(',', ':'), ensure_ascii=False), encoding='utf-8')
+        escribir_indice(completa, indice, vistas=(Z,))
+        if str(Z) in indice['mosaicos']:
+            shutil.copy2(completa / f'inicio-{Z}.webp', nueva_salida / f'inicio-{Z}.webp')
+        (nueva_salida / 'indice.json').write_text(
+            json.dumps(indice, separators=(',', ':'), ensure_ascii=False), encoding='utf-8')
+        respaldo = SALIDA.with_name(SALIDA.name + '.anterior')
+        if respaldo.exists():
+            shutil.rmtree(respaldo)
+        if SALIDA.exists():
+            SALIDA.rename(respaldo)
+        try:
+            nueva_salida.rename(SALIDA)
+        except Exception:
+            if respaldo.exists() and not SALIDA.exists():
+                respaldo.rename(SALIDA)
+            raise
+        if respaldo.exists():
+            shutil.rmtree(respaldo)
 
 
 if __name__ == '__main__':

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es-PY">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://ednqlbtpltyflissutgn.supabase.co; img-src 'self' blob: data: https://tile.openstreetmap.org; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Demo | Revisar reportes | Mapa de inundaciones de Paraguay</title>
+  <link rel="icon" href="../favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <!-- En la raíz del dominio, ../../vendor/ también lleva a /vendor/. -->
+  <link rel="stylesheet" href="../../vendor/leaflet-1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="../contacto/contacto.css">
+  <link rel="stylesheet" href="revision.css">
+  <script src="../../vendor/leaflet-1.9.4/leaflet.min.js" defer></script>
+  <script type="module" src="revision.js"></script>
+</head>
+<body>
+  <header>
+    <div class="barra">
+      <div class="marca">
+        <svg viewBox="0 0 36 36" aria-hidden="true">
+          <path d="M18 24S9 16.5 9 11a9 9 0 0 1 18 0c0 5.5-9 13-9 13Z"/>
+          <circle cx="18" cy="11" r="3.5" fill="#f5ab45" stroke="none"/>
+          <path d="M2 26q4-3 8 0t8 0q4-3 8 0t8 0M2 32q4-3 8 0t8 0q4-3 8 0t8 0"/>
+        </svg>
+        Mapa de inundaciones
+      </div>
+      <a href="../" target="_blank" rel="noopener">Ver el mapa</a>
+    </div>
+  </header>
+  <!-- solo-demo -->
+  <p class="aviso"><strong>Demo</strong> Los reportes se revisan en <a href="https://mapainundacionespy.org/revision/">el sitio principal</a>.</p>
+  <!-- /solo-demo -->
+
+  <main id="acceso">
+    <div class="intro">
+      <h1>Revisar reportes</h1>
+      <p>Página privada del equipo del mapa.</p>
+    </div>
+    <div class="panel">
+      <form id="entrar" method="post" aria-label="Entrar">
+        <fieldset id="campos">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" type="email" autocomplete="username" required>
+          <label for="clave">Contraseña</label>
+          <input id="clave" type="password" autocomplete="current-password" required>
+          <p id="error" role="alert"></p>
+          <button id="enviar" type="submit">Entrar</button>
+        </fieldset>
+      </form>
+    </div>
+  </main>
+
+  <main id="revision" hidden>
+    <div class="encabezado">
+      <h1>Revisar reportes</h1>
+      <div>
+        <button id="actualizar" type="button">Actualizar</button>
+        <button id="salir" type="button">Salir</button>
+      </div>
+    </div>
+    <p class="ayuda">Los reportes salen del mapa a las 48 horas, estén verificados o no. Los cambios pueden tardar hasta cinco minutos en verse en el mapa público.</p>
+    <div id="filtros" role="group" aria-label="Estado de los reportes"></div>
+    <p id="estado" role="status"></p>
+    <div class="columnas">
+      <div id="mapa" aria-label="Ubicación de los reportes"></div>
+      <ul id="lista"></ul>
+    </div>
+  </main>
+</body>
+</html>

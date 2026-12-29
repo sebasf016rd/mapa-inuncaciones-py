@@ -1,8 +1,14 @@
 /*
   X-Robots-Tag: noindex
   X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'none'
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), microphone=(), camera=(self)
+
+# El Service Worker siempre debe revalidarse para recibir actualizaciones.
+/demo/sw.js
+  Cache-Control: no-cache
 
 # Archivos que no cambian con ese nombre: el navegador no vuelve a preguntar por ellos.
 # Una versión nueva de Leaflet va en otra carpeta. Una fuente nueva necesita otro nombre de archivo.
@@ -10,3 +16,12 @@
   Cache-Control: public, max-age=31536000, immutable
 /demo/fuentes/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Calles para buscar caminos. Se piden con el hash de cada archivo, y el índice se revalida siempre.
+/demo/calles/*
+  Cache-Control: public, max-age=86400
+
+# La página de revisión tiene una sesión con permisos: otro sitio no puede mostrarla (regla general de arriba)
+# ni controlarla desde una ventana que la haya abierto. Solo se publica en el sitio principal.
+/revision/*
+  Cross-Origin-Opener-Policy: same-origin
