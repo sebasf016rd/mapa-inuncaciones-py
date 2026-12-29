@@ -5,6 +5,8 @@ import {combinar} from './lista.js';
 // Sin una confirmación en estos días, el refugio se muestra apagado y con la advertencia.
 const DIAS = 7;
 const CASA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 11.5H5V20h5v-5h4v5h5v-8.5h2.5z"/></svg>';
+// Refugios en el mismo lugar que un punto de donación (donaciones/puntos.js).
+const CON_DONACION = new Set(['asu-2', 'asu-3']);
 const diaPY = new Intl.DateTimeFormat('sv-SE', {timeZone: 'America/Asuncion'});
 const corta = f => f.split('-').reverse().slice(0, 2).map(Number).join('/');
 const numero = new Intl.NumberFormat('es-PY');
@@ -72,10 +74,13 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
     if (clave === dibujada) return;
     dibujada = clave;
     const lista = reunir(municipales, fecha, ahora());
-    grupos.poner(capa, lista.map(p => {
+    grupos.poner(capa, lista.map((p, i) => {
+      // De cerca, los que comparten el punto se dibujan uno al lado del otro para poder tocarlos.
+      const juntos = lista.slice(0, i).filter(q => Math.abs(q.lat - p.lat) < 1e-4 && Math.abs(q.lon - p.lon) < 1e-4).length;
+      const corrido = 36 * (juntos + (CON_DONACION.has(p.id) ? 1 : 0));
       const titulo = (p.animales ? '' : 'Refugio: ') + p.nombre;
       const marca = L.marker([p.lat, p.lon], {title: titulo, alt: titulo, zIndexOffset: -50,
-        icon: L.divIcon({className: '', iconSize: [32, 32], popupAnchor: [0, -14],
+        icon: L.divIcon({className: '', iconSize: [32, 32], iconAnchor: [16 - corrido, 16], popupAnchor: [corrido, -14],
           html: `<div class="refugio${p.confirmado ? '' : ' dudoso'}${p.agua ? ' con-agua' : ''}">${CASA}</div>`})
       }).bindPopup(() => globo(p, llegar), {maxWidth: 300, maxHeight: 260, ...margenes});
       // La clave cambia con los datos: agrupar.js conserva la marca anterior si es la misma.

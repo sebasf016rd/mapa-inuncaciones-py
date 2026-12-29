@@ -24,7 +24,8 @@ LOTE = 4
 FLOODHUB = {"demo/floodhub/" + nombre for nombre in ("datos.js", "visor.js", "visor.css", "ejemplo.json")}
 EXTERNOS = {"demo/externos/" + nombre for nombre in ("datos.js", "mapa.js", "visor.js", "visor.css")}
 REFUGIOS = {"demo/refugios/" + nombre for nombre in ("municipales.js", "puntos.js", "lista.js", "capa.js", "capa.css")}
-OPCIONALES = FLOODHUB | EXTERNOS | REFUGIOS
+DONACIONES = {"demo/donaciones/" + nombre for nombre in ("puntos.js", "capa.js", "capa.css")}
+OPCIONALES = FLOODHUB | EXTERNOS | REFUGIOS | DONACIONES
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
              "demo/comunidad/index.html", *OPCIONALES}
 
