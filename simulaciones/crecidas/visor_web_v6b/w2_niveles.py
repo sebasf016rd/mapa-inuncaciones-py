@@ -22,7 +22,7 @@ def area(csvf, col="area_fuera_agua_permanente_km2"):
 A_PY = {r["escenario"]: float(r["norte_km2"]) + float(r["centro_km2"]) for r in csv.DictReader(open(RC + "rio_paraguay_completo/v6b_hibrida/union/areas_inundadas_rio_completo.csv", encoding="utf-8-sig"))}
 A_CONF = area(RC + "rio_parana/union_confluencia_v6b_hibrida/empalme_confluencia.csv", "total_sin_doble_conteo_km2")
 A_T2 = area(RC + "rio_parana/T2_v5b_hibrida/areas_inundadas.csv")
-ETQ = dict(record="Récord", **{f"record_mas_{k}m": f"Récord +{v} m" for k, v in [("0p5", "0,5"), ("1", "1"), ("1p5", "1,5"), ("2", "2"), ("2p5", "2,5"), ("3", "3"), ("3p5", "3,5"), ("4", "4")]})
+ETQ = dict(record="Récord al 27/12", **{f"record_mas_{k}m": f"Récord al 27/12 +{v} m" for k, v in [("0p5", "0,5"), ("1", "1"), ("1p5", "1,5"), ("2", "2"), ("2p5", "2,5"), ("3", "3"), ("3p5", "3,5"), ("4", "4")]})
 esc = []
 for ep, e1, e2 in zip(PY.ESC, T1.ESC, T2.ESC):
     cl = ep["clave"]; assert cl == e1["clave"] == e2["clave"], (cl, e1["clave"], e2["clave"])

@@ -102,4 +102,6 @@ de Ñeembucú, el del río más cercano).
 - `wse`: cota del agua cada `spaso` km del eje global, en cm, como diferencias
   sucesivas (el primer valor es absoluto). Mismo largo en todos los escenarios.
 - `tipo`: `serie` (lecturas DMH) o `escenario` (hipotético). Primero la serie, en orden.
+- `etiqueta`: los escenarios de récord llevan la fecha hasta la que se calculó («Récord al 27/12»). Al sumar
+  días hay que actualizarla en `w2_niveles.py`.
 - `km2`: área inundada fuera del cauce permanente según la simulación.

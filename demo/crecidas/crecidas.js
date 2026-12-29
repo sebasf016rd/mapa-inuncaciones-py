@@ -10,7 +10,7 @@ const fmt = (v, d = 2) => v.toLocaleString('es-PY', {minimumFractionDigits: d, m
 
 const map = L.map('mapa', {zoomControl: true, attributionControl: false, fadeAnimation: false, minZoom: 5, maxZoom: 18});
 L.control.attribution({position: 'bottomleft', prefix: false})
-  .addAttribution('Niveles: DMH/DINAC vía GEOlab AEP · Altimetría: NASA/CNES SWOT, ICESat-2 · DEM: Copernicus, FABDEM V1-2 (Hawker et al. 2022, CC BY-NC-SA 4.0) en zonas urbanas OSM (ODbL)').addTo(map);
+  .addAttribution('Niveles: DMH/DINAC vía GEOlab AEP · Altimetría: SWOT, ICESat-2 · DEM: Copernicus, FABDEM').addTo(map);
 const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   {maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
