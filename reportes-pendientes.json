@@ -2228,12 +2228,12 @@
   },
   {
    "id": "as-planta-asfaltica",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "titulo": "Planta asfáltica municipal inundada",
    "lugar": "Planta asfáltica municipal, Asunción",
-   "fecha": "2026-12-26",
-   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla. 26/12 ABC (10:38): el agua cubrió por completo la sede de la Dirección de Vialidad municipal; la planta sigue sin producir. 28/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-28",
+   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla. 26/12 ABC (10:38): el agua cubrió por completo la sede de la Dirección de Vialidad municipal; la planta sigue sin producir. 28/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ÚH (09:50): sigue inundada y sin producir; no habrá bacheo general en Asunción por unas dos semanas. Vuelve a vigente.",
    "falta": "ubicación exacta de la planta",
    "fuentes": [
     {
@@ -2250,6 +2250,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/26/asuncion-direccion-de-vialidad-traslada-su-oficina-ante-inundaciones/",
      "fecha": "2026-12-26"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/asuncion-no-podra-reparar-baches-por-dos-semanas-debido-a-inundacion-de-la-planta-asfaltica",
+     "fecha": "2026-12-28"
     }
    ]
   },

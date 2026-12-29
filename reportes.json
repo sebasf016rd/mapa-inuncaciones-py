@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T01:43:47-03:00",
+ "actualizado": "2026-12-29T05:42:26-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -3130,7 +3130,7 @@
    "aprox": false,
    "ubicacion": "esquina de Av. Colón y Benjamín Constant (Overture 2026-12-16)",
    "fecha": "2026-12-28",
-   "detalle": "25/12 ÚH (12:51): el agua cubría los dos carriles de ingreso al centro por Colón y aún circulaban vehículos. 20/12 Municipalidad: el operativo de tránsito concentra el ingreso por Colón y cierra el acceso a Benjamín Constant en esta esquina. Verificá las indicaciones de la PMT antes de acercarte. 24/12 ÚH: el agua del río Paraguay llegó a esta esquina, frente al puerto. En Garibaldi, los comercios levantaron muros de bolsas de arena. Río a 9,01 m en Asunción (17:00), igual al récord de 1983. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (21:30): el agua ya llegó hasta la avenida Colón; la nota no nombra la esquina ni informa un corte de Colón. Desde el lunes 28/12 cambian los sentidos de las calles del centro. Vuelve a vigente. 28/12 ABC: el ingreso al microcentro desde la Costanera Norte por Av. Colón quedó inutilizable por la crecida; usar la calle Río Ypané, otra vez en doble sentido. La nota no nombra esta esquina. 28/12 ABC (09:37): el tramo final de Colón, hacia el puerto y el empalme con la Costanera, quedó inhabilitado para vehículos y peatones; río a 9,23 m. La nota no nombra esta esquina.",
+   "detalle": "25/12 ÚH (12:51): el agua cubría los dos carriles de ingreso al centro por Colón y aún circulaban vehículos. 20/12 Municipalidad: el operativo de tránsito concentra el ingreso por Colón y cierra el acceso a Benjamín Constant en esta esquina. Verificá las indicaciones de la PMT antes de acercarte. 24/12 ÚH: el agua del río Paraguay llegó a esta esquina, frente al puerto. En Garibaldi, los comercios levantaron muros de bolsas de arena. Río a 9,01 m en Asunción (17:00), igual al récord de 1983. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (21:30): el agua ya llegó hasta la avenida Colón; la nota no nombra la esquina ni informa un corte de Colón. Desde el lunes 28/12 cambian los sentidos de las calles del centro. Vuelve a vigente. 28/12 ABC: el ingreso al microcentro desde la Costanera Norte por Av. Colón quedó inutilizable por la crecida; usar la calle Río Ypané, otra vez en doble sentido. La nota no nombra esta esquina. 28/12 ABC (09:37): el tramo final de Colón, hacia el puerto y el empalme con la Costanera, quedó inhabilitado para vehículos y peatones; río a 9,23 m. La nota no nombra esta esquina. 28/12 ABC (20:14): la calle Colón y las arterias vecinas siguen cerradas a vehículos; el río se mantuvo en 9,23 m entre las 7:00 y las 16:30.",
    "fuentes": [
     {
      "medio": "Municipalidad de Asunción",
@@ -3170,6 +3170,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/28/el-rio-paraguay-llega-a-colon-se-restringe-el-acceso-vehicular-y-peatonal/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/28/rio-paraguay-se-estaciona-y-mantiene-su-nivel-en-asuncion-desde-la-manana/",
      "fecha": "2026-12-28"
     }
    ]
@@ -3823,12 +3828,17 @@
    "aprox": false,
    "ubicacion": "dentro del Parque San Josemi (polígono de Overture 2026-12-16)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 ÚH (17:32): el agua inunda la plaza central del barrio. La nota no detalla cuántas viviendas están afectadas. Antecedente: en octubre de 2026 San José Mí estuvo entre los barrios evacuados de Ayolas por la crecida del Paraná.",
+   "detalle": "27/12 ÚH (17:32): el agua inunda la plaza central del barrio. La nota no detalla cuántas viviendas están afectadas. Antecedente: en octubre de 2026 San José Mí estuvo entre los barrios evacuados de Ayolas por la crecida del Paraná. 28/12 ABC: un pie de foto, sin fecha de la imagen, dice que los pobladores se mueven en pequeñas embarcaciones; el Paraná registra un leve descenso en Ayolas, pero sigue la alerta.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/video-familias-aprovechan-las-aguas-que-inundan-la-plaza-para-darse-un-chapuzon-en-ayolas",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/rio-parana-registra-leve-descenso-en-ayolas-pero-sigue-bajo-alerta/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -3879,7 +3889,7 @@
    "aprox": true,
    "ubicacion": "puente de la D012 sobre el cauce que pasa junto al Monumento a la Batalla de Avay (Overture 2026-12-16, sin nombre en el mapa). Las notas no dan el km",
    "fecha": "2026-12-28",
-   "detalle": "28/12 HOY y La Nación: la Municipalidad de Villeta y el MOPC cerraron el tramo en la noche del 27/12; el agua del arroyo y la crecida del río Paraguay avanzan sobre la calzada. HOY dice que solo pasan residentes y trabajadores de empresas de la zona; La Nación, que la Policía custodia para que nadie transite. Usar caminos alternativos. Sin fecha de reapertura.",
+   "detalle": "28/12 HOY y La Nación: la Municipalidad de Villeta y el MOPC cerraron el tramo en la noche del 27/12; el agua del arroyo y la crecida del río Paraguay avanzan sobre la calzada. HOY dice que solo pasan residentes y trabajadores de empresas de la zona; La Nación, que la Policía custodia para que nadie transite. Usar caminos alternativos. Sin fecha de reapertura. 28/12 ABC (20:23): sigue cerrada en la zona del puente Avay; la reapertura depende de que baje el agua. Desvíos: ruta Ytororó hasta empalmar con la ruta a Villeta, o ruta D074 (Guarambaré – Villeta). 28/12 ÚH: el agua cubre unos 200 metros, incluido el puente; otro desvío es el camino Liceo y la PY01.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -3889,6 +3899,16 @@
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/28/cierran-ruta-que-une-ypane-y-villeta-por-desborde-del-arroyo-avay/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/clausuran-la-ruta-d012-en-la-zona-del-puente-avay-por-la-crecida-del-arroyo/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/ruta-que-une-ypane-con-villeta-se-clausura-por-el-desborde-del-arroyo-avay",
      "fecha": "2026-12-28"
     }
    ],
