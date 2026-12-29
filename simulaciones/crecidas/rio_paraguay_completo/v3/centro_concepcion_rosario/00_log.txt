@@ -1,0 +1,31 @@
+
+# tramo C km 552.4–711.9  reglas usadas ['bahia_negra', 'fuerte_olimpo', 'isla_margarita', 'vallemi', 'concepcion', 'puerto_antequera', 'rosario', 'asuncion', 'villeta', 'alberdi', 'pilar', 'humaita']
+récord por regla: bahia_negra 6.95, fuerte_olimpo 9.60, isla_margarita 7.70, vallemi 8.56, concepcion 8.68, puerto_antequera 8.21, rosario 8.52, asuncion 9.01, villeta 8.94, alberdi 10.14, pilar 10.05, humaita 7.74
+ventana km 552–672: 44 s, récord+2 m fuera cauce 1613 km2, borde 0 celdas
+ventana km 672–712: 22 s, récord+2 m fuera cauce 753 km2, borde 0 celdas
+bins de 10 km ampliados (km inicio: ancho): {"580": 40.0, "620": 40.0, "630": 40.0, "670": 40.0, "690": 40.0, "700": 40.0}
+{"tramo": "C", "km": [552.4, 711.9], "celdas_area_calculo": 5405360, "km2_area_calculo": 4864.8, "celdas_dem_en_tramo": 17389557, "tiempo_s": 74.5, "ampliados": {"58": 40.0, "62": 40.0, "63": 40.0, "67": 40.0, "69": 40.0, "70": 40.0}}
+serie_2026-12-01          257.3 km2  borde 0
+serie_2026-12-02          287.5 km2  borde 0
+serie_2026-12-03          316.3 km2  borde 0
+serie_2026-12-04          340.5 km2  borde 0
+serie_2026-12-05          350.1 km2  borde 0
+serie_2026-12-06          364.6 km2  borde 0
+serie_2026-12-07          379.5 km2  borde 0
+serie_2026-12-08          394.2 km2  borde 0
+serie_2026-12-09          404.3 km2  borde 0
+serie_2026-12-10          415.3 km2  borde 0
+serie_2026-12-11          441.1 km2  borde 0
+serie_2026-12-12          492.9 km2  borde 0
+serie_2026-12-13          555.0 km2  borde 0
+serie_2026-12-14          625.2 km2  borde 0
+serie_2026-12-15          688.6 km2  borde 0
+serie_2026-12-16          783.1 km2  borde 0
+serie_2026-12-17          845.8 km2  borde 0
+serie_2026-12-18          929.8 km2  borde 0
+serie_2026-12-19          980.5 km2  borde 0
+record                    980.5 km2  borde 0
+record_mas_0p5m          1287.6 km2  borde 0
+record_mas_1m            1667.9 km2  borde 0
+record_mas_1p5m          2050.6 km2  borde 0
+record_mas_2m            2366.3 km2  borde 0

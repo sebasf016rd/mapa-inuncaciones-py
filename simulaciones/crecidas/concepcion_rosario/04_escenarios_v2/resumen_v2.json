@@ -1,0 +1,13 @@
+{
+ "chaco_km": 50,
+ "oriental_km": 15,
+ "margen_m": 5.0,
+ "v1_celdas": 15763952,
+ "v1_km2": 14187.6,
+ "v2_celdas": 7515434,
+ "v2_km2": 6763.9,
+ "v2_dem_recortado_celdas": 24829307,
+ "t_preparacion_s": 2.8,
+ "t_22_escenarios_s": 23.5,
+ "t_total_s": 27.8
+}

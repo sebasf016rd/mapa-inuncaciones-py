@@ -1,0 +1,8 @@
+RÍO PARAGUAY v3 (20-dic-2026) – VIGENTE
+Ceros de las 12 reglas recalculados con ICESat-2 ATL13 (OpenAltimetry, público): 131 cruces, ajuste por mínimos cuadrados, residuo RMS 0,13 m.
+Humaitá no tiene cruces: queda con su cero SWOT.
+  ceros:  ..\03_verificacion_icesat2\ceros_icesat2_rio_paraguay.json
+  script: ..\paso3_simular_v3.py A|B|C, unión: ..\paso7_union_v3.py
+Carpetas: norte\, centro_concepcion_rosario\, sur\, union\ (mismo contenido que la v2).
+La v2 (ceros SWOT: rio_paraguay_norte, rio_paraguay_sur, rio_paraguay_completo\centro_concepcion_rosario y \union) queda como referencia, reemplazada.
+Empalme con el Paraná: rio_parana\union_confluencia_v3\.

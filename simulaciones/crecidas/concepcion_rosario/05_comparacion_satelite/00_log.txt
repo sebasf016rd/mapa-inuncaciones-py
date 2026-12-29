@@ -1,0 +1,9 @@
+S1 RTC 2026-12-08..2026-12-20: 5 escenas 2026-12-19, 2026-12-19, 2026-12-12, 2026-12-12, 2026-12-12
+S1 RTC 2026-12-08..2026-12-20: 5 escenas 2026-12-19, 2026-12-19, 2026-12-12, 2026-12-12, 2026-12-12
+S1 RTC 2026-12-08..2026-12-20: 5 escenas 2026-12-19, 2026-12-19, 2026-12-12, 2026-12-12, 2026-12-12
+  S1C_IW_GRDH_1SDV_20261212T091910_20261212T091935_010739_0157E5_rtc 2026-12-12: cubre 1569 km2, agua 29 km2
+  S1C_IW_GRDH_1SDV_20261212T091935_20261212T092000_010739_0157E5_rtc 2026-12-12: cubre 7620 km2, agua 37 km2
+  S1C_IW_GRDH_1SDV_20261219T091110_20261219T091135_010841_015B49_rtc 2026-12-19: cubre 2979 km2, agua 46 km2
+  S1C_IW_GRDH_1SDV_20261219T091135_20261219T091200_010841_015B49_rtc 2026-12-19: cubre 8573 km2, agua 114 km2
+{'dia': 12, 'km2_obs': np.float64(37.6), 'km2_modelo': np.float64(160.1), 'acierto_km2': np.float64(32.9), 'solo_modelo_km2': np.float64(127.2), 'solo_satelite_km2': np.float64(4.7), 'CSI': np.float64(0.2), 'recall': np.float64(0.875), 'precision': np.float64(0.206)}
+{'dia': 19, 'km2_obs': np.float64(160.0), 'km2_modelo': np.float64(1276.9), 'acierto_km2': np.float64(144.1), 'solo_modelo_km2': np.float64(1132.8), 'solo_satelite_km2': np.float64(15.9), 'CSI': np.float64(0.111), 'recall': np.float64(0.901), 'precision': np.float64(0.113)}

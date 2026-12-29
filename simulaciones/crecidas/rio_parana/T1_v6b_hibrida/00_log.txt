@@ -1,0 +1,43 @@
+
+# tramo T1v6b km 0.0–220.5  v5 (lecturas hasta 27-dic) sobre v3 = v2 con el nivel del río Paraguay v3 en la confluencia; reglas usadas ayolas, coratei, panchito_lopez, cerrito, ita_cora, ita_piru + empalme con el río Paraguay en la confluencia; récord ayolas 6.65, coratei 6.50, panchito_lopez 7.63, cerrito 7.40, ita_cora 9.05, ita_piru 9.92
+ventana km 0–120: 25 s, récord+4 m fuera cauce 578 km2, borde 0 celdas
+ventana km 120–220: 22 s, récord+4 m fuera cauce 783 km2, borde 0 celdas
+bins (km inicio) que siguen tocando el borde con 100 km: []
+bins de 10 km ampliados (km inicio: ancho): {}
+{"sigue_tocando_100km": [], "tramo": "T1v6b", "km": [0.0, 220.5], "celdas_area_calculo": 3959557, "km2_area_calculo": 3563.6, "celdas_dem_en_tramo": 9531033, "tiempo_s": 54.3, "ampliados": {}}
+serie_2026-12-01          456.7 km2  borde 0
+serie_2026-12-02          468.7 km2  borde 0
+serie_2026-12-03          469.2 km2  borde 0
+serie_2026-12-04          450.3 km2  borde 0
+serie_2026-12-05          412.5 km2  borde 0
+serie_2026-12-06          389.6 km2  borde 0
+serie_2026-12-07          370.7 km2  borde 0
+serie_2026-12-08          360.6 km2  borde 0
+serie_2026-12-09          361.3 km2  borde 0
+serie_2026-12-10          364.5 km2  borde 0
+serie_2026-12-11          382.5 km2  borde 0
+serie_2026-12-12          402.5 km2  borde 0
+serie_2026-12-13          434.0 km2  borde 0
+serie_2026-12-14          457.0 km2  borde 0
+serie_2026-12-15          540.8 km2  borde 0
+serie_2026-12-16          582.3 km2  borde 0
+serie_2026-12-17          630.4 km2  borde 0
+serie_2026-12-18          673.0 km2  borde 0
+serie_2026-12-19          722.9 km2  borde 0
+serie_2026-12-20          754.5 km2  borde 0
+serie_2026-12-21          758.8 km2  borde 0
+serie_2026-12-22          762.1 km2  borde 0
+serie_2026-12-23          760.2 km2  borde 0
+serie_2026-12-24          750.9 km2  borde 0
+serie_2026-12-25          751.4 km2  borde 0
+serie_2026-12-26          755.3 km2  borde 0
+serie_2026-12-27          759.8 km2  borde 0
+record                    769.1 km2  borde 0
+record_mas_0p5m           849.0 km2  borde 0
+record_mas_1m             919.1 km2  borde 0
+record_mas_1p5m           985.2 km2  borde 0
+record_mas_2m            1053.1 km2  borde 0
+record_mas_2p5m          1131.1 km2  borde 0
+record_mas_3m            1184.1 km2  borde 0
+record_mas_3p5m          1260.1 km2  borde 0
+record_mas_4m            1361.2 km2  borde 0

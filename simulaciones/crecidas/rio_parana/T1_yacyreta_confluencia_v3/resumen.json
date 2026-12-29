@@ -1,0 +1,12 @@
+{
+ "tramo": "T1v3",
+ "km": [
+  0.0,
+  220.5
+ ],
+ "celdas_area_calculo": 3261329,
+ "km2_area_calculo": 2935.2,
+ "celdas_dem_en_tramo": 9531033,
+ "tiempo_s": 51.2,
+ "ampliados": {}
+}

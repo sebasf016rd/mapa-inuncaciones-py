@@ -1,0 +1,17 @@
+tramos SWORD en el cauce principal: 108 km 13 - 1228
+observaciones SWOT 2100
+SWOT total 2100 descartadas 862
+bahia_negra       km    15.8 cero None  n 0/0  desvío None
+fuerte_olimpo     km   177.7 cero None  n 0/0  desvío None
+isla_margarita    km   270.5 cero None  n 0/0  desvío None
+puerto_murtinho   km   270.8 cero None  n 0/0  desvío None
+vallemi           km   341.3 cero 67.231  n 8/8  desvío 0.08
+concepcion        km   552.4 cero 63.246  n 11/11  desvío 0.069
+puerto_antequera  km   661.1 cero 60.498  n 11/11  desvío 0.155
+rosario           km   711.9 cero 57.07  n 4/4  desvío 0.099
+asuncion          km   854.3 cero 52.223  n 5/6  desvío 0.104
+ita_enramada      km   866.2 cero 50.491  n 7/7  desvío 0.274
+villeta           km   887.9 cero 50.85  n 6/6  desvío 0.189
+alberdi           km  1023.5 cero 47.604  n 5/5  desvío 0.089
+pilar             km  1138.4 cero 45.906  n 15/15  desvío 0.107
+humaita           km  1184.0 cero 45.364  n 5/6  desvío 0.104

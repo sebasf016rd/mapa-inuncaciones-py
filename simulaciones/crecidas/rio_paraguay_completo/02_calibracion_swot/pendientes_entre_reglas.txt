@@ -1,0 +1,42 @@
+== 2026-12-19
+bahia_negra       km    15.8 cota  80.53 
+fuerte_olimpo     km   177.7 cota  78.33 pend   1.4 cm/km
+isla_margarita    km   270.5 cota  76.66 pend   1.8 cm/km
+vallemi           km   341.3 cota  74.93 pend   2.4 cm/km
+concepcion        km   552.4 cota  71.93 pend   1.4 cm/km
+puerto_antequera  km   661.1 cota  68.71 pend   3.0 cm/km
+rosario           km   711.9 cota  65.59 pend   6.1 cm/km
+asuncion          km   854.3 cota  60.29 pend   3.7 cm/km
+ita_enramada      km   866.2 cota  58.78 pend  12.7 cm/km
+villeta           km   887.9 cota  58.81 pend  -0.1 cm/km
+alberdi           km  1023.5 cota  56.20 pend   1.9 cm/km
+pilar             km  1138.4 cota  53.95 pend   2.0 cm/km
+humaita           km  1184.0 cota  52.61 pend   2.9 cm/km
+== 2026-09-30
+bahia_negra       km    15.8 cota  78.99 
+fuerte_olimpo     km   177.7 cota  74.73 pend   2.6 cm/km
+isla_margarita    km   270.5 cota  71.80 pend   3.2 cm/km
+vallemi           km   341.3 cota  69.48 pend   3.3 cm/km
+concepcion        km   552.4 cota  64.87 pend   2.2 cm/km
+puerto_antequera  km   661.1 cota  61.76 pend   2.9 cm/km
+rosario           km   711.9 cota  58.23 pend   6.9 cm/km
+asuncion          km   854.3 cota  52.71 pend   3.9 cm/km
+ita_enramada      km   866.2 cota  51.46 pend  10.5 cm/km
+villeta           km   887.9 cota  51.72 pend  -1.2 cm/km
+alberdi           km  1023.5 cota  50.03 pend   1.2 cm/km
+pilar             km  1138.4 cota  49.14 pend   0.8 cm/km
+humaita           km  1184.0 cota  48.71 pend   0.9 cm/km
+== rec
+bahia_negra       km    15.8 cota  83.13 
+fuerte_olimpo     km   177.7 cota  81.33 pend   1.1 cm/km
+isla_margarita    km   270.5 cota  77.17 pend   4.5 cm/km
+vallemi           km   341.3 cota  75.79 pend   1.9 cm/km
+concepcion        km   552.4 cota  71.93 pend   1.8 cm/km
+puerto_antequera  km   661.1 cota  68.71 pend   3.0 cm/km
+rosario           km   711.9 cota  65.59 pend   6.1 cm/km
+asuncion          km   854.3 cota  61.23 pend   3.1 cm/km
+ita_enramada      km   866.2 cota  58.78 pend  20.6 cm/km
+villeta           km   887.9 cota  59.79 pend  -4.6 cm/km
+alberdi           km  1023.5 cota  57.74 pend   1.5 cm/km
+pilar             km  1138.4 cota  55.96 pend   1.6 cm/km
+humaita           km  1184.0 cota  53.10 pend   6.3 cm/km

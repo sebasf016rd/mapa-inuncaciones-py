@@ -1,0 +1,72 @@
+{
+ "ayolas": {
+  "cero_m_EGM2008": 52.472,
+  "n": 13,
+  "n_total": 14,
+  "desvio_m": 0.208,
+  "min": 52.289,
+  "max": 52.883,
+  "km_eje": 20.96,
+  "metodo": "SWOT extrapolado (un lado)"
+ },
+ "coratei": {
+  "cero_m_EGM2008": 52.55,
+  "n": 13,
+  "n_total": 14,
+  "desvio_m": 0.163,
+  "min": 52.243,
+  "max": 52.759,
+  "km_eje": 34.34,
+  "metodo": "SWOT extrapolado (un lado)"
+ },
+ "panchito_lopez": {
+  "cero_m_EGM2008": 50.905,
+  "n": 14,
+  "n_total": 14,
+  "desvio_m": 0.462,
+  "min": 49.87,
+  "max": 51.475,
+  "km_eje": 76.73,
+  "metodo": "SWOT extrapolado (un lado)"
+ },
+ "cerrito": {
+  "cero_m_EGM2008": 51.455,
+  "n": 11,
+  "n_total": 12,
+  "desvio_m": 0.14,
+  "min": 51.096,
+  "max": 51.599,
+  "km_eje": 114.19,
+  "metodo": "SWOT entre tramos"
+ },
+ "ita_cora": {
+  "cero_m_EGM2008": 46.235,
+  "n": 4,
+  "n_total": 6,
+  "desvio_m": 0.03,
+  "min": 46.197,
+  "max": 46.282,
+  "km_eje": 175.63,
+  "metodo": "SWOT entre tramos"
+ },
+ "paso_patria": {
+  "cero_m_EGM2008": 43.883,
+  "n": 10,
+  "n_total": 10,
+  "desvio_m": 0.641,
+  "min": 42.605,
+  "max": 44.96,
+  "km_eje": 205.5,
+  "metodo": "SWOT entre tramos"
+ },
+ "ita_piru": {
+  "cero_m_EGM2008": 42.489,
+  "n": 9,
+  "n_total": 10,
+  "desvio_m": 0.142,
+  "min": 42.349,
+  "max": 42.837,
+  "km_eje": 211.25,
+  "metodo": "SWOT entre tramos"
+ }
+}

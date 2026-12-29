@@ -1,0 +1,7 @@
+The process cannot access the file because it is being used by another process.
+Could Not Find D:\ANACONDA\envs\qgis_dev\Library\etc\OpenCL\vendors\temp.txt
+escenas 5 fechas ['2026-12-19', '2026-12-18', '2026-12-12']
+  2026-12-18: 1 escenas, cubre 61 km2, 12 s
+  2026-12-19: 2 escenas, cubre 8928 km2, 51 s
+dic19 VH<-20 {'cubierto_km2': np.float64(1468.3), 'radar_km2': np.float64(277.0), 'modelo_km2': np.float64(311.6), 'ambos_km2': 158.9, 'pct_modelo_confirmado': 51.0, 'pct_radar_en_modelo': 57.4, 'CSI': 0.37}
+dic19 VH<-18 {'cubierto_km2': np.float64(1468.3), 'radar_km2': np.float64(407.2), 'modelo_km2': np.float64(311.6), 'ambos_km2': 207.6, 'pct_modelo_confirmado': 66.6, 'pct_radar_en_modelo': 51.0, 'CSI': 0.406}

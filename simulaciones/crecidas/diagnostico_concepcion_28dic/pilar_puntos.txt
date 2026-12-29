@@ -1,0 +1,10 @@
+### pilar: cota del agua 27-dic = 55.42 m (EGM2008)
+punto | DEM Cop30 | DEM ANADEM | F desborde | agua-F | prof 27dic | rec | +1 | +2 | +3
+Regla Pilar | 49.00 | 49.00 | 49.00 | +6.42 | 6.42 | 7.10 | 8.10 | 9.10 | 10.10
+Puerto Pilar (reporte) | 49.00 | 49.00 | 49.00 | +6.42 | 6.38 | 7.04 | 8.04 | 9.04 | 10.04
+Centro Pilar | 56.83 | 56.63 | 56.83 | -1.41 | - | - | 0.06 | 1.06 | 2.06
+Cop30 - ANADEM (bbox, fuera de agua perm.): media 0.76 m, mediana 0.34, p90 2.12
+DEM sobre agua permanente: mediana 49.00, p10 49.00, p90 50.00
+ANADEM sobre agua permanente: mediana 49.00
+área inundada fuera cauce en bbox, serie_2026-12-27: 15.27 km²; celdas con F<agua: 15.26 km²
+área inundada fuera cauce en bbox, record_mas_3m: 55.69 km²; celdas con F<agua: 15.26 km²

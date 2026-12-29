@@ -1,0 +1,22 @@
+=== Concepción: penetración del agua desde la costa urbana (m), mediana de 15 transectos; control ≈500 m el 27-dic
+v5: 27: 120 | record: 120 | record_mas_1m: 210 | record_mas_2m: 360 | record_mas_3m: 990 | record_mas_3p5m: 990 | DEM a 500 m: 74.4 (agua 27-dic 73,12)
+     27-dic por transecto: [720, 90, 120, 60, 60, 60, 30, 30, 210, 420, 90, 240, 210, 240, 360]
+v6: 27: 330 | record: 390 | record_mas_1m: 870 | record_mas_2m: 1890 | record_mas_3m: 2130 | record_mas_3p5m: 2160 | DEM a 500 m: 73.5 (agua 27-dic 73,12)
+     27-dic por transecto: [1410, 360, 240, 180, 270, 330, 270, 600, 300, 1590, 930, 300, 210, 420, 390]
+v6b: 27: 330 | record: 390 | record_mas_1m: 870 | record_mas_2m: 1890 | record_mas_3m: 2130 | record_mas_3p5m: 2160 | DEM a 500 m: 73.5 (agua 27-dic 73,12)
+     27-dic por transecto: [1410, 360, 240, 180, 270, 330, 270, 600, 300, 1590, 930, 300, 210, 420, 390]
+
+=== Puntos: DEM y profundidad el 27-dic (m) [v5 | v6 | v6b]
+Concepción – San Antonio: v5: DEM 71.81, prof 1.24 | v6: DEM 71.51, prof 1.54 | v6b: DEM 71.51, prof 1.54
+Concepción – Fátima: v5: DEM 74.76, seco | v6: DEM 73.78, seco | v6b: DEM 73.78, seco
+Concepción – San José Obrero: v5: DEM 74.27, seco | v6: DEM 72.88, prof 0.25 | v6b: DEM 72.88, prof 0.25
+Concepción – Jardín de Europa: v5: DEM 74.85, seco | v6: DEM 75.12, seco | v6b: DEM 75.12, seco
+Concepción – IPS esq. 14 de Mayo/Estigarribia: v5: DEM 76.05, seco | v6: DEM 74.32, seco | v6b: DEM 74.32, seco
+Concepción – IPS centro manzana: v5: DEM 77.00, seco | v6: DEM 74.16, seco | v6b: DEM 74.16, seco
+Concepción – Centro (Itacurubí): v5: DEM 85.01, seco | v6: DEM 82.51, seco | v6b: DEM 82.51, seco
+Pilar – Puerto Pilar: v5: DEM 49.00, prof 6.38 | v6: DEM 49.00, prof 6.38 | v6b: DEM 49.00, prof 6.38
+Pilar – Centro Pilar: v5: DEM 57.03, seco | v6: DEM 55.74, seco | v6b: DEM 55.74, seco
+Alberdi – Centro Alberdi: v5: DEM 57.97, seco | v6: DEM 55.68, prof 1.93 | v6b: DEM 55.68, prof 1.93
+Asunción – Tablada Nueva: v5: DEM 59.37, prof 3.13, 74% inundado en 700 m | v6: DEM 58.63, prof 3.87, 77% inundado en 700 m | v6b: DEM 58.63, prof 3.87, 77% inundado en 700 m
+Asunción – Chacarita: v5: DEM 84.63, seco, 22% inundado en 700 m | v6: DEM 83.26, seco, 29% inundado en 700 m | v6b: DEM 83.26, seco, 29% inundado en 700 m
+Asunción – Tacumbú: v5: DEM 87.97, seco, 2% inundado en 700 m | v6: DEM 86.55, seco, 2% inundado en 700 m | v6b: DEM 86.55, seco, 2% inundado en 700 m

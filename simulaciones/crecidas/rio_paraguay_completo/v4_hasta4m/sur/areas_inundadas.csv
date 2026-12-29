@@ -1,0 +1,5 @@
+﻿escenario,lecturas_reales,nivel_bahia_negra,nivel_fuerte_olimpo,nivel_isla_margarita,nivel_vallemi,nivel_concepcion,nivel_puerto_antequera,nivel_rosario,nivel_asuncion,nivel_villeta,nivel_alberdi,nivel_pilar,nivel_humaita,area_inundada_km2,area_fuera_agua_permanente_km2,oriental_km2,chaco_km2,prof_media_m,celdas_en_borde
+record_mas_2p5m,escenario,9.45,12.1,10.2,11.06,11.18,10.71,11.02,11.51,11.44,12.64,12.55,10.24,14896.5,14033.5,10081.5,3952.0,2.92,992
+record_mas_3m,escenario,9.95,12.6,10.7,11.56,11.68,11.21,11.52,12.01,11.94,13.14,13.05,10.74,15846.9,14981.0,10708.2,4272.8,3.24,1009
+record_mas_3p5m,escenario,10.45,13.1,11.2,12.06,12.18,11.71,12.02,12.51,12.44,13.64,13.55,11.24,16730.7,15852.3,11287.1,4565.2,3.56,1036
+record_mas_4m,escenario,10.95,13.6,11.7,12.56,12.68,12.21,12.52,13.01,12.94,14.14,14.05,11.74,17571.5,16688.5,11854.7,4833.8,3.88,1091

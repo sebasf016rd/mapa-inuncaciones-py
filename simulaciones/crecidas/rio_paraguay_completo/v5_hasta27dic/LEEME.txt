@@ -1,0 +1,7 @@
+RÍO PARAGUAY v5 (27-dic-2026): serie 1–27 dic + récord NUEVO, +0,5 … +4 m, río completo (Bahía Negra → confluencia).
+Lecturas: GeoLab datos.js bajado el 27-dic (..\..\lecturas_27dic\). Días faltantes interpolados en el tiempo y marcados "parcial" en lecturas_reales.
+Récord nuevo por regla = max(máximo histórico GeoLab, lectura máxima hasta el 27-dic). Mismos ceros ICESat-2 (v3; Humaitá SWOT), Ita Enramada excluida.
+Área de cálculo: anchos de v4_hasta4m como punto de partida, terreno ≤ récord nuevo +4 m +5 m, ampliado donde tocó (anchos_por_km.json).
+Sigue tocando con 100 km: km 1140–1150 (Pilar, Ñeembucú).
+Scripts: ..\paso3_simular_v5.py A|B|C, ..\paso7_union_v5.py, ..\..\paso6_video_hasta4m.py <carpeta> - ...
+Tabla de los dos ríos: ..\..\areas_fuera_cauce_v5_serie27dic_record_nuevo.csv. Cargar: ..\..\cargar_qgis_v5_27dic.py

@@ -1,0 +1,146 @@
+{
+ "puerto_murtinho": {
+  "min": 0.53,
+  "fecha_min": "2024-10-24",
+  "max": 9.75,
+  "fecha_max": "1982-06-26"
+ },
+ "isla_margarita": {
+  "min": 0.54,
+  "fecha_min": "2024-10-23",
+  "max": 7.7,
+  "fecha_max": "2018-03-12"
+ },
+ "fuerte_olimpo": {
+  "min": -1.58,
+  "fecha_min": "1971-10-26",
+  "max": 9.6,
+  "fecha_max": "1988-06-09"
+ },
+ "bahia_negra": {
+  "min": -1.32,
+  "fecha_min": "1971-09-26",
+  "max": 6.95,
+  "fecha_max": "1982-06-13"
+ },
+ "vallemi": {
+  "min": 0.42,
+  "fecha_min": "1971-09-24",
+  "max": 8.56,
+  "fecha_max": "1982-06-24"
+ },
+ "concepcion": {
+  "min": 0.34,
+  "fecha_min": "1968-01-07",
+  "max": 8.66,
+  "fecha_max": "1992-05-20"
+ },
+ "rosario": {
+  "min": -0.62,
+  "fecha_min": "2024-10-30",
+  "max": 8.03,
+  "fecha_max": "1983-06-03"
+ },
+ "puerto_antequera": {
+  "min": -0.49,
+  "fecha_min": "2024-10-31",
+  "max": 6.02,
+  "fecha_max": "2023-03-17"
+ },
+ "villeta": {
+  "min": -1.21,
+  "fecha_min": "2024-11-01",
+  "max": 8.94,
+  "fecha_max": "1983-05-30"
+ },
+ "asuncion": {
+  "min": -1.61,
+  "fecha_min": "2024-11-02",
+  "max": 9.01,
+  "fecha_max": "1983-05-29"
+ },
+ "ita_enramada": {
+  "min": -1.04,
+  "fecha_min": "2024-11-01",
+  "max": 5.8,
+  "fecha_max": "2023-03-26"
+ },
+ "humaita": {
+  "min": -0.25,
+  "fecha_min": "2021-10-02",
+  "max": 7.74,
+  "fecha_max": "2019-06-07"
+ },
+ "alberdi": {
+  "min": -0.77,
+  "fecha_min": "2024-11-08",
+  "max": 10.14,
+  "fecha_max": "1992-06-10"
+ },
+ "pilar": {
+  "min": -0.49,
+  "fecha_min": "1944-10-06",
+  "max": 10.05,
+  "fecha_max": "1983-05-29"
+ },
+ "cde": {
+  "min": 2.71,
+  "fecha_min": "2021-07-05",
+  "max": 30.4,
+  "fecha_max": "2023-10-31"
+ },
+ "cerrito": {
+  "min": -0.4,
+  "fecha_min": "2021-12-29",
+  "max": 6.7,
+  "fecha_max": "2023-11-08"
+ },
+ "ita_piru": {
+  "min": 0.02,
+  "fecha_min": "2022-02-04",
+  "max": 9.94,
+  "fecha_max": "2021-05-08"
+ },
+ "paso_patria": {
+  "min": 0.01,
+  "fecha_min": "2022-01-13",
+  "max": 9.83,
+  "fecha_max": "2025-09-20"
+ },
+ "ayolas": {
+  "min": 0.0,
+  "fecha_min": "2007-09-13",
+  "max": 6.65,
+  "fecha_max": "1997-02-07"
+ },
+ "panchito_lopez": {
+  "min": 0.1,
+  "fecha_min": "2020-10-23",
+  "max": 7.04,
+  "fecha_max": "2023-11-07"
+ },
+ "coratei": {
+  "min": -0.29,
+  "fecha_min": "2022-02-22",
+  "max": 6.35,
+  "fecha_max": "2023-11-07"
+ },
+ "ita_cora": {
+  "min": 0.6,
+  "fecha_min": "2021-05-24",
+  "max": 8.21,
+  "fecha_max": "2023-11-09"
+ },
+ "san_cosme": {
+  "min": 0.75,
+  "fecha_min": "2025-03-28",
+  "max": 10.35,
+  "fecha_max": "2023-11-09"
+ },
+ "encarnacion": {
+  "min": 3.1,
+  "fecha_min": "2026-04-11",
+  "max": 12.0,
+  "fecha_max": "2023-12-31"
+ }
+}

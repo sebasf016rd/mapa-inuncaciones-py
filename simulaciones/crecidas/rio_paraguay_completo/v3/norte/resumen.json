@@ -1,0 +1,14 @@
+{
+ "tramo": "A",
+ "km": [
+  0.0,
+  552.4
+ ],
+ "celdas_area_calculo": 9877126,
+ "km2_area_calculo": 8889.4,
+ "celdas_dem_en_tramo": 37091511,
+ "tiempo_s": 169.1,
+ "ampliados": {
+  "17": 40.0
+ }
+}

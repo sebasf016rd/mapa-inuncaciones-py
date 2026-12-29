@@ -1,0 +1,15 @@
+
+# tramo A km 0.0–552.4  reglas usadas ['bahia_negra', 'fuerte_olimpo', 'isla_margarita', 'vallemi', 'concepcion', 'puerto_antequera', 'rosario', 'asuncion', 'villeta', 'alberdi', 'pilar', 'humaita']
+récord por regla: bahia_negra 6.95, fuerte_olimpo 9.60, isla_margarita 7.70, vallemi 8.56, concepcion 8.68, puerto_antequera 8.21, rosario 8.52, asuncion 9.01, villeta 8.94, alberdi 10.14, pilar 10.05, humaita 7.74
+ventana km 0–120: 44 s, récord+4 m fuera cauce 1298 km2, borde 4 celdas
+ventana km 120–240: 16 s, récord+4 m fuera cauce 1465 km2, borde 0 celdas
+ventana km 240–360: 15 s, récord+4 m fuera cauce 828 km2, borde 0 celdas
+ventana km 360–480: 13 s, récord+4 m fuera cauce 966 km2, borde 0 celdas
+ventana km 480–552: 21 s, récord+4 m fuera cauce 749 km2, borde 0 celdas
+bins (km inicio) que siguen tocando el borde con 100 km: []
+bins de 10 km ampliados (km inicio: ancho): {"0": 80.0, "30": 40.0, "80": 40.0, "120": 40.0, "140": 40.0, "170": 40.0, "180": 40.0, "200": 40.0, "540": 40.0}
+{"sigue_tocando_100km": [], "tramo": "A", "km": [0.0, 552.4], "celdas_area_calculo": 14370425, "km2_area_calculo": 12933.4, "celdas_dem_en_tramo": 45707816, "tiempo_s": 117.3, "ampliados": {"0": 80.0, "3": 40.0, "8": 40.0, "12": 40.0, "14": 40.0, "17": 40.0, "18": 40.0, "20": 40.0, "54": 40.0}}
+record_mas_2p5m          3429.8 km2  borde 0
+record_mas_3m            4166.0 km2  borde 0
+record_mas_3p5m          4761.5 km2  borde 0
+record_mas_4m            5305.1 km2  borde 4

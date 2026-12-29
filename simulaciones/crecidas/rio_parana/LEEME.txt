@@ -1,0 +1,36 @@
+RÍO PARANÁ – simulación de crecidas (dic 2026)
+==============================================
+
+VERSIONES VIGENTES (aprobado por Sebastian el 20-dic-2026)
+- T1_yacyreta_confluencia_v2\  -> VIGENTE. Tramo Aña Cuá/Ayolas – confluencia con ceros de reglas recalculados con ICESat-2.
+- T1_yacyreta_confluencia\     -> REEMPLAZADO por la v2 (ceros SWOT + forma del DEM). Se conserva solo como referencia.
+- union_confluencia_v2\        -> VIGENTE (máximo T1 v2 + río Paraguay sur en la zona de la confluencia).
+- union_confluencia\           -> REEMPLAZADO.
+- T2_itaipu_itacua\            -> ver abajo (se agrega T2 v2 con ICESat-2 si corresponde).
+
+Carga en QGIS (todo semitransparente; lo reemplazado queda apagado):
+  exec(open(r"D:/KAO/test/Floods Itapua/crecidas_rios/rio_parana/cargar_qgis.py", encoding="utf-8").read())
+
+Ceros (m EGM2008)
+- T1 v2: 03_verificacion_icesat2\ceros_T1_icesat2.json
+- T1 v1 (reemplazado): 02_calibracion_swot\ceros_T1.json
+- T2: 02_calibracion_swot\perfil_swot_T2.json (cota = a + b·H_CDE por tramo SWOT)
+
+T2 (actualizado 20-dic-2026)
+- T2_itaipu_itacua_v2\ -> VIGENTE. Perfil cota = a + b·H_CDE rehecho con SWOT + 17 cruces ICESat-2 (02_calibracion_swot\perfil_swot_icesat_T2.json).
+- T2_itaipu_itacua\    -> REEMPLAZADO (solo SWOT).
+
+T1 v3 (20-dic-2026): T1_yacyreta_confluencia_v3\ = v2 con el punto de la confluencia del río Paraguay v3 (0,15 m más bajo). Mismas áreas que v2. VIGENTE.
+
+HASTA RÉCORD +4 m (21-dic-2026): solo escenarios nuevos récord +2,5 / +3 / +3,5 / +4 m (lo anterior no se recalculó).
+- T1_v4_hasta4m\   = superficie T1 v3 (superficie_T1v4.py), área de cálculo con récord+4 m +5 m (no hizo falta ampliar de 25 km).
+- T2_v3_hasta4m\   = superficie T2 v2 (superficie_T2v3.py), 25 km alcanzan.
+- union_confluencia_v4\ = máximo T1 v4 + río Paraguay sur v4.
+- Script: paso3_simular_v4.py T1v4|T2v3, paso7_empalme_confluencia_v4.py; video: ..\paso6_video_hasta4m.py
+
+v5 (27-dic-2026): lecturas hasta el 27-dic (..\lecturas_27dic\), serie 1–27 dic + récord nuevo…+4 m.
+- T1_v5_serie27dic\ (superficie_T1v5.py; confluencia con el récord nuevo del río Paraguay), T2_v4_serie27dic\ (superficie_T2v4.py; récord CDE 33,30 del 21-dic),
+  union_confluencia_v5\ (paso7_empalme_confluencia_v5.py). Script: paso3_simular_v5.py T1v5|T2v4.
+- v6 FABDEM (28-dic): T1_v6_fabdem\ (superficie_T1v6 = T1v5), T2_v5_fabdem\ (superficie_T2v5 = T2v4), union_confluencia_v6_fabdem\.
+  Mismo todo que v5 salvo el DEM (FABDEM V1-2, CC BY-NC-SA 4.0). Ver rio_paraguay_completo\v6_fabdem\LEEME.txt.
+- v6b HÍBRIDA (28-dic): T1_v6b_hibrida\, T2_v5b_hibrida\, union_confluencia_v6b_hibrida\ (paso3_simular_v6b.py T1v6b|T2v5b). Ver rio_paraguay_completo\v6b_hibrida\LEEME.txt.

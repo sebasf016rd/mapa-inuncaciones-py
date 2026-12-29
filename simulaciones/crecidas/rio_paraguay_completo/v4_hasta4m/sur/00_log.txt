@@ -1,0 +1,15 @@
+
+# tramo B km 711.9–1232.2  reglas usadas ['bahia_negra', 'fuerte_olimpo', 'isla_margarita', 'vallemi', 'concepcion', 'puerto_antequera', 'rosario', 'asuncion', 'villeta', 'alberdi', 'pilar', 'humaita']
+récord por regla: bahia_negra 6.95, fuerte_olimpo 9.60, isla_margarita 7.70, vallemi 8.56, concepcion 8.68, puerto_antequera 8.21, rosario 8.52, asuncion 9.01, villeta 8.94, alberdi 10.14, pilar 10.05, humaita 7.74
+ventana km 712–832: 43 s, récord+4 m fuera cauce 4772 km2, borde 14 celdas
+ventana km 832–952: 42 s, récord+4 m fuera cauce 2230 km2, borde 14 celdas
+ventana km 952–1072: 89 s, récord+4 m fuera cauce 5373 km2, borde 0 celdas
+ventana km 1072–1192: 90 s, récord+4 m fuera cauce 3898 km2, borde 1063 celdas
+ventana km 1192–1232: 16 s, récord+4 m fuera cauce 415 km2, borde 0 celdas
+bins (km inicio) que siguen tocando el borde con 100 km: [1140]
+bins de 10 km ampliados (km inicio: ancho): {"710": 40.0, "720": 40.0, "730": 40.0, "740": 40.0, "750": 60.0, "760": 40.0, "770": 40.0, "780": 60.0, "790": 40.0, "810": 40.0, "820": 40.0, "840": 40.0, "870": 40.0, "880": 40.0, "900": 60.0, "910": 60.0, "930": 60.0, "950": 60.0, "960": 40.0, "980": 100.0, "990": 60.0, "1000": 40.0, "1030": 80.0, "1050": 60.0, "1060": 80.0, "1080": 40.0, "1090": 60.0, "1110": 40.0, "1120": 40.0, "1130": 40.0, "1140": 100.0, "1170": 60.0, "1180": 60.0, "1220": 40.0}
+{"sigue_tocando_100km": [1140], "tramo": "B", "km": [711.9, 1232.22], "celdas_area_calculo": 25090439, "km2_area_calculo": 22581.4, "celdas_dem_en_tramo": 58098346, "tiempo_s": 289.6, "ampliados": {"71": 40.0, "72": 40.0, "73": 40.0, "74": 40.0, "75": 60.0, "76": 40.0, "77": 40.0, "78": 60.0, "79": 40.0, "81": 40.0, "82": 40.0, "84": 40.0, "87": 40.0, "88": 40.0, "90": 60.0, "91": 60.0, "93": 60.0, "95": 60.0, "96": 40.0, "98": 100.0, "99": 60.0, "100": 40.0, "103": 80.0, "105": 60.0, "106": 80.0, "108": 40.0, "109": 60.0, "111": 40.0, "112": 40.0, "113": 40.0, "114": 100.0, "117": 60.0, "118": 60.0, "122": 40.0}}
+record_mas_2p5m         14033.5 km2  borde 992
+record_mas_3m           14981.0 km2  borde 1009
+record_mas_3p5m         15852.3 km2  borde 1036
+record_mas_4m           16688.5 km2  borde 1091

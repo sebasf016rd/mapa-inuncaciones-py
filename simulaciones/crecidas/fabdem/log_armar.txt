@@ -1,0 +1,4 @@
+teselas 50
+dem_zona_chaco_4326.tif Cop30 - FABDEM: media 1.06, mediana 0.75, p90 2.84; celdas sin FABDEM (quedan con Copernicus): 67.2%
+dem_zona_oriental_sur_32721.tif Cop30 - FABDEM: media 1.07, mediana 0.10, p90 4.78; celdas sin FABDEM (quedan con Copernicus): 0.0%
+dem_zona_oriental_norte_32721.tif Cop30 - FABDEM: media 1.39, mediana 0.32, p90 4.95; celdas sin FABDEM (quedan con Copernicus): 11.2%

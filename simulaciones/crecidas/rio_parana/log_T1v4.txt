@@ -1,0 +1,11 @@
+
+# tramo T1v4 km 0.0–220.5  v4 (solo récord +2,5…+4 m) sobre v3 = v2 con el nivel del río Paraguay v3 en la confluencia; reglas usadas ayolas, coratei, panchito_lopez, cerrito, ita_cora, ita_piru + empalme con el río Paraguay en la confluencia; récord ayolas 6.65, coratei 6.50, panchito_lopez 7.63, cerrito 7.30, ita_cora 8.75, ita_piru 9.28
+ventana km 0–120: 8 s, récord+4 m fuera cauce 574 km2, borde 0 celdas
+ventana km 120–220: 8 s, récord+4 m fuera cauce 741 km2, borde 0 celdas
+bins (km inicio) que siguen tocando el borde con 100 km: []
+bins de 10 km ampliados (km inicio: ancho): {}
+{"sigue_tocando_100km": [], "tramo": "T1v4", "km": [0.0, 220.5], "celdas_area_calculo": 3943441, "km2_area_calculo": 3549.1, "celdas_dem_en_tramo": 9531033, "tiempo_s": 17.2, "ampliados": {}}
+record_mas_2p5m          1089.7 km2  borde 0
+record_mas_3m            1160.8 km2  borde 0
+record_mas_3p5m          1231.9 km2  borde 0
+record_mas_4m            1315.2 km2  borde 0

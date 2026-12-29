@@ -1,0 +1,13 @@
+escenario          | río Paraguay v5 / v6 / v6b      | dos ríos v5 / v6 / v6b
+serie_2026-12-19   |   5023 /   6150 /   5038 |   5581 /   6751 /   5597
+serie_2026-12-27   |   8491 /   9895 /   8514 |   8928 /  10384 /   8952
+record             |   9444 /  11046 /   9475 |   9875 /  11532 /   9908
+record_mas_1m      |  14996 /  17190 /  15038 |  15442 /  17688 /  15486
+record_mas_2m      |  19591 /  22308 /  19638 |  20068 /  22818 /  20116
+record_mas_3m      |  23513 /  26735 /  23549 |  24025 /  27289 /  24062
+record_mas_4m      |  27023 /  30750 /  27050 |  27610 /  31377 /  27639
+
+CSI Sentinel-1 (VH < −18 dB; pasadas con ≥300 km² cubiertos y ≥5 km² de agua en radar)
+v5  : CSI global 0.354 | modelo confirmado 60.0% | radar dentro del modelo 46.3% | norte dic24 0.440, centro dic19 0.456, centro dic24 0.451, sur dic19 0.217, sur dic24 0.391, T1 dic19 0.481, T1 dic24 0.432
+v6  : CSI global 0.329 | modelo confirmado 51.5% | radar dentro del modelo 47.7% | norte dic24 0.376, centro dic19 0.417, centro dic24 0.407, sur dic19 0.220, sur dic24 0.351, T1 dic19 0.446, T1 dic24 0.396
+v6b : CSI global 0.353 | modelo confirmado 59.8% | radar dentro del modelo 46.3% | norte dic24 0.440, centro dic19 0.456, centro dic24 0.451, sur dic19 0.217, sur dic24 0.389, T1 dic19 0.481, T1 dic24 0.432

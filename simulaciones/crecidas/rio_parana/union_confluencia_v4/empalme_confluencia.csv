@@ -1,0 +1,5 @@
+﻿escenario,T1_parana_km2,B_paraguay_sur_km2,solape_km2,dif_cota_mediana_m,dif_cota_p90_abs_m,total_sin_doble_conteo_km2
+record_mas_2p5m,1089.7,14033.5,676.7,1.02,2.12,14446.5
+record_mas_3m,1160.8,14981.0,737.1,0.98,2.1,15404.7
+record_mas_3p5m,1231.9,15852.3,775.1,0.96,2.09,16309.1
+record_mas_4m,1315.2,16688.5,820.2,0.92,2.07,17183.5

@@ -1,0 +1,13 @@
+escenas 9 fechas ['2026-12-19', '2026-12-18', '2026-12-17', '2026-12-12']
+  2026-12-12: 3 escenas, cubre 58766 km2, 82 s
+  2026-12-17: 2 escenas, cubre 1534 km2, 18 s
+  2026-12-18: 1 escenas, cubre 2656 km2, 9 s
+  2026-12-19: 3 escenas, cubre 7108 km2, 31 s
+dic12 VH<-20 {'cubierto_km2': np.float64(7025.3), 'radar_km2': np.float64(152.7), 'modelo_km2': np.float64(528.9), 'ambos_km2': 122.6, 'pct_modelo_confirmado': 23.2, 'pct_radar_en_modelo': 80.3, 'CSI': 0.219}
+dic12 VH<-18 {'cubierto_km2': np.float64(7025.3), 'radar_km2': np.float64(283.9), 'modelo_km2': np.float64(528.9), 'ambos_km2': 211.0, 'pct_modelo_confirmado': 39.9, 'pct_radar_en_modelo': 74.3, 'CSI': 0.351}
+dic17 VH<-20 {'cubierto_km2': np.float64(481.0), 'radar_km2': np.float64(0.0), 'modelo_km2': np.float64(0.0), 'ambos_km2': 0.0, 'pct_modelo_confirmado': 0.0, 'pct_radar_en_modelo': 0.0, 'CSI': 0.0}
+dic17 VH<-18 {'cubierto_km2': np.float64(481.0), 'radar_km2': np.float64(0.0), 'modelo_km2': np.float64(0.0), 'ambos_km2': 0.0, 'pct_modelo_confirmado': 0.0, 'pct_radar_en_modelo': 0.0, 'CSI': 0.0}
+dic18 VH<-20 {'cubierto_km2': np.float64(4.2), 'radar_km2': np.float64(0.2), 'modelo_km2': np.float64(0.0), 'ambos_km2': 0.0, 'pct_modelo_confirmado': 0.0, 'pct_radar_en_modelo': 0.0, 'CSI': 0.0}
+dic18 VH<-18 {'cubierto_km2': np.float64(4.2), 'radar_km2': np.float64(0.5), 'modelo_km2': np.float64(0.0), 'ambos_km2': 0.0, 'pct_modelo_confirmado': 0.0, 'pct_radar_en_modelo': 0.0, 'CSI': 0.0}
+dic19 VH<-20 {'cubierto_km2': np.float64(64.0), 'radar_km2': np.float64(6.6), 'modelo_km2': np.float64(12.5), 'ambos_km2': 4.8, 'pct_modelo_confirmado': 38.0, 'pct_radar_en_modelo': 72.4, 'CSI': 0.332}
+dic19 VH<-18 {'cubierto_km2': np.float64(64.0), 'radar_km2': np.float64(9.4), 'modelo_km2': np.float64(12.5), 'ambos_km2': 6.9, 'pct_modelo_confirmado': 55.2, 'pct_radar_en_modelo': 73.8, 'CSI': 0.462}
