@@ -108,7 +108,7 @@
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
    "fecha": "2026-12-28",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios.",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -143,6 +143,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/28/nivel-del-rio-paraguay-baja-desde-el-pantanal-hasta-concepcion-y-renace-la-esperanza/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/el-gobierno-reporta-50-534-familias-afectadas-por-las-inundaciones",
      "fecha": "2026-12-28"
     }
    ],
@@ -1314,8 +1319,8 @@
    "tipo": "barrio",
    "titulo": "Comunidad Barranquerita bajo agua",
    "lugar": "Barranquerita, Puerto Antequera (San Pedro)",
-   "fecha": "2026-12-27",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente.",
+   "fecha": "2026-12-28",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente. 28/12 ABC (17:27): sigue afectada por la crecida; las viviendas ya fueron evacuadas.",
    "falta": "Barranquerita no figura en Overture",
    "fuentes": [
     {
@@ -1337,6 +1342,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-llega-a-894-metros-en-puerto-antequera-la-peor-inundacion-de-su-historia-obliga-a-evacuar-a-cerca-del-80-de-la-poblacion/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/caminos-destrozados-puentes-caidos-y-familias-evacuadas-en-varias-zonas-de-san-pedro/",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -2245,18 +2255,23 @@
   },
   {
    "id": "ce-limpio-salado",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Sector Salado de Limpio: agua casi hasta el techo",
    "lugar": "Sector Salado, Limpio (Central)",
-   "fecha": "2026-12-24",
-   "detalle": "24/12 HOY: el agua subió de noche y cubrió casas casi hasta el techo; unas 16 familias están en un tinglado de la zona. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
-   "falta": "Overture no tiene el sector Salado de Limpio; solo Tarumandy del Río Salado, que es otro lugar (Luque)",
+   "fecha": "2026-12-28",
+   "detalle": "24/12 HOY: el agua subió de noche y cubrió casas casi hasta el techo; unas 16 familias están en un tinglado de la zona. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. Vuelve a vigente.",
+   "falta": "Overture no tiene el sector Salado de Limpio; solo Tarumandy del Río Salado, que es otro lugar (Luque). Overture places ubica \"Barrio Salado Limpio\" en -25.17979,-57.44629 (candidato), pero no da el límite del barrio",
    "fuentes": [
     {
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/24/agua-cubrio-hasta-el-techo-en-limpio-no-tuvimos-tiempo-ni-de-sacar-nuestras-cosas",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/limpio-registra-mas-de-1-530-afectados-por-riada-y-comuna-refuerza-los-albergues",
+     "fecha": "2026-12-28"
     }
    ]
   },
@@ -3048,7 +3063,7 @@
    "titulo": "Villa Oliva: el agua habría empezado a entrar al casco urbano",
    "lugar": "Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso.",
+   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano.",
    "falta": "confirmar que el agua entró al casco urbano y en qué calles: el dato es indirecto y el intendente no lo menciona",
    "fuentes": [
     {
@@ -3059,6 +3074,147 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/28/desesperacion-en-villa-oliva-estan-a-50-cm-de-desplazar-a-todos-los-pobladores-segun-intendente/",
+     "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/villa-oliva-clama-por-asistencia-ante-la-crecida-del-rio-y-denuncia-abandono-del-estado/",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ce-limpio-costaazul",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Costa Azul (Limpio) afectado por la crecida",
+   "lugar": "Costa Azul, Limpio (Central)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida.",
+   "falta": "límite del barrio: Overture solo tiene una iglesia sobre la Av. Costa Azul (-25.16477,-57.49889)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/limpio-registra-mas-de-1-530-afectados-por-riada-y-comuna-refuerza-los-albergues",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ce-limpio-sanmarcos",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "San Marcos (Limpio) afectado por la crecida",
+   "lugar": "San Marcos, Limpio (Central)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida.",
+   "falta": "límite del barrio: Overture solo tiene la Plaza San Marcos (-25.17909,-57.49741) y la escuela Fracción San Marcos",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/limpio-registra-mas-de-1-530-afectados-por-riada-y-comuna-refuerza-los-albergues",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ce-limpio-villajardin",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Villa Jardín (Limpio) afectada por la crecida",
+   "lugar": "Villa Jardín, Limpio (Central)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. La comisaría del barrio tuvo que mudarse.",
+   "falta": "Villa Jardín no figura en Overture en Limpio",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/limpio-registra-mas-de-1-530-afectados-por-riada-y-comuna-refuerza-los-albergues",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ce-limpio-sanfrancisco",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "San Francisco (Limpio): 126 familias alojadas en una escuela",
+   "lugar": "Barrio San Francisco, Limpio (Central)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ÚH (16:11): 126 familias del barrio se alojan en la Escuela y Colegio Santa Lucía. La crecida también afecta al riacho San Francisco.",
+   "falta": "el barrio San Francisco de Limpio no figura en Overture; el que aparece es de Zeballos Cué (Asunción)",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/limpio-registra-mas-de-1-530-afectados-por-riada-y-comuna-refuerza-los-albergues",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-alegre",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Alegre de Villa Oliva afectado por la crecida",
+   "lugar": "Barrio Alegre, Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio.",
+   "falta": "no figura en Overture en Villa Oliva",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/villa-oliva-clama-por-asistencia-ante-la-crecida-del-rio-y-denuncia-abandono-del-estado/",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-sanmiguel",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio San Miguel de Villa Oliva afectado por la crecida",
+   "lugar": "Barrio San Miguel, Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio.",
+   "falta": "no figura en Overture en Villa Oliva",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/villa-oliva-clama-por-asistencia-ante-la-crecida-del-rio-y-denuncia-abandono-del-estado/",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-laesperanza",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio La Esperanza de Villa Oliva afectado por la crecida",
+   "lugar": "Barrio La Esperanza, Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio.",
+   "falta": "no figura en Overture en Villa Oliva",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/villa-oliva-clama-por-asistencia-ante-la-crecida-del-rio-y-denuncia-abandono-del-estado/",
+     "fecha": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "sp-santani-onondivepa-camino",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Camino vecinal Santaní – Yrybucuá – Capiibary intransitable",
+   "lugar": "De Calle 10.000 Defensores del Chaco a la colonia Oñondivepa (ex Cururuó), San Pedro",
+   "fecha": "2026-12-28",
+   "detalle": "28/12 ABC (17:27): unos 45 km están intransitables y el 90 % de las comunidades del tramo está aislado. Pasa por 2 de Mayo, Ara Pyahu y Tajy Kare. La nota no nombra arroyos.",
+   "falta": "punto exacto del corte: la nota da un tramo de 45 km",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/28/caminos-destrozados-puentes-caidos-y-familias-evacuadas-en-varias-zonas-de-san-pedro/",
      "fecha": "2026-12-28"
     }
    ]
