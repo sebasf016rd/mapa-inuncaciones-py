@@ -7,7 +7,8 @@ que se corre en QGIS/Python sobre el DEM (ver `crecidas_rios\` en la PC del proy
 El sitio tiene un límite de 20.000 archivos (en dic. 2026 quedaban ~3.400 libres), así que **no** hay teselas por
 escenario: un solo juego de teselas guarda el terreno, y el navegador calcula
 el agua de cada día con la tabla `niveles.json`. Sumar un día nuevo es sumar
-un escenario a esa tabla, sin regenerar teselas.
+un escenario a esa tabla, sin regenerar teselas, siempre que no supere en ningún
+punto al escenario más alto (ver «Recorte» abajo); si lo supera, hay que regenerarlas.
 
 ## Teselas: `demo/crecidas/teselas/{z}/{x}/{y}.png` (z6–z12) e `indice.json`
 
@@ -33,7 +34,15 @@ python herramientas/crecidas_teselas.py --f F.tif --cadena C.tif --permanente P.
 ```
 
 Los tres GeoTIFF van alineados (p. ej. EPSG:32721 a 30 m) y cubren todos los
-tramos juntos. En los zooms bajos, cada píxel toma el segundo `F` más bajo de
+tramos juntos.
+
+**Recorte (desde v6b, 29-dic-2026):** antes de generar las teselas, `F` se deja en nodata donde el píxel
+no se inunda en ningún escenario de `niveles.json` (`F ≥` cota máxima del agua en su posición + 0,05 m)
+y no es cauce permanente (`simulaciones/crecidas/visor_web_v6b/w4_recortar_F.py`). Lo que se ve no cambia
+(áreas idénticas), pero el área de cálculo v6b llega a 100 km del río y sin recorte serían 1.325 teselas
+en vez de 1.141. Al tocar un píxel sin dato dentro de una tesela, el visor dice «No se inunda en ningún escenario».
+
+En los zooms bajos, cada píxel toma el segundo `F` más bajo de
 sus cuatro hijos (se pinta si al menos la mitad se inunda).
 
 ## Eje global

@@ -86,7 +86,7 @@ Los scripts usan rutas absolutas de la PC del proyecto: la carpeta raíz `D:/KAO
 - DEM híbrido: `v6b_hibrida/extraer_osm.py` → `v6b_hibrida/armar_dem_hibrido.py`
   (necesita `fabdem/bajar_teselas_fabdem.py` + `fabdem/armar_dem_fabdem.py`).
 - QGIS: `exec(open(r".../cargar_qgis_v6b_hibrida.py", encoding="utf-8").read())` (capas al 60 % de opacidad).
-- Visor web: `visor_web/` (w2_niveles → w1_rasters_FCP → w3_verificar) y luego `herramientas/crecidas_teselas.py`.
+- Visor web: `visor_web_v6b/` (vigente: w2_niveles → w1_rasters_FCP → w3_verificar → w4_recortar_F) y luego `herramientas/crecidas_teselas.py` con `F_recortado.tif`. `visor_web/` es la versión anterior (v3).
 
 ## Disponibles a pedido (no están en el repo por tamaño)
 
