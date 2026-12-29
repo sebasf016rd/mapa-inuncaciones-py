@@ -105,6 +105,7 @@ if (produccion) {
 for (const nombre of ['datos.local.json', 'ejemplo.local.json']) await pedir(base + '/floodhub/' + nombre, 404);
 for (const nombre of ['datos.js', 'visor.js', 'visor.css']) await pedir(base + '/floodhub/' + nombre, produccion ? 404 : 200);
 if (produccion) await pedir('/floodhub/ejemplo.json', 404);
+for (const nombre of ['municipales.js', 'puntos.js', 'lista.js', 'capa.js', 'capa.css']) await pedir(base + '/refugios/' + nombre, produccion ? 404 : 200);
 await pedir(base + '/externos/datos.local.json', 404);
 for (const nombre of ['datos.js', 'mapa.js', 'visor.js', 'visor.css']) await pedir(base + '/externos/' + nombre, produccion ? 404 : 200);
 await pedir('/api/fuentes/desconocida', 404);
