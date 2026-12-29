@@ -108,7 +108,7 @@
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
    "fecha": "2026-12-28",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento.",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento. 29/12 La Nación (ANNP): el río bajó a 9,40 m en Concepción, 14 cm menos en 24 horas; el máximo fue 9,70 m el 25/12.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -149,6 +149,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/el-gobierno-reporta-50-534-familias-afectadas-por-las-inundaciones",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "La Nación (ANNP)",
+     "url": "https://www.lanacion.com.py/pais/2026/12/29/el-rio-paraguay-sube-a-929-metros-en-asuncion-y-en-concepcion-desciende/",
+     "fecha": "2026-12-29"
     }
    ],
    "falta": "la nota no nombra barrios"
@@ -2546,8 +2551,8 @@
    "tipo": "ruta",
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
-   "fecha": "2026-12-28",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte.",
+   "fecha": "2026-12-29",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2574,6 +2579,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/28/inundaciones-la-mayoria-de-los-vecinos-de-alberdi-aun-se-resiste-a-evacuar/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/inundaciones-alberdi-sigue-en-peligro-de-quedar-aislada-y-evacuacion-continua/",
+     "fecha": "2026-12-29"
     }
    ]
   },
