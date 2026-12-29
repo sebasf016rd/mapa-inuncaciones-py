@@ -1,0 +1,31 @@
+
+# tramo T2 km 0.0–348.7  regla CDE (km 10.46) + forma SWOT de 15 tramos; récord CDE 32.96 m
+ventana km 0–120: 19 s, récord+2 m fuera cauce 24 km2, borde 0 celdas
+ventana km 120–240: 31 s, récord+2 m fuera cauce 10 km2, borde 0 celdas
+ventana km 240–349: 21 s, récord+2 m fuera cauce 65 km2, borde 0 celdas
+bins de 10 km ampliados (km inicio: ancho): {}
+{"tramo": "T2", "km": [0.0, 348.74], "celdas_area_calculo": 327997, "km2_area_calculo": 295.2, "celdas_dem_en_tramo": 19242056, "tiempo_s": 82.3, "ampliados": {}}
+serie_2026-12-01           63.1 km2  borde 0
+serie_2026-12-02           60.5 km2  borde 0
+serie_2026-12-03           57.9 km2  borde 0
+serie_2026-12-04           57.8 km2  borde 0
+serie_2026-12-05           57.3 km2  borde 0
+serie_2026-12-06           57.8 km2  borde 0
+serie_2026-12-07           58.4 km2  borde 0
+serie_2026-12-08           59.3 km2  borde 0
+serie_2026-12-09           59.3 km2  borde 0
+serie_2026-12-10           59.4 km2  borde 0
+serie_2026-12-11           63.2 km2  borde 0
+serie_2026-12-12           66.7 km2  borde 0
+serie_2026-12-13           70.5 km2  borde 0
+serie_2026-12-14           71.5 km2  borde 0
+serie_2026-12-15           75.0 km2  borde 0
+serie_2026-12-16           78.1 km2  borde 0
+serie_2026-12-17           83.9 km2  borde 0
+serie_2026-12-18           83.9 km2  borde 0
+serie_2026-12-19           83.9 km2  borde 0
+record                     92.8 km2  borde 0
+record_mas_0p5m            94.6 km2  borde 0
+record_mas_1m              96.0 km2  borde 0
+record_mas_1p5m            97.8 km2  borde 0
+record_mas_2m              99.6 km2  borde 0

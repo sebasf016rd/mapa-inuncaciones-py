@@ -1,0 +1,13 @@
+### asuncion: cota del agua 27-dic = 62.32 m (EGM2008)
+punto | DEM Cop30 | DEM ANADEM | F desborde | agua-F | prof 27dic | rec | +1 | +2 | +3
+Regla Asuncion | 54.00 | 54.00 | 54.00 | +8.32 | 8.32 | 8.32 | 9.32 | 10.32 | 11.32
+Tacumbu (Banado Sur, reporte) | 88.05 | 88.32 | 88.05 | -25.73 | - | - | - | - | -
+Chacarita R.Brugada (reporte) | 85.05 | 84.09 | 85.05 | -22.73 | - | - | - | - | -
+Tablada Nueva (Banado Norte, reporte) | 59.37 | 59.07 | 59.37 | +2.95 | 3.13 | 3.13 | 4.13 | 5.13 | 6.13
+Centro Plaza Uruguaya | 97.22 | 97.59 | 97.22 | -34.90 | - | - | - | - | -
+Palacio de Lopez | 88.28 | 87.29 | 88.28 | -25.96 | - | - | - | - | -
+Cop30 - ANADEM (bbox, fuera de agua perm.): media 0.45 m, mediana 0.35, p90 1.61
+DEM sobre agua permanente: mediana 54.00, p10 54.00, p90 54.00
+ANADEM sobre agua permanente: mediana 54.00
+área inundada fuera cauce en bbox, serie_2026-12-27: 41.74 km²; celdas con F<agua: 41.88 km²
+área inundada fuera cauce en bbox, record_mas_3m: 45.17 km²; celdas con F<agua: 41.88 km²

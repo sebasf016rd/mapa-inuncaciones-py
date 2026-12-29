@@ -1,0 +1,14 @@
+serie_2026-12-26     norte   1118.2  centro   1505.4  sur   5535.9  total    8159.5
+serie_2026-12-27     norte   1079.2  centro   1500.6  sur   5934.2  total    8514.0
+record               norte   1641.2  centro   1522.0  sur   6311.9  total    9475.1
+record_mas_0p5m      norte   1956.7  centro   1903.3  sur   8461.0  total   12321.0
+record_mas_1m        norte   2283.3  centro   2256.7  sur  10498.4  total   15038.4
+record_mas_1p5m      norte   2664.3  centro   2547.9  sur  12369.1  total   17581.3
+record_mas_2m        norte   3103.4  centro   2857.1  sur  13677.5  total   19638.0
+record_mas_2p5m      norte   3612.7  centro   3249.6  sur  14663.0  total   21525.3
+record_mas_3m        norte   4363.5  centro   3655.4  sur  15530.2  total   23549.1
+record_mas_3p5m      norte   4963.8  centro   4044.2  sur  16312.1  total   25320.1
+record_mas_4m        norte   5510.0  centro   4385.5  sur  17155.0  total   27050.5
+norte agua récord+4 m pegada a celdas sin DEM: 11674 celdas (~ 350.2 km) [(4767, (395595, 7731558)), (2157, (411067, 7686125)), (485, (407802, 7644915))]
+centro_concepcion_rosario agua récord+4 m pegada a celdas sin DEM: 0 celdas (~ 0.0 km) []
+sur agua récord+4 m pegada a celdas sin DEM: 14335 celdas (~ 430.0 km) [(2893, (417012, 6978314)), (682, (426743, 7199142)), (641, (352850, 6981638))]

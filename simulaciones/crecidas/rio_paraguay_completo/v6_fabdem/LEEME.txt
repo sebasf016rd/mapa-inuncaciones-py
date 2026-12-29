@@ -1,0 +1,13 @@
+v6 FABDEM (28-dic-2026) — igual que v5_hasta27dic pero con terreno FABDEM V1-2 en lugar de Copernicus GLO-30.
+FABDEM: Copernicus GLO-30 sin edificios ni árboles (Hawker et al. 2022, Environ. Res. Lett. 17 024016), licencia CC BY-NC-SA 4.0
+(uso no comercial, citar y compartir igual). Vertical EGM2008, igual que Copernicus. Fuente: data.bris.ac.uk (dataset s5hqmjcdj8yo2ibzi9b4ew3sn).
+- DEM: crecidas_rios\fabdem\dem_recortados_fabdem\*_fabdem.tif = misma grilla y misma máscara (lado PY) que
+  rio_paraguay_completo\dem_recortados; 50 teselas a ≤110 km de los ejes (fabdem\teselas); fuera de ellas queda Copernicus
+  (no afecta: 0 % del área de cálculo). Script: fabdem\armar_dem_fabdem.py.
+- Misma superficie del agua que v5 (ceros ICESat-2, Humaitá SWOT, sin Ita Enramada ni Paso de Patria), mismos escenarios
+  (serie 1–27 dic, récord nuevo … +4 m), mismas reglas (25 km ampliable a 100, filtro 5 m, puntas rectas, cauce JRC ≥50 %).
+  Anchos de partida = v5. Scripts: paso3_simular_v6.py A|B|C, paso7_union_v6.py.
+- Paraná: rio_parana\T1_v6_fabdem, T2_v5_fabdem, union_confluencia_v6_fabdem (paso3_simular_v6.py T1v6|T2v5, paso7_empalme_confluencia_v6.py).
+- Verificación: diagnostico_concepcion_28dic\verificacion_v5_v6.txt; radar: */sentinel1_27dic/comparacion.json.
+- Áreas: crecidas_rios\areas_fuera_cauce_v6_fabdem.csv (con columnas v5 para comparar).
+- QGIS: exec(open(r"D:/KAO/test/Floods Itapua/crecidas_rios/cargar_qgis_v6_fabdem.py", encoding="utf-8").read())

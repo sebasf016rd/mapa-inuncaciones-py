@@ -1,0 +1,11 @@
+
+Chaco vs oriental_norte (21,6–22,4°S): celdas solapadas 264
+  diferencia chaco - or_norte mediana 0.0 p5/p95 [-1.23  1.52]
+  escalón en la línea de unión ( 23 ventanas de 3 km): mediana -0.0 p5/p95 [-0.48  0.42]
+
+Chaco vs oriental_norte (Bajo Chaco ~24,3°S, borde este del DEM Chaco): celdas solapadas 0
+  sin línea de unión directa en esta ventana (celdas pegadas: 0 0 )
+
+oriental_norte vs oriental_sur (zona Asunción ~25,1°S): celdas solapadas 123
+  diferencia or_norte - or_sur mediana -0.22 p5/p95 [-7.45  1.34]
+  escalón en la línea de unión ( 16 ventanas de 3 km): mediana 0.07 p5/p95 [-1.48  1.07]

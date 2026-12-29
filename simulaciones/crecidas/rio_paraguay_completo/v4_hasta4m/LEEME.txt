@@ -1,0 +1,8 @@
+RÍO PARAGUAY v4 hasta récord +4 m (21-dic-2026)
+Solo los escenarios nuevos: récord +2,5 / +3 / +3,5 / +4 m. La serie 1–19 dic y récord…+2 m siguen en ..\v3\ (no se recalcularon).
+Mismos ceros (ICESat-2, v3), misma superficie. Área de cálculo nueva: terreno ≤ récord+4 m +5 m; 25 km por lado,
+ampliado por bin de 10 km a 40/60/80/100 km donde el agua tocaba el borde (anchos_por_km.json en cada tramo).
+Sigue tocando con 100 km: km 1140–1150 (Pilar, Ñeembucú).
+Agua pegada a celdas sin DEM (union\agua_en_borde_sin_dem.json): solo en el borde internacional (Brasil/Bolivia al norte, Argentina al sur), no en el fin de los recortes.
+Scripts: ..\paso3_simular_v4.py A|B|C, ..\paso7_union_v4.py, ..\..\paso6_video_hasta4m.py
+Tablas: union\areas_inundadas_rio_completo_hasta4m.csv (v3 + v4) y ..\..\areas_fuera_cauce_hasta_record_mas_4m.csv (los dos ríos).

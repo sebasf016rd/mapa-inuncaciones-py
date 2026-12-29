@@ -1,0 +1,47 @@
+
+# tramo A km 0.0–552.4  reglas usadas ['bahia_negra', 'fuerte_olimpo', 'isla_margarita', 'vallemi', 'concepcion', 'puerto_antequera', 'rosario', 'asuncion', 'villeta', 'alberdi', 'pilar', 'humaita']
+récord por regla (viejo -> nuevo): bahia_negra 6.95->6.95, fuerte_olimpo 9.60->9.60, isla_margarita 7.70->7.70, vallemi 8.56->8.56, concepcion 8.68->9.70, puerto_antequera 8.21->8.94, rosario 8.52->9.21, asuncion 9.01->9.17, villeta 8.94->9.09, alberdi 10.14->10.37, pilar 10.05->10.05, humaita 7.74->8.68
+ventana km 0–120: 78 s, récord+4 m fuera cauce 1299 km2, borde 4 celdas
+ventana km 120–240: 35 s, récord+4 m fuera cauce 1465 km2, borde 0 celdas
+ventana km 240–360: 46 s, récord+4 m fuera cauce 831 km2, borde 0 celdas
+ventana km 360–480: 55 s, récord+4 m fuera cauce 1023 km2, borde 0 celdas
+ventana km 480–552: 48 s, récord+4 m fuera cauce 889 km2, borde 0 celdas
+bins (km inicio) que siguen tocando el borde con 100 km: []
+bins de 10 km ampliados (km inicio: ancho): {"350": 40.0, "380": 40.0}
+{"sigue_tocando_100km": [], "ancho_inicial_v4": {"0": 80.0, "3": 40.0, "8": 40.0, "12": 40.0, "14": 40.0, "17": 40.0, "18": 40.0, "20": 40.0, "54": 40.0}, "tramo": "A", "km": [0.0, 552.4], "celdas_area_calculo": 14643280, "km2_area_calculo": 13179.0, "celdas_dem_en_tramo": 47981571, "tiempo_s": 303.3, "ampliados": {"35": 40.0, "38": 40.0}}
+serie_2026-12-01          447.1 km2  borde 0
+serie_2026-12-02          465.9 km2  borde 0
+serie_2026-12-03          486.0 km2  borde 0
+serie_2026-12-04          493.2 km2  borde 0
+serie_2026-12-05          498.5 km2  borde 0
+serie_2026-12-06          503.4 km2  borde 0
+serie_2026-12-07          509.7 km2  borde 0
+serie_2026-12-08          516.6 km2  borde 0
+serie_2026-12-09          537.6 km2  borde 0
+serie_2026-12-10          556.5 km2  borde 0
+serie_2026-12-11          580.2 km2  borde 0
+serie_2026-12-12          618.0 km2  borde 0
+serie_2026-12-13          659.4 km2  borde 0
+serie_2026-12-14          708.3 km2  borde 0
+serie_2026-12-15          756.0 km2  borde 0
+serie_2026-12-16          810.5 km2  borde 0
+serie_2026-12-17          857.8 km2  borde 0
+serie_2026-12-18          903.8 km2  borde 0
+serie_2026-12-19          948.7 km2  borde 0
+serie_2026-12-20         1010.3 km2  borde 0
+serie_2026-12-21         1043.4 km2  borde 0
+serie_2026-12-22         1108.5 km2  borde 0
+serie_2026-12-23         1127.2 km2  borde 0
+serie_2026-12-24         1130.7 km2  borde 0
+serie_2026-12-25         1126.9 km2  borde 0
+serie_2026-12-26         1116.7 km2  borde 0
+serie_2026-12-27         1078.1 km2  borde 0
+record                   1638.5 km2  borde 0
+record_mas_0p5m          1952.9 km2  borde 0
+record_mas_1m            2278.5 km2  borde 0
+record_mas_1p5m          2659.3 km2  borde 0
+record_mas_2m            3098.7 km2  borde 0
+record_mas_2p5m          3625.9 km2  borde 0
+record_mas_3m            4360.3 km2  borde 0
+record_mas_3p5m          4959.4 km2  borde 0
+record_mas_4m            5506.1 km2  borde 4

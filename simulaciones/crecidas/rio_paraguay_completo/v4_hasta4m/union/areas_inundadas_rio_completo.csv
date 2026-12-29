@@ -1,0 +1,5 @@
+﻿escenario,version,norte_km2,centro_km2,sur_km2,total_fuera_agua_permanente_km2,oriental_km2,chaco_km2,total_inundado_km2,celdas_en_borde,nivel_bahia_negra,nivel_fuerte_olimpo,nivel_isla_margarita,nivel_vallemi,nivel_concepcion,nivel_puerto_antequera,nivel_rosario,nivel_asuncion,nivel_villeta,nivel_alberdi,nivel_pilar,nivel_humaita
+record_mas_2p5m,v4_hasta4m,3429.8,2668.5,14033.5,20131.8,11553.3,8578.5,21418.1,992,9.45,12.1,10.2,11.06,11.18,10.71,11.02,11.51,11.44,12.64,12.55,10.24
+record_mas_3m,v4_hasta4m,4166.0,2996.5,14981.0,22143.5,12310.3,9833.1,23433.1,1018,9.95,12.6,10.7,11.56,11.68,11.21,11.52,12.01,11.94,13.14,13.05,10.74
+record_mas_3p5m,v4_hasta4m,4761.5,3372.6,15852.3,23986.4,13026.0,10960.4,25288.7,1045,10.45,13.1,11.2,12.06,12.18,11.71,12.02,12.51,12.44,13.64,13.55,11.24
+record_mas_4m,v4_hasta4m,5305.1,3828.6,16688.5,25822.2,13735.5,12086.7,27130.4,1104,10.95,13.6,11.7,12.56,12.68,12.21,12.52,13.01,12.94,14.14,14.05,11.74

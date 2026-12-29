@@ -1,0 +1,13 @@
+{
+ "sigue_tocando_100km": [],
+ "tramo": "T1v6b",
+ "km": [
+  0.0,
+  220.5
+ ],
+ "celdas_area_calculo": 3959557,
+ "km2_area_calculo": 3563.6,
+ "celdas_dem_en_tramo": 9531033,
+ "tiempo_s": 54.3,
+ "ampliados": {}
+}

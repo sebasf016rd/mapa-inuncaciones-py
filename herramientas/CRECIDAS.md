@@ -7,7 +7,8 @@ que se corre en QGIS/Python sobre el DEM (ver `crecidas_rios\` en la PC del proy
 El sitio tiene un límite de 20.000 archivos (en dic. 2026 quedaban ~3.400 libres), así que **no** hay teselas por
 escenario: un solo juego de teselas guarda el terreno, y el navegador calcula
 el agua de cada día con la tabla `niveles.json`. Sumar un día nuevo es sumar
-un escenario a esa tabla, sin regenerar teselas.
+un escenario a esa tabla, sin regenerar teselas, siempre que no supere en ningún
+punto al escenario más alto (ver «Recorte» abajo); si lo supera, hay que regenerarlas.
 
 Los [pronósticos de Google Flood Hub](FLOODHUB.md) tienen una prueba independiente con datos ficticios en la demo.
 
@@ -64,6 +65,12 @@ tramos juntos. En los zooms bajos, cada píxel toma el segundo `F` más bajo de
 sus cuatro hijos con cota y posición válidas. Con menos de dos hijos válidos
 queda transparente. Dos o más hijos válidos de cauce permanente conservan el cauce.
 
+**Recorte (desde v6b, 29-dic-2026):** antes de generar las teselas, `F` se deja en nodata donde el píxel
+no se inunda en ningún escenario de `niveles.json` (`F ≥` cota máxima del agua en su posición + 0,05 m)
+y no es cauce permanente (`simulaciones/crecidas/visor_web_v6b/w4_recortar_F.py`). Lo que se ve no cambia
+(áreas idénticas), pero el área de cálculo v6b llega a 100 km del río y sin recorte serían 1.325 teselas
+en vez de 1.141. Al tocar un píxel sin dato dentro de una tesela, el visor dice «Fuera del área simulada o sin agua en ningún escenario».
+
 ## Eje global
 
 Un solo eje de posiciones para los dos ríos, sin superponerse:
@@ -95,4 +102,6 @@ de Ñeembucú, el del río más cercano).
 - `wse`: cota del agua cada `spaso` km del eje global, en cm, como diferencias
   sucesivas (el primer valor es absoluto). Mismo largo en todos los escenarios.
 - `tipo`: `serie` (lecturas DMH) o `escenario` (hipotético). Primero la serie, en orden.
+- `etiqueta`: los escenarios de récord llevan la fecha hasta la que se calculó («Récord al 27/12»). Al sumar
+  días hay que actualizarla en `w2_niveles.py`.
 - `km2`: área inundada fuera del cauce permanente según la simulación.

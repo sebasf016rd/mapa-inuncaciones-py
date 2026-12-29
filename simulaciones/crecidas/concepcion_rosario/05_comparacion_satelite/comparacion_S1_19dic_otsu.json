@@ -1,0 +1,21 @@
+{
+ "umbral_otsu_VV_dB": -10.234375,
+ "umbral_otsu_VH_dB": -17.265625,
+ "cubierto_km2": 7306.8,
+ "agua_abierta": {
+  "km2_obs": 1871.0,
+  "km2_modelo": 700.9,
+  "km2_obs_conectada_al_modelo": 593.0,
+  "CSI": 0.3,
+  "recall": 0.317,
+  "precision": 0.846
+ },
+ "abierta_mas_veg": {
+  "km2_obs": 1916.1,
+  "km2_modelo": 700.9,
+  "km2_obs_conectada_al_modelo": 593.2,
+  "CSI": 0.293,
+  "recall": 0.31,
+  "precision": 0.846
+ }
+}

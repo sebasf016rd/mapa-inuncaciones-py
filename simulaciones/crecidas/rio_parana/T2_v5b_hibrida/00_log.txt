@@ -1,0 +1,44 @@
+
+# tramo T2v5b km 0.0–348.7  v4 (lecturas hasta 27-dic) sobre v2 SWOT+ICESat-2; regla CDE (km 10.46) + forma SWOT de 15 tramos; récord CDE 33.30 m
+ventana km 0–120: 31 s, récord+4 m fuera cauce 27 km2, borde 0 celdas
+ventana km 120–240: 47 s, récord+4 m fuera cauce 12 km2, borde 0 celdas
+ventana km 240–349: 34 s, récord+4 m fuera cauce 70 km2, borde 0 celdas
+bins (km inicio) que siguen tocando el borde con 100 km: []
+bins de 10 km ampliados (km inicio: ancho): {}
+{"sigue_tocando_100km": [], "tramo": "T2v5b", "km": [0.0, 348.74], "celdas_area_calculo": 338133, "km2_area_calculo": 304.3, "celdas_dem_en_tramo": 19242056, "tiempo_s": 135.8, "ampliados": {}}
+serie_2026-12-01           62.2 km2  borde 0
+serie_2026-12-02           59.6 km2  borde 0
+serie_2026-12-03           57.1 km2  borde 0
+serie_2026-12-04           56.9 km2  borde 0
+serie_2026-12-05           56.4 km2  borde 0
+serie_2026-12-06           57.0 km2  borde 0
+serie_2026-12-07           57.6 km2  borde 0
+serie_2026-12-08           58.2 km2  borde 0
+serie_2026-12-09           58.3 km2  borde 0
+serie_2026-12-10           58.4 km2  borde 0
+serie_2026-12-11           62.3 km2  borde 0
+serie_2026-12-12           66.2 km2  borde 0
+serie_2026-12-13           70.0 km2  borde 0
+serie_2026-12-14           70.9 km2  borde 0
+serie_2026-12-15           74.5 km2  borde 0
+serie_2026-12-16           78.0 km2  borde 0
+serie_2026-12-17           84.0 km2  borde 0
+serie_2026-12-18           86.9 km2  borde 0
+serie_2026-12-19           89.5 km2  borde 0
+serie_2026-12-20           92.0 km2  borde 0
+serie_2026-12-21           94.2 km2  borde 0
+serie_2026-12-22           93.6 km2  borde 0
+serie_2026-12-23           93.6 km2  borde 0
+serie_2026-12-24           93.5 km2  borde 0
+serie_2026-12-25           92.5 km2  borde 0
+serie_2026-12-26           88.5 km2  borde 0
+serie_2026-12-27           88.5 km2  borde 0
+record                     94.2 km2  borde 0
+record_mas_0p5m            95.9 km2  borde 0
+record_mas_1m              97.5 km2  borde 0
+record_mas_1p5m            99.3 km2  borde 0
+record_mas_2m             101.2 km2  borde 0
+record_mas_2p5m           103.1 km2  borde 0
+record_mas_3m             104.7 km2  borde 0
+record_mas_3p5m           106.3 km2  borde 0
+record_mas_4m             108.3 km2  borde 0

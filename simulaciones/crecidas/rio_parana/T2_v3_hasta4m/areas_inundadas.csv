@@ -1,0 +1,5 @@
+﻿escenario,lecturas_reales,nivel_cde,cota_agua_cde,cota_agua_fin_itacua,area_inundada_km2,area_fuera_agua_permanente_km2,prof_media_m,celdas_en_borde
+record_mas_2p5m,escenario,35.46,125.28,85.54,258.3,101.7,10.28,0
+record_mas_3m,escenario,35.96,125.79,85.59,260.1,103.5,10.47,0
+record_mas_3p5m,escenario,36.46,126.3,85.64,261.5,104.9,10.67,0
+record_mas_4m,escenario,36.96,126.81,85.69,263.4,106.8,10.85,0

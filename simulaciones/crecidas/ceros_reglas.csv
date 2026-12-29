@@ -1,0 +1,19 @@
+rio,regla,km_eje,cero_usado_m_EGM2008,fuente,sigma_m,cero_swot_m,cruces_icesat2
+Paraguay,bahia_negra,15.75,73.671,ICESat-2 ATL13,0.065,76.18,17
+Paraguay,fuerte_olimpo,177.68,71.959,ICESat-2 ATL13,0.073,71.73,28
+Paraguay,isla_margarita,270.47,71.167,ICESat-2 ATL13,0.074,69.468,14
+Paraguay,vallemi,341.3,69.8,ICESat-2 ATL13,0.061,67.231,22
+Paraguay,concepcion,552.4,63.503,ICESat-2 ATL13,0.067,63.246,36
+Paraguay,puerto_antequera,661.13,60.283,ICESat-2 ATL13,0.051,60.498,27
+Paraguay,rosario,711.9,58.688,ICESat-2 ATL13,0.052,57.07,32
+Paraguay,asuncion,854.31,53.149,ICESat-2 ATL13,0.053,52.223,25
+Paraguay,villeta,887.94,52.066,ICESat-2 ATL13,0.065,50.85,13
+Paraguay,alberdi,1023.55,47.224,ICESat-2 ATL13,0.076,47.604,29
+Paraguay,pilar,1138.43,46.05,ICESat-2 ATL13,0.057,45.906,19
+Paraguay,humaita,1184.03,45.364,SWOT (sin cruces ICESat-2),,45.364,0
+Parana T1,ayolas,,55.975,ICESat-2 ATL13,0.281,58.032,
+Parana T1,coratei,,55.252,ICESat-2 ATL13,0.261,55.748,
+Parana T1,panchito_lopez,,51.551,ICESat-2 ATL13,0.116,54.227,
+Parana T1,cerrito,,50.309,ICESat-2 ATL13,0.13,51.455,
+Parana T1,ita_cora,,45.329,ICESat-2 ATL13,0.108,46.235,
+Parana T1,ita_piru,,42.489,ICESat-2 ATL13 (fijo),,,

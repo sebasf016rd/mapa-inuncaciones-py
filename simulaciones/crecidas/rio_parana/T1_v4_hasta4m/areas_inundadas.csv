@@ -1,0 +1,5 @@
+﻿escenario,lecturas_reales,nivel_ayolas,nivel_coratei,nivel_panchito_lopez,nivel_cerrito,nivel_ita_cora,nivel_ita_piru,cota_confluencia_rio_paraguay,area_inundada_km2,area_fuera_agua_permanente_km2,prof_media_m,celdas_en_borde
+record_mas_2p5m,escenario,9.15,9.0,10.13,9.8,11.25,11.78,52.44,1462.6,1089.7,5.27,0
+record_mas_3m,escenario,9.65,9.5,10.63,10.3,11.75,12.28,52.94,1533.7,1160.8,5.53,0
+record_mas_3p5m,escenario,10.15,10.0,11.13,10.8,12.25,12.78,53.44,1605.2,1231.9,5.78,0
+record_mas_4m,escenario,10.65,10.5,11.63,11.3,12.75,13.28,53.94,1688.6,1315.2,5.99,0

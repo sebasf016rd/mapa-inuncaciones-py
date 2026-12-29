@@ -1,0 +1,60 @@
+
+# tramo T1 km 0.0–220.5  reglas usadas ayolas, coratei, panchito_lopez, cerrito, ita_cora, ita_piru + empalme con el río Paraguay en la confluencia; récord ayolas 6.65, coratei 6.50, panchito_lopez 7.63, cerrito 7.30, ita_cora 8.75, ita_piru 9.28
+ventana km 0–120: 21 s, récord+2 m fuera cauce 541 km2, borde 0 celdas
+ventana km 120–220: 49 s, récord+2 m fuera cauce 1127 km2, borde 0 celdas
+bins de 10 km ampliados (km inicio: ancho): {"200": 60.0, "210": 40.0}
+{"tramo": "T1", "km": [0.0, 220.5], "celdas_area_calculo": 4907414, "km2_area_calculo": 4416.7, "celdas_dem_en_tramo": 13695390, "tiempo_s": 77.1, "ampliados": {"20": 60.0, "21": 40.0}}
+serie_2026-12-01          710.3 km2  borde 0
+serie_2026-12-02          730.3 km2  borde 0
+serie_2026-12-03          736.4 km2  borde 0
+serie_2026-12-04          724.8 km2  borde 0
+serie_2026-12-05          703.0 km2  borde 0
+serie_2026-12-06          679.5 km2  borde 0
+serie_2026-12-07          664.7 km2  borde 0
+serie_2026-12-08          654.8 km2  borde 0
+serie_2026-12-09          652.8 km2  borde 0
+serie_2026-12-10          648.3 km2  borde 0
+serie_2026-12-11          657.1 km2  borde 0
+serie_2026-12-12          668.9 km2  borde 0
+serie_2026-12-13          687.1 km2  borde 0
+serie_2026-12-14          710.8 km2  borde 0
+serie_2026-12-15          825.2 km2  borde 0
+serie_2026-12-16          906.3 km2  borde 0
+serie_2026-12-17          988.6 km2  borde 0
+serie_2026-12-18         1082.1 km2  borde 0
+serie_2026-12-19         1178.8 km2  borde 0
+record                   1119.2 km2  borde 0
+record_mas_0p5m          1267.0 km2  borde 0
+record_mas_1m            1424.8 km2  borde 0
+record_mas_1p5m          1536.2 km2  borde 0
+record_mas_2m            1667.6 km2  borde 0
+
+# tramo T1 km 0.0–220.5  reglas usadas ayolas, coratei, panchito_lopez, cerrito, ita_cora, ita_piru + empalme con el río Paraguay en la confluencia; récord ayolas 6.65, coratei 6.50, panchito_lopez 7.63, cerrito 7.30, ita_cora 8.75, ita_piru 9.28
+ventana km 0–120: 47 s, récord+2 m fuera cauce 541 km2, borde 0 celdas
+ventana km 120–220: 43 s, récord+2 m fuera cauce 641 km2, borde 0 celdas
+bins de 10 km ampliados (km inicio: ancho): {}
+{"tramo": "T1", "km": [0.0, 220.5], "celdas_area_calculo": 3773068, "km2_area_calculo": 3395.8, "celdas_dem_en_tramo": 20381580, "tiempo_s": 97.8, "ampliados": {}}
+serie_2026-12-01          611.8 km2  borde 0
+serie_2026-12-02          623.9 km2  borde 0
+serie_2026-12-03          626.1 km2  borde 0
+serie_2026-12-04          615.4 km2  borde 0
+serie_2026-12-05          594.7 km2  borde 0
+serie_2026-12-06          575.1 km2  borde 0
+serie_2026-12-07          562.9 km2  borde 0
+serie_2026-12-08          557.4 km2  borde 0
+serie_2026-12-09          556.9 km2  borde 0
+serie_2026-12-10          555.7 km2  borde 0
+serie_2026-12-11          564.1 km2  borde 0
+serie_2026-12-12          572.9 km2  borde 0
+serie_2026-12-13          588.6 km2  borde 0
+serie_2026-12-14          608.3 km2  borde 0
+serie_2026-12-15          688.5 km2  borde 0
+serie_2026-12-16          733.0 km2  borde 0
+serie_2026-12-17          781.7 km2  borde 0
+serie_2026-12-18          851.0 km2  borde 0
+serie_2026-12-19          912.2 km2  borde 0
+record                    914.3 km2  borde 0
+record_mas_0p5m           986.6 km2  borde 0
+record_mas_1m            1060.6 km2  borde 0
+record_mas_1p5m          1126.0 km2  borde 0
+record_mas_2m            1182.4 km2  borde 0

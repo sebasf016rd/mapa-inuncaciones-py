@@ -1,0 +1,9 @@
+v6b HÍBRIDA (28-dic-2026) — igual que v5/v6 salvo el DEM:
+- FABDEM V1-2 (sin edificios ni árboles; Hawker et al. 2022, CC BY-NC-SA 4.0) dentro de las manchas urbanas de OSM, Copernicus GLO-30
+  en el resto, con transición lineal de 150 m (peso guardado en v6b_hibrida\dem_recortados_hibrido\*_peso_fabdem.tif).
+- Urbano = landuse residential/commercial/industrial/retail ∪ densidad de edificios OSM ≥8 % en ventana de 270 m (cierre de 60 m).
+  No se usan polígonos place=* (en OSM PY suelen ser límites municipales). Fuente: datos_OSM\paraguay-latest.osm.pbf (15-dic).
+  Scripts: crecidas_rios\v6b_hibrida\extraer_osm.py, armar_dem_hibrido.py.
+- Simulación: paso3_simular_v6b.py A|B|C, paso7_union_v6b.py; Paraná: rio_parana\T1_v6b_hibrida, T2_v5b_hibrida, union_confluencia_v6b_hibrida.
+- Verificación: diagnostico_concepcion_28dic\verificacion_v5_v6_v6b.txt; áreas y CSI: crecidas_rios\comparacion_v5_v6_v6b.txt y areas_fuera_cauce_v5_v6_v6b.csv.
+- QGIS: exec(open(r"D:/KAO/test/Floods Itapua/crecidas_rios/cargar_qgis_v6b_hibrida.py", encoding="utf-8").read())

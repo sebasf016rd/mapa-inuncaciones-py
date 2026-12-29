@@ -1,0 +1,129 @@
+{
+ "bahia_negra": {
+  "cero_m_EGM2008": 76.18,
+  "n": 12,
+  "n_total": 14,
+  "desvio_m": 0.106,
+  "min": 75.906,
+  "max": 76.36,
+  "km_eje": 15.75,
+  "metodo": "SWOT extrapolado 74 km desde los tramos km 90\u2013100 (no hay tramos \u00fatiles m\u00e1s cerca)"
+ },
+ "fuerte_olimpo": {
+  "cero_m_EGM2008": 71.73,
+  "n": 12,
+  "n_total": 12,
+  "desvio_m": 0.127,
+  "min": 71.54,
+  "max": 71.922,
+  "km_eje": 177.68
+ },
+ "isla_margarita": {
+  "cero_m_EGM2008": 69.463,
+  "n": 183,
+  "desvio_m": 0.095,
+  "min": 69.158,
+  "max": 69.706,
+  "km_eje": 270.47,
+  "metodo": "interpolado entre Fuerte Olimpo y Vallem\u00ed (sin SWOT \u00fatil)"
+ },
+ "puerto_murtinho": {
+  "cero_m_EGM2008": 69.463,
+  "n": 137,
+  "desvio_m": 0.192,
+  "min": 67.402,
+  "max": 69.528,
+  "km_eje": 270.82,
+  "metodo": "interpolado entre Fuerte Olimpo y Vallem\u00ed (sin SWOT \u00fatil)"
+ },
+ "vallemi": {
+  "cero_m_EGM2008": 67.222,
+  "n": 13,
+  "n_total": 14,
+  "desvio_m": 0.082,
+  "min": 67.024,
+  "max": 67.291,
+  "km_eje": 341.3
+ },
+ "concepcion": {
+  "cero_m_EGM2008": 63.246,
+  "n": 11,
+  "n_total": 11,
+  "desvio_m": 0.069,
+  "min": 63.153,
+  "max": 63.417,
+  "km_eje": 552.4
+ },
+ "puerto_antequera": {
+  "cero_m_EGM2008": 60.419,
+  "n": 11,
+  "n_total": 14,
+  "desvio_m": 0.082,
+  "min": 60.282,
+  "max": 60.581,
+  "km_eje": 661.13
+ },
+ "rosario": {
+  "cero_m_EGM2008": 57.134,
+  "n": 7,
+  "n_total": 10,
+  "desvio_m": 0.271,
+  "min": 56.64,
+  "max": 57.59,
+  "km_eje": 711.9
+ },
+ "asuncion": {
+  "cero_m_EGM2008": 52.601,
+  "n": 13,
+  "n_total": 13,
+  "desvio_m": 0.804,
+  "min": 50.584,
+  "max": 53.663,
+  "km_eje": 854.31
+ },
+ "ita_enramada": {
+  "cero_m_EGM2008": 50.491,
+  "n": 7,
+  "n_total": 7,
+  "desvio_m": 0.274,
+  "min": 50.131,
+  "max": 50.892,
+  "km_eje": 866.19
+ },
+ "villeta": {
+  "cero_m_EGM2008": 50.761,
+  "n": 8,
+  "n_total": 11,
+  "desvio_m": 0.061,
+  "min": 50.673,
+  "max": 50.886,
+  "km_eje": 887.94
+ },
+ "alberdi": {
+  "cero_m_EGM2008": 47.589,
+  "n": 7,
+  "n_total": 7,
+  "desvio_m": 0.097,
+  "min": 47.443,
+  "max": 47.763,
+  "km_eje": 1023.55
+ },
+ "pilar": {
+  "cero_m_EGM2008": 45.909,
+  "n": 16,
+  "n_total": 17,
+  "desvio_m": 0.104,
+  "min": 45.649,
+  "max": 46.119,
+  "km_eje": 1138.43
+ },
+ "humaita": {
+  "cero_m_EGM2008": 45.364,
+  "n": 5,
+  "n_total": 6,
+  "desvio_m": 0.104,
+  "min": 45.125,
+  "max": 45.41,
+  "km_eje": 1184.03
+ }
+}

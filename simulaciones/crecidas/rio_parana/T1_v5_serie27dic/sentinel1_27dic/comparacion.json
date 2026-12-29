@@ -1,0 +1,56 @@
+{
+ "dic19_VH<-20": {
+  "cubierto_km2": 1647.6,
+  "radar_km2": 607.1,
+  "modelo_km2": 536.4,
+  "ambos_km2": 385.2,
+  "pct_modelo_confirmado": 71.8,
+  "pct_radar_en_modelo": 63.4,
+  "CSI": 0.508
+ },
+ "dic19_VH<-18": {
+  "cubierto_km2": 1647.6,
+  "radar_km2": 780.6,
+  "modelo_km2": 536.4,
+  "ambos_km2": 427.8,
+  "pct_modelo_confirmado": 79.8,
+  "pct_radar_en_modelo": 54.8,
+  "CSI": 0.481
+ },
+ "dic24_VH<-20": {
+  "cubierto_km2": 806.8,
+  "radar_km2": 122.0,
+  "modelo_km2": 215.5,
+  "ambos_km2": 95.9,
+  "pct_modelo_confirmado": 44.5,
+  "pct_radar_en_modelo": 78.6,
+  "CSI": 0.397
+ },
+ "dic24_VH<-18": {
+  "cubierto_km2": 806.8,
+  "radar_km2": 197.4,
+  "modelo_km2": 215.5,
+  "ambos_km2": 124.7,
+  "pct_modelo_confirmado": 57.9,
+  "pct_radar_en_modelo": 63.1,
+  "CSI": 0.432
+ },
+ "dic26_VH<-20": {
+  "cubierto_km2": 0.5,
+  "radar_km2": 0.0,
+  "modelo_km2": 0.0,
+  "ambos_km2": 0.0,
+  "pct_modelo_confirmado": 0.0,
+  "pct_radar_en_modelo": 0.0,
+  "CSI": 0.0
+ },
+ "dic26_VH<-18": {
+  "cubierto_km2": 0.5,
+  "radar_km2": 0.0,
+  "modelo_km2": 0.0,
+  "ambos_km2": 0.0,
+  "pct_modelo_confirmado": 75.0,
+  "pct_radar_en_modelo": 7.1,
+  "CSI": 0.07
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "dic19_VH<-20": {
+  "cubierto_km2": 1468.5,
+  "radar_km2": 277.0,
+  "modelo_km2": 310.5,
+  "ambos_km2": 159.0,
+  "pct_modelo_confirmado": 51.2,
+  "pct_radar_en_modelo": 57.4,
+  "CSI": 0.371
+ },
+ "dic19_VH<-18": {
+  "cubierto_km2": 1468.5,
+  "radar_km2": 407.1,
+  "modelo_km2": 310.5,
+  "ambos_km2": 207.6,
+  "pct_modelo_confirmado": 66.9,
+  "pct_radar_en_modelo": 51.0,
+  "CSI": 0.407
+ }
+}

@@ -1,0 +1,35 @@
+Could Not Find D:\ANACONDA\envs\qgis_dev\Library\etc\OpenCL\vendors\temp.txt
+
+# tramo B km 711.9–1232.2  reglas usadas ['bahia_negra', 'fuerte_olimpo', 'isla_margarita', 'vallemi', 'concepcion', 'puerto_antequera', 'rosario', 'asuncion', 'villeta', 'alberdi', 'pilar', 'humaita']
+récord por regla: bahia_negra 6.95, fuerte_olimpo 9.60, isla_margarita 7.70, vallemi 8.56, concepcion 8.68, puerto_antequera 8.21, rosario 8.52, asuncion 9.01, villeta 8.94, alberdi 10.14, pilar 10.05, humaita 7.74
+ventana km 712–832: 39 s, récord+2 m fuera cauce 2357 km2, borde 5 celdas
+ventana km 832–952: 41 s, récord+2 m fuera cauce 1119 km2, borde 0 celdas
+ventana km 952–1072: 52 s, récord+2 m fuera cauce 4455 km2, borde 2456 celdas
+ventana km 1072–1192: 54 s, récord+2 m fuera cauce 2131 km2, borde 0 celdas
+ventana km 1192–1232: 25 s, récord+2 m fuera cauce 317 km2, borde 0 celdas
+bins de 10 km ampliados (km inicio: ancho): {"740": 40.0, "780": 40.0, "820": 40.0, "840": 40.0, "930": 40.0, "950": 60.0, "960": 40.0, "980": 60.0, "990": 60.0, "1000": 40.0, "1030": 60.0, "1050": 60.0, "1060": 60.0, "1080": 40.0, "1090": 40.0, "1140": 40.0, "1180": 60.0, "1220": 40.0}
+{"tramo": "B", "km": [711.9, 1232.22], "celdas_area_calculo": 18964441, "km2_area_calculo": 17068.0, "celdas_dem_en_tramo": 43852034, "tiempo_s": 230.1, "ampliados": {"74": 40.0, "78": 40.0, "82": 40.0, "84": 40.0, "93": 40.0, "95": 60.0, "96": 40.0, "98": 60.0, "99": 60.0, "100": 40.0, "103": 60.0, "105": 60.0, "106": 60.0, "108": 40.0, "109": 40.0, "114": 40.0, "118": 60.0, "122": 40.0}}
+serie_2026-12-01          357.3 km2  borde 0
+serie_2026-12-02          447.3 km2  borde 0
+serie_2026-12-03          525.5 km2  borde 0
+serie_2026-12-04          601.3 km2  borde 0
+serie_2026-12-05          700.9 km2  borde 0
+serie_2026-12-06          775.2 km2  borde 0
+serie_2026-12-07          878.9 km2  borde 0
+serie_2026-12-08          954.0 km2  borde 0
+serie_2026-12-09         1025.3 km2  borde 0
+serie_2026-12-10         1103.4 km2  borde 0
+serie_2026-12-11         1196.2 km2  borde 0
+serie_2026-12-12         1318.8 km2  borde 0
+serie_2026-12-13         1439.6 km2  borde 0
+serie_2026-12-14         1546.3 km2  borde 0
+serie_2026-12-15         1751.9 km2  borde 0
+serie_2026-12-16         1893.7 km2  borde 0
+serie_2026-12-17         2045.6 km2  borde 0
+serie_2026-12-18         2181.6 km2  borde 0
+serie_2026-12-19         2381.1 km2  borde 0
+record                   4105.6 km2  borde 20
+record_mas_0p5m          5387.2 km2  borde 363
+record_mas_1m            6631.1 km2  borde 1352
+record_mas_1p5m          8472.7 km2  borde 2002
+record_mas_2m           10379.2 km2  borde 2461

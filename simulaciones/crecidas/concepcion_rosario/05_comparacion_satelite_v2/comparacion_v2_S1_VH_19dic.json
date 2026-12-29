@@ -1,0 +1,23 @@
+{
+ "cubierto_radar_en_area_calculo_km2": 2998.8,
+ "VH<-20": {
+  "radar_km2": 467.8,
+  "modelo_km2": 361.1,
+  "ambos_km2": 200.8,
+  "solo_modelo_km2": 160.3,
+  "solo_radar_km2": 267.0,
+  "pct_modelo_confirmado": 55.6,
+  "pct_radar_cubierto_por_modelo": 42.9,
+  "CSI": 0.32
+ },
+ "VH<-18": {
+  "radar_km2": 741.6,
+  "modelo_km2": 361.1,
+  "ambos_km2": 253.2,
+  "solo_modelo_km2": 107.8,
+  "solo_radar_km2": 488.3,
+  "pct_modelo_confirmado": 70.1,
+  "pct_radar_cubierto_por_modelo": 34.1,
+  "CSI": 0.298
+ }
+}

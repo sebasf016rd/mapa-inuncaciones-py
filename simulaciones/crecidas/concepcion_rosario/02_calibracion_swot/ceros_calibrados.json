@@ -1,0 +1,29 @@
+{
+ "Concepcion": {
+  "cero_m_EGM2008": 63.246,
+  "n": 11,
+  "n_total": 11,
+  "desvio_m": 0.069,
+  "MAD_m": 0.038,
+  "min": 63.153,
+  "max": 63.417
+ },
+ "Antequera": {
+  "cero_m_EGM2008": 60.498,
+  "n": 11,
+  "n_total": 11,
+  "desvio_m": 0.155,
+  "MAD_m": 0.083,
+  "min": 60.281,
+  "max": 60.809
+ },
+ "Rosario": {
+  "cero_m_EGM2008": 57.07,
+  "n": 4,
+  "n_total": 4,
+  "desvio_m": 0.099,
+  "MAD_m": 0.077,
+  "min": 56.914,
+  "max": 57.161
+ }
+}

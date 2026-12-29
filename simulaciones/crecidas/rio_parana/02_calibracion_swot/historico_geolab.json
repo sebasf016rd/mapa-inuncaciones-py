@@ -1,0 +1,62 @@
+{
+ "cde": {
+  "min": 2.71,
+  "fecha_min": "2021-07-05",
+  "max": 30.4,
+  "fecha_max": "2023-10-31"
+ },
+ "cerrito": {
+  "min": -0.4,
+  "fecha_min": "2021-12-29",
+  "max": 6.7,
+  "fecha_max": "2023-11-08"
+ },
+ "ita_piru": {
+  "min": 0.02,
+  "fecha_min": "2022-02-04",
+  "max": 9.94,
+  "fecha_max": "2021-05-08"
+ },
+ "paso_patria": {
+  "min": 0.01,
+  "fecha_min": "2022-01-13",
+  "max": 9.83,
+  "fecha_max": "2025-09-20"
+ },
+ "ayolas": {
+  "min": 0.0,
+  "fecha_min": "2007-09-13",
+  "max": 6.65,
+  "fecha_max": "1997-02-07"
+ },
+ "panchito_lopez": {
+  "min": 0.1,
+  "fecha_min": "2020-10-23",
+  "max": 7.04,
+  "fecha_max": "2023-11-07"
+ },
+ "coratei": {
+  "min": -0.29,
+  "fecha_min": "2022-02-22",
+  "max": 6.35,
+  "fecha_max": "2023-11-07"
+ },
+ "ita_cora": {
+  "min": 0.6,
+  "fecha_min": "2021-05-24",
+  "max": 8.21,
+  "fecha_max": "2023-11-09"
+ },
+ "san_cosme": {
+  "min": 0.75,
+  "fecha_min": "2025-03-28",
+  "max": 10.35,
+  "fecha_max": "2023-11-09"
+ },
+ "encarnacion": {
+  "min": 3.1,
+  "fecha_min": "2026-04-11",
+  "max": 12.0,
+  "fecha_max": "2023-12-31"
+ }
+}

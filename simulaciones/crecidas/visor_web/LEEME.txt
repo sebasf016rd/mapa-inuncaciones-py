@@ -1,0 +1,8 @@
+VISOR WEB DE CRECIDAS – datos (20-dic-2026)
+crecidas_demo.zip: demo/crecidas/teselas/ (1.138 teselas + indice.json) y demo/crecidas/niveles.json, listos para copiar en la raíz del repo
+mapa-inuncaciones-py (rama claude/project-thread-4klivz). 1.140 archivos, 38 MB.
+Versiones usadas: río Paraguay v3, Paraná T1 v2, T2 v2.
+rasters/: F.tif (cota de desborde), C.tif (km del eje global), P.tif (cauce permanente) – EPSG:32721, 30 m.
+datos/verificacion_areas.json: área visor vs simulación (dif. máx. 1,5 %).
+scripts/: w1_rasters_FCP.py, w2_niveles.py, w3_verificar.py (entorno conda crecidas_web). Teselas con herramientas/crecidas_teselas.py del repo.
+Orden para rehacer: w2_niveles.py -> w1_rasters_FCP.py (usa niveles.json como superficie de referencia 19-dic) -> w3_verificar.py -> crecidas_teselas.py.

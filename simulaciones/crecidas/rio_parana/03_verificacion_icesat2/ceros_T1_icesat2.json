@@ -1,0 +1,36 @@
+{
+ "ayolas": {
+  "cero_icesat2": 55.975,
+  "error_est": 0.281,
+  "cero_actual": 58.032,
+  "diferencia": -2.057
+ },
+ "coratei": {
+  "cero_icesat2": 55.252,
+  "error_est": 0.261,
+  "cero_actual": 55.748,
+  "diferencia": -0.496
+ },
+ "panchito_lopez": {
+  "cero_icesat2": 51.551,
+  "error_est": 0.116,
+  "cero_actual": 54.227,
+  "diferencia": -2.676
+ },
+ "cerrito": {
+  "cero_icesat2": 50.309,
+  "error_est": 0.13,
+  "cero_actual": 51.455,
+  "diferencia": -1.146
+ },
+ "ita_cora": {
+  "cero_icesat2": 45.329,
+  "error_est": 0.108,
+  "cero_actual": 46.235,
+  "diferencia": -0.906
+ },
+ "ita_piru": {
+  "cero_icesat2": 42.489,
+  "fijo": true
+ }
+}

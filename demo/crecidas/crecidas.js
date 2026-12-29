@@ -10,7 +10,7 @@ const fmt = (v, d = 2) => v.toLocaleString('es-PY', {minimumFractionDigits: d, m
 
 const map = L.map('mapa', {zoomControl: true, attributionControl: false, fadeAnimation: false, minZoom: 5, maxZoom: 18});
 L.control.attribution({position: 'bottomleft', prefix: false})
-  .addAttribution('Niveles: DMH/DINAC vía GEOlab AEP · Altimetría: NASA/CNES SWOT, ICESat-2 · DEM: Copernicus').addTo(map);
+  .addAttribution('Niveles: DMH/DINAC vía GEOlab AEP · Altimetría: SWOT, ICESat-2 · DEM: Copernicus, FABDEM').addTo(map);
 const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',
   {maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
 const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
@@ -247,7 +247,8 @@ async function consultar(punto, lugar = '', globo) {
       const t = document.createElement('canvas'); t.width = t.height = 256;
       const g = t.getContext('2d'); g.drawImage(img, 0, 0);
       const [r, gg, b, a] = g.getImageData(Math.floor(p.x) - x * 256, Math.floor(p.y) - y * 256, 1, 1).data;
-      if (a === 255) {
+      if (a !== 255) txt = 'Fuera del área simulada o sin agua en ningún escenario.';
+      else {
         const v = (r << 16) | (gg << 8) | b, f = v & 4095, c = v >>> 12;
         if (f === 0) txt = 'Cauce permanente del río.';
         else {

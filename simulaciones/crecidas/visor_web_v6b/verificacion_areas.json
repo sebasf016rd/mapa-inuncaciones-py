@@ -1,0 +1,326 @@
+[
+ {
+  "escenario": "01/12/2026",
+  "sim_py_t1": 1602.1,
+  "visor_py_t1": 1596.1,
+  "dif_pct_py_t1": -0.37,
+  "sim_t2": 62.2,
+  "visor_t2": 62.2,
+  "dif_pct_t2": 0.03
+ },
+ {
+  "escenario": "02/12/2026",
+  "sim_py_t1": 1789.6,
+  "visor_py_t1": 1783.5,
+  "dif_pct_py_t1": -0.34,
+  "sim_t2": 59.6,
+  "visor_t2": 59.6,
+  "dif_pct_t2": 0.01
+ },
+ {
+  "escenario": "03/12/2026",
+  "sim_py_t1": 1964.0,
+  "visor_py_t1": 1953.5,
+  "dif_pct_py_t1": -0.53,
+  "sim_t2": 57.1,
+  "visor_t2": 57.1,
+  "dif_pct_t2": -0.06
+ },
+ {
+  "escenario": "04/12/2026",
+  "sim_py_t1": 2053.6,
+  "visor_py_t1": 2050.6,
+  "dif_pct_py_t1": -0.15,
+  "sim_t2": 56.9,
+  "visor_t2": 56.9,
+  "dif_pct_t2": 0.0
+ },
+ {
+  "escenario": "05/12/2026",
+  "sim_py_t1": 2131.6,
+  "visor_py_t1": 2131.1,
+  "dif_pct_py_t1": -0.02,
+  "sim_t2": 56.4,
+  "visor_t2": 56.4,
+  "dif_pct_t2": -0.01
+ },
+ {
+  "escenario": "06/12/2026",
+  "sim_py_t1": 2238.6000000000004,
+  "visor_py_t1": 2230.3,
+  "dif_pct_py_t1": -0.37,
+  "sim_t2": 57.0,
+  "visor_t2": 57.0,
+  "dif_pct_t2": -0.04
+ },
+ {
+  "escenario": "07/12/2026",
+  "sim_py_t1": 2339.0,
+  "visor_py_t1": 2334.0,
+  "dif_pct_py_t1": -0.21,
+  "sim_t2": 57.6,
+  "visor_t2": 57.6,
+  "dif_pct_t2": -0.04
+ },
+ {
+  "escenario": "08/12/2026",
+  "sim_py_t1": 2433.1000000000004,
+  "visor_py_t1": 2427.1,
+  "dif_pct_py_t1": -0.25,
+  "sim_t2": 58.2,
+  "visor_t2": 58.2,
+  "dif_pct_t2": 0.03
+ },
+ {
+  "escenario": "09/12/2026",
+  "sim_py_t1": 2548.1,
+  "visor_py_t1": 2541.1,
+  "dif_pct_py_t1": -0.27,
+  "sim_t2": 58.3,
+  "visor_t2": 58.3,
+  "dif_pct_t2": -0.06
+ },
+ {
+  "escenario": "10/12/2026",
+  "sim_py_t1": 2666.4,
+  "visor_py_t1": 2659.9,
+  "dif_pct_py_t1": -0.24,
+  "sim_t2": 58.4,
+  "visor_t2": 58.3,
+  "dif_pct_t2": -0.11
+ },
+ {
+  "escenario": "11/12/2026",
+  "sim_py_t1": 2829.8999999999996,
+  "visor_py_t1": 2833.7,
+  "dif_pct_py_t1": 0.13,
+  "sim_t2": 62.3,
+  "visor_t2": 62.3,
+  "dif_pct_t2": -0.02
+ },
+ {
+  "escenario": "12/12/2026",
+  "sim_py_t1": 3088.3,
+  "visor_py_t1": 3083.0,
+  "dif_pct_py_t1": -0.17,
+  "sim_t2": 66.2,
+  "visor_t2": 66.2,
+  "dif_pct_t2": -0.02
+ },
+ {
+  "escenario": "13/12/2026",
+  "sim_py_t1": 3354.1,
+  "visor_py_t1": 3348.6,
+  "dif_pct_py_t1": -0.16,
+  "sim_t2": 70.0,
+  "visor_t2": 70.0,
+  "dif_pct_t2": -0.01
+ },
+ {
+  "escenario": "14/12/2026",
+  "sim_py_t1": 3635.6,
+  "visor_py_t1": 3634.7,
+  "dif_pct_py_t1": -0.02,
+  "sim_t2": 70.9,
+  "visor_t2": 71.0,
+  "dif_pct_t2": 0.17
+ },
+ {
+  "escenario": "15/12/2026",
+  "sim_py_t1": 4034.8999999999996,
+  "visor_py_t1": 4030.7,
+  "dif_pct_py_t1": -0.1,
+  "sim_t2": 74.5,
+  "visor_t2": 74.5,
+  "dif_pct_t2": 0.01
+ },
+ {
+  "escenario": "16/12/2026",
+  "sim_py_t1": 4407.8,
+  "visor_py_t1": 4398.6,
+  "dif_pct_py_t1": -0.21,
+  "sim_t2": 78.0,
+  "visor_t2": 77.9,
+  "dif_pct_t2": -0.07
+ },
+ {
+  "escenario": "17/12/2026",
+  "sim_py_t1": 4758.1,
+  "visor_py_t1": 4749.7,
+  "dif_pct_py_t1": -0.18,
+  "sim_t2": 84.0,
+  "visor_t2": 83.9,
+  "dif_pct_t2": -0.11
+ },
+ {
+  "escenario": "18/12/2026",
+  "sim_py_t1": 5108.4,
+  "visor_py_t1": 5074.8,
+  "dif_pct_py_t1": -0.66,
+  "sim_t2": 86.9,
+  "visor_t2": 86.9,
+  "dif_pct_t2": -0.05
+ },
+ {
+  "escenario": "19/12/2026",
+  "sim_py_t1": 5507.8,
+  "visor_py_t1": 5492.3,
+  "dif_pct_py_t1": -0.28,
+  "sim_t2": 89.5,
+  "visor_t2": 89.5,
+  "dif_pct_t2": 0.01
+ },
+ {
+  "escenario": "20/12/2026",
+  "sim_py_t1": 6024.5,
+  "visor_py_t1": 6003.4,
+  "dif_pct_py_t1": -0.35,
+  "sim_t2": 92.0,
+  "visor_t2": 92.0,
+  "dif_pct_t2": -0.02
+ },
+ {
+  "escenario": "21/12/2026",
+  "sim_py_t1": 6553.0,
+  "visor_py_t1": 6516.7,
+  "dif_pct_py_t1": -0.55,
+  "sim_t2": 94.2,
+  "visor_t2": 94.2,
+  "dif_pct_t2": -0.04
+ },
+ {
+  "escenario": "22/12/2026",
+  "sim_py_t1": 7075.1,
+  "visor_py_t1": 6974.7,
+  "dif_pct_py_t1": -1.42,
+  "sim_t2": 93.6,
+  "visor_t2": 93.6,
+  "dif_pct_t2": -0.03
+ },
+ {
+  "escenario": "23/12/2026",
+  "sim_py_t1": 7422.5,
+  "visor_py_t1": 7326.6,
+  "dif_pct_py_t1": -1.29,
+  "sim_t2": 93.6,
+  "visor_t2": 93.6,
+  "dif_pct_t2": -0.03
+ },
+ {
+  "escenario": "24/12/2026",
+  "sim_py_t1": 7768.400000000001,
+  "visor_py_t1": 7714.4,
+  "dif_pct_py_t1": -0.69,
+  "sim_t2": 93.5,
+  "visor_t2": 93.6,
+  "dif_pct_t2": 0.06
+ },
+ {
+  "escenario": "25/12/2026",
+  "sim_py_t1": 8219.400000000001,
+  "visor_py_t1": 8112.4,
+  "dif_pct_py_t1": -1.3,
+  "sim_t2": 92.5,
+  "visor_t2": 92.5,
+  "dif_pct_t2": -0.02
+ },
+ {
+  "escenario": "26/12/2026",
+  "sim_py_t1": 8516.400000000001,
+  "visor_py_t1": 8414.7,
+  "dif_pct_py_t1": -1.19,
+  "sim_t2": 88.5,
+  "visor_t2": 88.5,
+  "dif_pct_t2": 0.04
+ },
+ {
+  "escenario": "27/12/2026",
+  "sim_py_t1": 8863.400000000001,
+  "visor_py_t1": 8763.7,
+  "dif_pct_py_t1": -1.12,
+  "sim_t2": 88.5,
+  "visor_t2": 88.5,
+  "dif_pct_t2": 0.04
+ },
+ {
+  "escenario": "Récord",
+  "sim_py_t1": 9813.3,
+  "visor_py_t1": 9713.2,
+  "dif_pct_py_t1": -1.02,
+  "sim_t2": 94.2,
+  "visor_t2": 94.2,
+  "dif_pct_t2": -0.04
+ },
+ {
+  "escenario": "Récord +0,5 m",
+  "sim_py_t1": 12667.2,
+  "visor_py_t1": 12646.8,
+  "dif_pct_py_t1": -0.16,
+  "sim_t2": 95.9,
+  "visor_t2": 95.9,
+  "dif_pct_t2": 0.05
+ },
+ {
+  "escenario": "Récord +1 m",
+  "sim_py_t1": 15388.7,
+  "visor_py_t1": 15339.3,
+  "dif_pct_py_t1": -0.32,
+  "sim_t2": 97.5,
+  "visor_t2": 97.5,
+  "dif_pct_t2": 0.02
+ },
+ {
+  "escenario": "Récord +1,5 m",
+  "sim_py_t1": 17942.5,
+  "visor_py_t1": 17883.4,
+  "dif_pct_py_t1": -0.33,
+  "sim_t2": 99.3,
+  "visor_t2": 99.2,
+  "dif_pct_t2": -0.05
+ },
+ {
+  "escenario": "Récord +2 m",
+  "sim_py_t1": 20015.1,
+  "visor_py_t1": 19914.0,
+  "dif_pct_py_t1": -0.5,
+  "sim_t2": 101.2,
+  "visor_t2": 101.1,
+  "dif_pct_t2": -0.07
+ },
+ {
+  "escenario": "Récord +2,5 m",
+  "sim_py_t1": 21916.8,
+  "visor_py_t1": 21796.7,
+  "dif_pct_py_t1": -0.55,
+  "sim_t2": 103.1,
+  "visor_t2": 103.1,
+  "dif_pct_t2": 0.02
+ },
+ {
+  "escenario": "Récord +3 m",
+  "sim_py_t1": 23957.5,
+  "visor_py_t1": 23773.4,
+  "dif_pct_py_t1": -0.77,
+  "sim_t2": 104.7,
+  "visor_t2": 104.7,
+  "dif_pct_t2": -0.02
+ },
+ {
+  "escenario": "Récord +3,5 m",
+  "sim_py_t1": 25769.4,
+  "visor_py_t1": 25508.1,
+  "dif_pct_py_t1": -1.01,
+  "sim_t2": 106.3,
+  "visor_t2": 106.3,
+  "dif_pct_t2": -0.03
+ },
+ {
+  "escenario": "Récord +4 m",
+  "sim_py_t1": 27531.1,
+  "visor_py_t1": 27249.4,
+  "dif_pct_py_t1": -1.02,
+  "sim_t2": 108.3,
+  "visor_t2": 108.3,
+  "dif_pct_t2": 0.02
+ }
+]
