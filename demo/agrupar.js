@@ -6,7 +6,8 @@ const TIPOS = {
   vigente: ['var(--rojo)', 'aviso vigente', 'avisos vigentes'],
   previo: ['var(--amarillo)', 'aviso previo', 'avisos previos'],
   luz: ['#cf720b', 'reporte de luz', 'reportes de luz'],
-  vecinal: ['var(--verde)', 'reporte vecinal', 'reportes vecinales']
+  vecinal: ['var(--verde)', 'reporte vecinal', 'reportes vecinales'],
+  donacion: ['#a3246f', 'punto de donación', 'puntos de donación']
 };
 
 // Cada punto se suma al grupo más cercano dentro de RADIO o empieza uno nuevo.

@@ -1566,6 +1566,19 @@ const comunidad = Promise.all([import('./comunidad/mapa.js'), grupos])
   .then(([m, g]) => m.iniciar(map, controlCapas, margenes, g, actualizarVecinales))
   .catch(() => { actualizarVecinales(null); console.warn('No se pudo iniciar la capa vecinal.'); });
 
+/* solo-demo */
+// Puntos de donación extraídos de Esri Paraguay (donaciones/LEEME.md). No se mezclan con los reportes inventados del ejemplo.
+if (conCamino) {
+  const hoja = document.createElement('link');
+  hoja.rel = 'stylesheet';
+  hoja.href = 'donaciones/capa.css';
+  document.head.append(hoja);
+  Promise.all([import('./donaciones/capa.js'), grupos]).then(([m, g]) => m.iniciar({map, controlCapas, margenes, grupos: g,
+    ahora: horaServidor, llegar: (punto, nombre) => abrirCamino().then(c => c?.usar(punto, nombre))}))
+    .catch(() => console.warn('No se pudo iniciar la capa de donaciones.'));
+}
+/* /solo-demo */
+
 addEventListener('hashchange', cambiarVista);
 cambiarVista();
 // Al volver a la página se revisa si lo que quedó abierto ya es viejo.
