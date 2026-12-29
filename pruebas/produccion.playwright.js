@@ -8,7 +8,9 @@ async page => {
   await contexto.grantPermissions(['geolocation'], {origin: sitio});
   await contexto.setGeolocation({latitude: -27.318, longitude: -55.885, accuracy: 20});
   await page.addInitScript(() => {
-    Object.defineProperty(navigator, 'connection', {value: undefined, configurable: true});
+    // En la primera visita no instalar el service worker: la prueba necesita simular varios fallos de red.
+    const red = location.search === '?sinSatelite' ? {saveData: true} : undefined;
+    Object.defineProperty(navigator, 'connection', {value: red, configurable: true});
     const leer = navigator.geolocation.getCurrentPosition.bind(navigator.geolocation);
     window.lecturasGPS = 0;
     navigator.geolocation.getCurrentPosition = (...args) => {
@@ -17,8 +19,16 @@ async page => {
     };
   });
   const reportes = [];
+  let entregarModulo, entregarImagenes;
+  const moduloPendiente = new Promise(ok => { entregarModulo = ok; });
+  const imagenesPendientes = new Promise(ok => { entregarImagenes = ok; });
   await page.route('**/*', async ruta => {
     const req = ruta.request(), url = req.url();
+    if (url === sitio + '/satelite.js') {
+      await moduloPendiente;
+      return ruta.fulfill({status: 503, body: ''});
+    }
+    if (url.includes('World_Imagery/MapServer/')) await imagenesPendientes;
     if (/googlesyndication|doubleclick|googleadservices|fundingchoicesmessages/i.test(url)) {
       errores.push('Se pidió publicidad con anuncios desactivados');
       return ruta.abort();
@@ -64,6 +74,25 @@ async page => {
     return ruta.continue();
   });
 
+  const elegirSatelite = async () => {
+    await page.mouse.move(1, 1);
+    await page.locator('#map .leaflet-control-layers').hover();
+    await page.locator('.leaflet-control-layers-base label', {hasText: 'Satélite'}).click();
+  };
+  // Al agotarse los reintentos el mismo clic no debe abrir una ficha debajo del menú.
+  let pedidosModulo = 0;
+  const fallarModulo = ruta => { pedidosModulo++; return ruta.fulfill({status: 503, body: ''}); };
+  await page.route(sitio + '/satelite.js*', fallarModulo);
+  await page.goto(sitio + '/?sinSatelite', {waitUntil: 'domcontentloaded'});
+  await page.locator('#zona:enabled').waitFor();
+  for (let intento = 1; intento <= 4; intento++) {
+    const antes = pedidosModulo;
+    await elegirSatelite();
+    await page.locator('#avisoSatelite').filter({hasText: intento < 3 ? /Probá de nuevo/ : /Recargá la página/}).waitFor();
+    comprobar(await page.locator('#estado').isHidden(), 'Un reintento consultó un punto del mapa');
+    if (intento === 4) comprobar(pedidosModulo === antes, 'Se superó el límite de reintentos de Satélite');
+  }
+  await page.unroute(sitio + '/satelite.js*', fallarModulo);
   await page.goto(sitio + '/?ejemplo', {waitUntil: 'domcontentloaded'});
   comprobar(await page.locator('head meta[name="google-adsense-account"]').getAttribute('content') ===
     'ca-pub-7832295076323576', 'Falta la verificación de AdSense');
@@ -90,14 +119,48 @@ async page => {
     if (mEt) zoomsEtiquetas.push(+mEt[1]);
   };
   page.on('request', observarSatelite);
+  const comprobarCreditos = async conCalles => {
+    const tamano = page.viewportSize();
+    await page.mouse.move(1, 1);
+    await page.setViewportSize({width: 320, height: 568});
+    await page.locator('#map').click({position: {x: 172, y: 300}});
+    await page.locator('#estadoTxt h2').waitFor();
+    await page.locator('body.con-estado:not(.moviendo)').waitFor();
+    comprobar(await page.locator('#avisoSatelite').isHidden(), 'El aviso de Satélite tapa la ficha o los créditos');
+    const creditos = page.locator('#map .leaflet-control-attribution');
+    for (const [width, height] of [[320, 568], [560, 550], [480, 320]]) {
+      await page.setViewportSize({width, height});
+      await creditos.locator('a[href*="esa-worldcover"]').click({trial: true});
+      if (conCalles) await creditos.getByText('OpenStreetMap').click({trial: true});
+      comprobar(await creditos.evaluate(e => {
+        const caja = e.getBoundingClientRect(), busca = document.querySelector('#busca').getBoundingClientRect();
+        return (caja.left >= busca.right || caja.top >= busca.bottom) && caja.bottom <= innerHeight;
+      }), 'Créditos fuera de la zona libre del mapa a ' + width + ' px');
+    }
+    await page.locator('#cerrar').click();
+    await page.setViewportSize(tamano);
+  };
   try {
-    await page.locator('#map .leaflet-control-layers').hover();
-    await page.locator('.leaflet-control-layers-base label', {hasText: 'Satélite'}).click();
+    const calles = page.locator('#map .base img.leaflet-tile-loaded').first();
+    await calles.waitFor();
+    await elegirSatelite();
+    comprobar(await calles.isVisible(), 'Se retiró el mapa antes de cargar el módulo de Satélite');
+    entregarModulo();
+    await page.locator('#avisoSatelite').waitFor();
+    comprobar(await calles.isVisible() && await page.getByRole('radio', {name: 'Mapa', includeHidden: true}).isChecked(),
+      'No se recuperó el mapa al fallar Satélite');
+    await comprobarCreditos(true);
+    await elegirSatelite();
     await page.locator('.leaflet-control-attribution').filter({hasText: /Esri/}).waitFor();
+    comprobar(await calles.isVisible(), 'Se retiró el mapa antes de recibir imágenes');
+    entregarImagenes();
+    await page.locator('#map img.leaflet-tile-loaded[src*="World_Imagery/"]').first().waitFor();
+    await calles.waitFor({state: 'detached'});
     comprobar(pedidosWebp === 0, 'Se descargó satelite-13.webp en la vista nacional');
     comprobar(!/Copernicus Sentinel/.test(await page.locator('.leaflet-control-attribution').innerText()),
       'Apareció crédito de Copernicus Sentinel en la vista nacional');
     await page.mouse.move(1, 1);
+    z13Pedido = false; // La consulta anterior también lee una tesela de riesgo de z13.
     await page.locator('#zona').selectOption('0');
     await page.locator('.leaflet-control-attribution').filter({hasText: /Copernicus Sentinel/}).waitFor();
     comprobar(pedidosWebp >= 1, 'No se descargó satelite-13.webp al entrar a Encarnación');
@@ -111,6 +174,7 @@ async page => {
     await page.locator('.leaflet-tile-pane .leaflet-layer:not(.riesgo) img.leaflet-tile[src^="data:image/gif"]').first().waitFor();
     comprobar(esriCubiertasZ13.length === 0,
       'Se pidieron teselas Esri z13 cubiertas por el mosaico: ' + esriCubiertasZ13.join(', '));
+    await comprobarCreditos(false);
     for (let i = 0; i < 7 && !z19DetallePedido; i++) {
       const esperaZ19 = page.waitForRequest(r => /World_Imagery\/MapServer\/tile\/19\/.*\?blankTile=false$/.test(r.url()), {timeout: 700}).catch(() => null);
       await page.locator('#map .leaflet-control-zoom-in').click();
@@ -130,6 +194,8 @@ async page => {
     });
     await page.mouse.move(1, 1);
   } finally {
+    entregarModulo();
+    entregarImagenes();
     page.off('request', observarSatelite);
   }
   await page.goto(sitio + '/?ejemplo', {waitUntil: 'domcontentloaded'});

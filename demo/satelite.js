@@ -12,6 +12,7 @@ export const ZOOM_NATIVO_DETALLE = 19;
 export const ZOOM_NATIVO_ETIQUETAS = 18;
 export const ZOOM_MIN_VISTA_DELTA = 3;
 export const ESPERA_MOSAICO_MS = 200;
+const ESPERA_RED_MS = 32;
 export const ESPERA_CACHE_MS = 60;
 export const ESPERA_ETIQUETAS_MS = 4000;
 export const ESPERA_REINTENTO_MOSAICO_MS = 60000;
@@ -173,11 +174,10 @@ async function guardarEnCache(cache, urlImagen, sha256, blob) {
   } catch {}
 }
 
-async function decodificarYVerificar(respuesta, meta) {
-  if (!respuesta?.ok) return null;
+async function decodificarYVerificar(blob, meta) {
+  if (!blob) return null;
   let imagen = null;
   try {
-    const blob = await respuesta.blob();
     const [sha, bmp] = await Promise.all([
       blob.arrayBuffer().then(verificarSha256),
       createImageBitmap(blob)
@@ -196,6 +196,7 @@ async function decodificarYVerificar(respuesta, meta) {
 
 export function conectar(map, grupo, {
   base,
+  respaldo = null,
   ahorrarDatos = null,
   limitesIniciales = null,
   leaflet = globalThis.L,
@@ -214,12 +215,14 @@ export function conectar(map, grupo, {
   let capasDetalle = null;
   let capaEtiquetas = null;
   let relojMosaico = null;
+  let limiteMosaico = 0, limiteRed = Infinity;
   let relojEtiquetas = null;
   let finCargaImagery = null;
   let esperaEsriMosaico = null;
 
   const sinDescargaPesada = () => (typeof ahorrarDatos === 'boolean' ? ahorrarDatos : esConexionLenta());
   const vistaMontada = () => Boolean(capaVista && grupo.hasLayer(capaVista));
+  const usandoRespaldo = () => respaldo && map.hasLayer(respaldo) && map.hasLayer(grupo);
 
   function mosaicoBloqueado(evitarRed = sinDescargaPesada()) {
     if (estadoMosaico.tipo === 'invalido') return true;
@@ -262,9 +265,19 @@ export function conectar(map, grupo, {
     }
   }
 
-  function cancelarDescargaMosaico() {
-    controlDescarga?.abort();
-    controlDescarga = null;
+  // La lectura local y la decodificación tienen más margen que la descarga.
+  function ajustarEsperaMosaico() {
+    if (maquina.estado() !== 'esperando_mosaico') return;
+    clearTimeout(relojMosaico);
+    const id = maquina.turno();
+    const vencer = () => {
+      relojMosaico = null;
+      controlDescarga?.abort();
+      maquina.mosaicoResuelto(id);
+    };
+    const restante = Math.min(limiteMosaico, limiteRed) - ahora();
+    if (restante <= 0) vencer();
+    else relojMosaico = setTimeout(vencer, restante);
   }
 
   function cargarMosaico() {
@@ -289,7 +302,16 @@ export function conectar(map, grupo, {
       }
     };
     red?.addEventListener?.('change', alCambiarRed);
-    const bajarImagen = (url, opciones = {}) => fetch(url, { priority: 'high', ...opciones, ...(signal ? { signal } : {}) }).catch(() => null);
+    const bajarImagen = async (url, opciones = {}) => {
+      // No frenar a Esri por una precarga sin respuesta. Si ya llegaron las cabeceras,
+      // darle al cuerpo un margen breve sin reiniciar el plazo al elegir Satélite.
+      const precarga = maquina.estado() !== 'esperando_mosaico';
+      limiteRed = precarga ? 0 : ahora() + ESPERA_RED_MS;
+      ajustarEsperaMosaico();
+      const respuesta = await fetch(url, { priority: 'high', ...opciones, signal }).catch(() => null);
+      if (precarga && respuesta?.ok) limiteRed = ahora() + ESPERA_RED_MS;
+      return respuesta;
+    };
     let pMeta = null;
     const pedirMeta = () => (pMeta ??= fetch(urlMeta).then(r => (r.ok ? r.json() : null)).catch(() => null));
     if (!sinDescargaPesada()) pedirMeta();
@@ -334,54 +356,37 @@ export function conectar(map, grupo, {
       }
 
       const urlFinal = base + `satelite-${meta.z}.webp`;
-      const cacheBuscada = Boolean(cacheRapida && tieneCopiaLocal);
-      if (cacheBuscada) {
-        const desdeCache = await leerCache(cacheRapida, urlFinal, meta);
-        if (desdeCache) {
-          control?.abort();
-          estadoMosaico = { tipo: 'listo' };
-          return mosaico = desdeCache;
-        }
-      }
+      const recuperarCopia = async () => {
+        const copia = await leerCache(cacheRapida || await pCache, urlFinal, meta);
+        if (!copia) return null;
+        estadoMosaico = { tipo: 'listo' };
+        return mosaico = copia;
+      };
+      if (tieneCopiaLocal && await recuperarCopia()) return mosaico;
 
-      if (sinDescargaPesada() || signal?.aborted) {
-        const porAhorro = canceladoPorAhorro || sinDescargaPesada();
+      const verificar = async pedido => {
+        const respuesta = await pedido;
+        const blob = respuesta?.ok && !signal?.aborted ? await respuesta.blob().catch(() => null) : null;
+        limiteRed = Infinity;
+        ajustarEsperaMosaico();
+        return decodificarYVerificar(blob, meta);
+      };
+      let resultado = null;
+      let porAhorro = sinDescargaPesada();
+      if (porAhorro || signal?.aborted) {
         control?.abort();
-        if (!cacheBuscada) {
-          const cacheCompleta = cacheRapida || await pCache;
-          const desdeCache = await leerCache(cacheCompleta, urlFinal, meta);
-          if (desdeCache) {
-            estadoMosaico = { tipo: 'listo' };
-            return mosaico = desdeCache;
-          }
-        }
-        estadoMosaico = { tipo: 'espera', hasta: ahora() + esperaReintentoMs, soloAhorro: porAhorro };
-        return null;
-      }
-
-      const rImg = (pImgRed && urlFinal === urlImg)
-        ? await pImgRed
-        : await bajarImagen(urlFinal);
-      let resultado = signal?.aborted ? null : await decodificarYVerificar(rImg, meta);
-      let saltoRecargaPorAhorro = false;
-      if (resultado?.desajuste) {
-        if (sinDescargaPesada()) {
-          saltoRecargaPorAhorro = true;
-        } else if (!signal?.aborted) {
-          const rNueva = await bajarImagen(urlFinal, { cache: 'reload' });
-          resultado = signal?.aborted ? null : await decodificarYVerificar(rNueva, meta);
+        limiteRed = Infinity;
+        ajustarEsperaMosaico();
+      } else {
+        resultado = await verificar(pImgRed && urlFinal === urlImg ? pImgRed : bajarImagen(urlFinal));
+        if (resultado?.desajuste) {
+          porAhorro = sinDescargaPesada();
+          if (!porAhorro && !signal?.aborted) resultado = await verificar(bajarImagen(urlFinal, { cache: 'reload' }));
         }
       }
       if (!resultado || resultado.desajuste) {
-        if (!cacheBuscada) {
-          const cacheCompleta = cacheRapida || await pCache;
-          const desdeCache = await leerCache(cacheCompleta, urlFinal, meta);
-          if (desdeCache) {
-            estadoMosaico = { tipo: 'listo' };
-            return mosaico = desdeCache;
-          }
-        }
-        const porAhorro = saltoRecargaPorAhorro || canceladoPorAhorro;
+        if (!tieneCopiaLocal && await recuperarCopia()) return mosaico;
+        porAhorro ||= canceladoPorAhorro;
         estadoMosaico = (resultado?.desajuste && !porAhorro && !signal?.aborted)
           ? { tipo: 'invalido' }
           : { tipo: 'espera', hasta: ahora() + esperaReintentoMs, soloAhorro: porAhorro };
@@ -395,12 +400,18 @@ export function conectar(map, grupo, {
       estadoMosaico = { tipo: 'espera', hasta: ahora() + esperaReintentoMs, soloAhorro: canceladoPorAhorro || sinDescargaPesada() };
       return null;
     }).finally(() => {
+      limiteRed = Infinity;
       red?.removeEventListener?.('change', alCambiarRed);
       if (pedidoMosaico === enCurso) pedidoMosaico = null;
       if (controlDescarga === control) controlDescarga = null;
     });
     pedidoMosaico = enCurso;
     return enCurso;
+  }
+
+  function retirarRespaldo({ tile }) {
+    if (!usandoRespaldo()) return;
+    if (tile.tagName === 'CANVAS' || (tile.src && tile.src !== VACIO)) map.removeLayer(respaldo);
   }
 
   function asegurarCapaVista() {
@@ -431,7 +442,7 @@ export function conectar(map, grupo, {
       bounds,
       zIndex: 1,
       attribution: atribucion
-    });
+    }).on('tileload', retirarRespaldo);
     return capaVista;
   }
 
@@ -452,7 +463,7 @@ export function conectar(map, grupo, {
       updateWhenZooming: false,
       zIndex: 2,
       attribution: ATRIBUCION_ESRI
-    });
+    }).on('tileload', retirarRespaldo);
     return capaEsri;
   }
 
@@ -465,7 +476,7 @@ export function conectar(map, grupo, {
       updateWhenZooming: false,
       errorTileUrl: VACIO,
       zIndex: 2
-    }));
+    }).on('tileload', retirarRespaldo));
   }
 
   function asegurarCapaEtiquetas() {
@@ -519,6 +530,11 @@ export function conectar(map, grupo, {
     iniciar();
   }
 
+  // Al volver, reponer la vista antes de que Leaflet pida las teselas del nuevo encuadre.
+  function recuperarVista() {
+    if (capaVista && !vistaMontada() && vistaElegible()) grupo.addLayer(capaVista);
+  }
+
   function sincronizarCapaVista() {
     if (maquina.estado() === 'inactivo' || maquina.estado() === 'esperando_mosaico') return;
     if (!vistaElegible()) {
@@ -527,9 +543,12 @@ export function conectar(map, grupo, {
       return;
     }
     if (mosaico) {
-      if (vistaMontada() || map.getZoom() === mosaico.z) return;
-      const vista = asegurarCapaVista();
-      if (vista) grupo.addLayer(vista);
+      if (vistaMontada()) return;
+      // Si todavía se ven las calles, una copia tardía sí sirve. Evitá mezclarla con parches de Esri.
+      const tardia = !capaVista && map.getZoom() === mosaico.z;
+      if (tardia && !usandoRespaldo()) return;
+      grupo.addLayer(asegurarCapaVista());
+      if (tardia) capaEsri.redraw();
       return;
     }
     pedirMosaicoEnSegundoPlano(maquina.turno());
@@ -537,11 +556,8 @@ export function conectar(map, grupo, {
 
   const maquina = crearMaquinaSatelite({
     esperarMosaico(id) {
-      relojMosaico = setTimeout(() => {
-        relojMosaico = null;
-        cancelarDescargaMosaico();
-        maquina.mosaicoResuelto(id);
-      }, esperaMosaicoMs);
+      limiteMosaico = ahora() + esperaMosaicoMs;
+      ajustarEsperaMosaico();
       cargarMosaico().then(listo => {
         if (id !== maquina.turno()) return;
         clearTimeout(relojMosaico);
@@ -578,6 +594,7 @@ export function conectar(map, grupo, {
     limpiar() {
       cancelarRelojes();
       cancelarEsperaEsri();
+      map.off('move', recuperarVista);
       map.off('moveend', sincronizarCapaVista);
       for (const detalle of capasDetalle || []) {
         if (grupo.hasLayer(detalle)) grupo.removeLayer(detalle);
@@ -591,6 +608,7 @@ export function conectar(map, grupo, {
     const zoomVista = mosaico ? mosaico.z : 13;
     const bloqueado = mosaicoBloqueado();
     const puedeEsperar = !mosaico && !bloqueado && elegible && map.getZoom() === zoomVista;
+    map.on('move', recuperarVista);
     const id = maquina.activar(puedeEsperar);
     map.on('moveend', sincronizarCapaVista);
     if (!puedeEsperar && !mosaico && !bloqueado && elegible) {

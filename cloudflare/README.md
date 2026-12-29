@@ -25,10 +25,12 @@ GitHub Actions usa la variable `CLOUDFLARE_ACCOUNT_ID` y el secreto
 `CLOUDFLARE_API_TOKEN` con el rol Individual Workers Editor limitado a este Worker.
 Los secretos del Worker se administran en Cloudflare, fuera del repositorio.
 
-Desde la raíz del repositorio, con Git, Python 3.13 con Pillow (`python -m pip install pillow`) y Node.js 22.19 o superior,
-ejecutá la vista local y dejala abierta.
+Desde la raíz del repositorio, con Git, Python 3.13 y Node.js 22.19 o superior,
+instalá Pillow para armar las teselas y NumPy para las pruebas de imágenes.
+Ejecutá la vista local y dejala abierta.
 
 ```sh
+python -m pip install "pillow~=13.0" "numpy~=2.0"
 npm ci --prefix cloudflare --ignore-scripts
 node cloudflare/node_modules/wrangler/bin/wrangler.js dev --local
 ```

@@ -304,6 +304,26 @@ test('constantes de zoom, créditos y GIF vacío cumplen requisitos de cobertura
   assert.notEqual(VACIO, 'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=');
 });
 
+test('las teselas vacías y las cargas tardías no pueden retirar el mapa de calles', () => {
+  const { map, grupo, leaflet } = crearEntornoLeaflet({ zoom: 6, bounds: ASU_BOUNDS });
+  const calles = {};
+  conectar(map, grupo, { base: 'satelite/', respaldo: calles, leaflet });
+  map.addLayer(calles);
+  map.addLayer(grupo);
+  const esri = grupo.capas().find(c => c._url === URL_IMAGERY);
+  const imagen = { tile: { src: 'tesela.jpg' } };
+  esri.fire('tileload', { tile: { src: VACIO } });
+  esri.fire('tileload', { tile: { tagName: 'DIV' } });
+  assert.ok(map.hasLayer(calles));
+  map.removeLayer(grupo);
+  esri.fire('tileload', imagen);
+  assert.ok(map.hasLayer(calles));
+  map.addLayer(grupo);
+  esri.fire('tileload', imagen);
+  assert.ok(!map.hasLayer(calles));
+  map.removeLayer(grupo);
+});
+
 test('conectar no deja mapa en blanco tras alternar Encarnación -> Mapa -> Asunción -> Encarnación', async () => {
   let soltarImg;
   const imgPendiente = new Promise(r => { soltarImg = r; });
@@ -457,6 +477,87 @@ test('llegada tardía del mosaico en z13 no produce parches en Esri durante esa 
   });
 });
 
+test('la copia que llega tarde en z13 reemplaza las calles si Esri sigue sin imágenes', async () => {
+  const clave = `https://mapainundacionespy.org/satelite/satelite-13.webp?v=${HASH_OK}`;
+  const { caches } = crearCacheFalsa({ inicial: { [clave]: BYTES_OK } });
+  const { map, grupo, leaflet } = crearEntornoLeaflet();
+  const calles = {};
+  await conGlobales({
+    cachesObj: caches,
+    fetchImpl: async () => new Response(JSON.stringify(META_VALIDA))
+  }, async () => {
+    const sat = conectar(map, grupo, { base: 'satelite/', respaldo: calles, leaflet, esperaMosaicoMs: 0 });
+    map.addLayer(calles);
+    map.addLayer(grupo);
+    const esri = grupo.capas().find(c => c._url === URL_IMAGERY);
+    assert.ok(esri);
+    assert.ok(await sat.precargar());
+    const vista = grupo.capas().find(c => !c._url);
+    assert.ok(vista, 'Una vista local tardía debe aparecer si no hay otra imagen');
+    assert.equal(esri.redraws, 1);
+    assert.equal(esri.getTileUrl({ z: 13, x: 2824, y: 4743 }), VACIO);
+    assert.ok(map.hasLayer(calles));
+    vista.fire('tileload', { tile: { tagName: 'CANVAS' } });
+    assert.ok(!map.hasLayer(calles));
+    map.removeLayer(grupo);
+  });
+});
+
+for (const [etapa, demora] of [['sin respuesta', 5], ['con el cuerpo demorado', 80]]) {
+  test(`al elegir Satélite en z13 no se espera una precarga ${etapa}`, async () => {
+    const { map, grupo, leaflet } = crearEntornoLeaflet();
+    let reloj = 1000, iniciar, senal;
+    const enRed = new Promise(ok => { iniciar = ok; });
+    const pendiente = () => {
+      iniciar();
+      return new Promise((_, mal) => senal.addEventListener('abort', () => mal(new Error('Abortado'))));
+    };
+    await conGlobales({
+      cachesObj: crearCacheFalsa().caches,
+      fetchImpl: async (url, { signal } = {}) => {
+        if (url.endsWith('satelite.json')) return new Response(JSON.stringify(META_VALIDA));
+        senal = signal;
+        return etapa === 'sin respuesta' ? pendiente() : { ok: true, blob: pendiente };
+      }
+    }, async () => {
+      const sat = conectar(map, grupo, { base: 'satelite/', leaflet, ahora: () => reloj });
+      const precarga = sat.precargar();
+      await enRed;
+      reloj += demora;
+      map.addLayer(grupo);
+      assert.ok(grupo.capas().some(c => c._url === URL_IMAGERY), 'Esri debe empezar al elegir Satélite');
+      assert.ok(senal.aborted);
+      assert.equal(await precarga, null);
+      map.removeLayer(grupo);
+    });
+  });
+}
+
+test('si acaba de llegar la respuesta de la precarga se aprovecha el cuerpo rápido', async () => {
+  const { map, grupo, leaflet } = crearEntornoLeaflet();
+  let reloj = 1000, iniciar, terminar;
+  const recibiendo = new Promise(ok => { iniciar = ok; });
+  const cuerpo = new Promise(ok => { terminar = ok; });
+  await conGlobales({
+    cachesObj: crearCacheFalsa().caches,
+    fetchImpl: async url => {
+      if (url.endsWith('satelite.json')) return new Response(JSON.stringify(META_VALIDA));
+      reloj += 100;
+      return { ok: true, blob() { iniciar(); return cuerpo; } };
+    }
+  }, async () => {
+    const sat = conectar(map, grupo, { base: 'satelite/', leaflet, ahora: () => reloj });
+    const precarga = sat.precargar();
+    await recibiendo;
+    map.addLayer(grupo);
+    assert.equal(sat.estado(), 'esperando_mosaico');
+    terminar(new Blob([BYTES_OK]));
+    assert.ok(await precarga);
+    assert.ok(grupo.capas().some(c => !c._url));
+    map.removeLayer(grupo);
+  });
+});
+
 test('al vencer esperaMosaicoMs en z13 cancela la descarga lenta por red para no competir con Esri', async () => {
   let senalWebp = null;
   const { caches } = crearCacheFalsa();
@@ -483,20 +584,23 @@ test('al vencer esperaMosaicoMs en z13 cancela la descarga lenta por red para no
   });
 });
 
-test('panear fuera del borde en z13 redibuja Esri para evitar franjas vacías al volver', async () => {
+test('al volver en z13 recupera la vista local sin depender de Esri ni descargarla otra vez', async () => {
   const { caches } = crearCacheFalsa();
   const { map, grupo, leaflet } = crearEntornoLeaflet({ zoom: 13, bounds: ENC_BOUNDS });
+  let pedidosWebp = 0;
 
   await conGlobales({
     cachesObj: caches,
     fetchImpl: async (url) => {
       if (url.endsWith('satelite.json')) return new Response(JSON.stringify(META_VALIDA));
+      pedidosWebp++;
       return new Response(BYTES_OK);
     }
   }, async () => {
     conectar(map, grupo, { base: 'satelite/', ahorrarDatos: false, leaflet, esperaMosaicoMs: 300 });
     map.addLayer(grupo);
-    await new Promise(r => setTimeout(r, 60));
+    for (let i = 0; i < 100 && !grupo.capas().some(c => !c._url); i++) await new Promise(r => setTimeout(r, 10));
+    const vista = grupo.capas().find(c => !c._url);
     const capaEsri = grupo.capas().find(c => c._url === URL_IMAGERY);
     assert.equal(capaEsri.getTileUrl({ z: 13, x: 2828, y: 4743 }), VACIO);
     assert.equal(capaEsri.redraws, 0);
@@ -508,8 +612,35 @@ test('panear fuera del borde en z13 redibuja Esri para evitar franjas vacías al
     assert.match(capaEsri.getTileUrl({ z: 13, x: 2828, y: 4743 }), /World_Imagery/);
 
     map.setViewState(13, { sur: -27.36, oeste: -55.72, norte: -27.30, este: -55.56 });
+    map.fire('move');
+    assert.ok(grupo.hasLayer(vista), 'Debe reaparecer la misma vista aunque Esri esté sin conexión');
+    assert.equal(capaEsri.getTileUrl({ z: 13, x: 2828, y: 4743 }), VACIO);
+    assert.match(capaEsri.getTileUrl({ z: 13, x: 2829, y: 4743 }), /World_Imagery/);
     map.fire('moveend');
-    assert.match(capaEsri.getTileUrl({ z: 13, x: 2828, y: 4743 }), /World_Imagery/);
+    assert.ok(grupo.hasLayer(vista));
+    assert.equal(pedidosWebp, 1);
+    map.removeLayer(grupo);
+    assert.equal(map.contarListeners('move'), 0);
+    assert.equal(map.contarListeners('moveend'), 0);
+  });
+});
+
+test('un error HTTP libera la espera de red y permite usar una copia local lenta en z13', async () => {
+  const clave = `https://mapainundacionespy.org/satelite/satelite-13.webp?v=${HASH_OK}`;
+  const { caches, stats } = crearCacheFalsa({ delayOpenMs: 100, inicial: { [clave]: BYTES_OK } });
+  const { map, grupo, leaflet } = crearEntornoLeaflet();
+  await conGlobales({
+    cachesObj: caches,
+    fetchImpl: async url => url.endsWith('satelite.json')
+      ? new Response(JSON.stringify(META_VALIDA))
+      : new Response(null, { status: 503 })
+  }, async () => {
+    const sat = conectar(map, grupo, { base: 'satelite/', leaflet, esperaCacheMs: 5, esperaMosaicoMs: 500 });
+    map.addLayer(grupo);
+    assert.ok(await sat.precargar());
+    assert.equal(stats.matches, 1);
+    assert.ok(grupo.capas().some(c => !c._url), 'Debe verse la copia local al terminar la lectura');
+    map.removeLayer(grupo);
   });
 });
 

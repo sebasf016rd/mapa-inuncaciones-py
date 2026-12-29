@@ -63,7 +63,8 @@ el identificador ni el archivo.
 
 ## Probar la versión local
 
-Usá los [requisitos de la demo](README.md#probar-y-publicar). Desde la raíz del
+Instalá Pillow y NumPy en el entorno de Python con el comando de los
+[requisitos de la demo](README.md#probar-y-publicar). Desde la raíz del
 repositorio, ejecutá el servidor en el puerto 8787.
 
 ```sh

@@ -467,9 +467,9 @@ const map = L.map('map',{minZoom:0,zoomControl:false,attributionControl:false,fa
 // Ya con el tamaño real del mapa: normalmente coincide con la estimación de arriba.
 const vista0 = puntoInicial ? {centro: puntoInicial, zoom: ZOOM_PUNTO} : vistaPais(map.getSize().x, map.getSize().y);
 map.setView(vista0.centro, vista0.zoom);
-L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autorZonas)
+const creditosMapa = L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autorZonas)
   .addAttribution(creditoWeb)
-  .addAttribution('Agua: <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a>').addTo(map);
+  .addAttribution('Agua: <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a>').addTo(map).getContainer();
 
 // Activar las hojas de las pestañas secundarias sin bloquear el primer pintado del mapa.
 const activarEstilosDiferidos = () => {
@@ -590,6 +590,8 @@ function acomodar() {
   // Al lado del panel, los créditos van a la izquierda de la leyenda. Si ahí no entran, van encima de ella y a lo ancho.
   const encima = dosColumnas.matches && leyenda.offsetWidth > 0 && principal.clientWidth - leyenda.offsetWidth < 190;
   document.body.classList.toggle('creditos-encima', encima);
+  // En pantallas angostas, dejá debajo del buscador espacio para todas las fuentes activas.
+  if (!dosColumnas.matches && !$('estado').hidden) $('estado').style.setProperty('--alto-creditos', creditosMapa.offsetHeight + 'px');
   // Alto tapado por la ficha o la leyenda. Ubica el crédito y el botón de ubicación.
   const tapado = dosColumnas.matches ? (encima ? leyenda.offsetHeight + 12 : 0)
     : $('estado').offsetHeight || leyenda.offsetHeight + 12;
@@ -706,7 +708,9 @@ async function cambiarVista() {
     }
   }
 }
-const osm = L.tileLayer(mapaBase,{maxZoom:19, className:'base', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const osm = L.tileLayer(mapaBase,{maxZoom:19, zIndex:0, className:'base', attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'});
+// Leaflet retira la selección anterior antes de activar la nueva. Conservá las calles hasta ver imágenes.
+const modoMapa = L.layerGroup().on('add', () => osm.addTo(map)).addTo(map);
 const satelite = L.layerGroup();
 const MAX_INTENTOS_SATELITE = 3, ESPERA_IMPORT_SATELITE_MS = 10000;
 let sateliteListo = null, intentosSatelite = 0, versionSatelite = 0;
@@ -719,7 +723,7 @@ $('avisoSatelite').lastChild.onclick = () => avisoSatelite('');
 const restaurarMapaBase = texto => {
   if (!map.hasLayer(satelite)) return;
   map.removeLayer(satelite);
-  osm.addTo(map);
+  modoMapa.addTo(map);
   controlCapas.collapse();
   avisoSatelite(texto);
 };
@@ -743,6 +747,7 @@ const prepararSatelite = () => {
     avisoSatelite('');
     return m.conectar(map, satelite, {
       base: 'satelite/',
+      respaldo: osm,
       limitesIniciales: () => zonasCiudad[0] || null
     });
   }).catch(() => {
@@ -758,18 +763,22 @@ const prepararSatelite = () => {
   });
 };
 satelite.on('add', () => {
+  if (!dosColumnas.matches) controlCapas.collapse();
   avisoSatelite('');
   prepararSatelite();
 });
 const capaVig = L.layerGroup().addTo(map), capaPrev = L.layerGroup().addTo(map);
-const controlCapas = L.control.layers({'Mapa': osm, 'Satélite': satelite},
+const controlCapas = L.control.layers({'Mapa': modoMapa, 'Satélite': satelite},
   {'Avisos vigentes': capaVig, 'Avisos previos': capaPrev}, {position:'topright', collapsed:true}).addTo(map);
 const precargarSatelite = () => {
   if (versionSatelite > 0) return;
   prepararSatelite().then(s => s?.precargar());
 };
-controlCapas.getContainer().addEventListener('pointerenter', precargarSatelite);
-const botonCapas = controlCapas.getContainer().querySelector('.leaflet-control-layers-toggle');
+const menuCapas = controlCapas.getContainer();
+// Al agotar los reintentos, Leaflet reemplaza el botón antes de que termine el clic. Que no consulte un punto.
+menuCapas.addEventListener('click', e => e.stopPropagation());
+menuCapas.addEventListener('pointerenter', precargarSatelite);
+const botonCapas = menuCapas.querySelector('.leaflet-control-layers-toggle');
 botonCapas.addEventListener('click', precargarSatelite);
 botonCapas.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg>Capas';
 botonCapas.removeAttribute('title');
@@ -926,7 +935,7 @@ for (const [k, nombre] of [['bajo','Bajo'],['medio','Medio'],['alto','Alto'],['a
   $('niveles-mapa').append(item);
 }
 const medidas = new ResizeObserver(acomodar);
-for (const e of [principal, $('estado'), leyenda]) medidas.observe(e);
+for (const e of [principal, $('estado'), leyenda, creditosMapa]) medidas.observe(e);
 dosColumnas.addEventListener('change', acomodar);
 
 // Avisos de medios: rutas o puentes cortados y barrios inundados. Rojo = vigente, amarillo = previo.

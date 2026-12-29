@@ -47,6 +47,18 @@ class PruebasGenerarSatelite(unittest.TestCase):
         with self.assertRaises(ValueError):
             compositar_rgb([incompleta], radio_borde=0)
 
+    def test_compositar_rgb_valida_los_canales_antes_de_leerlos(self):
+        for forma in [(2, 3), (2, 3, 1), (2, 3, 2), (2, 3, 4)]:
+            with self.subTest(forma=forma), self.assertRaisesRegex(ValueError, 'RGB'):
+                compositar_rgb([np.ones(forma, dtype=np.uint8)])
+
+    def test_compositar_rgb_respeta_la_mascara_y_descarta_el_negro_aun_si_es_valido(self):
+        rgb = np.array([[[10, 20, 30], [0, 0, 0], [10, 20, 30]]], dtype=np.uint8)
+        mascara = np.array([[False, True, True]])
+        fondo = np.full_like(rgb, 99)
+        salida = compositar_rgb([(rgb, mascara), fondo], radio_borde=0)
+        np.testing.assert_array_equal(salida, [[[99, 99, 99], [99, 99, 99], [10, 20, 30]]])
+
     def test_construir_metadatos_genera_sha256_coincidente(self):
         contenido = b'webp-de-prueba'
         meta = construir_metadatos(13, 2821, 4739, 8, 7, contenido, fecha='2026-09-16')

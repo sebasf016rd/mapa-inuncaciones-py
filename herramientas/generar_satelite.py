@@ -69,17 +69,15 @@ def compositar_rgb(capas, radio_borde=BORDE_NODATA):
     resultado = np.zeros_like(primera, dtype=np.uint8)
     cubierto = np.zeros(primera.shape[:2], dtype=bool)
     for entrada in capas:
-        if isinstance(entrada, tuple):
-            capa, valida = entrada
-            valida = np.asarray(valida, dtype=bool)
-        else:
-            capa = entrada
-            valida = (capa[:, :, 0] != 0) | (capa[:, :, 1] != 0) | (capa[:, :, 2] != 0)
-        if capa.shape != resultado.shape or capa.ndim != 3 or capa.shape[2] != 3:
+        capa, mascara = entrada if isinstance(entrada, tuple) else (entrada, None)
+        if capa.ndim != 3 or capa.shape[2] != 3 or capa.shape != resultado.shape:
             raise ValueError('Las capas RGB deben compartir forma (H, W, 3)')
-        if valida.shape != resultado.shape[:2]:
-            raise ValueError('La máscara debe coincidir con el tamaño (H, W) de la capa')
-        valida = valida & ((capa[:, :, 0] != 0) | (capa[:, :, 1] != 0) | (capa[:, :, 2] != 0))
+        valida = np.any(capa, axis=2)
+        if mascara is not None:
+            mascara = np.asarray(mascara, dtype=bool)
+            if mascara.shape != capa.shape[:2]:
+                raise ValueError('La máscara debe coincidir con el tamaño (H, W) de la capa')
+            valida &= mascara
         if not valida.all() and radio_borde > 0:
             valida = erosionar_borde_nodata(valida, radio_borde)
         usar = ~cubierto & valida
