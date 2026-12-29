@@ -1,0 +1,10 @@
+.donacion{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid #fff;box-shadow:0 1px 5px #0007;background:#a3246f;color:#fff}
+.donacion svg{width:18px;height:18px;fill:currentColor}
+.donacion.dudosa{background:#fff;color:#a3246f;border:2px dashed #a3246f}
+.donacion-globo .et.confirmada{background:#a3246f;color:#fff}
+.donacion-globo .et.dudosa{background:#fff;color:#a3246f;outline:1px dashed #a3246f;outline-offset:-1px}
+.donacion-globo>small{display:block}
+.donacion-globo .boton{margin:8px 0}
+.info-donacion{color:#a3246f;font-weight:600}
+.info-donacion::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:#a3246f;margin-right:7px;vertical-align:-1px}
+.info-donacion[hidden]{display:none}

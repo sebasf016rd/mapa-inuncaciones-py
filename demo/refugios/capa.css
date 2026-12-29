@@ -1,0 +1,12 @@
+.refugio{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;border:2px solid #fff;box-shadow:0 1px 5px #0007;background:#1d4f91;color:#fff}
+.refugio svg{width:20px;height:20px;fill:currentColor}
+.refugio.dudoso{background:#fff;color:#1d4f91;border:2px dashed #1d4f91}
+.refugio.con-agua{border-color:var(--rojo)}
+.refugio-globo .et.confirmado{background:#1d4f91;color:#fff}
+.refugio-globo .et.dudoso{background:#fff;color:#1d4f91;outline:1px dashed #1d4f91;outline-offset:-1px}
+.refugio-globo .agua{padding-left:8px;border-left:3px solid var(--rojo);font-weight:600}
+.refugio-globo>small{display:block}
+.refugio-globo .boton{margin:8px 0}
+.info-refugio{color:#1d4f91;font-weight:600}
+.info-refugio::before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;background:#1d4f91;margin-right:7px;vertical-align:-1px}
+.info-refugio[hidden]{display:none}
