@@ -2553,18 +2553,23 @@
   },
   {
    "id": "as-sajonia-tteprats",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "titulo": "Calle Teniente Prats cubierta por el agua",
    "lugar": "Calle Teniente Prats, Sajonia, Asunción",
-   "fecha": "2026-12-25",
-   "detalle": "25/12 ÚH (12:25): la crecida del río Paraguay cubrió por completo un sector de la calle; los vecinos ofrecen paseos en canoa. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-29",
+   "detalle": "25/12 ÚH (12:25): la crecida del río Paraguay cubrió por completo un sector de la calle; los vecinos ofrecen paseos en canoa. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 29/12 RDN (09:45): la calle sigue inundada y recibe visitantes que pagan por recorrerla. Vuelve a vigente.",
    "falta": "la nota no dice entre qué calles está el agua; en Overture la calle mide más de 1 km (de Capitán Bozzano a Ursicino Velasco)",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/bautizan-como-la-nueva-venecia-a-calle-inundada-de-sajonia-donde-hasta-ofrecen-paseos-en-canoa",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "RDN",
+     "url": "https://www.rdn.com.py/2026/12/29/la-crecida-atrae-a-visitantes-que-pagan-por-recorrer-zonas-inundadas",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -3451,6 +3456,42 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/29/activan-alerta-roja-en-alberdi-y-ordenan-evacuacion-inmediata/",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ne-py04-puente-caido",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "total",
+   "titulo": "Ruta PY04 cerrada por la caída de un puente",
+   "lugar": "Ruta PY04, tramo San Ignacio – Pilar (Misiones / Ñeembucú)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 La Nación: la ruta que une San Ignacio con Pilar permanece cerrada por la caída de un puente. La nota no dice cuál. No se encontró otra nota ni aviso del MOPC que lo confirme.",
+   "falta": "nombre o km del puente, y confirmación del MOPC o de otro medio",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/29/inundaciones-afectan-a-mas-de-50000-familias-y-el-rio-paraguay-rompe-record-en-asuncion/",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-acceso",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Acceso principal a Villa Oliva cortado por el agua",
+   "lugar": "Acceso desde la Ruta PY19, Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 ABC (22:24): el agua ya cortó el acceso principal a la ciudad.",
+   "falta": "saber cuál de los tres accesos desde la PY19 es el principal: el este, viniendo de Villeta (-26.02511,-57.84309), la calle Del Rosario (-26.02687,-57.85999) o el oeste, por Soldado Erasmo Cantero (-26.02922,-57.87664), según Overture",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/ruptura-de-dique-improvisado-en-villa-oliva-activa-evacuacion-ante-el-avance-del-agua/",
      "fecha": "2026-12-29"
     }
    ]
