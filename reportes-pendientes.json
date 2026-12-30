@@ -1810,18 +1810,23 @@
   },
   {
    "id": "ne-paso-puertoita",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "titulo": "Paso Puerto Itá cerrado",
    "lugar": "Puerto Itá (Ñeembucú) – Puerto Itatí (Corrientes, Argentina)",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 Migraciones: clausurado temporalmente por afectaciones del lado argentino. 21/12: publicado en el mapa (ne-paso-puertoita) con la ubicación que pasó Sebastián. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-30",
+   "detalle": "21/12 Migraciones: clausurado temporalmente por afectaciones del lado argentino. 21/12: publicado en el mapa (ne-paso-puertoita) con la ubicación que pasó Sebastián. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (Migraciones, 12:38): sigue inhabilitado (ya publicado en el mapa). Vuelve a vigente.",
    "falta": "Puerto Itá no figura en Overture",
    "fuentes": [
     {
      "medio": "Migraciones",
      "url": "https://migraciones.gov.py/migraciones-actualiza-el-estado-de-los-pasos-fronterizos-afectados-por-inundaciones-y-desbordes-hidricos/",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "ABC Color (Migraciones)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/cuales-son-los-cruces-fronterizos-que-siguen-inhabilitados-por-las-inundaciones/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -1831,8 +1836,8 @@
    "tipo": "ruta",
    "titulo": "Puesto de control migratorio de Concepción cerrado",
    "lugar": "Puesto terrestre intrafrontera, Concepción",
-   "fecha": "2026-12-28",
-   "detalle": "21/12 Migraciones: cerrado temporalmente por el avance del agua. No es un cruce fronterizo. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 HOY (Migraciones): la oficina regional y un puesto de control siguen clausurados por el agua. Vuelve a vigente.",
+   "fecha": "2026-12-30",
+   "detalle": "21/12 Migraciones: cerrado temporalmente por el avance del agua. No es un cruce fronterizo. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 HOY (Migraciones): la oficina regional y un puesto de control siguen clausurados por el agua. Vuelve a vigente. 30/12 ABC (Migraciones, 12:38): el puesto terrestre sigue inhabilitado.",
    "falta": "el comunicado no da la dirección del puesto",
    "fuentes": [
     {
@@ -1844,6 +1849,11 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/28/crecida-obliga-a-cerrar-23-puestos-migratorios-y-complica-el-cruce-a-posadas",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color (Migraciones)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/cuales-son-los-cruces-fronterizos-que-siguen-inhabilitados-por-las-inundaciones/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -2085,12 +2095,12 @@
   },
   {
    "id": "ne-paso-pasodepatria",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
    "titulo": "Paso fronterizo Paso de Patria – Paso de la Patria suspendido",
    "lugar": "Paso de Patria (Ñeembucú)",
-   "fecha": "2026-12-21",
-   "detalle": "21/12 ÚH (21:43): suspendido por el desborde del Paraná. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 22/12 ABC (20:02): figura habilitado de lunes a viernes de 07:00 a 15:00, con accesos inundados.",
+   "fecha": "2026-12-30",
+   "detalle": "21/12 ÚH (21:43): suspendido por el desborde del Paraná. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 22/12 ABC (20:02): figura habilitado de lunes a viernes de 07:00 a 15:00, con accesos inundados. 30/12 ABC (Migraciones, 12:38): el paso figura inhabilitado. Vuelve a vigente.",
    "falta": "Overture no tiene el embarcadero de Paso de Patria",
    "fuentes": [
     {
@@ -2102,6 +2112,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/22/estos-son-los-pasos-fronterizos-habilitados-y-horarios-para-viajar-a-la-argentina/",
      "fecha": "2026-12-22"
+    },
+    {
+     "medio": "ABC Color (Migraciones)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/cuales-son-los-cruces-fronterizos-que-siguen-inhabilitados-por-las-inundaciones/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -2607,7 +2622,7 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte.",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2658,6 +2673,16 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/30/alberdi-advierten-que-puede-repetirse-la-rapida-llegada-del-agua-que-afecto-a-villa-oliva/",
+     "fecha": "2026-12-30"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/30/alberdi-y-villafranca-animales-sueltos-por-inundaciones-ponen-en-riesgo-a-conductores/",
+     "fecha": "2026-12-30"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/30/rio-paraguay-se-estabiliza-en-asuncion-pero-lluvias-podrian-elevarlo-a-960-metros",
      "fecha": "2026-12-30"
     }
    ]
@@ -3555,6 +3580,42 @@
     {
      "medio": "MOPC",
      "url": "https://mopc.gov.py/ruta-py05-mopc-protege-cinco-aliviaderos-ante-la-crecida-del-rio-paraguay/",
+     "fecha": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "id": "ne-paso-cerrito",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Paso Puerto Cerrito – Yahapé cerrado",
+   "lugar": "Puerto Cerrito (Ñeembucú) – Yahapé (Corrientes, Argentina)",
+   "fecha": "2026-12-30",
+   "detalle": "30/12 ABC (Migraciones, 12:38): el paso está inhabilitado por la crecida.",
+   "falta": "embarcadero del lado paraguayo: Overture solo tiene el control de frontera del lado argentino (-27.36983,-57.65536)",
+   "fuentes": [
+    {
+     "medio": "ABC Color (Migraciones)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/cuales-son-los-cruces-fronterizos-que-siguen-inhabilitados-por-las-inundaciones/",
+     "fecha": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "id": "mi-paso-panchitolopez",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "corte": "total",
+   "titulo": "Paso Panchito López – Itá Ibaté cerrado",
+   "lugar": "Panchito López, Yabebyry (Misiones) – Puerto Itá Ibaté (Corrientes, Argentina)",
+   "fecha": "2026-12-30",
+   "detalle": "30/12 ABC (Migraciones, 12:38): el paso está inhabilitado por la crecida.",
+   "falta": "embarcadero del lado paraguayo: Overture solo tiene un punto del poblado (-27.38761,-57.28709)",
+   "fuentes": [
+    {
+     "medio": "ABC Color (Migraciones)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/cuales-son-los-cruces-fronterizos-que-siguen-inhabilitados-por-las-inundaciones/",
      "fecha": "2026-12-30"
     }
    ]
