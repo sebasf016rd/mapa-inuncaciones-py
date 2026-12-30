@@ -2282,8 +2282,8 @@
    "tipo": "ruta",
    "titulo": "Planta asfáltica municipal inundada",
    "lugar": "Planta asfáltica municipal, Asunción",
-   "fecha": "2026-12-28",
-   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla. 26/12 ABC (10:38): el agua cubrió por completo la sede de la Dirección de Vialidad municipal; la planta sigue sin producir. 28/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ÚH (09:50): sigue inundada y sin producir; no habrá bacheo general en Asunción por unas dos semanas. Vuelve a vigente.",
+   "fecha": "2026-12-30",
+   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla. 26/12 ABC (10:38): el agua cubrió por completo la sede de la Dirección de Vialidad municipal; la planta sigue sin producir. 28/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ÚH (09:50): sigue inundada y sin producir; no habrá bacheo general en Asunción por unas dos semanas. Vuelve a vigente. 30/12 ABC (11:49): sigue inundado casi todo el predio de Vialidad, en la zona baja de la Costanera Norte, y la planta no funciona; retiran el diésel por riesgo ambiental.",
    "falta": "ubicación exacta de la planta",
    "fuentes": [
     {
@@ -2305,6 +2305,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/asuncion-no-podra-reparar-baches-por-dos-semanas-debido-a-inundacion-de-la-planta-asfaltica",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/inundaciones-en-asuncion-fuerzan-a-sacar-diesel-de-vialidad-ante-riesgo-ambiental/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -2602,7 +2607,7 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral.",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2648,6 +2653,11 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/alerta-roja-en-alberdi-crecida-esta-a-un-centimetro-de-la-cota-de-10-80-metros-y-evacuacion-aun-es-muy-baja",
+     "fecha": "2026-12-30"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/30/alberdi-advierten-que-puede-repetirse-la-rapida-llegada-del-agua-que-afecto-a-villa-oliva/",
      "fecha": "2026-12-30"
     }
    ]
@@ -3284,8 +3294,8 @@
    "tipo": "barrio",
    "titulo": "Barrio San Miguel de Villa Oliva afectado por la crecida",
    "lugar": "Barrio San Miguel, Villa Oliva (Ñeembucú)",
-   "fecha": "2026-12-29",
-   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio. 29/12 ABC (noche): el agua entró de forma masiva al barrio.",
+   "fecha": "2026-12-30",
+   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio. 29/12 ABC (noche): el agua entró de forma masiva al barrio. 30/12 ABC: el barrio sigue inundado; a algunas zonas de la ciudad solo se llega en embarcación.",
    "falta": "no figura en Overture en Villa Oliva",
    "fuentes": [
     {
@@ -3297,6 +3307,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/29/villa-oliva-quedo-bajo-agua-y-pobladores-resisten-en-medio-de-la-desesperacion-por-las-inundaciones/",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/villa-oliva-bajo-agua-denuncian-total-abandono-del-gobierno/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -3425,14 +3440,19 @@
    "tipo": "barrio",
    "titulo": "Barrio Toropá de Villa Oliva inundado",
    "lugar": "Barrio Toropá, Villa Oliva (Ñeembucú)",
-   "fecha": "2026-12-29",
-   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco).",
+   "fecha": "2026-12-30",
+   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco). 30/12 ABC: el barrio sigue inundado; a algunas zonas de la ciudad solo se llega en embarcación.",
    "falta": "no figura en Overture en Villa Oliva",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/29/villa-oliva-quedo-bajo-agua-y-pobladores-resisten-en-medio-de-la-desesperacion-por-las-inundaciones/",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/villa-oliva-bajo-agua-denuncian-total-abandono-del-gobierno/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -3442,14 +3462,19 @@
    "tipo": "barrio",
    "titulo": "Barrio Valle Pucú de Villa Oliva inundado",
    "lugar": "Barrio Valle Pucú, Villa Oliva (Ñeembucú)",
-   "fecha": "2026-12-29",
-   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco).",
+   "fecha": "2026-12-30",
+   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco). 30/12 ABC: el barrio sigue inundado; a algunas zonas de la ciudad solo se llega en embarcación.",
    "falta": "no figura en Overture en Villa Oliva",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/29/villa-oliva-quedo-bajo-agua-y-pobladores-resisten-en-medio-de-la-desesperacion-por-las-inundaciones/",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/villa-oliva-bajo-agua-denuncian-total-abandono-del-gobierno/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -3518,14 +3543,19 @@
    "corte": "precaución",
    "titulo": "Ruta PY05: riesgo de derrumbe en el segundo puente después del Nanawa",
    "lugar": "Ruta PY05, tramo Concepción – Pozo Colorado (Presidente Hayes)",
-   "fecha": "2026-12-29",
-   "detalle": "29/12 ÚH (21:36): la crecida del río Paraguay erosiona las dos cabeceras del puente. Se pidió restringir los vehículos pesados; la nota no confirma ninguna restricción. La obra del lote 2 dispuso el envío de piedras para rellenar el sector, como arreglo provisorio.",
+   "fecha": "2026-12-30",
+   "detalle": "29/12 ÚH (21:36): la crecida del río Paraguay erosiona las dos cabeceras del puente. Se pidió restringir los vehículos pesados; la nota no confirma ninguna restricción. La obra del lote 2 dispuso el envío de piedras para rellenar el sector, como arreglo provisorio. 30/12 MOPC: la corriente erosionó los terraplenes en las cabeceras de cinco puentes aliviaderos cerca del puente Nanawa. Los refuerzan con piedras y hay señalización preventiva; el arreglo definitivo se hará cuando baje el río. No informa corte ni restricciones, ni da el km de cada puente.",
    "falta": "saber cuál de los dos puentes es: el que está a unos 12 km del Nanawa (-23.45082,-57.56317), segundo si se cuenta el Nanawa, o el siguiente (-23.4604,-57.59622), segundo si no se lo cuenta, según Overture",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/alertan-sobre-riesgo-de-derrumbe-en-puente-ubicado-en-la-ruta-concepcion-pozo-colorado",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/ruta-py05-mopc-protege-cinco-aliviaderos-ante-la-crecida-del-rio-paraguay/",
+     "fecha": "2026-12-30"
     }
    ]
   }
