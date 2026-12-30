@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T17:43:12-03:00",
+ "actualizado": "2026-12-29T21:44:43-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -432,7 +432,7 @@
   },
   {
    "id": "as-chacarita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Chacarita (Ricardo Brugada) inundada",
    "lugar": "Barrio Ricardo Brugada, Asunción",
@@ -440,7 +440,7 @@
    "lon": -57.62217,
    "aprox": false,
    "fecha": "2026-12-27",
-   "detalle": "Zona ribereña afectada por la crecida del río Paraguay. 18/12: pasa a previo por falta de una nota nueva que nombre el barrio (más de 48 h); el río sigue subiendo en Asunción (7,70 m). 21/12 La Nación: la Chacarita está anegada. El río llegó a 8,50 m en Asunción (ÚH). Vuelve a vigente. Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ÚH/EFE: el barrio sigue inundado; en la zona baja (calle Doña Juana Aquino) hay más de un metro de agua y se circula en canoas y puentes de madera. Vuelve a vigente. 26/12 ABC (14:34): el barrio sigue inundado; los vecinos usan canoas y puentes de madera. Río a 9,11 m en Asunción a las 14:00, nuevo récord. 25/12 ÚH (13:08): en la calle Doña Juana Aquino, la zona más baja, el agua supera el metro de altura. 27/12 ABC (noche): el río inunda el barrio, según el pie de foto de la nota. Río a 9,20 m en Asunción a las 18:30.",
+   "detalle": "Zona ribereña afectada por la crecida del río Paraguay. 18/12: pasa a previo por falta de una nota nueva que nombre el barrio (más de 48 h); el río sigue subiendo en Asunción (7,70 m). 21/12 La Nación: la Chacarita está anegada. El río llegó a 8,50 m en Asunción (ÚH). Vuelve a vigente. Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ÚH/EFE: el barrio sigue inundado; en la zona baja (calle Doña Juana Aquino) hay más de un metro de agua y se circula en canoas y puentes de madera. Vuelve a vigente. 26/12 ABC (14:34): el barrio sigue inundado; los vecinos usan canoas y puentes de madera. Río a 9,11 m en Asunción a las 14:00, nuevo récord. 25/12 ÚH (13:08): en la calle Doña Juana Aquino, la zona más baja, el agua supera el metro de altura. 27/12 ABC (noche): el río inunda el barrio, según el pie de foto de la nota. Río a 9,20 m en Asunción a las 18:30. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -1953,7 +1953,7 @@
   },
   {
    "id": "as-costanera-canadon",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Cañadón Chaqueño cerrado: acceso a la Costanera Norte",
    "lugar": "Calle Cañadón Chaqueño, Asunción",
@@ -1962,7 +1962,7 @@
    "aprox": true,
    "ubicacion": "extremo de la calle Cañadón Chaqueño del lado de la Costanera Norte (OSM)",
    "fecha": "2026-12-27",
-   "detalle": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00). 25/12 ÚH (16:22): el agua tomó los alrededores del Refugio Roggio, sobre Cañadón Chaqueño y cerca del puente Héroes del Chaco, e inundó casas enteras; los damnificados se trasladaron. La nota no informa si el acceso reabrió. Río a 9,03 m en Asunción (15:30). 27/12 ÚH (12:59): el refugio del predio Roggio (144 familias), sobre esta calle, amaneció con agua. La nota no informa si el acceso reabrió. 28/12 ABC: cambió el desvío. Ya no se entra al centro desde la Costanera por Av. Colón; la única conexión es la calle Río Ypané, otra vez en doble sentido. La nota no menciona este acceso. 28/12 ABC (10:13): damnificados del refugio cortan la Costanera Norte de forma intermitente, unos 5 minutos cada vez, cerca del puente Héroes del Chaco; piden luz. Es una protesta, no un corte por agua.",
+   "detalle": "21/12: cerrada en ambos sentidos por la crecida del río Paraguay. Desvío: al centro solo se entra por Av. Colón; se sale por calle Río Ypané o por la zona del puente Héroes del Chaco. 22/12 ABC: el acceso sigue cerrado. La calle Río Ypané queda en sentido único, solo de salida; al centro se entra por Av. Colón. 23/12 ÚH: sigue entre los tramos cerrados; el río llegó a 8,82 m en Asunción (07:00). 25/12 ÚH (16:22): el agua tomó los alrededores del Refugio Roggio, sobre Cañadón Chaqueño y cerca del puente Héroes del Chaco, e inundó casas enteras; los damnificados se trasladaron. La nota no informa si el acceso reabrió. Río a 9,03 m en Asunción (15:30). 27/12 ÚH (12:59): el refugio del predio Roggio (144 familias), sobre esta calle, amaneció con agua. La nota no informa si el acceso reabrió. 28/12 ABC: cambió el desvío. Ya no se entra al centro desde la Costanera por Av. Colón; la única conexión es la calle Río Ypané, otra vez en doble sentido. La nota no menciona este acceso. 28/12 ABC (10:13): damnificados del refugio cortan la Costanera Norte de forma intermitente, unos 5 minutos cada vez, cerca del puente Héroes del Chaco; piden luz. Es una protesta, no un corte por agua. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -2475,7 +2475,7 @@
   },
   {
    "id": "ne-pasodepatria",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Paso de Patria: el Paraná rompió el muro y entra a la ciudad",
    "lugar": "Paso de Patria (Ñeembucú)",
@@ -2484,7 +2484,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota no precisa el lugar de la rotura",
    "fecha": "2026-12-27",
-   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados. 21/12 ÚH (21:43): alerta roja; se inundó gran parte del sector urbano y el paso a Corrientes está suspendido. El camino a Gral. Díaz quedó inutilizable; el de Humaitá sirve como salida. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC (epígrafe de foto): el 80 % de la ciudad está bajo agua. Vuelve a vigente. 26/12 ABC (15:00): el 80 % de la ciudad sigue bajo agua; el cementerio está inundado y clausurado, y se pide una balsa para evacuar y sacar vehículos. 27/12 La Nación (ANDE, 16:54): cerca del 70 % de la localidad está bajo agua y hay dos puestos de distribución eléctrica fuera de servicio.",
+   "detalle": "20/12 ABC (20:58): cedió el muro de bolsas de arena y el agua entró al casco urbano, a unos 50 m de la Municipalidad. Unas 200 familias evacuadas o en riesgo. 21/12 Migraciones: el paso a Corrientes opera, con los caminos de acceso inundados. 21/12 ÚH (21:43): alerta roja; se inundó gran parte del sector urbano y el paso a Corrientes está suspendido. El camino a Gral. Díaz quedó inutilizable; el de Humaitá sirve como salida. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC (epígrafe de foto): el 80 % de la ciudad está bajo agua. Vuelve a vigente. 26/12 ABC (15:00): el 80 % de la ciudad sigue bajo agua; el cementerio está inundado y clausurado, y se pide una balsa para evacuar y sacar vehículos. 27/12 La Nación (ANDE, 16:54): cerca del 70 % de la localidad está bajo agua y hay dos puestos de distribución eléctrica fuera de servicio. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2533,8 +2533,8 @@
    "lon": -57.20026,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM); la nota no precisa las calles",
-   "fecha": "2026-12-27",
-   "detalle": "21/12 ABC: río a 8,57 m; el agua llegó a la zona urbana y amenaza con cubrir casi toda la ciudad. Comisaría y unidad de salud comprometidas; planta de agua potable inundada. 22/12 ABC: siguen casas y árboles bajo agua en partes de Puerto Antequera. 24/12 ABC: la ciudad sigue bajo agua y sin agua potable; siguen los traslados de familias a San Pedro. 25/12 ABC (21:11): gran parte del casco urbano sigue bajo agua, solo algunos sectores elevados conservan acceso por tierra y cerca del 80 % de la población fue evacuada. 27/12 ABC (13:58): el río llegó a 8,94 m y el agua cubre casi todo el casco urbano; se circula en lancha y solo algunos sectores elevados conservan acceso por tierra. La comisaría y las unidades de salud están bajo agua.",
+   "fecha": "2026-12-29",
+   "detalle": "21/12 ABC: río a 8,57 m; el agua llegó a la zona urbana y amenaza con cubrir casi toda la ciudad. Comisaría y unidad de salud comprometidas; planta de agua potable inundada. 22/12 ABC: siguen casas y árboles bajo agua en partes de Puerto Antequera. 24/12 ABC: la ciudad sigue bajo agua y sin agua potable; siguen los traslados de familias a San Pedro. 25/12 ABC (21:11): gran parte del casco urbano sigue bajo agua, solo algunos sectores elevados conservan acceso por tierra y cerca del 80 % de la población fue evacuada. 27/12 ABC (13:58): el río llegó a 8,94 m y el agua cubre casi todo el casco urbano; se circula en lancha y solo algunos sectores elevados conservan acceso por tierra. La comisaría y las unidades de salud están bajo agua. 29/12 ABC: cerca del 90 % de la población fue evacuada y la Essap cortó el suministro de agua potable. La tendencia del río comenzó a cambiar.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2560,6 +2560,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/27/rio-paraguay-llega-a-894-metros-en-puerto-antequera-la-peor-inundacion-de-su-historia-obliga-a-evacuar-a-cerca-del-80-de-la-poblacion/",
      "fecha": "2026-12-27"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/economia/2026/12/29/damnificados-en-veredas-ande-instalara-transformadores-para-frenar-los-cortes-por-sobrecarga/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -3774,7 +3779,7 @@
   },
   {
    "id": "as-camino-mbigua",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Zona inundada junto al acceso San Estanislao – Costanera Norte",
    "lugar": "Camino Club Mbiguá (prolongación de San Estanislao), casi Av. Costanera, Asunción",
@@ -3783,7 +3788,7 @@
    "aprox": true,
    "ubicacion": "sobre el Camino Club Mbiguá, a unos 100 m de la Av. Costanera (Overture); las notas no dan el punto exacto",
    "fecha": "2026-12-27",
-   "detalle": "26/12 ABC (17:21): zona inundada por la crecida del río Paraguay sobre San Estanislao, casi en la Av. Costanera; el agua está a cerca de 1 metro de la avenida. 26/12 ÚH (18:21) y HOY (18:44): es el acceso que une la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. Las notas no informan un corte de tránsito. No entrar al área anegada. 27/12 ABC (19:47): hallaron sin vida al adolescente (cerca de las 11:30) en la zona inundada, cerca de la entrada San Estanislao. La nota no informa un corte de tránsito.",
+   "detalle": "26/12 ABC (17:21): zona inundada por la crecida del río Paraguay sobre San Estanislao, casi en la Av. Costanera; el agua está a cerca de 1 metro de la avenida. 26/12 ÚH (18:21) y HOY (18:44): es el acceso que une la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. Las notas no informan un corte de tránsito. No entrar al área anegada. 27/12 ABC (19:47): hallaron sin vida al adolescente (cerca de las 11:30) en la zona inundada, cerca de la entrada San Estanislao. La nota no informa un corte de tránsito. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3809,7 +3814,7 @@
   },
   {
    "id": "as-bancosanmiguel",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Banco San Miguel inundado: el agua llegó al techo de las casas",
    "lugar": "Banco San Miguel (Bañado Norte), Asunción",
@@ -3818,7 +3823,7 @@
    "aprox": true,
    "ubicacion": "dentro del límite de Banco San Miguel (Overture 2026-12-16, verificado con shapely); punto del poblado, no la calle exacta",
    "fecha": "2026-12-27",
-   "detalle": "27/12 ÚH (09:26): los pobladores fueron evacuados el sábado 26/12 porque el agua llegó al techo de sus casas. Río a 9,17 m en Asunción (27/12, 07:00), nuevo récord. 27/12 ÚH (13:01): la zona sigue inundada; se confirmó un derrame de combustible desde el predio de un astillero y hay barreras de contención. Evitá el contacto con el agua.",
+   "detalle": "27/12 ÚH (09:26): los pobladores fueron evacuados el sábado 26/12 porque el agua llegó al techo de sus casas. Río a 9,17 m en Asunción (27/12, 07:00), nuevo récord. 27/12 ÚH (13:01): la zona sigue inundada; se confirmó un derrame de combustible desde el predio de un astillero y hay barreras de contención. Evitá el contacto con el agua. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -3834,7 +3839,7 @@
   },
   {
    "id": "as-refugio-siembra",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Refugio Canchita Siembra (Cateura) con agua",
    "lugar": "Canchita Siembra, zona Cateura, Asunción",
@@ -3843,7 +3848,7 @@
    "aprox": true,
    "ubicacion": "punto \"Cancha Siembra\" (Overture 2026-12-16), a unos 600 m del vertedero Cateura",
    "fecha": "2026-12-27",
-   "detalle": "27/12 ÚH (12:59), según el jefe de gabinete municipal: el refugio, que aloja a 254 familias, amaneció con agua. La Municipalidad busca nuevos predios para reubicarlas.",
+   "detalle": "27/12 ÚH (12:59), según el jefe de gabinete municipal: el refugio, que aloja a 254 familias, amaneció con agua. La Municipalidad busca nuevos predios para reubicarlas. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -3892,8 +3897,8 @@
    "lon": -56.86173,
    "aprox": false,
    "ubicacion": "dentro del Parque San Josemi (polígono de Overture 2026-12-16)",
-   "fecha": "2026-12-27",
-   "detalle": "27/12 ÚH (17:32): el agua inunda la plaza central del barrio. La nota no detalla cuántas viviendas están afectadas. Antecedente: en octubre de 2026 San José Mí estuvo entre los barrios evacuados de Ayolas por la crecida del Paraná. 28/12 ABC: un pie de foto, sin fecha de la imagen, dice que los pobladores se mueven en pequeñas embarcaciones; el Paraná registra un leve descenso en Ayolas, pero sigue la alerta.",
+   "fecha": "2026-12-29",
+   "detalle": "27/12 ÚH (17:32): el agua inunda la plaza central del barrio. La nota no detalla cuántas viviendas están afectadas. Antecedente: en octubre de 2026 San José Mí estuvo entre los barrios evacuados de Ayolas por la crecida del Paraná. 28/12 ABC: un pie de foto, sin fecha de la imagen, dice que los pobladores se mueven en pequeñas embarcaciones; el Paraná registra un leve descenso en Ayolas, pero sigue la alerta. 29/12 ABC (18:27): viviendas del barrio siguen en medio del agua; el Paraná bajó 16 cm en 24 horas, a 6,12 m, pero sigue en zona crítica.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -3904,12 +3909,17 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/28/rio-parana-registra-leve-descenso-en-ayolas-pero-sigue-bajo-alerta/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/29/rio-parana-baja-16-centimetros-pero-sigue-en-zona-critica-en-ayolas/",
+     "fecha": "2026-12-29"
     }
    ]
   },
   {
    "id": "ph-py05-nanawa-km7",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Ruta PY05: el agua amenaza la calzada a 7 km del puente Nanawa",
    "lugar": "Ruta PY05, tramo Pozo Colorado – Concepción, a unos 7 km del puente Nanawa",
@@ -3918,7 +3928,7 @@
    "aprox": true,
    "ubicacion": "sobre la PY05, 7 km al oeste del puente Nanawa medidos por la ruta (Overture 2026-12-16); la nota dice \"a unos 7 km\"",
    "fecha": "2026-12-27",
-   "detalle": "23/12 ABC: el río Paraguay está a menos de 10 cm de superar un tramo sin asfaltar de unos 100 m. La nota no informa corte del tránsito. 24/12 ABC: el agua empezó a sobrepasar un sector de la ruta y llegó a media calzada. Ganaderos sacaron el agua y levantan el nivel con maquinaria. La nota no confirma un corte total. 26/12 ÚH (11:42): empresarios rellenaron con ripio un tramo bajo de unos 100 m, a unos 7 km del puente Nanawa, y lograron contener el agua; la ruta no estaba cerrada. 27/12 ÚH (19:14): el agua sigue amenazando la calzada.",
+   "detalle": "23/12 ABC: el río Paraguay está a menos de 10 cm de superar un tramo sin asfaltar de unos 100 m. La nota no informa corte del tránsito. 24/12 ABC: el agua empezó a sobrepasar un sector de la ruta y llegó a media calzada. Ganaderos sacaron el agua y levantan el nivel con maquinaria. La nota no confirma un corte total. 26/12 ÚH (11:42): empresarios rellenaron con ripio un tramo bajo de unos 100 m, a unos 7 km del puente Nanawa, y lograron contener el agua; la ruta no estaba cerrada. 27/12 ÚH (19:14): el agua sigue amenazando la calzada. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "corte": "precaución",
    "fuentes": [
     {
@@ -4076,6 +4086,46 @@
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/29/rio-paraguay-rompe-la-barrera-de-contencion-en-villa-oliva-y-viviendas-se-inundan/",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ph-nuevaasuncion-19demarzo",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio 19 de Marzo inundado (Nueva Asunción)",
+   "lugar": "Barrio 19 de Marzo, Nueva Asunción (Presidente Hayes)",
+   "lat": -25.23636,
+   "lon": -57.63136,
+   "aprox": true,
+   "ubicacion": "cancha del Club 19 de Marzo, dentro del límite de Nueva Asunción (Overture 2026-12-16, verificado con shapely); Overture no tiene el límite del barrio",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 ÚH (18:05): el agua del río Paraguay superó las viviendas del barrio y la mayoría de los vecinos se fue a zonas más altas (Remansito, San Antonio y la zona de la Escuela de Infantería). La nota calcula unas 400 familias.",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://ultimahora.com/nueva-asuncion-tambien-esta-bajo-agua-y-pobladores-resisten-en-refugios-de-remansito",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ce-limpio-castillo-penon",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Castillo del Peñón casi cubierto por el río Paraguay",
+   "lugar": "Castillo del Peñón, río Paraguay, entre Limpio y Villa Hayes",
+   "lat": -25.09919,
+   "lon": -57.48213,
+   "aprox": false,
+   "ubicacion": "dentro del polígono \"El Peñon\" (Overture 2026-12-16)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 ABC (09:49): solo asoma la parte superior. La base y los muros sumergidos son un peligro para las embarcaciones, porque no hay boyas, luces ni señalización.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/historico-castillo-del-penon-a-punto-de-quedar-sumergido-por-la-crecida-del-rio-paraguay/",
      "fecha": "2026-12-29"
     }
    ]

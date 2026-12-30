@@ -762,13 +762,13 @@
   },
   {
    "id": "cn-mbatay",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "total",
    "titulo": "Cayó el puente sobre el arroyo Mbatay",
    "lugar": "Entre Laguna Pakova y Cerrito (Curuguaty – Yasy Kañy, Canindeyú)",
    "fecha": "2026-12-27",
-   "detalle": "Corte total; hay camino auxiliar habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado (camino alternativo). 21/12 MOPC (informe de las 13:00): puente caído; hay camino auxiliar. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (17:44, informe de la Policía Nacional): figura como intransitable. Vuelve a vigente.",
+   "detalle": "Corte total; hay camino auxiliar habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado (camino alternativo). 21/12 MOPC (informe de las 13:00): puente caído; hay camino auxiliar. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (17:44, informe de la Policía Nacional): figura como intransitable. Vuelve a vigente. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Laguna Pakova y el arroyo Mbatay no figuran en OSM",
    "fuentes": [
     {
@@ -823,13 +823,13 @@
   },
   {
    "id": "ne-zanjita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "total",
    "titulo": "Se derrumbó el puente sobre el arroyo Zanjita",
    "lugar": "Entre Apipé Potrero Esteche y Laureles (Ñeembucú)",
    "fecha": "2026-12-27",
-   "detalle": "Corte total por derrumbe. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue derrumbado. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (17:44, informe de la Policía Nacional): figura como intransitable. Vuelve a vigente.",
+   "detalle": "Corte total por derrumbe. 18/12 MOPC (Radiocomunicaciones, 10:00). 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue derrumbado. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (17:44, informe de la Policía Nacional): figura como intransitable. Vuelve a vigente. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "el arroyo Zanjita no figura en OSM cerca de Potrero Esteche",
    "fuentes": [
     {
@@ -1261,12 +1261,12 @@
   },
   {
    "id": "sp-antequera-montealto",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Comunidad Monte Alto bajo agua",
    "lugar": "Monte Alto, Puerto Antequera (San Pedro)",
    "fecha": "2026-12-27",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Monte Alto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente.",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Monte Alto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Monte Alto no figura en Overture",
    "fuentes": [
     {
@@ -1293,12 +1293,12 @@
   },
   {
    "id": "sp-antequera-poroto",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Comunidad Poroto bajo agua",
    "lugar": "Poroto, Puerto Antequera (San Pedro)",
    "fecha": "2026-12-27",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Poroto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente.",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Poroto quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Poroto no figura en Overture",
    "fuentes": [
     {
@@ -1901,12 +1901,17 @@
    "lugar": "Camino a Tacuaras, Pilar (Ñeembucú)",
    "aprox": true,
    "fecha": "2026-12-21",
-   "detalle": "21/12 ÚH: es uno de los tres puntos de la propuesta técnica para bajar el agua que rodea Pilar. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "21/12 ÚH: es uno de los tres puntos de la propuesta técnica para bajar el agua que rodea Pilar. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC: bacheo y nivelación de la superficie en el camino PY04 – Tacuaras.",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/mopc-anuncia-cortes-en-rutas-de-neembucu-para-aliviar-la-crecida-del-rio-paraguay-en-pilar",
      "fecha": "2026-12-21"
+    },
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/equipos-del-mopc-trasladan-viveres-y-recuperan-caminos-para-las-comunidades-de-neembucu/",
+     "fecha": "2026-12-29"
     }
    ],
    "falta": "la nota no da el punto exacto ni confirma que la obra ya se haya hecho"
@@ -2226,18 +2231,23 @@
   },
   {
    "id": "ph-nuevaasuncion",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Nueva Asunción entre las localidades más afectadas",
    "lugar": "Nueva Asunción (Presidente Hayes)",
-   "fecha": "2026-12-24",
-   "detalle": "24/12 La Nación: figura entre las localidades del Bajo Chaco más afectadas por la crecida. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
-   "falta": "la nota no dice qué parte está inundada",
+   "fecha": "2026-12-29",
+   "detalle": "24/12 La Nación: figura entre las localidades del Bajo Chaco más afectadas por la crecida. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 29/12 ÚH (18:05): varios caminos quedaron intransitables; el agua llegó también a la zona de La Serena y a las cerámicas del camino a Nueva Asunción. Vuelve a vigente. El barrio 19 de Marzo se publicó en el mapa como ph-nuevaasuncion-19demarzo.",
+   "falta": "ubicación de La Serena, de las cerámicas y de los tramos de camino cortados",
    "fuentes": [
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/24/armada-paraguaya-continua-con-la-evacuacion-de-familias-afectadas-por-la-crecida-del-pilcomayo/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://ultimahora.com/nueva-asuncion-tambien-esta-bajo-agua-y-pobladores-resisten-en-refugios-de-remansito",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -2341,12 +2351,12 @@
   },
   {
    "id": "as-puertobotanico",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Puerto Botánico: pobladores afectados por la crecida",
    "lugar": "Puerto Botánico, Asunción",
    "fecha": "2026-12-27",
-   "detalle": "25/12 ÚH: personas de esta zona fueron llevadas a la Plaza Héroes del Chaco por la crecida del río Paraguay. 27/12 ÚH (12:59): la mayoría evacuó; algunas familias siguen en sus casas por temor a robos.",
+   "detalle": "25/12 ÚH: personas de esta zona fueron llevadas a la Plaza Héroes del Chaco por la crecida del río Paraguay. 27/12 ÚH (12:59): la mayoría evacuó; algunas familias siguen en sus casas por temor a robos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Overture solo tiene lugares sueltos con ese nombre, sin el límite del barrio",
    "fuentes": [
     {
@@ -2604,12 +2614,12 @@
   },
   {
    "id": "ne-humaita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Humaitá: más de 300 familias evacuadas",
    "lugar": "Humaitá (Ñeembucú)",
    "fecha": "2026-12-27",
-   "detalle": "26/12 La Nación (15:30): más de 300 familias evacuadas por el avance del río Paraguay, con apoyo de la EBY. Río a 8,58 m en Humaitá (+10 cm). 27/12: publicado en el mapa como ne-humaita-casco.",
+   "detalle": "26/12 La Nación (15:30): más de 300 familias evacuadas por el avance del río Paraguay, con apoyo de la EBY. Río a 8,58 m en Humaitá (+10 cm). 27/12: publicado en el mapa como ne-humaita-casco. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "nada: ya está en el mapa como ne-humaita-casco",
    "fuentes": [
     {
@@ -2626,12 +2636,12 @@
   },
   {
    "id": "as-costanera-sanestanislao",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Zona inundada en la Costanera Norte, cerca del Club Mbiguá",
    "lugar": "Av. Costanera Dra. Serafina Dávalos y calle San Estanislao, Asunción",
    "fecha": "2026-12-27",
-   "detalle": "26/12 ÚH (18:21): zona inundada por la crecida del río Paraguay, en el acceso que une el segundo tramo de la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. No entrar al área anegada. 26/12 HOY (18:44): ubica el lugar en San Estanislao, cerca de la Costanera, donde conecta con Artigas. 27/12 ABC (19:47): hallaron sin vida al adolescente (cerca de las 11:30) en la zona inundada, cerca de la entrada San Estanislao. La nota no informa un corte de tránsito.",
+   "detalle": "26/12 ÚH (18:21): zona inundada por la crecida del río Paraguay, en el acceso que une el segundo tramo de la Costanera con la avenida Artigas. Un adolescente desapareció en el agua. No entrar al área anegada. 26/12 HOY (18:44): ubica el lugar en San Estanislao, cerca de la Costanera, donde conecta con Artigas. 27/12 ABC (19:47): hallaron sin vida al adolescente (cerca de las 11:30) en la zona inundada, cerca de la entrada San Estanislao. La nota no informa un corte de tránsito. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "nada: publicado en el mapa el 27/12 como as-camino-mbigua (Camino Club Mbiguá, prolongación de San Estanislao hasta la Costanera)",
    "fuentes": [
     {
@@ -2658,12 +2668,12 @@
   },
   {
    "id": "as-refugio-casitas",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Refugio Las Casitas de Colores con agua",
    "lugar": "Las Casitas de Colores, Costanera Norte, Asunción",
    "fecha": "2026-12-27",
-   "detalle": "27/12 ÚH (12:59), según el jefe de gabinete municipal: el refugio, que aloja a 490 familias, amaneció con agua. Antecedente: 21/12, el agua ya había afectado viviendas precarias de la fracción A3, frente a las casitas.",
+   "detalle": "27/12 ÚH (12:59), según el jefe de gabinete municipal: el refugio, que aloja a 490 familias, amaneció con agua. Antecedente: 21/12, el agua ya había afectado viviendas precarias de la fracción A3, frente a las casitas. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ubicación exacta del refugio sobre la Costanera Norte (cruce o coordenadas)",
    "fuentes": [
     {
@@ -2680,12 +2690,12 @@
   },
   {
    "id": "as-refugio-parquelineal",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Refugio del Parque Lineal de la Costanera Norte con agua",
    "lugar": "Parque Lineal de la Costanera Norte, Asunción",
    "fecha": "2026-12-27",
-   "detalle": "27/12 ÚH (12:59), según el jefe de gabinete municipal: el refugio, que aloja a 410 familias, amaneció con agua.",
+   "detalle": "27/12 ÚH (12:59), según el jefe de gabinete municipal: el refugio, que aloja a 410 familias, amaneció con agua. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ubicación exacta del refugio sobre la Costanera Norte (cruce o coordenadas)",
    "fuentes": [
     {
@@ -2697,12 +2707,12 @@
   },
   {
    "id": "co-edificio-basquetbol",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Edificio de básquetbol de Concepción rodeado por el agua",
    "lugar": "Concepción",
    "fecha": "2026-12-27",
-   "detalle": "27/12 ABC (16:20): el agua rodea el edificio y afectó su estructura.",
+   "detalle": "27/12 ABC (16:20): el agua rodea el edificio y afectó su estructura. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "nombre y ubicación exacta del edificio",
    "fuentes": [
     {
@@ -2714,12 +2724,12 @@
   },
   {
    "id": "as-canadon-caracara",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Cañadón Chaqueño, lado Cará Cará: sector inundado sin electricidad",
    "lugar": "Cañadón Chaqueño, lado Cará Cará, cerca del Puente Héroes del Chaco, Asunción",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (ANDE, 16:54): la ANDE desconectó cinco transformadores en la zona inundada.",
+   "detalle": "27/12 La Nación (ANDE, 16:54): la ANDE desconectó cinco transformadores en la zona inundada. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "límite o punto exacto del sector; es distinto del acceso a la Costanera (as-costanera-canadon)",
    "fuentes": [
     {
@@ -2731,12 +2741,12 @@
   },
   {
    "id": "ne-taguato-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: Taguato",
    "lugar": "Taguato (Ñeembucú)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2748,12 +2758,12 @@
   },
   {
    "id": "ne-esterocamba-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: Estero Cambá",
    "lugar": "Estero Cambá (Ñeembucú)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2765,12 +2775,12 @@
   },
   {
    "id": "ne-curuzucuatia-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: Curuzú Cuatiá",
    "lugar": "Curuzú Cuatiá (Ñeembucú)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2782,12 +2792,12 @@
   },
   {
    "id": "ne-tubo-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: Tubo",
    "lugar": "Tubo (Ñeembucú)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2799,12 +2809,12 @@
   },
   {
    "id": "ne-islaroy-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: Isla Ro'y",
    "lugar": "Isla Ro'y (Ñeembucú)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2816,12 +2826,12 @@
   },
   {
    "id": "ne-arroyoito-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: arroyo Arroyoito",
    "lugar": "arroyo Arroyoito (Ñeembucú)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2833,12 +2843,12 @@
   },
   {
    "id": "ce-callesanfrancisco-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: calle San Francisco",
    "lugar": "calle San Francisco (Central)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2850,12 +2860,12 @@
   },
   {
    "id": "ce-mandjupecua-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: arroyo Mandjupecua",
    "lugar": "arroyo Mandjupecua (Central)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2867,12 +2877,12 @@
   },
   {
    "id": "ce-arroyoseco-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: arroyo Seco",
    "lugar": "arroyo Seco (Central)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2884,12 +2894,12 @@
   },
   {
    "id": "ce-salinas-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: Salinas",
    "lugar": "Salinas (Central)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2901,12 +2911,12 @@
   },
   {
    "id": "am-tacuara-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: arroyo Tacuara",
    "lugar": "arroyo Tacuara (Amambay)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2918,12 +2928,12 @@
   },
   {
    "id": "am-madera-pirau-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: Madera, arroyo Piraú",
    "lugar": "Madera, arroyo Piraú (Amambay)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2935,12 +2945,12 @@
   },
   {
    "id": "am-aguaray-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: río Aguaray",
    "lugar": "río Aguaray (Amambay)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2952,12 +2962,12 @@
   },
   {
    "id": "pg-achate-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: Compañía Achaté",
    "lugar": "Compañía Achaté (Paraguarí)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2969,12 +2979,12 @@
   },
   {
    "id": "cz-corralito-valois-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente intransitable: camino Cía. Corralito San Miguel – Cía. Valois Rivarola",
    "lugar": "camino Cía. Corralito San Miguel – Cía. Valois Rivarola (Caazapá)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos.",
+   "detalle": "27/12 La Nación (17:44): figura entre los 21 puentes intransitables del informe de la Policía Nacional. La nota no da más datos. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el distrito ni la ruta o el cruce exacto",
    "fuentes": [
     {
@@ -2986,12 +2996,12 @@
   },
   {
    "id": "as-club-mbigua",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Club Mbiguá: estacionamiento subterráneo inundado",
    "lugar": "Club Mbiguá, Av. Dra. Serafina Dávalos, Costanera Norte, Asunción",
    "fecha": "2026-12-27",
-   "detalle": "28/12 ABC: el subsuelo del club está anegado; el domingo 27/12 una trabajadora murió ahogada allí. No entrar a subsuelos inundados.",
+   "detalle": "28/12 ABC: el subsuelo del club está anegado; el domingo 27/12 una trabajadora murió ahogada allí. No entrar a subsuelos inundados. 29/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ubicación exacta de la sede: Overture tiene dos puntos distintos con ese nombre",
    "fuentes": [
     {
@@ -3338,6 +3348,23 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/salimos-con-la-ropa-puesta-la-odisea-de-las-familias-que-huyen-de-la-crecida",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ne-potrerozarza-puente",
+   "estado": "previo",
+   "tipo": "puente",
+   "titulo": "Puente de Potrero Zarza en reparación",
+   "lugar": "Potrero Zarza (Ñeembucú)",
+   "fecha": "2026-12-27",
+   "detalle": "27/12 MOPC: trabajos de reparación del puente. La nota no informa si hubo corte ni si ya quedó habilitado.",
+   "falta": "camino, cauce y distrito del puente",
+   "fuentes": [
+    {
+     "medio": "MOPC",
+     "url": "https://mopc.gov.py/equipos-del-mopc-trasladan-viveres-y-recuperan-caminos-para-las-comunidades-de-neembucu/",
      "fecha": "2026-12-29"
     }
    ]
