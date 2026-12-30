@@ -107,8 +107,8 @@
    "titulo": "Concepción sobre el nivel de desastre",
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
-   "fecha": "2026-12-28",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento. 29/12 La Nación (ANNP): el río bajó a 9,40 m en Concepción, 14 cm menos en 24 horas; el máximo fue 9,70 m el 25/12.",
+   "fecha": "2026-12-30",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento. 29/12 La Nación (ANNP): el río bajó a 9,40 m en Concepción, 14 cm menos en 24 horas; el máximo fue 9,70 m el 25/12. 30/12 ÚH (07:30): el río está en 9,26 m en Concepción (04:00) y sigue bajando; unas 5.850 personas afectadas. La nota no nombra barrios.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -154,6 +154,11 @@
      "medio": "La Nación (ANNP)",
      "url": "https://www.lanacion.com.py/pais/2026/12/29/el-rio-paraguay-sube-a-929-metros-en-asuncion-y-en-concepcion-desciende/",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/rio-paraguay-en-asuncion-sigue-subiendo-sin-dar-tregua-y-llega-a-los-9-33-metros",
+     "fecha": "2026-12-30"
     }
    ],
    "falta": "la nota no nombra barrios"
@@ -2596,8 +2601,8 @@
    "tipo": "ruta",
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
-   "fecha": "2026-12-29",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte.",
+   "fecha": "2026-12-30",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2639,6 +2644,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/29/activan-alerta-roja-en-alberdi-y-ordenan-evacuacion-inmediata/",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/alerta-roja-en-alberdi-crecida-esta-a-un-centimetro-de-la-cota-de-10-80-metros-y-evacuacion-aun-es-muy-baja",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -3485,13 +3495,36 @@
    "corte": "total",
    "titulo": "Acceso principal a Villa Oliva cortado por el agua",
    "lugar": "Acceso desde la Ruta PY19, Villa Oliva (Ñeembucú)",
-   "fecha": "2026-12-29",
-   "detalle": "29/12 ABC (22:24): el agua ya cortó el acceso principal a la ciudad.",
+   "fecha": "2026-12-30",
+   "detalle": "29/12 ABC (22:24): el agua ya cortó el acceso principal a la ciudad. 30/12 ABC (09:15): a las zonas afectadas ya solo se entra en bote o lancha. La nota no dice cuál es el acceso principal.",
    "falta": "saber cuál de los tres accesos desde la PY19 es el principal: el este, viniendo de Villeta (-26.02511,-57.84309), la calle Del Rosario (-26.02687,-57.85999) o el oeste, por Soldado Erasmo Cantero (-26.02922,-57.87664), según Overture",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/29/ruptura-de-dique-improvisado-en-villa-oliva-activa-evacuacion-ante-el-avance-del-agua/",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/villa-oliva-inundada-tras-denuncias-de-abandono-gobierno-refuerza-presencia-y-ayuda-a-evacuar/",
+     "fecha": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "id": "ph-py05-segundo-puente",
+   "estado": "vigente",
+   "tipo": "puente",
+   "corte": "precaución",
+   "titulo": "Ruta PY05: riesgo de derrumbe en el segundo puente después del Nanawa",
+   "lugar": "Ruta PY05, tramo Concepción – Pozo Colorado (Presidente Hayes)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 ÚH (21:36): la crecida del río Paraguay erosiona las dos cabeceras del puente. Se pidió restringir los vehículos pesados; la nota no confirma ninguna restricción. La obra del lote 2 dispuso el envío de piedras para rellenar el sector, como arreglo provisorio.",
+   "falta": "saber cuál de los dos puentes es: el que está a unos 12 km del Nanawa (-23.45082,-57.56317), segundo si se cuenta el Nanawa, o el siguiente (-23.4604,-57.59622), segundo si no se lo cuenta, según Overture",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/alertan-sobre-riesgo-de-derrumbe-en-puente-ubicado-en-la-ruta-concepcion-pozo-colorado",
      "fecha": "2026-12-29"
     }
    ]
