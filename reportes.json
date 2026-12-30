@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-29T21:44:43-03:00",
+ "actualizado": "2026-12-30T01:43:30-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -646,8 +646,8 @@
    "lat": -25.5018,
    "lon": -54.61654,
    "aprox": false,
-   "fecha": "2026-12-28",
-   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): figura entre los barrios inundados por el Paraná, junto con San Rafael y Remansito; 43 familias en el albergue de la parroquia San Agustín. Vuelve a vigente. (Primer reporte: 15/12.) 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente. 28/12 ÚH (14:18): San Agustín sigue entre los barrios afectados; son unas 174 familias desplazadas entre San Rafael, Remansito y San Agustín.",
+   "fecha": "2026-12-29",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): figura entre los barrios inundados por el Paraná, junto con San Rafael y Remansito; 43 familias en el albergue de la parroquia San Agustín. Vuelve a vigente. (Primer reporte: 15/12.) 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente. 28/12 ÚH (14:18): San Agustín sigue entre los barrios afectados; son unas 174 familias desplazadas entre San Rafael, Remansito y San Agustín. 30/12 La Nación (edición impresa): sigue entre los barrios afectados, con un albergue habilitado.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -667,6 +667,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/itaipu-preve-leve-descenso-del-rio-parana-y-se-rehabilita-el-puente-seco-en-ciudad-del-este",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/30/el-paraguay-llego-a-929-metros-en-asuncion-y-bajo-en-concepcion/",
+     "fecha": "2026-12-30"
     }
    ],
    "ubicacion": "dentro del barrio San Agustín (OSM)"
@@ -740,7 +745,7 @@
    "aprox": true,
    "ubicacion": "cruce PY22 – río Jejuí Guazú (OSM); el aliviadero de ~75 m está en esa planicie",
    "fecha": "2026-12-29",
-   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero. 23/12 ABC (MOPC): sigue cortado, con toda la estructura de apoyo hundida; hay una balsa en funcionamiento. 24/12 ABC: sigue clausurado. Según el intendente de San Pablo, el MOPC enviará una balsa para cruzar vehículos mientras se reconstruye. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (07:00): sigue clausurado para vehículos; productores piden construir con urgencia el aliviadero de más de 75 m. Vuelve a vigente. 27/12 La Nación (17:44, informe de la Policía Nacional): sigue entre los puentes intransitables de San Pedro. 28/12 MOPC (informe de las 13:00): el tramo San Pedro – San Pablo sigue inhabilitado por el derrumbe. 28/12 ABC (18:05): a dos semanas del colapso, la balsa prometida por el MOPC todavía no llegó; la gente cruza el Jejuí en embarcaciones pequeñas y riesgosas. 28/12 ABC (17:27): sigue clausurado. 29/12 ABC (06:51) y RDN (09:55): sigue sin paso entre San Pablo y San Pedro. El agua bajó y ya no cubre la ruta, pero el puente sigue caído. La balsa del MOPC no llegó y, aun cuando llegue, no podrá operar enseguida porque faltan los atracaderos en las dos orillas.",
+   "detalle": "La crecida del Jejuí hizo caer un puente aliviadero de unos 75 m. Tramo San Pablo – Yacaré Ñe'ẽ interrumpido. 15/12 MOPC: se asentó el apoyo central de uno de los tres aliviaderos de 75 m (puente principal de 350 m); balsas gratuitas entre Puerto Tajú (San Pablo) y la otra margen hacia Yacaré Ñe'ẽ/PY11; podría requerir un puente nuevo (licitación en preparación). 16/12 MOPC: 1.ª prioridad del Comité de Crisis Vial, sigue cortado. 17/12 MOPC: tramo San Pablo–Yacaré Ñe'ẽ interrumpido; balsa gratuita en gestión y licitación para solución definitiva. 18/12 HOY: dos de los tres puentes del Jejuí cedieron; se aguarda la balsa prevista para la PY22 (partió desde Pilar). 18/12 MOPC (Radiocomunicaciones, 10:00): derrumbe del puente sobre el río Jejuí entre San Pedro y San Pablo; corte total, cerrado para todo tipo de vehículos. 19/12 MOPC: la estructura de 75 m colapsó por completo (falla de fundación); hay que construir un puente nuevo, sin fecha. 20/12 ÚH y ABC: el paso San Pablo – San Pedro de Ycuamandyyú sigue totalmente clausurado; la gente cruza en lanchas precarias. 21/12 ABC: un aliviadero colapsado y el puente totalmente clausurado; no hay obras en marcha; los pobladores esperan la balsa que viene del sur. 21/12 MOPC (informe de las 13:00): sigue cerrado por derrumbe. 21/12 La Nación: el MOPC reitera que hay que construir un puente nuevo, sin fecha. 22/12 MOPC: sigue clausurado; empezaron los estudios para un puente nuevo que reemplace el aliviadero. 23/12 ABC (MOPC): sigue cortado, con toda la estructura de apoyo hundida; hay una balsa en funcionamiento. 24/12 ABC: sigue clausurado. Según el intendente de San Pablo, el MOPC enviará una balsa para cruzar vehículos mientras se reconstruye. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (07:00): sigue clausurado para vehículos; productores piden construir con urgencia el aliviadero de más de 75 m. Vuelve a vigente. 27/12 La Nación (17:44, informe de la Policía Nacional): sigue entre los puentes intransitables de San Pedro. 28/12 MOPC (informe de las 13:00): el tramo San Pedro – San Pablo sigue inhabilitado por el derrumbe. 28/12 ABC (18:05): a dos semanas del colapso, la balsa prometida por el MOPC todavía no llegó; la gente cruza el Jejuí en embarcaciones pequeñas y riesgosas. 28/12 ABC (17:27): sigue clausurado. 29/12 ABC (06:51) y RDN (09:55): sigue sin paso entre San Pablo y San Pedro. El agua bajó y ya no cubre la ruta, pero el puente sigue caído. La balsa del MOPC no llegó y, aun cuando llegue, no podrá operar enseguida porque faltan los atracaderos en las dos orillas. 29/12 MOPC (La Nación, 12:03): la balsa gratuita entre San Pablo y Yacaré Ñe'ẽ va a funcionar en breve, para personas y vehículos livianos y medianos; están terminando las rampas. Todavía sin fecha.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -855,6 +860,11 @@
     {
      "medio": "RDN",
      "url": "https://www.rdn.com.py/2026/12/29/puente-sobre-el-rio-jejui-pobladores-de-san-pablo-siguen-esperando-la-balsa",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "La Nación (MOPC)",
+     "url": "https://www.lanacion.com.py/negocios/2026/12/29/balsa-surca-el-rio-jejui-y-funcionara-de-manera-gratuita-informa-el-mopc/",
      "fecha": "2026-12-29"
     }
    ],
@@ -980,8 +990,8 @@
    "lon": -57.43617,
    "aprox": false,
    "ubicacion": "cruce PY22 – arroyo Tagatiyá (Overture 2026-12-16)",
-   "fecha": "2026-12-28",
-   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado. 22/12 MOPC: sigue restringido; trabajan en un desvío paralelo con alcantarillas para un paso provisorio. 23/12 ABC (MOPC): el tránsito sigue interrumpido; trabajan en un camino auxiliar aguas abajo del puente. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (17:44, informe de la Policía Nacional): el puente sigue intransitable. Vuelve a vigente. 28/12 MOPC: avanza el camino auxiliar junto al puente, en el km 81,1 (220 m de largo, 30 m sobre el arroyo). Ya se compactaron 40 m y hay 65 de las 120 alcantarillas previstas en el lugar. El puente tiene grietas y hundimientos y sigue en estudio. Sin fecha de habilitación. 28/12 MOPC (informe de las 13:00): sigue clausurado por peligro de derrumbe; se construye un paso provisorio.",
+   "fecha": "2026-12-29",
+   "detalle": "17/12 MOPC: clausura total del paso vehicular; trabajos de emergencia. 18/12 MOPC (Radiocomunicaciones, 10:00): cerrado por mal estado; corte total para todo tipo de vehículos. 19/12 MOPC: sigue cerrado. 21/12 MOPC (informe de las 13:00): sigue cerrado para todo tipo de vehículos, por mal estado. 22/12 MOPC: sigue restringido; trabajan en un desvío paralelo con alcantarillas para un paso provisorio. 23/12 ABC (MOPC): el tránsito sigue interrumpido; trabajan en un camino auxiliar aguas abajo del puente. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (17:44, informe de la Policía Nacional): el puente sigue intransitable. Vuelve a vigente. 28/12 MOPC: avanza el camino auxiliar junto al puente, en el km 81,1 (220 m de largo, 30 m sobre el arroyo). Ya se compactaron 40 m y hay 65 de las 120 alcantarillas previstas en el lugar. El puente tiene grietas y hundimientos y sigue en estudio. Sin fecha de habilitación. 28/12 MOPC (informe de las 13:00): sigue clausurado por peligro de derrumbe; se construye un paso provisorio. 29/12 MOPC (La Nación, 12:03): siguen los trabajos del paso provisorio en el km 81,1, con el mismo avance informado el 28/12. Sin fecha de habilitación.",
    "fuentes": [
     {
      "medio": "MOPC",
@@ -1027,6 +1037,11 @@
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "La Nación (MOPC)",
+     "url": "https://www.lanacion.com.py/negocios/2026/12/29/balsa-surca-el-rio-jejui-y-funcionara-de-manera-gratuita-informa-el-mopc/",
+     "fecha": "2026-12-29"
     }
    ],
    "corte": "total"
@@ -2307,14 +2322,14 @@
    "id": "ne-alberdi",
    "estado": "vigente",
    "tipo": "barrio",
-   "titulo": "Alberdi rodeada por el agua: evacuación preventiva en curso",
+   "titulo": "Alberdi en alerta roja: orden de evacuación inmediata",
    "lugar": "Alberdi (Ñeembucú)",
    "lat": -26.18541,
    "lon": -58.14249,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
    "fecha": "2026-12-29",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación. 27/12 ÚH (09:24): el río ronda los 10,40 m, a unos 40 cm de la cota de alerta de evacuación (10,80 m); unas 450 familias ya dejaron la ciudad. El pico se espera entre el lunes 28 y el martes 29/12. 27/12 ABC (15:43): sigue la evacuación, aunque muchos no quieren irse; un vecino cuenta que el agua ya alcanzó la zona baja. 27/12 ÚH (MOPC, 16:24): reparan un pozo en el km 44 de la Ruta PY19, el único acceso por tierra; el MOPC dice que el punto está controlado. 27/12 ABC (15:07): el río llegó a 10,37 m (+23 cm); el récord de 1983 es de 10,73 m. 28/12 La Nación (00:05): ya son 1.200 las familias trasladadas y sigue la evacuación preventiva. 28/12 ABC (04:05): el río llegó a 10,49 m en Alberdi y sigue subiendo; continúa la evacuación, con unas 800 personas trasladadas de las 1.300 previstas en la primera etapa. 28/12 ABC y ÚH: el río llegó a entre 10,54 y 10,55 m (+17 cm). El plazo previsto para evacuar se cumplió y la mayoría de los pobladores no salió; hay alertas por filtraciones y cedió una compuerta del muro. Las notas no confirman que el agua haya entrado al casco urbano. 28/12 MOPC: refuerza con piedras unos 4 km del ramal de la PY19 que lleva a Alberdi para evitar un corte; no informa interrupción del tránsito. 28/12 ABC (intendente): el muro mide entre 12 y 12,40 m y el río está a 10,54 m; la PY19 es la única salida, ya muestra deterioro y podría quedar inutilizable en pocos días. 28/12 HOY (14:26): compañías y caminos fuera del muro ya están bajo agua; un sector del muro tiene erosión. 28/12 ÚH (22:43): el río subió a 10,62 m; 1.050 personas evacuadas. 29/12 ABC (06:37): el río sigue subiendo, aunque más despacio, y continúa la evacuación; la ciudad puede quedar aislada si se corta la PY19. La nota no dice que el agua haya superado el muro. 29/12 ABC (ANNP, 11:21): el río está en 10,68 m, a 12 cm de la alerta roja (10,80 m), y podría llegar a 11,22 m. La ANNP dice que el muro (12 a 12,40 m) está bien y que probablemente el agua no entre a la ciudad, pero la ruta de acceso puede quedar cortada.",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación. 27/12 ÚH (09:24): el río ronda los 10,40 m, a unos 40 cm de la cota de alerta de evacuación (10,80 m); unas 450 familias ya dejaron la ciudad. El pico se espera entre el lunes 28 y el martes 29/12. 27/12 ABC (15:43): sigue la evacuación, aunque muchos no quieren irse; un vecino cuenta que el agua ya alcanzó la zona baja. 27/12 ÚH (MOPC, 16:24): reparan un pozo en el km 44 de la Ruta PY19, el único acceso por tierra; el MOPC dice que el punto está controlado. 27/12 ABC (15:07): el río llegó a 10,37 m (+23 cm); el récord de 1983 es de 10,73 m. 28/12 La Nación (00:05): ya son 1.200 las familias trasladadas y sigue la evacuación preventiva. 28/12 ABC (04:05): el río llegó a 10,49 m en Alberdi y sigue subiendo; continúa la evacuación, con unas 800 personas trasladadas de las 1.300 previstas en la primera etapa. 28/12 ABC y ÚH: el río llegó a entre 10,54 y 10,55 m (+17 cm). El plazo previsto para evacuar se cumplió y la mayoría de los pobladores no salió; hay alertas por filtraciones y cedió una compuerta del muro. Las notas no confirman que el agua haya entrado al casco urbano. 28/12 MOPC: refuerza con piedras unos 4 km del ramal de la PY19 que lleva a Alberdi para evitar un corte; no informa interrupción del tránsito. 28/12 ABC (intendente): el muro mide entre 12 y 12,40 m y el río está a 10,54 m; la PY19 es la única salida, ya muestra deterioro y podría quedar inutilizable en pocos días. 28/12 HOY (14:26): compañías y caminos fuera del muro ya están bajo agua; un sector del muro tiene erosión. 28/12 ÚH (22:43): el río subió a 10,62 m; 1.050 personas evacuadas. 29/12 ABC (06:37): el río sigue subiendo, aunque más despacio, y continúa la evacuación; la ciudad puede quedar aislada si se corta la PY19. La nota no dice que el agua haya superado el muro. 29/12 ABC (ANNP, 11:21): el río está en 10,68 m, a 12 cm de la alerta roja (10,80 m), y podría llegar a 11,22 m. La ANNP dice que el muro (12 a 12,40 m) está bien y que probablemente el agua no entre a la ciudad, pero la ruta de acceso puede quedar cortada. 29/12 ABC (22:53): alerta roja y orden de evacuación inmediata; el río está en 10,78 m, a 2 cm del umbral de 10,80 m, y podría llegar a 11,22 m. Más de 1.280 personas ya salieron por tierra. La nota no dice que el agua haya superado el muro.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2469,6 +2484,11 @@
     {
      "medio": "ABC Color (ANNP)",
      "url": "https://www.abc.com.py/clima/2026/12/29/el-agua-podria-ingresar-con-fuerza-en-alberdi-esto-dice-la-annp/",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/activan-alerta-roja-en-alberdi-y-ordenan-evacuacion-inmediata/",
      "fecha": "2026-12-29"
     }
    ]
@@ -3455,8 +3475,8 @@
    "lon": -57.4478,
    "aprox": true,
    "ubicacion": "dentro del límite del barrio Inmaculada (Overture/OSM); la nota no precisa la calle",
-   "fecha": "2026-12-28",
-   "detalle": "25/12 ABC: el agua del río Paraguay inundó una vivienda del barrio y la familia pasó la Navidad fuera de su casa. La nota no dice qué parte del barrio está afectada. Río a 9,70 m en Concepción (ANNP, 07:00). 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (20:42): hay viviendas bajo agua; los vecinos vuelven a diario a cuidar sus casas. Vuelve a vigente.",
+   "fecha": "2026-12-29",
+   "detalle": "25/12 ABC: el agua del río Paraguay inundó una vivienda del barrio y la familia pasó la Navidad fuera de su casa. La nota no dice qué parte del barrio está afectada. Río a 9,70 m en Concepción (ANNP, 07:00). 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (20:42): hay viviendas bajo agua; los vecinos vuelven a diario a cuidar sus casas. Vuelve a vigente. 29/12 ABC (13:38): siguen las viviendas inundadas y los vecinos patrullan por los robos. La comisaría del barrio, que se había inundado, ya volvió a funcionar porque el río baja.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3472,6 +3492,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/policiales/2026/12/28/vecinos-de-concepcion-toman-las-armas-para-evitar-robo-de-sus-pertenencias/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/policia-de-concepcion-niega-denuncias-formales-de-hurtos-en-casas-inundadas/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -4054,14 +4079,14 @@
    "id": "ne-villaoliva-casco",
    "estado": "vigente",
    "tipo": "barrio",
-   "titulo": "Villa Oliva: el agua entró al casco urbano",
+   "titulo": "Villa Oliva: casi todo el casco urbano bajo agua",
    "lugar": "Villa Oliva (Ñeembucú)",
    "lat": -26.01615,
    "lon": -57.85756,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (Overture 2026-12-16); las notas no precisan las calles",
    "fecha": "2026-12-29",
-   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12 ABC (11:27, concejal): las defensas de bolsas cedieron durante la mañana y el agua ya llega a la zona céntrica. 29/12 La Nación (16:20): el río rompió la barrera de contención e inundó calles, viviendas, comercios, escuelas y albergues del casco urbano.",
+   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12 ABC (11:27, concejal): las defensas de bolsas cedieron durante la mañana y el agua ya llega a la zona céntrica. 29/12 La Nación (16:20): el río rompió la barrera de contención e inundó calles, viviendas, comercios, escuelas y albergues del casco urbano. 29/12 ABC (noche): casi toda la zona urbana quedó bajo agua; el agua entró a los barrios San Miguel, Toropá y Valle Pucú, y el puesto de salud quedó anegado, con más de medio metro. El Colegio Nacional Río Paraguay funciona como refugio.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -4087,6 +4112,16 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/29/rio-paraguay-rompe-la-barrera-de-contencion-en-villa-oliva-y-viviendas-se-inundan/",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/villa-oliva-quedo-bajo-agua-y-pobladores-resisten-en-medio-de-la-desesperacion-por-las-inundaciones/",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/30/el-rio-rompe-la-barrera-y-el-agua-avanza-sobre-villa-oliva/",
+     "fecha": "2026-12-30"
     }
    ]
   },

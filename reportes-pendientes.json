@@ -286,8 +286,8 @@
    "titulo": "Evacuación por crecida del Paraná",
    "lugar": "Barrios San Agustín y San Rafael, Ciudad del Este",
    "aprox": true,
-   "fecha": "2026-12-28",
-   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): barrio San Rafael inundado; 76 familias en el puesto San Rafael. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): San Rafael es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente. 28/12 ÚH (14:18): San Rafael sigue entre los barrios afectados de Ciudad del Este.",
+   "fecha": "2026-12-29",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): barrio San Rafael inundado; 76 familias en el puesto San Rafael. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): San Rafael es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente. 28/12 ÚH (14:18): San Rafael sigue entre los barrios afectados de Ciudad del Este. 30/12 La Nación (edición impresa): San Rafael sigue entre los barrios afectados, con un albergue habilitado.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -307,6 +307,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/itaipu-preve-leve-descenso-del-rio-parana-y-se-rehabilita-el-puente-seco-en-ciudad-del-este",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/30/el-paraguay-llego-a-929-metros-en-asuncion-y-bajo-en-concepcion/",
+     "fecha": "2026-12-30"
     }
    ],
    "falta": "barrio San Rafael de Ciudad del Este sin ubicar: el San Rafael de Overture está en Presidente Franco (homónimo); San Agustín ya está publicado"
@@ -488,7 +493,7 @@
    "titulo": "Puente San Pablo de Kokueré – San Pedro de Ycuamandyyú arrastrado",
    "lugar": "Entre San Pablo de Kokueré y San Pedro de Ycuamandyyú (San Pedro)",
    "fecha": "2026-12-29",
-   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 27/12 ABC (07:00): el puente de la PY22 entre San Pablo (ex Cocueré) y San Pedro de Ycuamandyyú sigue clausurado. 29/12 ABC (06:51): sigue sin paso; esperan la balsa del MOPC.",
+   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 27/12 ABC (07:00): el puente de la PY22 entre San Pablo (ex Cocueré) y San Pedro de Ycuamandyyú sigue clausurado. 29/12 ABC (06:51): sigue sin paso; esperan la balsa del MOPC. 29/12 MOPC (La Nación, 12:03): la balsa gratuita entre San Pablo y Yacaré Ñe'ẽ va a funcionar en breve, para personas y vehículos livianos y medianos; están terminando las rampas. Todavía sin fecha.",
    "falta": "ya está en el mapa como sp-py22-aliviadero (PY22 sobre el río Jejuí Guazú)",
    "fuentes": [
     {
@@ -514,6 +519,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/29/puente-caido-sobre-el-rio-jejui-san-pablo-continua-sin-conexion-con-san-pedro/",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "La Nación (MOPC)",
+     "url": "https://www.lanacion.com.py/negocios/2026/12/29/balsa-surca-el-rio-jejui-y-funcionara-de-manera-gratuita-informa-el-mopc/",
      "fecha": "2026-12-29"
     }
    ]
@@ -2009,18 +2019,23 @@
   },
   {
    "id": "co-sanantonio",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
-   "titulo": "Barrio San Antonio: piden evacuación preventiva",
+   "titulo": "San Antonio: la comisaría sigue bajo agua",
    "lugar": "Concepción",
-   "fecha": "2026-12-22",
-   "detalle": "22/12 COE: San Antonio está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo.",
-   "falta": "la nota habla de evacuación preventiva; ninguna fuente confirma que el barrio ya esté inundado",
+   "fecha": "2026-12-29",
+   "detalle": "22/12 COE: San Antonio está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo. 29/12 ABC (13:38, Policía): la comisaría San Antonio es la única del departamento que sigue bajo agua. Vuelve a vigente.",
+   "falta": "confirmar que la comisaría San Antonio es la del barrio San Antonio de la ciudad de Concepción (la nota no lo aclara); el límite del barrio sí está en Overture",
    "fuentes": [
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/23/coe-pide-evacuar-tres-zonas-de-concepcion-ante-crecida-record-del-rio-paraguay-a-964-m/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/policia-de-concepcion-niega-denuncias-formales-de-hurtos-en-casas-inundadas/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -2091,8 +2106,8 @@
    "tipo": "barrio",
    "titulo": "Valle Apu'a inundada",
    "lugar": "Compañía Valle Apu'a, Pilar (Ñeembucú)",
-   "fecha": "2026-12-28",
-   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (ANDE, 16:54): sector sin servicio eléctrico por la inundación y unas 450 familias evacuadas. Vuelve a vigente. 28/12 ABC (12:46): los caminos de la compañía siguen bajo agua; la ANDE necesita un tractor grande para revisar la zona. Según los vecinos, cerca del 70 % de las familias sigue ahí.",
+   "fecha": "2026-12-29",
+   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (ANDE, 16:54): sector sin servicio eléctrico por la inundación y unas 450 familias evacuadas. Vuelve a vigente. 28/12 ABC (12:46): los caminos de la compañía siguen bajo agua; la ANDE necesita un tractor grande para revisar la zona. Según los vecinos, cerca del 70 % de las familias sigue ahí. 30/12 La Nación (edición impresa): los caminos vecinales y las zonas bajas fuera de la defensa costera están cubiertos por el agua.",
    "falta": "Valle Apu'a no figura en Overture",
    "fuentes": [
     {
@@ -2114,6 +2129,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/28/valle-apua-pide-energia-electrica-y-la-ande-necesita-un-tractor-para-inspeccionar-la-zona-inundada/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais_edicion_impresa/2026/12/30/el-rio-rompe-la-barrera-y-el-agua-avanza-sobre-villa-oliva/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -2572,7 +2592,7 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte.",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2608,6 +2628,11 @@
     {
      "medio": "ABC Color (ANNP)",
      "url": "https://www.abc.com.py/clima/2026/12/29/el-agua-podria-ingresar-con-fuerza-en-alberdi-esto-dice-la-annp/",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/activan-alerta-roja-en-alberdi-y-ordenan-evacuacion-inmediata/",
      "fecha": "2026-12-29"
     }
    ]
@@ -3108,7 +3133,7 @@
    "titulo": "Villa Oliva: el agua habría empezado a entrar al casco urbano",
    "lugar": "Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12: confirmado por ABC y La Nación; publicado en el mapa con el mismo id.",
+   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12: confirmado por ABC y La Nación; publicado en el mapa con el mismo id. 29/12 ABC (noche): casi toda la zona urbana quedó bajo agua.",
    "falta": "nada: ya está publicado en reportes.json",
    "fuentes": [
     {
@@ -3134,6 +3159,11 @@
     {
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/29/rio-paraguay-rompe-la-barrera-de-contencion-en-villa-oliva-y-viviendas-se-inundan/",
+     "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/villa-oliva-quedo-bajo-agua-y-pobladores-resisten-en-medio-de-la-desesperacion-por-las-inundaciones/",
      "fecha": "2026-12-29"
     }
    ]
@@ -3239,14 +3269,19 @@
    "tipo": "barrio",
    "titulo": "Barrio San Miguel de Villa Oliva afectado por la crecida",
    "lugar": "Barrio San Miguel, Villa Oliva (Ñeembucú)",
-   "fecha": "2026-12-28",
-   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio.",
+   "fecha": "2026-12-29",
+   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio. 29/12 ABC (noche): el agua entró de forma masiva al barrio.",
    "falta": "no figura en Overture en Villa Oliva",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/28/villa-oliva-clama-por-asistencia-ante-la-crecida-del-rio-y-denuncia-abandono-del-estado/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/villa-oliva-quedo-bajo-agua-y-pobladores-resisten-en-medio-de-la-desesperacion-por-las-inundaciones/",
+     "fecha": "2026-12-29"
     }
    ]
   },
@@ -3356,15 +3391,66 @@
    "id": "ne-potrerozarza-puente",
    "estado": "previo",
    "tipo": "puente",
-   "titulo": "Puente de Potrero Zarza en reparación",
+   "titulo": "Puente de Potrero Zarza reparado",
    "lugar": "Potrero Zarza (Ñeembucú)",
    "fecha": "2026-12-27",
-   "detalle": "27/12 MOPC: trabajos de reparación del puente. La nota no informa si hubo corte ni si ya quedó habilitado.",
+   "detalle": "27/12 MOPC: trabajos de reparación del puente. La nota no informa si hubo corte ni si ya quedó habilitado. 29/12 MOPC: la reparación terminó el domingo 27/12.",
    "falta": "camino, cauce y distrito del puente",
    "fuentes": [
     {
      "medio": "MOPC",
      "url": "https://mopc.gov.py/equipos-del-mopc-trasladan-viveres-y-recuperan-caminos-para-las-comunidades-de-neembucu/",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-toropa",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Toropá de Villa Oliva inundado",
+   "lugar": "Barrio Toropá, Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco).",
+   "falta": "no figura en Overture en Villa Oliva",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/villa-oliva-quedo-bajo-agua-y-pobladores-resisten-en-medio-de-la-desesperacion-por-las-inundaciones/",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-vallepucu",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Valle Pucú de Villa Oliva inundado",
+   "lugar": "Barrio Valle Pucú, Villa Oliva (Ñeembucú)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco).",
+   "falta": "no figura en Overture en Villa Oliva",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/villa-oliva-quedo-bajo-agua-y-pobladores-resisten-en-medio-de-la-desesperacion-por-las-inundaciones/",
+     "fecha": "2026-12-29"
+    }
+   ]
+  },
+  {
+   "id": "ne-villafranca-pasito",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio Pasito de Villa Franca: 60 % inundado",
+   "lugar": "Barrio Pasito, Villa Franca (Ñeembucú)",
+   "fecha": "2026-12-29",
+   "detalle": "29/12 ABC (22:53): el 60 % del barrio está inundado; ayudan 20 militares con un camión. Hay tres barrios afectados en Villa Franca, pero la nota no nombra los otros dos.",
+   "falta": "no figura en Overture en Villa Franca",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/29/activan-alerta-roja-en-alberdi-y-ordenan-evacuacion-inmediata/",
      "fecha": "2026-12-29"
     }
    ]
