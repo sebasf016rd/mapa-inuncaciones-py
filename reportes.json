@@ -1,19 +1,19 @@
 {
- "actualizado": "2026-12-31T09:43:14-03:00",
+ "actualizado": "2026-12-31T13:43:39-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
    "id": "co-juandemena",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "ruta",
-   "titulo": "Esteral desbordado cubre la ruta a Juan de Mena",
+   "titulo": "Acceso a Juan de Mena desde la PY03 dañado por el agua: evitar",
    "lugar": "Acceso a Juan de Mena desde la PY03 (Cordillera)",
    "lat": -24.87189,
    "lon": -56.89567,
    "aprox": false,
    "ubicacion": "cruce indicado por Sebastián (24°52'18.8\"S 56°53'44.4\"W)",
-   "fecha": "2026-12-15",
-   "detalle": "El agua cruza el asfalto del desvío de 18 km que une Juan de Mena con la PY03 (Gral. Elizardo Aquino); la PY03 también está parcialmente anegada entre los km 100 y 103. La Policía advierte en el cruce: pasar queda a criterio del conductor. 18/12: sin reportes nuevos en 48 h, pasa a previo.",
+   "fecha": "2026-12-31",
+   "detalle": "El agua cruza el asfalto del desvío de 18 km que une Juan de Mena con la PY03 (Gral. Elizardo Aquino); la PY03 también está parcialmente anegada entre los km 100 y 103. La Policía advierte en el cruce: pasar queda a criterio del conductor. 18/12: sin reportes nuevos en 48 h, pasa a previo. 31/12 ABC (Dinatran, 12:23): los buses ya no entran a Juan de Mena por la PY03 por la acumulación de agua; llegan por Coronel Oviedo y Carayaó. El cruce por la PY03 sigue habilitado. 31/12 ABC (12:25): colocan piedras en el acceso principal; el intendente recomienda no usarlo porque todavía no es seguro. También reparan un sector desmoronado en el km 100 de la PY03. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -24,8 +24,19 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/15/cordillera-tambien-sufre-el-embate-de-las-inundaciones",
      "fecha": "2026-12-15"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/31/juan-de-mena-avanzan-los-trabajos-para-recuperar-caminos-y-restablecer-el-acceso-a-la-ciudad/",
+     "fecha": "2026-12-31"
+    },
+    {
+     "medio": "ABC Color (Dinatran)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/dinatran-registra-intenso-movimiento-de-pasajeros-por-fin-de-ano-pese-a-cambios-de-itinerarios-por-inundaciones/",
+     "fecha": "2026-12-31"
     }
-   ]
+   ],
+   "corte": "precaución"
   },
   {
    "id": "sp-mboi",
@@ -2384,7 +2395,7 @@
    "aprox": true,
    "ubicacion": "punto en el casco urbano (OSM)",
    "fecha": "2026-12-31",
-   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación. 27/12 ÚH (09:24): el río ronda los 10,40 m, a unos 40 cm de la cota de alerta de evacuación (10,80 m); unas 450 familias ya dejaron la ciudad. El pico se espera entre el lunes 28 y el martes 29/12. 27/12 ABC (15:43): sigue la evacuación, aunque muchos no quieren irse; un vecino cuenta que el agua ya alcanzó la zona baja. 27/12 ÚH (MOPC, 16:24): reparan un pozo en el km 44 de la Ruta PY19, el único acceso por tierra; el MOPC dice que el punto está controlado. 27/12 ABC (15:07): el río llegó a 10,37 m (+23 cm); el récord de 1983 es de 10,73 m. 28/12 La Nación (00:05): ya son 1.200 las familias trasladadas y sigue la evacuación preventiva. 28/12 ABC (04:05): el río llegó a 10,49 m en Alberdi y sigue subiendo; continúa la evacuación, con unas 800 personas trasladadas de las 1.300 previstas en la primera etapa. 28/12 ABC y ÚH: el río llegó a entre 10,54 y 10,55 m (+17 cm). El plazo previsto para evacuar se cumplió y la mayoría de los pobladores no salió; hay alertas por filtraciones y cedió una compuerta del muro. Las notas no confirman que el agua haya entrado al casco urbano. 28/12 MOPC: refuerza con piedras unos 4 km del ramal de la PY19 que lleva a Alberdi para evitar un corte; no informa interrupción del tránsito. 28/12 ABC (intendente): el muro mide entre 12 y 12,40 m y el río está a 10,54 m; la PY19 es la única salida, ya muestra deterioro y podría quedar inutilizable en pocos días. 28/12 HOY (14:26): compañías y caminos fuera del muro ya están bajo agua; un sector del muro tiene erosión. 28/12 ÚH (22:43): el río subió a 10,62 m; 1.050 personas evacuadas. 29/12 ABC (06:37): el río sigue subiendo, aunque más despacio, y continúa la evacuación; la ciudad puede quedar aislada si se corta la PY19. La nota no dice que el agua haya superado el muro. 29/12 ABC (ANNP, 11:21): el río está en 10,68 m, a 12 cm de la alerta roja (10,80 m), y podría llegar a 11,22 m. La ANNP dice que el muro (12 a 12,40 m) está bien y que probablemente el agua no entre a la ciudad, pero la ruta de acceso puede quedar cortada. 29/12 ABC (22:53): alerta roja y orden de evacuación inmediata; el río está en 10,78 m, a 2 cm del umbral de 10,80 m, y podría llegar a 11,22 m. Más de 1.280 personas ya salieron por tierra. La nota no dice que el agua haya superado el muro. 30/12 La Nación (edición impresa): unas 1.050 personas ya fueron trasladadas según las Fuerzas Armadas; quedan unos 5.000 habitantes y prevén evacuarlos en tres a cuatro días. 30/12 ÚH (07:24): el río llegó a 10,79 m, a 1 cm del umbral que dejaría aislada la ciudad; 1.282 personas evacuadas. 30/12 La Nación (07:29): el agua todavía no ingresó a las casas; la ANNP estima que puede subir hasta 11,22 m y que no empezaría a bajar hasta el 6 de enero. 30/12 ABC (09:38): con 11,20 m la ruta de acceso quedaría seriamente comprometida y la ciudad, incomunicada por tierra; si llueven 100 mm el río podría llegar a 11,80 m. 30/12 La Nación (gobernador, 10:35): el muro está preparado para una crecida de 11 m; por encima de ese nivel hay riesgo (la ANNP y el intendente hablaron de un muro de 12 a 12,40 m). 30/12 HOY (14:36): la ciudad está casi rodeada por el agua y conserva una sola vía de acceso por tierra, en riesgo de cortarse. 30/12 ÚH (18:56): río a 10,79 m; la mayoría de los pobladores se niega a salir y la ciudad podría quedar aislada. 30/12 ABC (21:56): río a 10,86 m, por encima del nivel de desastre (10,80 m); 1.351 evacuados. La ANNP prevé que empiece a bajar recién desde el 6 de enero. 30/12 ABC (17:56): el Ministerio de la Niñez pedirá una orden judicial para evacuar a familias con niños si es necesario; la única salida por tierra podría cortarse si el muro se rompe o el agua lo supera. La nota no dice que eso haya ocurrido. 31/12 ÚH (08:23): río a 10,97 m, 18 cm más en un día; gran parte de los pobladores sigue dentro del anillo de protección. El acceso por ruta se mantiene, con máxima prudencia.",
+   "detalle": "19/12 ABC: 80 % de la ciudad anegada tras más de 150 mm de lluvia; el agua no drena porque las compuertas del muro están cerradas por la crecida. 21/12 ABC: el río subió a 9,10 m, se suspendió el cruce a Formosa y hay 135 familias evacuadas; no se informó si bajó el agua en la ciudad. Pronóstico DMH: 10,53 m al 28/12. 22/12 ANNP (07:00): el río subió a 9,34 m en Alberdi (+24 cm). 22/12 La Nación (intendente): muchas familias dejaron sus casas y algunas se refugian en Formosa. 24/12 La Nación: el río subió a 9,75 m (+19 cm) y Alberdi está entre las dos ciudades que más atiende el comando de emergencia. La nota no dice cuánto de la ciudad sigue inundado. 25/12 ANNP (07:00): el río subió a 9,97 m en Alberdi (+22 cm). 25/12 ABC (16:05): el río llegó a 9,97 m en Alberdi, 22 cm más. 25/12 ABC (20:42): el COE pidió la evacuación preventiva por temor a que el río supere el muro. 25/12 ABC (23:34): el río llegó a 10,19 m; para el sábado 26/12 se prevén 60 buses para evacuar a unas 2.000 familias, que se concentrarán frente a la Comisaría 26. La nota no dice que el agua haya superado el muro. 26/12 ABC (08:15): el muro sigue protegiendo la ciudad y no hay un colapso inminente. Empezó el operativo de evacuación preventiva y voluntaria de unas 2.000 familias hacia Villeta. La Ruta PY19 es el único acceso por tierra y soporta la presión del agua; el operativo calcula unos dos días para completar el traslado seguro. 26/12 ABC (11:33) y ÚH (11:12): el avance del agua ya afecta a la Ruta PY19 y la ciudad podría quedar aislada en unos dos días. Las notas no dicen en qué km. 26/12 HOY (10:21): el río está a 10,14 m en Alberdi. 26/12 La Nación (17:15): la ciudad está prácticamente rodeada por el agua. 26/12 ÚH (20:03): unas 550 personas ya fueron trasladadas, de las 1.300 previstas en la primera etapa. Las notas no dicen cuánto del casco urbano está inundado hoy; el dato del 80 % es del 19/12. 27/12 La Nación (edición impresa): sigue la evacuación preventiva y voluntaria hacia Villeta, por tierra y por agua. La crecida se desacelera, pero las lluvias anunciadas podrían cambiar la situación. 27/12 ÚH (09:24): el río ronda los 10,40 m, a unos 40 cm de la cota de alerta de evacuación (10,80 m); unas 450 familias ya dejaron la ciudad. El pico se espera entre el lunes 28 y el martes 29/12. 27/12 ABC (15:43): sigue la evacuación, aunque muchos no quieren irse; un vecino cuenta que el agua ya alcanzó la zona baja. 27/12 ÚH (MOPC, 16:24): reparan un pozo en el km 44 de la Ruta PY19, el único acceso por tierra; el MOPC dice que el punto está controlado. 27/12 ABC (15:07): el río llegó a 10,37 m (+23 cm); el récord de 1983 es de 10,73 m. 28/12 La Nación (00:05): ya son 1.200 las familias trasladadas y sigue la evacuación preventiva. 28/12 ABC (04:05): el río llegó a 10,49 m en Alberdi y sigue subiendo; continúa la evacuación, con unas 800 personas trasladadas de las 1.300 previstas en la primera etapa. 28/12 ABC y ÚH: el río llegó a entre 10,54 y 10,55 m (+17 cm). El plazo previsto para evacuar se cumplió y la mayoría de los pobladores no salió; hay alertas por filtraciones y cedió una compuerta del muro. Las notas no confirman que el agua haya entrado al casco urbano. 28/12 MOPC: refuerza con piedras unos 4 km del ramal de la PY19 que lleva a Alberdi para evitar un corte; no informa interrupción del tránsito. 28/12 ABC (intendente): el muro mide entre 12 y 12,40 m y el río está a 10,54 m; la PY19 es la única salida, ya muestra deterioro y podría quedar inutilizable en pocos días. 28/12 HOY (14:26): compañías y caminos fuera del muro ya están bajo agua; un sector del muro tiene erosión. 28/12 ÚH (22:43): el río subió a 10,62 m; 1.050 personas evacuadas. 29/12 ABC (06:37): el río sigue subiendo, aunque más despacio, y continúa la evacuación; la ciudad puede quedar aislada si se corta la PY19. La nota no dice que el agua haya superado el muro. 29/12 ABC (ANNP, 11:21): el río está en 10,68 m, a 12 cm de la alerta roja (10,80 m), y podría llegar a 11,22 m. La ANNP dice que el muro (12 a 12,40 m) está bien y que probablemente el agua no entre a la ciudad, pero la ruta de acceso puede quedar cortada. 29/12 ABC (22:53): alerta roja y orden de evacuación inmediata; el río está en 10,78 m, a 2 cm del umbral de 10,80 m, y podría llegar a 11,22 m. Más de 1.280 personas ya salieron por tierra. La nota no dice que el agua haya superado el muro. 30/12 La Nación (edición impresa): unas 1.050 personas ya fueron trasladadas según las Fuerzas Armadas; quedan unos 5.000 habitantes y prevén evacuarlos en tres a cuatro días. 30/12 ÚH (07:24): el río llegó a 10,79 m, a 1 cm del umbral que dejaría aislada la ciudad; 1.282 personas evacuadas. 30/12 La Nación (07:29): el agua todavía no ingresó a las casas; la ANNP estima que puede subir hasta 11,22 m y que no empezaría a bajar hasta el 6 de enero. 30/12 ABC (09:38): con 11,20 m la ruta de acceso quedaría seriamente comprometida y la ciudad, incomunicada por tierra; si llueven 100 mm el río podría llegar a 11,80 m. 30/12 La Nación (gobernador, 10:35): el muro está preparado para una crecida de 11 m; por encima de ese nivel hay riesgo (la ANNP y el intendente hablaron de un muro de 12 a 12,40 m). 30/12 HOY (14:36): la ciudad está casi rodeada por el agua y conserva una sola vía de acceso por tierra, en riesgo de cortarse. 30/12 ÚH (18:56): río a 10,79 m; la mayoría de los pobladores se niega a salir y la ciudad podría quedar aislada. 30/12 ABC (21:56): río a 10,86 m, por encima del nivel de desastre (10,80 m); 1.351 evacuados. La ANNP prevé que empiece a bajar recién desde el 6 de enero. 30/12 ABC (17:56): el Ministerio de la Niñez pedirá una orden judicial para evacuar a familias con niños si es necesario; la única salida por tierra podría cortarse si el muro se rompe o el agua lo supera. La nota no dice que eso haya ocurrido. 31/12 ÚH (08:23): río a 10,97 m, 18 cm más en un día; gran parte de los pobladores sigue dentro del anillo de protección. El acceso por ruta se mantiene, con máxima prudencia. 31/12 HOY (09:52): el comandante de las Fuerzas Militares habló de una filtración en el muro; los bomberos y el MOPC lo desmintieron. 31/12 ABC (MOPC, 10:47): el muro está intacto (12,40 m), con erosiones internas por la tormenta del 30/12; el agua que entró a la ciudad es de lluvia, no del río. 31/12 ABC (13:10): cierran de forma preventiva el Hospital de Alberdi y trasladan la atención a buques de la Armada; unas 5.000 personas siguen en la ciudad.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2594,6 +2605,21 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/alberdi-supera-la-marca-historica-el-rio-paraguay-sube-a-10-97-metros-y-pobladores-aun-se-niegan-a-evacuar",
+     "fecha": "2026-12-31"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/31/muro-de-alberdi-registra-filtraciones-y-piden-evacuar-ahora",
+     "fecha": "2026-12-31"
+    },
+    {
+     "medio": "ABC Color (MOPC)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/mopc-descarta-rotura-del-muro-de-alberdi-pero-advierte-que-el-nivel-del-rio-ya-representa-un-riesgo/",
+     "fecha": "2026-12-31"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/salud-cierra-hospital-de-alberdi-y-traslada-servicios-a-buques-de-la-armada/",
      "fecha": "2026-12-31"
     }
    ]
@@ -3958,7 +3984,7 @@
    "aprox": false,
    "ubicacion": "sede de la Administración Nacional de Navegación y Puertos, en el puerto (Overture 2026-12-16)",
    "fecha": "2026-12-30",
-   "detalle": "21/12 La Nación: el agua cubría los muelles. 25/12 La Nación (21:36): el agua avanzó sobre las instalaciones del puerto. 26/12 HOY (20:30): el río desbordó en el puerto y avanza hacia el microcentro. 27/12 ABC: el río llegó a 9,14 m en el puerto (26/12, 21:00), el nivel más alto registrado en la capital. 27/12 ÚH (19:14): el río sigue avanzando en la zona del puerto y llegó a 9,20 m (18:30), nuevo récord. 27/12 ABC (23:03): los cinco edificios de las Oficinas de Gobierno, en el puerto, quedaron sin luz por el avance del agua (corte preventivo de la ANDE a las 20:04); no hay plazo para reponerla. 28/12 ABC: calle inundada en la zona del puerto; el río llegó a 9,22 m por la mañana (+6 cm) y luego a 9,23 m, nuevo récord. 29/12 ABC (07:40): la inundación sigue en sectores del puerto; el río llegó a 9,29 m (07:00), nuevo récord. 30/12 ABC (07:40): siguen inundadas las calles de la zona del puerto; río a 9,33 m, nuevo récord.",
+   "detalle": "21/12 La Nación: el agua cubría los muelles. 25/12 La Nación (21:36): el agua avanzó sobre las instalaciones del puerto. 26/12 HOY (20:30): el río desbordó en el puerto y avanza hacia el microcentro. 27/12 ABC: el río llegó a 9,14 m en el puerto (26/12, 21:00), el nivel más alto registrado en la capital. 27/12 ÚH (19:14): el río sigue avanzando en la zona del puerto y llegó a 9,20 m (18:30), nuevo récord. 27/12 ABC (23:03): los cinco edificios de las Oficinas de Gobierno, en el puerto, quedaron sin luz por el avance del agua (corte preventivo de la ANDE a las 20:04); no hay plazo para reponerla. 28/12 ABC: calle inundada en la zona del puerto; el río llegó a 9,22 m por la mañana (+6 cm) y luego a 9,23 m, nuevo récord. 29/12 ABC (07:40): la inundación sigue en sectores del puerto; el río llegó a 9,29 m (07:00), nuevo récord. 30/12 ABC (07:40): siguen inundadas las calles de la zona del puerto; río a 9,33 m, nuevo récord. 31/12 ABC: el río llegó a 9,39 m (+6 cm), nuevo récord; siguen en alerta las zonas ribereñas y los accesos del microcentro.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -4009,6 +4035,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/30/otro-record-historico-rio-paraguay-llega-a-933-metros-en-asuncion/",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "ABC Color (ANNP)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/el-rio-paraguay-llega-a-939-metros-en-asuncion-en-el-amanecer-del-ultimo-dia-del-2026/",
+     "fecha": "2026-12-31"
     }
    ]
   },
@@ -4335,8 +4366,8 @@
    "lon": -57.85756,
    "aprox": true,
    "ubicacion": "punto en el casco urbano (Overture 2026-12-16); las notas no precisan las calles",
-   "fecha": "2026-12-30",
-   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12 ABC (11:27, concejal): las defensas de bolsas cedieron durante la mañana y el agua ya llega a la zona céntrica. 29/12 La Nación (16:20): el río rompió la barrera de contención e inundó calles, viviendas, comercios, escuelas y albergues del casco urbano. 29/12 ABC (noche): casi toda la zona urbana quedó bajo agua; el agua entró a los barrios San Miguel, Toropá y Valle Pucú, y el puesto de salud quedó anegado, con más de medio metro. El Colegio Nacional Río Paraguay funciona como refugio. 29/12 ABC (22:24): el agua cortó el acceso principal a la ciudad y se activó la evacuación; hay familias acampando al costado de la Ruta PY19. 30/12 ABC (07:52): el 95 % de la ciudad está inundada, según el comandante militar; también la sede de la Municipalidad. 30/12 ABC (09:15): hasta el 29/12 se podía entrar en vehículo; ahora solo en bote o lancha. 30/12 La Nación (10:11): la Armada entra con deslizadoras a los sectores donde no pasan vehículos; trabajan 50 militares y seis camiones. 30/12 La Nación (10:35): evacúan a los pobladores hacia Villeta. 30/12 HOY (11:19): cerca del 95 % de la ciudad está bajo agua y hay unas 2.100 familias afectadas, según las Fuerzas Armadas. 30/12 ÚH (18:56): más del 90 % del territorio está alcanzado por el agua; preveían terminar la evacuación ese mismo día. 30/12 ABC (21:56): las Fuerzas Armadas mantienen el dato del 95 % de la ciudad inundada; 541 evacuados.",
+   "fecha": "2026-12-31",
+   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12 ABC (11:27, concejal): las defensas de bolsas cedieron durante la mañana y el agua ya llega a la zona céntrica. 29/12 La Nación (16:20): el río rompió la barrera de contención e inundó calles, viviendas, comercios, escuelas y albergues del casco urbano. 29/12 ABC (noche): casi toda la zona urbana quedó bajo agua; el agua entró a los barrios San Miguel, Toropá y Valle Pucú, y el puesto de salud quedó anegado, con más de medio metro. El Colegio Nacional Río Paraguay funciona como refugio. 29/12 ABC (22:24): el agua cortó el acceso principal a la ciudad y se activó la evacuación; hay familias acampando al costado de la Ruta PY19. 30/12 ABC (07:52): el 95 % de la ciudad está inundada, según el comandante militar; también la sede de la Municipalidad. 30/12 ABC (09:15): hasta el 29/12 se podía entrar en vehículo; ahora solo en bote o lancha. 30/12 La Nación (10:11): la Armada entra con deslizadoras a los sectores donde no pasan vehículos; trabajan 50 militares y seis camiones. 30/12 La Nación (10:35): evacúan a los pobladores hacia Villeta. 30/12 HOY (11:19): cerca del 95 % de la ciudad está bajo agua y hay unas 2.100 familias afectadas, según las Fuerzas Armadas. 30/12 ÚH (18:56): más del 90 % del territorio está alcanzado por el agua; preveían terminar la evacuación ese mismo día. 30/12 ABC (21:56): las Fuerzas Armadas mantienen el dato del 95 % de la ciudad inundada; 541 evacuados. 31/12 ABC (12:54, vicepresidente): cerca del 90 % de la ciudad está bajo agua.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -4412,6 +4443,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/30/inundaciones-1351-evacuados-en-alberdi-y-el-agua-sigue-subiendo/",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/inundaciones-gobierno-reconoce-que-esto-nos-supera-y-confirma-ayuda-internacional-con-cateura/",
+     "fecha": "2026-12-31"
     }
    ]
   },

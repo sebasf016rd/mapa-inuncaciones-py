@@ -107,8 +107,8 @@
    "titulo": "Concepción sobre el nivel de desastre",
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
-   "fecha": "2026-12-30",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento. 29/12 La Nación (ANNP): el río bajó a 9,40 m en Concepción, 14 cm menos en 24 horas; el máximo fue 9,70 m el 25/12. 30/12 ÚH (07:30): el río está en 9,26 m en Concepción (04:00) y sigue bajando; unas 5.850 personas afectadas. La nota no nombra barrios.",
+   "fecha": "2026-12-31",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento. 29/12 La Nación (ANNP): el río bajó a 9,40 m en Concepción, 14 cm menos en 24 horas; el máximo fue 9,70 m el 25/12. 30/12 ÚH (07:30): el río está en 9,26 m en Concepción (04:00) y sigue bajando; unas 5.850 personas afectadas. La nota no nombra barrios. 31/12 ABC (ANNP, 07:00): el río bajó a 9,13 m en Concepción (-13 cm). La nota no nombra barrios.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -159,6 +159,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/rio-paraguay-en-asuncion-sigue-subiendo-sin-dar-tregua-y-llega-a-los-9-33-metros",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "ABC Color (ANNP)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/el-rio-paraguay-llega-a-939-metros-en-asuncion-en-el-amanecer-del-ultimo-dia-del-2026/",
+     "fecha": "2026-12-31"
     }
    ],
    "falta": "la nota no nombra barrios"
@@ -2647,7 +2652,7 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2026-12-31",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte. 30/12 ÚH (18:56): el río presiona sobre la PY19. No se informó un corte. 30/12 ABC (21:56): refuerzan el terraplén a 4 km del acceso a Alberdi por riesgo de erosión. No se informó un corte. 31/12 ÚH (08:23): el acceso por ruta a Alberdi se mantiene; piden transitar con máxima prudencia (la nota la llama PY09). Río a 10,97 m.",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte. 30/12 ÚH (18:56): el río presiona sobre la PY19. No se informó un corte. 30/12 ABC (21:56): refuerzan el terraplén a 4 km del acceso a Alberdi por riesgo de erosión. No se informó un corte. 31/12 ÚH (08:23): el acceso por ruta a Alberdi se mantiene; piden transitar con máxima prudencia (la nota la llama PY09). Río a 10,97 m. 31/12 ABC (MOPC, 10:47): elevan la protección de la ruta de acceso para evitar que se corte; quedan entre 1,20 y 1,50 m entre el agua y la ruta. No se informó un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2723,6 +2728,11 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/alberdi-supera-la-marca-historica-el-rio-paraguay-sube-a-10-97-metros-y-pobladores-aun-se-niegan-a-evacuar",
+     "fecha": "2026-12-31"
+    },
+    {
+     "medio": "ABC Color (MOPC)",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/mopc-descarta-rotura-del-muro-de-alberdi-pero-advierte-que-el-nivel-del-rio-ya-representa-un-riesgo/",
      "fecha": "2026-12-31"
     }
    ]
@@ -3706,15 +3716,37 @@
    "titulo": "Ruta Luque – San Bernardino bajo agua por desborde de un arroyo",
    "lugar": "Zona de Itapuamí 1, ruta Luque – San Bernardino (D012), Luque (Central)",
    "fecha": "2026-12-30",
-   "detalle": "30/12 ABC (22:14): un arroyo se desbordó tras las lluvias del miércoles y el agua cubrió la calzada, en algunos puntos hasta la mitad de los vehículos. La nota no dice que la ruta esté cerrada ni si el agua ya bajó.",
+   "detalle": "30/12 ABC (22:14): un arroyo se desbordó tras las lluvias del miércoles y el agua cubrió la calzada, en algunos puntos hasta la mitad de los vehículos. La nota no dice que la ruta esté cerrada ni si el agua ya bajó. 30/12 La Nación (19:23): el lago Ypacaraí creció y empieza a cubrir los sectores bajos de la Ecovía; un pie de foto dice que el agua impide el paso de vehículos entre Luque y San Bernardino. No da el km ni informa un cierre formal.",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/30/video-ruta-luquesanber-bajo-agua/",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/30/la-crecida-del-ypacarai-avanza-sobre-la-ecovia-y-el-agua-comienza-a-ganar-la-ruta-luque-sanber/",
+     "fecha": "2026-12-30"
     }
    ],
    "falta": "La nota no da el km ni el nombre del arroyo, y Overture no tiene el límite de Itapuamí. Cruces candidatos de la ruta con cauces sin nombre (Overture 2026-12-16): -25.25361,-57.46365; -25.23693,-57.43957; -25.20939,-57.41292."
+  },
+  {
+   "id": "co-py03-km100",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "Ruta PY03 km 100: sector desmoronado en reparación",
+   "lugar": "Ruta PY03, km 100, zona de Juan de Mena (Cordillera)",
+   "fecha": "2026-12-31",
+   "detalle": "31/12 ABC (12:25): colocan piedras y relleno en un sector desmoronado del km 100; trabajan la Municipalidad, el MOPC y la Gobernación. Antecedente: 15/12, la PY03 estaba parcialmente anegada entre los km 100 y 103.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/31/juan-de-mena-avanzan-los-trabajos-para-recuperar-caminos-y-restablecer-el-acceso-a-la-ciudad/",
+     "fecha": "2026-12-31"
+    }
+   ],
+   "falta": "El punto exacto del km 100 de la PY03 (la nota no nombra el arroyo ni otra referencia)."
   }
  ]
 }
