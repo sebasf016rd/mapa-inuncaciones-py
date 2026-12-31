@@ -2647,7 +2647,7 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte. 30/12 ÚH (18:56): el río presiona sobre la PY19. No se informó un corte.",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte. 30/12 ÚH (18:56): el río presiona sobre la PY19. No se informó un corte. 30/12 ABC (21:56): refuerzan el terraplén a 4 km del acceso a Alberdi por riesgo de erosión. No se informó un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2713,6 +2713,11 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/neembucu-en-emergencia-hidrica-con-mas-de-2-500-familias-afectadas",
+     "fecha": "2026-12-30"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/30/inundaciones-1351-evacuados-en-alberdi-y-el-agua-sigue-subiendo/",
      "fecha": "2026-12-30"
     }
    ]
@@ -3196,13 +3201,18 @@
    "titulo": "Ramal de Loreto cerrado por caída de puente",
    "lugar": "Loreto (Concepción)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 MOPC (informe de las 13:00): clausurado por caída de puente. Podría ser el tramo Loreto – Paso Barreto, que ya está en el mapa como previo. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "28/12 MOPC (informe de las 13:00): clausurado por caída de puente. Podría ser el tramo Loreto – Paso Barreto, que ya está en el mapa como previo. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (19:18): cayó la cabecera del puente de Paso Barreto del lado de Loreto; es probable que sea este mismo corte, ya publicado como co-aquidaban-pasobarreto.",
    "falta": "la nota no indica el tramo ni el puente",
    "fuentes": [
     {
      "medio": "Última Hora (MOPC)",
      "url": "https://www.ultimahora.com/tres-puentes-siguen-clausurados-y-las-lluvias-cortan-rutas-en-cinco-departamentos",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/30/video-rio-aquidaban-causo-estragos-en-distritos-de-concepcion/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -3663,6 +3673,23 @@
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/neembucu-en-emergencia-hidrica-con-mas-de-2-500-familias-afectadas",
+     "fecha": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "id": "co-estribodeplata-puente",
+   "estado": "vigente",
+   "tipo": "puente",
+   "titulo": "Puente derribado en Estribo de Plata",
+   "lugar": "Ruta Estribo de Plata – Paso Mbutú (Concepción)",
+   "fecha": "2026-12-30",
+   "detalle": "30/12 ABC (19:18): el agua derribó un puente y se llevó casi todo el asfalto de un tramo de la ruta a Paso Mbutú. Los vecinos abrieron un camino alternativo.",
+   "falta": "ubicación del puente: Estribo de Plata no figura en Overture; podría ser el mismo daño de co-aquidaban-pasombutu",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/30/video-rio-aquidaban-causo-estragos-en-distritos-de-concepcion/",
      "fecha": "2026-12-30"
     }
    ]
