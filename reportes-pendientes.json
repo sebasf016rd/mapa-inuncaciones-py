@@ -1183,12 +1183,12 @@
   },
   {
    "id": "ap-puertosastre",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Parte baja de Puerto Sastre inundada",
    "lugar": "Puerto Sastre, Carmelo Peralta (Alto Paraguay)",
-   "fecha": "2026-12-24",
-   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente. 24/12 ABC: la mayoría de las familias afectadas fue trasladada a Vallemí. 24/12 ÚH: viviendas, patios y caminos internos siguen bajo agua. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (12:37): figura entre las comunidades damnificadas; la nota no dice si sigue inundada.",
+   "fecha": "2026-12-31",
+   "detalle": "20/12 ABC: el agua entró en la parte baja; más de 70 familias en escuelas-albergue. 22/12: sin reportes nuevos en 48 h, pasa a previo. 23/12 ABC: más de 600 personas de Puerto Sastre están en albergues de Vallemí. Vuelve a vigente. 24/12 ABC: la mayoría de las familias afectadas fue trasladada a Vallemí. 24/12 ÚH: viviendas, patios y caminos internos siguen bajo agua. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (12:37): figura entre las comunidades damnificadas; la nota no dice si sigue inundada. 31/12 ÚH (16:50): el agua ocupa patios, viviendas y amplias superficies. Vuelve a vigente.",
    "falta": "la nota no nombra el barrio ni el sector exacto",
    "fuentes": [
     {
@@ -1215,6 +1215,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/28/nivel-del-rio-paraguay-baja-desde-el-pantanal-hasta-concepcion-y-renace-la-esperanza/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/alto-paraguay-enfrenta-una-doble-emergencia-con-poblaciones-inundadas-y-caminos-cortados",
+     "fecha": "2026-12-31"
     }
    ]
   },
@@ -1741,8 +1746,8 @@
    "tipo": "barrio",
    "titulo": "Riacho Mosquito evacuada",
    "lugar": "Comunidad maskoy Riacho Mosquito, Puerto Casado (Alto Paraguay)",
-   "fecha": "2026-12-30",
-   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (16:19): unas 200 familias de Riacho Mosquito y Boquerón Cué siguen en una escuela-albergue de Vallemí. Vuelve a vigente.",
+   "fecha": "2026-12-31",
+   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (16:19): unas 200 familias de Riacho Mosquito y Boquerón Cué siguen en una escuela-albergue de Vallemí. Vuelve a vigente. 31/12 ÚH (16:50): unas 200 familias de Riacho Mosquito y Boquerón Cué fueron trasladadas temporalmente a Vallemí.",
    "falta": "no figura en Overture en Puerto Casado",
    "fuentes": [
     {
@@ -1759,6 +1764,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/30/alto-paraguay-inundaciones-y-caminos-destruidos-aislan-a-las-comunidades/",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/alto-paraguay-enfrenta-una-doble-emergencia-con-poblaciones-inundadas-y-caminos-cortados",
+     "fecha": "2026-12-31"
     }
    ]
   },
@@ -1768,8 +1778,8 @@
    "tipo": "barrio",
    "titulo": "Boquerón Kué evacuada",
    "lugar": "Comunidad maskoy Boquerón Kué, Puerto Casado (Alto Paraguay)",
-   "fecha": "2026-12-30",
-   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (16:19): unas 200 familias de Riacho Mosquito y Boquerón Cué siguen en una escuela-albergue de Vallemí. Vuelve a vigente.",
+   "fecha": "2026-12-31",
+   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (16:19): unas 200 familias de Riacho Mosquito y Boquerón Cué siguen en una escuela-albergue de Vallemí. Vuelve a vigente. 31/12 ÚH (16:50): unas 200 familias de Riacho Mosquito y Boquerón Cué fueron trasladadas temporalmente a Vallemí.",
    "falta": "no figura en Overture en Puerto Casado",
    "fuentes": [
     {
@@ -1786,6 +1796,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/30/alto-paraguay-inundaciones-y-caminos-destruidos-aislan-a-las-comunidades/",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/alto-paraguay-enfrenta-una-doble-emergencia-con-poblaciones-inundadas-y-caminos-cortados",
+     "fecha": "2026-12-31"
     }
    ]
   },
@@ -2652,8 +2667,8 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2026-12-31",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte. 30/12 ÚH (18:56): el río presiona sobre la PY19. No se informó un corte. 30/12 ABC (21:56): refuerzan el terraplén a 4 km del acceso a Alberdi por riesgo de erosión. No se informó un corte. 31/12 ÚH (08:23): el acceso por ruta a Alberdi se mantiene; piden transitar con máxima prudencia (la nota la llama PY09). Río a 10,97 m. 31/12 ABC (MOPC, 10:47): elevan la protección de la ruta de acceso para evitar que se corte; quedan entre 1,20 y 1,50 m entre el agua y la ruta. No se informó un corte.",
-   "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte. 30/12 ÚH (18:56): el río presiona sobre la PY19. No se informó un corte. 30/12 ABC (21:56): refuerzan el terraplén a 4 km del acceso a Alberdi por riesgo de erosión. No se informó un corte. 31/12 ÚH (08:23): el acceso por ruta a Alberdi se mantiene; piden transitar con máxima prudencia (la nota la llama PY09). Río a 10,97 m. 31/12 ABC (MOPC, 10:47): elevan la protección de la ruta de acceso para evitar que se corte; quedan entre 1,20 y 1,50 m entre el agua y la ruta. No se informó un corte. 31/12 ÚH (16:54): media calzada cerrada desde el km 96 hasta la rotonda de Alberdi; publicado en el mapa como ne-py19-desvioalberdi.",
+   "falta": "nada: ya está en el mapa como ne-py19-desvioalberdi",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -2733,6 +2748,11 @@
     {
      "medio": "ABC Color (MOPC)",
      "url": "https://www.abc.com.py/nacionales/2026/12/31/mopc-descarta-rotura-del-muro-de-alberdi-pero-advierte-que-el-nivel-del-rio-ya-representa-un-riesgo/",
+     "fecha": "2026-12-31"
+    },
+    {
+     "medio": "Última Hora (Cecam)",
+     "url": "https://www.ultimahora.com/alerta-roja-cierran-media-calzada-de-ruta-a-alberdi-ante-riesgo-de-rotura-de-unica-via",
      "fecha": "2026-12-31"
     }
    ]
