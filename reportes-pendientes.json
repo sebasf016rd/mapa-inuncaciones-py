@@ -497,8 +497,8 @@
    "tipo": "puente",
    "titulo": "Puente San Pablo de Kokueré – San Pedro de Ycuamandyyú arrastrado",
    "lugar": "Entre San Pablo de Kokueré y San Pedro de Ycuamandyyú (San Pedro)",
-   "fecha": "2026-12-29",
-   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 27/12 ABC (07:00): el puente de la PY22 entre San Pablo (ex Cocueré) y San Pedro de Ycuamandyyú sigue clausurado. 29/12 ABC (06:51): sigue sin paso; esperan la balsa del MOPC. 29/12 MOPC (La Nación, 12:03): la balsa gratuita entre San Pablo y Yacaré Ñe'ẽ va a funcionar en breve, para personas y vehículos livianos y medianos; están terminando las rampas. Todavía sin fecha.",
+   "fecha": "2026-12-30",
+   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 27/12 ABC (07:00): el puente de la PY22 entre San Pablo (ex Cocueré) y San Pedro de Ycuamandyyú sigue clausurado. 29/12 ABC (06:51): sigue sin paso; esperan la balsa del MOPC. 29/12 MOPC (La Nación, 12:03): la balsa gratuita entre San Pablo y Yacaré Ñe'ẽ va a funcionar en breve, para personas y vehículos livianos y medianos; están terminando las rampas. Todavía sin fecha. 30/12 ABC: la balsa ya llegó, pero todavía no puede operar porque faltan las rampas en las dos orillas. Sin fecha.",
    "falta": "ya está en el mapa como sp-py22-aliviadero (PY22 sobre el río Jejuí Guazú)",
    "fuentes": [
     {
@@ -530,6 +530,11 @@
      "medio": "La Nación (MOPC)",
      "url": "https://www.lanacion.com.py/negocios/2026/12/29/balsa-surca-el-rio-jejui-y-funcionara-de-manera-gratuita-informa-el-mopc/",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/30/san-pedro-llego-la-balsa-pero-todavia-no-podra-operar-por-falta-de-rampas/",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -968,13 +973,13 @@
   },
   {
    "id": "ph-pozocolorado-concepcion",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "precaución",
    "titulo": "Tramo Pozo Colorado – Concepción con máquinas en la pista",
    "lugar": "Ruta PY05, Pozo Colorado – Concepción",
    "fecha": "2026-12-28",
-   "detalle": "Habilitado con precaución por máquinas en la pista; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 22/12: sin reportes nuevos en 48 h, pasa a previo. 28/12 MOPC (informe de las 13:00): circular con precaución por máquinas en la pista. Vuelve a vigente.",
+   "detalle": "Habilitado con precaución por máquinas en la pista; camino alternativo habilitado. 18/12 MOPC (Radiocomunicaciones, 10:00), planilla de estado de rutas. 22/12: sin reportes nuevos en 48 h, pasa a previo. 28/12 MOPC (informe de las 13:00): circular con precaución por máquinas en la pista. Vuelve a vigente. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no dice en qué km están las máquinas",
    "fuentes": [
     {
@@ -1340,12 +1345,12 @@
   },
   {
    "id": "sp-antequera-barranquerita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Comunidad Barranquerita bajo agua",
    "lugar": "Barranquerita, Puerto Antequera (San Pedro)",
    "fecha": "2026-12-28",
-   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente. 28/12 ABC (17:27): sigue afectada por la crecida; las viviendas ya fueron evacuadas.",
+   "detalle": "20/12 ABC: río Paraguay a 8,42 m en Puerto Antequera; la comunidad rural Barranquerita quedó bajo agua. 21/12 ABC: río a 8,57 m en Puerto Antequera; los pobladores tuvieron que dejar sus casas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 25/12 ABC: los pobladores ya se trasladaron al casco urbano de Antequera; varios caminos siguen cortados por el agua. 27/12 ABC (13:58): fue de las primeras comunidades alcanzadas por el agua y sus familias siguen evacuadas. Vuelve a vigente. 28/12 ABC (17:27): sigue afectada por la crecida; las viviendas ya fueron evacuadas. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Barranquerita no figura en Overture",
    "fuentes": [
     {
@@ -1411,12 +1416,12 @@
   },
   {
    "id": "sp-py22-kokuere-santani",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Ruta PY22 prohibida para pesados",
    "lugar": "Ruta PY22, Aguaray Seco – Kokuere – Santaní (San Pedro)",
    "fecha": "2026-12-28",
-   "detalle": "21/12 MOPC (informe de las 13:00): prohibido el paso de vehículos pesados. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): sigue prohibido el paso de vehículos pesados. Vuelve a vigente.",
+   "detalle": "21/12 MOPC (informe de las 13:00): prohibido el paso de vehículos pesados. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 MOPC (informe de las 13:00): sigue prohibido el paso de vehículos pesados. Vuelve a vigente. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "el informe no indica el punto exacto de la restricción",
    "fuentes": [
     {
@@ -1433,12 +1438,12 @@
   },
   {
    "id": "as-sanjeronimo",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "San Jerónimo alcanzado por el agua",
    "lugar": "San Jerónimo, Asunción",
    "fecha": "2026-12-28",
-   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo. 22/12 ÚH: el agua entró al Centro Comunal de San Jerónimo, que era refugio de unas 80 personas; calle Agustín Barboza inundada; unas 120 familias evacuadas de la zona baja. 24/12: publicado en el mapa (as-lomasanjeronimo). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC: el Centro Comunitario de San Jerónimo volvió a quedar bajo agua. Vuelve a vigente.",
+   "detalle": "21/12 La Nación: el agua del río Paraguay avanza sobre San Jerónimo. 22/12 ÚH: el agua entró al Centro Comunal de San Jerónimo, que era refugio de unas 80 personas; calle Agustín Barboza inundada; unas 120 familias evacuadas de la zona baja. 24/12: publicado en el mapa (as-lomasanjeronimo). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC: el Centro Comunitario de San Jerónimo volvió a quedar bajo agua. Vuelve a vigente. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ya está en el mapa como as-lomasanjeronimo",
    "fuentes": [
     {
@@ -1588,12 +1593,12 @@
   },
   {
    "id": "ce-villeta",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Villeta inundada: más de 500 familias asistidas",
    "lugar": "Villeta (Central)",
-   "fecha": "2026-12-25",
-   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: siguen unas 575 familias afectadas y el agua avanza. Río a 8,90 m. Vuelve a vigente. 25/12 ABC (16:05): río a 8,90 m en Villeta, 11 cm más. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-30",
+   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: siguen unas 575 familias afectadas y el agua avanza. Río a 8,90 m. Vuelve a vigente. 25/12 ABC (16:05): río a 8,90 m en Villeta, 11 cm más. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 HOY (11:49): la ciudad quedó con un solo acceso, por Naranjaisy; hay entre 700 y 750 familias afectadas y unas 1.000 personas en albergues. Vuelve a vigente.",
    "falta": "la nota no nombra barrios ni calles",
    "fuentes": [
     {
@@ -1615,6 +1620,11 @@
      "medio": "ABC Color (ANNP)",
      "url": "https://www.abc.com.py/clima/2026/12/25/inundaciones-rio-paraguay-supera-su-record-historico-en-asuncion/",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "HOY",
+     "url": "https://www.hoy.com.py/nacionales/2026/12/30/villeta-queda-con-un-solo-acceso-y-supera-los-1000-albergados",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -1722,12 +1732,12 @@
   },
   {
    "id": "ap-casado-riachomosquito",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Riacho Mosquito evacuada",
    "lugar": "Comunidad maskoy Riacho Mosquito, Puerto Casado (Alto Paraguay)",
-   "fecha": "2026-12-23",
-   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-30",
+   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (16:19): unas 200 familias de Riacho Mosquito y Boquerón Cué siguen en una escuela-albergue de Vallemí. Vuelve a vigente.",
    "falta": "no figura en Overture en Puerto Casado",
    "fuentes": [
     {
@@ -1739,17 +1749,22 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/23/rio-paraguay-comienza-a-bajar-y-renace-la-esperanza-en-el-pantanal/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/30/alto-paraguay-inundaciones-y-caminos-destruidos-aislan-a-las-comunidades/",
+     "fecha": "2026-12-30"
     }
    ]
   },
   {
    "id": "ap-casado-boqueronkue",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Boquerón Kué evacuada",
    "lugar": "Comunidad maskoy Boquerón Kué, Puerto Casado (Alto Paraguay)",
-   "fecha": "2026-12-23",
-   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-30",
+   "detalle": "21/12 ABC: familias evacuadas por la crecida del río Paraguay. 23/12 ABC: las familias de Riacho Mosquito y Boquerón Kue (más de 200) siguen refugiadas en Vallemí. 25/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (16:19): unas 200 familias de Riacho Mosquito y Boquerón Cué siguen en una escuela-albergue de Vallemí. Vuelve a vigente.",
    "falta": "no figura en Overture en Puerto Casado",
    "fuentes": [
     {
@@ -1761,17 +1776,22 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/chaco/2026/12/23/rio-paraguay-comienza-a-bajar-y-renace-la-esperanza-en-el-pantanal/",
      "fecha": "2026-12-23"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/chaco/2026/12/30/alto-paraguay-inundaciones-y-caminos-destruidos-aislan-a-las-comunidades/",
+     "fecha": "2026-12-30"
     }
    ]
   },
   {
    "id": "ne-cerrito",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Cerrito: 507 familias evacuadas",
    "lugar": "Cerrito (Ñeembucú)",
-   "fecha": "2026-12-24",
-   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12). 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC: la ciudad permanece bajo agua del río Paraná. Vuelve a vigente. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-30",
+   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12). 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC: la ciudad permanece bajo agua del río Paraná. Vuelve a vigente. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ÚH (18:56): Cerrito es el punto con mayor afectación de Ñeembucú, con 1.476 familias. La nota no precisa qué parte está inundada. Vuelve a vigente.",
    "falta": "ya está en el mapa como ne-cerrito-casco",
    "fuentes": [
     {
@@ -1788,6 +1808,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/24/inundaciones-en-neembucu-1171-familias-estan-afectadas-y-617-ya-fueron-evacuadas/",
      "fecha": "2026-12-24"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/neembucu-en-emergencia-hidrica-con-mas-de-2-500-familias-afectadas",
+     "fecha": "2026-12-30"
     }
    ]
   },
@@ -2330,12 +2355,12 @@
   },
   {
    "id": "ce-limpio-salado",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Sector Salado de Limpio: agua casi hasta el techo",
    "lugar": "Sector Salado, Limpio (Central)",
    "fecha": "2026-12-28",
-   "detalle": "24/12 HOY: el agua subió de noche y cubrió casas casi hasta el techo; unas 16 familias están en un tinglado de la zona. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. Vuelve a vigente.",
+   "detalle": "24/12 HOY: el agua subió de noche y cubrió casas casi hasta el techo; unas 16 familias están en un tinglado de la zona. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. Vuelve a vigente. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Overture no tiene el sector Salado de Limpio; solo Tarumandy del Río Salado, que es otro lugar (Luque). Overture places ubica \"Barrio Salado Limpio\" en -25.17979,-57.44629 (candidato), pero no da el límite del barrio",
    "fuentes": [
     {
@@ -2374,12 +2399,12 @@
   },
   {
    "id": "ne-cambacua",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Camba Cuá con acceso difícil por la inundación",
    "lugar": "Camba Cuá (Ñeembucú)",
    "fecha": "2026-12-28",
-   "detalle": "25/12 ABC: la inundación dificulta el acceso a la comunidad. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (12:46): figura entre las zonas afectadas por la crecida, junto con Valle Apu'a y Yataity (Pilar). Vuelve a vigente.",
+   "detalle": "25/12 ABC: la inundación dificulta el acceso a la comunidad. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC (12:46): figura entre las zonas afectadas por la crecida, junto con Valle Apu'a y Yataity (Pilar). Vuelve a vigente. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Ñeembucú; la nota no indica el distrito",
    "fuentes": [
     {
@@ -2622,7 +2647,7 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte.",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte. 30/12 ÚH (18:56): el río presiona sobre la PY19. No se informó un corte.",
    "falta": "ubicar el km 44 de la PY19: la nota no dice desde dónde se cuenta el kilometraje",
    "fuentes": [
     {
@@ -2683,6 +2708,11 @@
     {
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/30/rio-paraguay-se-estabiliza-en-asuncion-pero-lluvias-podrian-elevarlo-a-960-metros",
+     "fecha": "2026-12-30"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/neembucu-en-emergencia-hidrica-con-mas-de-2-500-familias-afectadas",
      "fecha": "2026-12-30"
     }
    ]
@@ -3110,12 +3140,12 @@
   },
   {
    "id": "as-hernandarias-puerto",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Calle Hernandarias con circulación restringida cerca del puerto",
    "lugar": "Calle Hernandarias, zona del puerto, Asunción",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ABC (09:37): circulación restringida en los accesos bajos, cerca de las Oficinas de Gobierno y de la zona portuaria, por la crecida del río Paraguay.",
+   "detalle": "28/12 ABC (09:37): circulación restringida en los accesos bajos, cerca de las Oficinas de Gobierno y de la zona portuaria, por la crecida del río Paraguay. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no dice en qué cuadra o esquina está la restricción",
    "fuentes": [
     {
@@ -3127,12 +3157,12 @@
   },
   {
    "id": "ne-humaita-acostanu",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Acosta Ñu de Humaitá inundado",
    "lugar": "Acosta Ñu, Humaitá (Ñeembucú)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ABC: es uno de los dos barrios más afectados por la crecida, junto con Arroyo Hondo. El casco urbano ya está en el mapa (ne-humaita-casco).",
+   "detalle": "28/12 ABC: es uno de los dos barrios más afectados por la crecida, junto con Arroyo Hondo. El casco urbano ya está en el mapa (ne-humaita-casco). 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Humaitá",
    "fuentes": [
     {
@@ -3144,12 +3174,12 @@
   },
   {
    "id": "ne-humaita-arroyohondo",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Arroyo Hondo de Humaitá inundado",
    "lugar": "Arroyo Hondo, Humaitá (Ñeembucú)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ABC: es uno de los dos barrios más afectados por la crecida, junto con Acosta Ñu. El casco urbano ya está en el mapa (ne-humaita-casco).",
+   "detalle": "28/12 ABC: es uno de los dos barrios más afectados por la crecida, junto con Acosta Ñu. El casco urbano ya está en el mapa (ne-humaita-casco). 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Humaitá",
    "fuentes": [
     {
@@ -3161,12 +3191,12 @@
   },
   {
    "id": "co-loreto-ramal",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Ramal de Loreto cerrado por caída de puente",
    "lugar": "Loreto (Concepción)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 MOPC (informe de las 13:00): clausurado por caída de puente. Podría ser el tramo Loreto – Paso Barreto, que ya está en el mapa como previo.",
+   "detalle": "28/12 MOPC (informe de las 13:00): clausurado por caída de puente. Podría ser el tramo Loreto – Paso Barreto, que ya está en el mapa como previo. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no indica el tramo ni el puente",
    "fuentes": [
     {
@@ -3264,12 +3294,12 @@
   },
   {
    "id": "ce-limpio-villajardin",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Villa Jardín (Limpio) afectada por la crecida",
    "lugar": "Villa Jardín, Limpio (Central)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. La comisaría del barrio tuvo que mudarse.",
+   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. La comisaría del barrio tuvo que mudarse. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Villa Jardín no figura en Overture en Limpio",
    "fuentes": [
     {
@@ -3281,12 +3311,12 @@
   },
   {
    "id": "ce-limpio-sanfrancisco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "San Francisco (Limpio): 126 familias alojadas en una escuela",
    "lugar": "Barrio San Francisco, Limpio (Central)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ÚH (16:11): 126 familias del barrio se alojan en la Escuela y Colegio Santa Lucía. La crecida también afecta al riacho San Francisco.",
+   "detalle": "28/12 ÚH (16:11): 126 familias del barrio se alojan en la Escuela y Colegio Santa Lucía. La crecida también afecta al riacho San Francisco. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "el barrio San Francisco de Limpio no figura en Overture; el que aparece es de Zeballos Cué (Asunción)",
    "fuentes": [
     {
@@ -3298,12 +3328,12 @@
   },
   {
    "id": "ne-villaoliva-alegre",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Alegre de Villa Oliva afectado por la crecida",
    "lugar": "Barrio Alegre, Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio.",
+   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Villa Oliva",
    "fuentes": [
     {
@@ -3342,12 +3372,12 @@
   },
   {
    "id": "ne-villaoliva-laesperanza",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio La Esperanza de Villa Oliva afectado por la crecida",
    "lugar": "Barrio La Esperanza, Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio.",
+   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Villa Oliva",
    "fuentes": [
     {
@@ -3359,12 +3389,12 @@
   },
   {
    "id": "sp-santani-onondivepa-camino",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Camino vecinal Santaní – Yrybucuá – Capiibary intransitable",
    "lugar": "De Calle 10.000 Defensores del Chaco a la colonia Oñondivepa (ex Cururuó), San Pedro",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ABC (17:27): unos 45 km están intransitables y el 90 % de las comunidades del tramo está aislado. Pasa por 2 de Mayo, Ara Pyahu y Tajy Kare. La nota no nombra arroyos.",
+   "detalle": "28/12 ABC (17:27): unos 45 km están intransitables y el 90 % de las comunidades del tramo está aislado. Pasa por 2 de Mayo, Ara Pyahu y Tajy Kare. La nota no nombra arroyos. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "punto exacto del corte: la nota da un tramo de 45 km",
    "fuentes": [
     {
@@ -3616,6 +3646,23 @@
     {
      "medio": "ABC Color (Migraciones)",
      "url": "https://www.abc.com.py/nacionales/2026/12/30/cuales-son-los-cruces-fronterizos-que-siguen-inhabilitados-por-las-inundaciones/",
+     "fecha": "2026-12-30"
+    }
+   ]
+  },
+  {
+   "id": "ne-villafranca",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Villa Franca inundada: 150 familias afectadas",
+   "lugar": "Villa Franca (Ñeembucú)",
+   "fecha": "2026-12-30",
+   "detalle": "30/12 ÚH (18:56): Villa Franca está inundada y hay 150 familias afectadas. Antecedente: 29/12, tres barrios afectados, entre ellos Pasito (60 % inundado).",
+   "falta": "saber si el agua entró al casco urbano y a qué barrios",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/neembucu-en-emergencia-hidrica-con-mas-de-2-500-familias-afectadas",
      "fecha": "2026-12-30"
     }
    ]
