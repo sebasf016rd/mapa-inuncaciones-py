@@ -316,7 +316,7 @@ if (new URL(origen).origin === permitido) {
     ['/api/reportes', { id: crypto.randomUUID(), fila: -21864, columna: -41873, incidente: 'camino',
       via: 'parcial', origen: 'manual', descripcion: null, respuesta: 'invalida' }],
     ['/api/ayuda', { id: crypto.randomUUID(), tipo: 'refugio', nombre: 'Prueba de rechazo', lugar: 'Prueba',
-      lat: -25.32, lon: -57.64, respuesta: 'invalida' }],
+      lat: -25.32, lon: -57.64, detalle: '', respuesta: 'invalida' }],
     ['/api/contacto', { id: crypto.randomUUID(), correo: 'prueba@example.org', motivo: 'consulta',
       mensaje: 'Prueba de rechazo', respuesta: 'invalida' }]
   ]) {
