@@ -107,8 +107,8 @@
    "titulo": "Concepción sobre el nivel de desastre",
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
-   "fecha": "2026-12-31",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento. 29/12 La Nación (ANNP): el río bajó a 9,40 m en Concepción, 14 cm menos en 24 horas; el máximo fue 9,70 m el 25/12. 30/12 ÚH (07:30): el río está en 9,26 m en Concepción (04:00) y sigue bajando; unas 5.850 personas afectadas. La nota no nombra barrios. 31/12 ABC (ANNP, 07:00): el río bajó a 9,13 m en Concepción (-13 cm). La nota no nombra barrios.",
+   "fecha": "2027-01-01",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento. 29/12 La Nación (ANNP): el río bajó a 9,40 m en Concepción, 14 cm menos en 24 horas; el máximo fue 9,70 m el 25/12. 30/12 ÚH (07:30): el río está en 9,26 m en Concepción (04:00) y sigue bajando; unas 5.850 personas afectadas. La nota no nombra barrios. 31/12 ABC (ANNP, 07:00): el río bajó a 9,13 m en Concepción (-13 cm). La nota no nombra barrios. 1/1 ÚH (10:45): el río bajó a 9,02 m (-68 cm desde Navidad), pero el agua sigue cubriendo calles de la ciudad. La nota no nombra barrios ni calles.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -164,6 +164,11 @@
      "medio": "ABC Color (ANNP)",
      "url": "https://www.abc.com.py/nacionales/2026/12/31/el-rio-paraguay-llega-a-939-metros-en-asuncion-en-el-amanecer-del-ultimo-dia-del-2026/",
      "fecha": "2026-12-31"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/concepcion-el-rio-paraguay-descendio-68-centimetros-desde-navidad-pero-la-emergencia-continua",
+     "fecha": "2027-01-01"
     }
    ],
    "falta": "la nota no nombra barrios"
@@ -502,8 +507,8 @@
    "tipo": "puente",
    "titulo": "Puente San Pablo de Kokueré – San Pedro de Ycuamandyyú arrastrado",
    "lugar": "Entre San Pablo de Kokueré y San Pedro de Ycuamandyyú (San Pedro)",
-   "fecha": "2026-12-30",
-   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 27/12 ABC (07:00): el puente de la PY22 entre San Pablo (ex Cocueré) y San Pedro de Ycuamandyyú sigue clausurado. 29/12 ABC (06:51): sigue sin paso; esperan la balsa del MOPC. 29/12 MOPC (La Nación, 12:03): la balsa gratuita entre San Pablo y Yacaré Ñe'ẽ va a funcionar en breve, para personas y vehículos livianos y medianos; están terminando las rampas. Todavía sin fecha. 30/12 ABC: la balsa ya llegó, pero todavía no puede operar porque faltan las rampas en las dos orillas. Sin fecha.",
+   "fecha": "2027-01-01",
+   "detalle": "18/12 HOY: el puente que unía San Pablo de Kokueré con San Pedro de Ycuamandyyú fue arrastrado por el agua. 15/12 Extra: puente de San Pablo del Ycuamandiyú no transitable. 19/12 MOPC: sigue cerrado. 22/12: sin reportes nuevos en 48 h, pasa a previo. 27/12 ABC (07:00): el puente de la PY22 entre San Pablo (ex Cocueré) y San Pedro de Ycuamandyyú sigue clausurado. 29/12 ABC (06:51): sigue sin paso; esperan la balsa del MOPC. 29/12 MOPC (La Nación, 12:03): la balsa gratuita entre San Pablo y Yacaré Ñe'ẽ va a funcionar en breve, para personas y vehículos livianos y medianos; están terminando las rampas. Todavía sin fecha. 30/12 ABC: la balsa ya llegó, pero todavía no puede operar porque faltan las rampas en las dos orillas. Sin fecha. 1/1 MOPC (HOY), ABC (13:31) y ÚH (14:34): empezó a operar la balsa gratuita entre San Pablo (puerto Tajy) y San Pedro de Ycuamandyyú, todos los días desde las 06:00 (HOY dice hasta las 20:00; ABC, hasta las 19:00), para personas y vehículos de hasta 5.000 kg. Los camiones pesados siguen sin paso. El cruce tarda unos 30 minutos. El puente sigue caído.",
    "falta": "ya está en el mapa como sp-py22-aliviadero (PY22 sobre el río Jejuí Guazú)",
    "fuentes": [
     {
@@ -540,6 +545,21 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2026/12/30/san-pedro-llego-la-balsa-pero-todavia-no-podra-operar-por-falta-de-rampas/",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/balsa-gratuita-restablece-el-paso-sobre-el-rio-jejui-en-la-ruta-py22",
+     "fecha": "2027-01-01"
+    },
+    {
+     "medio": "HOY (MOPC)",
+     "url": "https://www.hoy.com.py/nacionales/2027/01/01/ya-se-encuentra-operativa-la-balsa-gratuita-para-cruzar-el-rio-jejui",
+     "fecha": "2027-01-01"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2027/01/01/con-paciencia-de-artesano-la-balsa-comienza-a-operar-en-el-puerto-tajy/",
+     "fecha": "2027-01-01"
     }
    ]
   },
@@ -3359,13 +3379,18 @@
    "titulo": "Villa Jardín (Limpio) afectada por la crecida",
    "lugar": "Villa Jardín, Limpio (Central)",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. La comisaría del barrio tuvo que mudarse. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. La comisaría del barrio tuvo que mudarse. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 1/1 ÚH (12:04): Limpio sigue entre las ciudades más golpeadas de Central; un pie de foto sin fecha nombra a Villa Jardín.",
    "falta": "Villa Jardín no figura en Overture en Limpio",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/limpio-registra-mas-de-1-530-afectados-por-riada-y-comuna-refuerza-los-albergues",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/las-ciudades-mas-golpeadas-por-la-inundacion-en-central",
+     "fecha": "2027-01-01"
     }
    ]
   },
