@@ -50,6 +50,15 @@ class ArchivosPublicosTest(unittest.TestCase):
             self.assertEqual(preparar.archivos_publicos(True), principal)
             self.assertEqual(preparar.archivos_publicos(False), demo)
 
+    def test_entrada_de_actualizacion_fuera_de_la_portada_en_los_dos_sitios(self):
+        for produccion, base in [(True, ""), (False, "demo")]:
+            with tempfile.TemporaryDirectory() as carpeta:
+                sitio = Path(carpeta)
+                preparar.reglas(sitio, produccion)
+                pagina = (sitio / base / "actualizar/index.html").read_text(encoding="utf8")
+                self.assertIn("registro.update()", pagina)
+                self.assertIn("location.replace('../')", pagina)
+
     def test_la_revision_de_fuentes_se_quita_entera_en_produccion(self):
         pagina = preparar.para_produccion(preparar.RAIZ / "demo/index.html").decode()
         for marca in ("irFuentes", "accesoFuentes", "externos/", "tituloExternos", "GloFAS", "VISTAS.fuentes"):

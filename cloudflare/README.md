@@ -142,7 +142,13 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
   `/api/fuentes/` y su respaldo de lectura. La instalación sin conexión no guarda esta vista.
 - La lista y la versión salen de lo que se publica. Al publicar otra versión, la
   página abre con la copia anterior, baja la nueva completa y se recarga sola si
-  nadie la tocó todavía. Si ya la están usando, cambia la próxima vez que la abren.
+  nadie la tocó todavía. Al volver a la pestaña se comprueba si hay una actualización.
+  Si ya la están usando, la leyenda ofrece **Actualizar a la nueva versión**. Un formulario
+  abierto conserva sus datos y sigue usando los módulos de su versión hasta recargar.
+  La siguiente navegación usa la versión actual aunque queden otras pestañas abiertas.
+- Para salir de una copia anterior que no se actualiza, abrí [Actualizar el mapa](https://mapainundacionespy.org/actualizar/)
+  o [Actualizar la demo](https://demo.mapainundacionespy.org/demo/actualizar/). Esta página queda
+  fuera de la caché de la aplicación y no borra los datos del navegador.
 - Cada archivo se compara con su hash antes de guardarlo. Si falta alguno o llega
   uno de otra versión, no se guarda ninguno: el navegador sigue con la versión
   anterior y prueba otra vez en la próxima visita. Después de publicar,

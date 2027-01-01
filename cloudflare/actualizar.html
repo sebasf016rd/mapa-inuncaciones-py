@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es-PY">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Actualizar el mapa de inundaciones</title>
+  <style>
+    body{margin:0;display:grid;place-items:center;min-height:100vh;background:#f4f8f7;color:#102d34;font:16px/1.5 system-ui,sans-serif}
+    main{max-width:26rem;margin:20px;padding:24px;border:1px solid #d4e2df;border-radius:16px;background:white}
+    h1{margin:0;font-size:1.35rem}
+    a{display:inline-block;padding:10px 16px;border-radius:10px;background:#006965;color:white;font-weight:600;text-decoration:none}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Mapa de inundaciones</h1>
+  <p id="estado" role="status">Buscando la última versión…</p>
+  <a href="../">Abrir el mapa</a>
+</main>
+<script>
+  // Esta dirección está fuera de la copia sin conexión, incluso en versiones anteriores.
+  const aviso = () => {
+    document.getElementById('estado').textContent = 'No se pudo confirmar la actualización. Podés abrir el mapa y volver a intentarlo cuando tengas conexión.';
+  };
+  async function actualizar() {
+    const registro = await navigator.serviceWorker?.getRegistration();
+    if (registro) {
+      await registro.update();
+      const nueva = registro.installing || registro.waiting || registro.active;
+      if (!nueva) return aviso();
+      if (nueva.state !== 'activated') {
+        await new Promise((resolve, reject) => {
+          function revisar() {
+            if (nueva.state === 'activated') resolve();
+            if (nueva.state === 'redundant') reject();
+          }
+          nueva.addEventListener('statechange', revisar);
+          revisar();
+        });
+      }
+    }
+    location.replace('../');
+  }
+  const espera = setTimeout(aviso, 20000);
+  actualizar().catch(aviso).finally(() => clearTimeout(espera));
+</script>
+</body>
+</html>

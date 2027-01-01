@@ -82,22 +82,63 @@ self.addEventListener('install', e => e.waitUntil((async () => {
     if (error.otro) await contarFalla().catch(() => {});
     throw error;
   }
+  // La portada instalada puede ser muy antigua o estar abierta en otra pestaña.
+  // No depender de que nos envíe un mensaje. Nunca activar una descarga parcial.
+  await self.skipWaiting();
 })()));
 
-self.addEventListener('activate', e => e.waitUntil(
-  caches.keys().then(claves => Promise.all(
-    claves.filter(c => c.startsWith('mapa-') && c !== CACHE).map(c => caches.delete(c))
-  ))
-));
+// Una pestaña que está redactando un reporte aún puede pedir módulos de su versión.
+// Guardar la asociación en la caché activa para que sobreviva si el navegador duerme el worker.
+// El identificador del cliente cambia al navegar. No se guardan las URLs ni datos del usuario.
+const PESTANAS = '/__pestanas__.json';
+let versiones;
+async function leerPestanas(cache) {
+  const r = await cache.match(PESTANAS);
+  return r ? await r.json() : {};
+}
 
-// La página pide el cambio de versión cuando todavía nadie la tocó (ver sw-registro.js).
-// Si hay otra pestaña abierta, se espera a que se cierren para no mezclar módulos de dos versiones.
-self.addEventListener('message', e => {
-  if (e.data !== 'activar') return;
-  e.waitUntil(self.clients.matchAll({type: 'window', includeUncontrolled: true}).then(clientes => {
-    if (clientes.length <= 1) return self.skipWaiting();
+self.addEventListener('activate', e => e.waitUntil((async () => {
+  const claves = (await caches.keys()).filter(c => c.startsWith('mapa-') && c !== FALLAS);
+  const ventanas = await self.clients.matchAll({type: 'window'});
+  const porCliente = {};
+  if (ventanas.length) {
+    // Al migrar, la primera copia completa es la activa. Otra puede haber quedado esperando.
+    let anterior, previas = {};
+    for (const nombre of claves) {
+      const cache = await caches.open(nombre);
+      if (!anterior && await cache.match(REGISTRO)) anterior = nombre;
+      if (await cache.match(PESTANAS)) {
+        anterior = nombre;
+        previas = await leerPestanas(cache);
+        break;
+      }
+    }
+    for (const {id} of ventanas) {
+      const nombre = previas[id] || anterior;
+      if (nombre !== CACHE && claves.includes(nombre)) porCliente[id] = nombre;
+    }
+  }
+  versiones = Promise.resolve(porCliente);
+  const mantener = new Set(Object.values(porCliente));
+  const actual = await caches.open(CACHE);
+  if (mantener.size) await actual.put(PESTANAS, new Response(JSON.stringify(porCliente)));
+  else await actual.delete(PESTANAS);
+  await Promise.all(claves.filter(c => c !== CACHE).map(async c => {
+    if (mantener.has(c)) await (await caches.open(c)).delete(PESTANAS);
+    else await caches.delete(c);
   }));
-});
+  await caches.delete(FALLAS);
+})()));
+
+async function servir(e, ruta) {
+  let cache = await caches.open(CACHE);
+  if (e.clientId && e.request.mode !== 'navigate') {
+    versiones ??= leerPestanas(cache);
+    const anterior = (await versiones)[e.clientId];
+    if (anterior) cache = await caches.open(anterior);
+  }
+  return await cache.match(ruta, {ignoreVary: true}) || fetch(e.request);
+}
 
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
@@ -113,5 +154,5 @@ self.addEventListener('fetch', e => {
   }
   if (!guardados.has(url.pathname)) return;
   // Si el navegador borró la copia, se sigue por la red.
-  e.respondWith(caches.open(CACHE).then(cache => cache.match(url.pathname, {ignoreVary: true})).then(r => r || fetch(e.request)));
+  e.respondWith(servir(e, url.pathname));
 });

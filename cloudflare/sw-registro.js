@@ -4,32 +4,43 @@
 const guardada = !!navigator.serviceWorker?.controller;
 if ('serviceWorker' in navigator && (!ahorrarDatos || guardada)) {
   const sw = navigator.serviceWorker;
-  let tocada = false, pedido = false, recargando = false;
-  for (const evento of ['pointerdown', 'keydown']) {
+  let tocada = false, recargando = false;
+  for (const evento of ['pointerdown', 'keydown', 'input']) {
     addEventListener(evento, () => { tocada = true; }, {capture: true, once: true});
   }
-  const activar = nueva => {
-    if (!guardada || tocada) return;
-    pedido = true;
-    nueva.postMessage('activar');
-  };
-  const seguir = nueva => {
-    if (!nueva) return;
-    if (nueva.state === 'installed') return activar(nueva);
-    nueva.addEventListener('statechange', () => {
-      if (nueva.state === 'installed') activar(nueva);
-    });
-  };
+  const boton = document.getElementById('actualizarMapa');
+  boton.onclick = () => location.reload();
   sw.addEventListener('controllerchange', () => {
-    if (guardada && !recargando && (pedido || !tocada)) {
-      recargando = true;
-      location.reload();
+    if (!guardada || recargando) return;
+    if (tocada) {
+      boton.hidden = false;
+      return;
     }
+    recargando = true;
+    location.reload();
   });
-  addEventListener('load', () => (ahorrarDatos ? sw.getRegistration() : sw.register('sw.js')).then(registro => {
-    if (!registro) return;
-    if (registro.waiting) activar(registro.waiting);
-    if (registro.installing) seguir(registro.installing);
-    registro.addEventListener('updatefound', () => seguir(registro.installing));
-  }).catch(() => {}));
+  let comprobando = false, ultima = 0;
+  async function comprobar() {
+    if (comprobando || recargando) return;
+    comprobando = true;
+    ultima = Date.now();
+    try {
+      const registro = guardada && await sw.getRegistration();
+      if (registro) await registro.update();
+      else if (!ahorrarDatos) await sw.register('sw.js');
+    } catch {
+      // Sin red sigue disponible la última copia completa.
+    } finally {
+      comprobando = false;
+    }
+  }
+  addEventListener('load', comprobar);
+  if (guardada) {
+    const alVolver = () => {
+      if (!document.hidden && Date.now() - ultima >= 60000) return comprobar();
+    };
+    document.addEventListener('visibilitychange', alVolver);
+    addEventListener('pageshow', e => { if (e.persisted) alVolver(); });
+    addEventListener('online', comprobar);
+  }
 }

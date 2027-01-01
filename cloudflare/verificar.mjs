@@ -214,6 +214,9 @@ console.log('Portada, contacto, archivos privados y origen de envíos comprobado
 
 // El navegador guarda la aplicación entera o no la guarda: si falta un archivo de la lista de sw.js,
 // nadie recibe la versión nueva. Tampoco puede quedar sw.js guardado, o no se enterarían de que hay otra.
+const actualizar = await pedir(base + '/actualizar/');
+assert.match(await actualizar.text(), /registro\.update\(\)/);
+assert.match(html, /id="actualizarMapa"/);
 const servicio = await pedir(base + '/sw.js');
 assert.match(servicio.headers.get('content-type'), /javascript/);
 assert.doesNotMatch(servicio.headers.get('cache-control') || '', /immutable|max-age=[1-9]/);
@@ -222,6 +225,7 @@ const [, versionGuardada] = guardado.match(/const VERSION = '([0-9a-f]{12})';/);
 const hashes = JSON.parse(guardado.match(/const HASHES = (\{[^}]*\});/)[1]);
 const guardados = JSON.parse(guardado.match(/const ARCHIVOS = (\[[^\]]*\]);/)[1]);
 assert.ok(!guardados.includes('/ads.txt'));
+assert.ok(!guardados.includes(base + '/actualizar/'));
 assert.ok(!guardados.some(ruta => ruta.includes('/floodhub/')), 'La muestra fluvial solo debe descargarse al abrirla');
 assert.ok(!guardados.some(ruta => ruta.includes('/externos/')), 'Las referencias no deben precargarse para uso sin conexión');
 for (const ruta of ['/acerca/', '/privacidad/', '/informacion.css']) assert.ok(guardados.includes(base + ruta));

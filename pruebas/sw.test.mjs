@@ -9,30 +9,43 @@ const fuente = readFileSync(new URL('../cloudflare/sw.js', import.meta.url), 'ut
 const registro = readFileSync(new URL('../cloudflare/sw-registro.js', import.meta.url), 'utf8');
 const sha256 = texto => createHash('sha256').update(texto).digest('hex');
 
-test('en el teléfono solo una pestaña ya controlada y sin tocar activa y recarga la versión nueva', async () => {
+test('el teléfono busca actualizaciones al volver sin recargar una página en uso', async () => {
   for (const [control, ahorro, tocar] of [[false, false, false], [true, false, false], [true, true, false],
     [true, false, true], [false, true, false]]) {
-    const eventos = {}, mensajes = [], acciones = [];
+    const eventos = {}, acciones = [];
     const addEventListener = (evento, fn) => { eventos[evento] = fn; };
-    const nueva = {state: 'installing', addEventListener, postMessage: m => mensajes.push(m)};
+    const reg = {async update() { acciones.push('actualizar'); }};
     const sw = {controller: control ? {} : null, addEventListener,
-      async register() { acciones.push('registrar'); return {installing: nueva}; },
-      async getRegistration() { acciones.push('consultar'); return {installing: nueva}; }};
+      async register() { acciones.push('registrar'); return reg; },
+      async getRegistration() { acciones.push('consultar'); return reg; }};
+    const boton = {hidden:true};
+    const document = {hidden: false, addEventListener, getElementById: () => boton};
     vm.runInNewContext(registro, {navigator: {serviceWorker: sw}, ahorrarDatos: ahorro,
-      addEventListener, location: {reload: () => acciones.push('recargar')}});
+      addEventListener, document, location: {reload: () => acciones.push('recargar')}});
     if (ahorro && !control) {
       assert.equal(eventos.load, undefined);
       continue;
     }
     await eventos.load();
+    assert.deepEqual(acciones, control ? ['consultar', 'actualizar'] : ['registrar']);
+    if (control) {
+      document.hidden = true;
+      await eventos.visibilitychange();
+      assert.equal(acciones.length, 2);
+      document.hidden = false;
+      await eventos.online();
+      assert.equal(acciones.at(-1), 'actualizar');
+      assert.deepEqual(acciones.slice(2), ['consultar', 'actualizar']);
+    }
     if (tocar) eventos.pointerdown();
-    nueva.state = 'installed';
-    eventos.statechange();
     eventos.controllerchange();
     eventos.controllerchange();
-    const cambiar = control && !tocar;
-    assert.deepEqual(mensajes, cambiar ? ['activar'] : []);
-    assert.deepEqual(acciones, [ahorro ? 'consultar' : 'registrar', ...(cambiar ? ['recargar'] : [])]);
+    assert.equal(acciones.filter(a => a === 'recargar').length, control && !tocar ? 1 : 0);
+    assert.equal(boton.hidden, !control || !tocar);
+    if (!boton.hidden) {
+      boton.onclick();
+      assert.equal(acciones.at(-1), 'recargar');
+    }
   }
 });
 
@@ -45,12 +58,13 @@ function publicar(version, textos, comentario = '') {
 }
 
 function navegador() {
-  const guardadas = new Map(), pedidos = [];
+  const guardadas = new Map(), pedidos = [], ventanas = [], activaciones = [];
   const abrirCache = nombre => {
     if (!guardadas.has(nombre)) guardadas.set(nombre, new Map());
     const cache = guardadas.get(nombre);
     return {
       match: async ruta => cache.has(ruta) ? new Response(cache.get(ruta)) : undefined,
+      delete: async ruta => cache.delete(ruta),
       put: async (ruta, r) => { cache.set(ruta, await r.text()); }
     };
   };
@@ -62,7 +76,7 @@ function navegador() {
     return espera;
   };
   return {
-    guardadas, pedidos,
+    guardadas, pedidos, ventanas, activaciones,
     conectar(nueva) { red = nueva; },
     pasar(horas) { reloj += horas * 3600000; },
     get activa() { return !!activo; },
@@ -72,7 +86,8 @@ function navegador() {
     async actualizar({codigo}) {
       const eventos = {};
       vm.runInNewContext(codigo, {
-        self: {addEventListener: (tipo, f) => { eventos[tipo] = f; }, registration: {unregister: async () => dejar = true}},
+        self: {clients: {matchAll: async () => ventanas.map(id => ({id, url: 'https://mapa.test/'}))},
+          skipWaiting: async () => activaciones.push('activar'), addEventListener: (tipo, f) => { eventos[tipo] = f; }, registration: {unregister: async () => dejar = true}},
         location: {origin: 'https://mapa.test'}, Date: {now: () => reloj}, caches, crypto: webcrypto, Response, URL,
         fetch: async (ruta, opciones) => { pedidos.push([ruta, opciones?.cache]); return red(ruta, opciones?.cache); }
       });
@@ -85,8 +100,8 @@ function navegador() {
       activo = eventos;
       return true;
     },
-    async abrir(ruta) {
-      const r = await avisar(activo, 'fetch', {request: {method: 'GET', mode: 'navigate', referrer: '', url: 'https://mapa.test' + ruta}});
+    async abrir(ruta, clientId = "", modo = "navigate") {
+      const r = await avisar(activo, 'fetch', {clientId, request: {method: 'GET', mode: modo, referrer: '', url: 'https://mapa.test' + ruta}});
       return r?.text();
     }
   };
@@ -241,4 +256,30 @@ test('dos intentos separados por días, o sin conexión, no alcanzan para dejar 
   }
   n.conectar(sinRed);
   assert.equal(await n.abrir('/'), V1.archivos['/']);
+});
+
+test('una versión completa se activa sin la ayuda de la portada anterior y respeta cada pestaña', async () => {
+  const n = await conV1();
+  n.ventanas.push('vieja');
+  n.activaciones.length = 0;
+  n.conectar(servir(V2, {'/zonas.js': caida}));
+  assert.equal(await n.actualizar(V2), false);
+  assert.equal(n.activaciones.length, 0);
+  n.conectar(servir(V2));
+  assert.equal(await n.actualizar(V2), true);
+  assert.equal(n.activaciones.length, 1);
+  n.conectar(sinRed);
+  assert.equal(await n.abrir('/', 'vieja'), V2.archivos['/']);
+  assert.equal(await n.abrir('/zonas.js', 'vieja', 'cors'), 'zonas 1');
+  assert.equal(await n.abrir('/zonas.js', 'nueva', 'cors'), 'zonas 2');
+  n.ventanas.push('nueva');
+  const v3 = publicar('tres', {'/': 'portada 3', '/zonas.js': 'zonas 3'});
+  n.conectar(servir(v3));
+  assert.equal(await n.actualizar(v3), true);
+  assert.equal(await n.abrir('/zonas.js', 'vieja', 'cors'), 'zonas 1');
+  assert.equal(await n.abrir('/zonas.js', 'nueva', 'cors'), 'zonas 2');
+  assert.equal(await n.abrir('/zonas.js', 'otra', 'cors'), 'zonas 3');
+  n.ventanas.length = 0;
+  assert.equal(await n.actualizar(v3), true);
+  assert.deepEqual(n.versiones, ['mapa-tres']);
 });

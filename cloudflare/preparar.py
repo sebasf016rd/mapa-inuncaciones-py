@@ -228,6 +228,10 @@ def guardar_aplicacion(sitio, publicados, base):
 
 
 def reglas(sitio, produccion):
+    # Se crea después del manifiesto para poder actualizar incluso una portada bloqueada en otra versión.
+    actualizar = sitio / ("" if produccion else "demo") / "actualizar"
+    actualizar.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(CARPETA / "actualizar.html", actualizar / "index.html")
     robots = "User-agent: *\nAllow: /\n" if produccion else "User-agent: *\nDisallow: /\n"
     (sitio / "robots.txt").write_text(robots, encoding="utf-8", newline="\n")
     if produccion:
@@ -252,7 +256,7 @@ def reglas(sitio, produccion):
 def preparar(produccion=False):
     salida = CARPETA / ("dist-produccion" if produccion else "dist")
     archivos = archivos_publicos(produccion)
-    generados = 3 if produccion else 2  # sw.js, robots.txt y, en producción, ads.txt
+    generados = 4 if produccion else 3  # sw.js, actualizar/, robots.txt y, en producción, ads.txt
     indice = json.loads((RAIZ / INDICE).read_bytes())
     cantidad_lotes = len(lotes(indice))
     if len(archivos) + cantidad_lotes + generados > MAX_ARCHIVOS:
