@@ -291,13 +291,13 @@
   },
   {
    "id": "ap-cde",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Evacuación por crecida del Paraná",
    "lugar": "Barrios San Agustín y San Rafael, Ciudad del Este",
    "aprox": true,
    "fecha": "2026-12-29",
-   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): barrio San Rafael inundado; 76 familias en el puesto San Rafael. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): San Rafael es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente. 28/12 ÚH (14:18): San Rafael sigue entre los barrios afectados de Ciudad del Este. 30/12 La Nación (edición impresa): San Rafael sigue entre los barrios afectados, con un albergue habilitado.",
+   "detalle": "Itaipú prevé evacuar familias desde el 15-dic; se reactivan los albergues. 18/12: sin reportes nuevos en 48 h, pasa a previo. La Nación (23/12, balance al 21/12): barrio San Rafael inundado; 76 familias en el puesto San Rafael. Vuelve a vigente. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (18:29): San Rafael es uno de los tres barrios más golpeados de Ciudad del Este por la crecida del río Paraná y el arroyo Acaraymí; hay 174 familias afectadas en total. Vuelve a vigente. 28/12 ÚH (14:18): San Rafael sigue entre los barrios afectados de Ciudad del Este. 30/12 La Nación (edición impresa): San Rafael sigue entre los barrios afectados, con un albergue habilitado. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "fuentes": [
     {
      "medio": "HOY",
@@ -1480,12 +1480,12 @@
   },
   {
    "id": "as-sajonia",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Sajonia anegada",
    "lugar": "Sajonia, Asunción",
    "fecha": "2026-12-29",
-   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación. 24/12 ABC (22:22): sigue afectada; el río llegó a 9,02 m (21:00), nuevo récord. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC: hay familias que dejan sus casas por la inundación; la nota no nombra calles. Vuelve a vigente. 29/12 ABC (07:40): el barrio sigue entre las zonas inundadas; río a 9,29 m en Asunción.",
+   "detalle": "21/12 La Nación: Sajonia figura entre las zonas anegadas. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC y ÚH: el barrio está inundado y hay familias en evacuación. 24/12 ABC (22:22): sigue afectada; el río llegó a 9,02 m (21:00), nuevo récord. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ABC: hay familias que dejan sus casas por la inundación; la nota no nombra calles. Vuelve a vigente. 29/12 ABC (07:40): el barrio sigue entre las zonas inundadas; río a 9,29 m en Asunción. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Overture no tiene el límite del barrio Sajonia",
    "fuentes": [
     {
@@ -2079,12 +2079,12 @@
   },
   {
    "id": "co-sanantonio",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "San Antonio: la comisaría sigue bajo agua",
    "lugar": "Concepción",
    "fecha": "2026-12-29",
-   "detalle": "22/12 COE: San Antonio está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo. 29/12 ABC (13:38, Policía): la comisaría San Antonio es la única del departamento que sigue bajo agua. Vuelve a vigente.",
+   "detalle": "22/12 COE: San Antonio está en la zona de evacuación preventiva y voluntaria, con el río a 9,64 m y una proyección de 9,72 m. 24/12: sin reportes nuevos en 48 h; pasa a previo. 29/12 ABC (13:38, Policía): la comisaría San Antonio es la única del departamento que sigue bajo agua. Vuelve a vigente. 31/12: La Nación confirma agua en el barrio San Antonio de la ciudad; publicado en el mapa como co-sanantonio-barrio. La comisaría queda como antecedente.",
    "falta": "confirmar que la comisaría San Antonio es la del barrio San Antonio de la ciudad de Concepción (la nota no lo aclara); el límite del barrio sí está en Overture",
    "fuentes": [
     {
@@ -2096,6 +2096,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/29/policia-de-concepcion-niega-denuncias-formales-de-hurtos-en-casas-inundadas/",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/31/concepcion-la-crecida-destruyo-los-arboles-que-un-jubilado-cuido-durante-10-anos/",
+     "fecha": "2026-12-31"
     }
    ]
   },
@@ -2167,12 +2172,12 @@
   },
   {
    "id": "ne-pilar-valleapua",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Valle Apu'a inundada",
    "lugar": "Compañía Valle Apu'a, Pilar (Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (ANDE, 16:54): sector sin servicio eléctrico por la inundación y unas 450 familias evacuadas. Vuelve a vigente. 28/12 ABC (12:46): los caminos de la compañía siguen bajo agua; la ANDE necesita un tractor grande para revisar la zona. Según los vecinos, cerca del 70 % de las familias sigue ahí. 30/12 La Nación (edición impresa): los caminos vecinales y las zonas bajas fuera de la defensa costera están cubiertos por el agua.",
+   "detalle": "23/12 ABC: compañía inundada por el desborde del arroyo Ñeembucú. 24/12 ABC: sigue inundada; río a 8,96 m en Pilar (+22 cm). 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 La Nación (ANDE, 16:54): sector sin servicio eléctrico por la inundación y unas 450 familias evacuadas. Vuelve a vigente. 28/12 ABC (12:46): los caminos de la compañía siguen bajo agua; la ANDE necesita un tractor grande para revisar la zona. Según los vecinos, cerca del 70 % de las familias sigue ahí. 30/12 La Nación (edición impresa): los caminos vecinales y las zonas bajas fuera de la defensa costera están cubiertos por el agua. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Valle Apu'a no figura en Overture",
    "fuentes": [
     {
@@ -2316,12 +2321,12 @@
   },
   {
    "id": "ph-nuevaasuncion",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Nueva Asunción entre las localidades más afectadas",
    "lugar": "Nueva Asunción (Presidente Hayes)",
    "fecha": "2026-12-29",
-   "detalle": "24/12 La Nación: figura entre las localidades del Bajo Chaco más afectadas por la crecida. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 29/12 ÚH (18:05): varios caminos quedaron intransitables; el agua llegó también a la zona de La Serena y a las cerámicas del camino a Nueva Asunción. Vuelve a vigente. El barrio 19 de Marzo se publicó en el mapa como ph-nuevaasuncion-19demarzo.",
+   "detalle": "24/12 La Nación: figura entre las localidades del Bajo Chaco más afectadas por la crecida. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 29/12 ÚH (18:05): varios caminos quedaron intransitables; el agua llegó también a la zona de La Serena y a las cerámicas del camino a Nueva Asunción. Vuelve a vigente. El barrio 19 de Marzo se publicó en el mapa como ph-nuevaasuncion-19demarzo. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ubicación de La Serena, de las cerámicas y de los tramos de camino cortados",
    "fuentes": [
     {
@@ -2623,12 +2628,12 @@
   },
   {
    "id": "as-sajonia-tteprats",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Calle Teniente Prats cubierta por el agua",
    "lugar": "Calle Teniente Prats, Sajonia, Asunción",
    "fecha": "2026-12-29",
-   "detalle": "25/12 ÚH (12:25): la crecida del río Paraguay cubrió por completo un sector de la calle; los vecinos ofrecen paseos en canoa. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 29/12 RDN (09:45): la calle sigue inundada y recibe visitantes que pagan por recorrerla. Vuelve a vigente.",
+   "detalle": "25/12 ÚH (12:25): la crecida del río Paraguay cubrió por completo un sector de la calle; los vecinos ofrecen paseos en canoa. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 29/12 RDN (09:45): la calle sigue inundada y recibe visitantes que pagan por recorrerla. Vuelve a vigente. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la nota no dice entre qué calles está el agua; en Overture la calle mide más de 1 km (de Capitán Bozzano a Ursicino Velasco)",
    "fuentes": [
     {
@@ -3158,12 +3163,12 @@
   },
   {
    "id": "ne-villaoliva-sanjuan",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Compañía San Juan de Villa Oliva casi totalmente bajo agua",
    "lugar": "Compañía San Juan, Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "28/12 ABC (12:08, intendente): la compañía está casi al 100 % bajo agua. El agua también llegó a las escuelas usadas como refugio y las familias tuvieron que mudarse otra vez. Río a 10,55 m en Villa Oliva. 29/12 ABC (11:27, concejal): no quedan pisos secos y el agua entró a las aulas de la escuela que servía de albergue.",
+   "detalle": "28/12 ABC (12:08, intendente): la compañía está casi al 100 % bajo agua. El agua también llegó a las escuelas usadas como refugio y las familias tuvieron que mudarse otra vez. Río a 10,55 m en Villa Oliva. 29/12 ABC (11:27, concejal): no quedan pisos secos y el agua entró a las aulas de la escuela que servía de albergue. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la compañía San Juan de Villa Oliva no figura en Overture",
    "fuentes": [
     {
@@ -3185,13 +3190,18 @@
    "titulo": "Calle Hernandarias con circulación restringida cerca del puerto",
    "lugar": "Calle Hernandarias, zona del puerto, Asunción",
    "fecha": "2026-12-28",
-   "detalle": "28/12 ABC (09:37): circulación restringida en los accesos bajos, cerca de las Oficinas de Gobierno y de la zona portuaria, por la crecida del río Paraguay. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "detalle": "28/12 ABC (09:37): circulación restringida en los accesos bajos, cerca de las Oficinas de Gobierno y de la zona portuaria, por la crecida del río Paraguay. 30/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 31/12: ABC nombra la esquina con Presidente Franco; publicada en el mapa como as-franco-hernandarias.",
    "falta": "la nota no dice en qué cuadra o esquina está la restricción",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/28/el-rio-paraguay-llega-a-colon-se-restringe-el-acceso-vehicular-y-peatonal/",
      "fecha": "2026-12-28"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/video-un-guazu-vira-aparece-en-pleno-microcentro-de-asuncion-por-la-inundacion/",
+     "fecha": "2026-12-31"
     }
    ]
   },
@@ -3253,12 +3263,12 @@
   },
   {
    "id": "ne-villaoliva-casco",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Villa Oliva: el agua habría empezado a entrar al casco urbano",
    "lugar": "Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12: confirmado por ABC y La Nación; publicado en el mapa con el mismo id. 29/12 ABC (noche): casi toda la zona urbana quedó bajo agua.",
+   "detalle": "28/12 ABC (12:18): un senador dijo, por avisos que recibió, que el agua empezó a entrar al casco urbano. 28/12 ABC (12:08, intendente): si el río sube 50 cm más habría que evacuar a toda la población; los caminos están afectados, pero todavía hay paso. 28/12 ABC (22:15): una vocera vecinal pide ayuda para los barrios Alegre, San Miguel y La Esperanza; hay casas parcialmente cubiertas de agua. La nota no confirma que el agua haya entrado al casco urbano. 29/12: confirmado por ABC y La Nación; publicado en el mapa con el mismo id. 29/12 ABC (noche): casi toda la zona urbana quedó bajo agua. 31/12: sigue en el mapa con el mismo id; este registro queda como antecedente.",
    "falta": "nada: ya está publicado en reportes.json",
    "fuentes": [
     {
@@ -3295,12 +3305,12 @@
   },
   {
    "id": "ce-limpio-costaazul",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Costa Azul (Limpio) afectado por la crecida",
    "lugar": "Costa Azul, Limpio (Central)",
    "fecha": "2026-12-29",
-   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. 29/12 ÚH (10:46): el agua avanza lento y la casa de un vecino está a punto de quedar anegada.",
+   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. 29/12 ÚH (10:46): el agua avanza lento y la casa de un vecino está a punto de quedar anegada. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "límite del barrio: Overture solo tiene una iglesia sobre la Av. Costa Azul (-25.16477,-57.49889)",
    "fuentes": [
     {
@@ -3317,12 +3327,12 @@
   },
   {
    "id": "ce-limpio-sanmarcos",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "San Marcos (Limpio) afectado por la crecida",
    "lugar": "San Marcos, Limpio (Central)",
    "fecha": "2026-12-29",
-   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. 29/12 ÚH (10:46): en San Marcos 3 el agua del río y de los arroyos Itay y Damián está a tres cuadras de la casa de un vecino.",
+   "detalle": "28/12 ÚH (16:11): la Municipalidad de Limpio lo nombra entre los sectores más afectados por la crecida. 29/12 ÚH (10:46): en San Marcos 3 el agua del río y de los arroyos Itay y Damián está a tres cuadras de la casa de un vecino. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "límite del barrio: Overture solo tiene la Plaza San Marcos (-25.17909,-57.49741) y la escuela Fracción San Marcos",
    "fuentes": [
     {
@@ -3451,12 +3461,12 @@
   },
   {
    "id": "ce-lambare-carretera-lopez",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Final de Carretera de López inundado: no pasan vehículos",
    "lugar": "Calle Carretera de López, Lambaré (Central)",
    "fecha": "2026-12-29",
-   "detalle": "29/12 Extra (12:02): donde termina Carretera de López ya no pasan vehículos porque está inundado. Es el relato de un taxista.",
+   "detalle": "29/12 Extra (12:02): donde termina Carretera de López ya no pasan vehículos porque está inundado. Es el relato de un taxista. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "saber cuál de los dos extremos de la calle es: el norte, junto al arroyo Lambaré (aprox. -25.3441,-57.6192), o el sur (aprox. -25.3817,-57.6199)",
    "fuentes": [
     {
@@ -3468,12 +3478,12 @@
   },
   {
    "id": "ne-villaoliva-ybypohyi",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Ybypohýi (Villa Oliva): más de 100 familias evacuadas",
    "lugar": "Ybypohýi, Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "29/12 ABC (11:27, concejal): más de 100 familias de Rincón, Para'y y Puerto Paraíso son evacuadas hacia el borde de la ruta; una capilla sirve de refugio nocturno.",
+   "detalle": "29/12 ABC (11:27, concejal): más de 100 familias de Rincón, Para'y y Puerto Paraíso son evacuadas hacia el borde de la ruta; una capilla sirve de refugio nocturno. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "la zona no figura en Overture cerca de Villa Oliva",
    "fuentes": [
     {
@@ -3485,12 +3495,12 @@
   },
   {
    "id": "ne-villaoliva-estanzuela",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Estanzuela (Villa Oliva) aislada: unos 7 km de camino inundados",
    "lugar": "Estanzuela, Ybypohýi, Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "29/12 ABC (11:27, concejal): más de 100 habitantes están aislados; unos 7 km de camino están inundados y solo se llega en bote.",
+   "detalle": "29/12 ABC (11:27, concejal): más de 100 habitantes están aislados; unos 7 km de camino están inundados y solo se llega en bote. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "el lugar y el camino no figuran con nombre en Overture",
    "fuentes": [
     {
@@ -3580,12 +3590,12 @@
   },
   {
    "id": "ne-villafranca-pasito",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Pasito de Villa Franca: 60 % inundado",
    "lugar": "Barrio Pasito, Villa Franca (Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "29/12 ABC (22:53): el 60 % del barrio está inundado; ayudan 20 militares con un camión. Hay tres barrios afectados en Villa Franca, pero la nota no nombra los otros dos.",
+   "detalle": "29/12 ABC (22:53): el 60 % del barrio está inundado; ayudan 20 militares con un camión. Hay tres barrios afectados en Villa Franca, pero la nota no nombra los otros dos. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Villa Franca",
    "fuentes": [
     {
@@ -3597,13 +3607,13 @@
   },
   {
    "id": "ne-py04-puente-caido",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "total",
    "titulo": "Ruta PY04 cerrada por la caída de un puente",
    "lugar": "Ruta PY04, tramo San Ignacio – Pilar (Misiones / Ñeembucú)",
    "fecha": "2026-12-29",
-   "detalle": "29/12 La Nación: la ruta que une San Ignacio con Pilar permanece cerrada por la caída de un puente. La nota no dice cuál. No se encontró otra nota ni aviso del MOPC que lo confirme.",
+   "detalle": "29/12 La Nación: la ruta que une San Ignacio con Pilar permanece cerrada por la caída de un puente. La nota no dice cuál. No se encontró otra nota ni aviso del MOPC que lo confirme. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "nombre o km del puente, y confirmación del MOPC o de otro medio",
    "fuentes": [
     {
@@ -3735,8 +3745,8 @@
    "tipo": "ruta",
    "titulo": "Ruta Luque – San Bernardino bajo agua por desborde de un arroyo",
    "lugar": "Zona de Itapuamí 1, ruta Luque – San Bernardino (D012), Luque (Central)",
-   "fecha": "2026-12-30",
-   "detalle": "30/12 ABC (22:14): un arroyo se desbordó tras las lluvias del miércoles y el agua cubrió la calzada, en algunos puntos hasta la mitad de los vehículos. La nota no dice que la ruta esté cerrada ni si el agua ya bajó. 30/12 La Nación (19:23): el lago Ypacaraí creció y empieza a cubrir los sectores bajos de la Ecovía; un pie de foto dice que el agua impide el paso de vehículos entre Luque y San Bernardino. No da el km ni informa un cierre formal.",
+   "fecha": "2026-12-31",
+   "detalle": "30/12 ABC (22:14): un arroyo se desbordó tras las lluvias del miércoles y el agua cubrió la calzada, en algunos puntos hasta la mitad de los vehículos. La nota no dice que la ruta esté cerrada ni si el agua ya bajó. 30/12 La Nación (19:23): el lago Ypacaraí creció y empieza a cubrir los sectores bajos de la Ecovía; un pie de foto dice que el agua impide el paso de vehículos entre Luque y San Bernardino. No da el km ni informa un cierre formal. 31/12 ABC (18:25, concesionaria): la ruta sigue habilitada, con precaución. El sector del peaje se publicó en el mapa como ce-d012-peaje-ecovia.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3747,9 +3757,15 @@
      "medio": "La Nación",
      "url": "https://www.lanacion.com.py/pais/2026/12/30/la-crecida-del-ypacarai-avanza-sobre-la-ecovia-y-el-agua-comienza-a-ganar-la-ruta-luque-sanber/",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/ruta-luque-san-bernardino-sigue-habilitada-pese-al-aumento-del-agua/",
+     "fecha": "2026-12-31"
     }
    ],
-   "falta": "La nota no da el km ni el nombre del arroyo, y Overture no tiene el límite de Itapuamí. Cruces candidatos de la ruta con cauces sin nombre (Overture 2026-12-16): -25.25361,-57.46365; -25.23693,-57.43957; -25.20939,-57.41292."
+   "falta": "La nota no da el km ni el nombre del arroyo, y Overture no tiene el límite de Itapuamí. Cruces candidatos de la ruta con cauces sin nombre (Overture 2026-12-16): -25.25361,-57.46365; -25.23693,-57.43957; -25.20939,-57.41292.",
+   "corte": "precaución"
   },
   {
    "id": "co-py03-km100",
@@ -3767,6 +3783,40 @@
     }
    ],
    "falta": "El punto exacto del km 100 de la PY03 (la nota no nombra el arroyo ni otra referencia)."
+  },
+  {
+   "id": "mi-ayolas-mariaauxiliadora",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Barrio María Auxiliadora de Ayolas con viviendas y caminos bajo agua",
+   "lugar": "Barrio María Auxiliadora, Ayolas (Misiones)",
+   "fecha": "2026-12-31",
+   "detalle": "31/12 ABC (17:04): un pie de foto, sin fecha de la imagen, dice que viviendas y caminos del barrio permanecen bajo agua por el desborde del Paraná. Unas 785 personas siguen en albergues en Ayolas.",
+   "falta": "Overture no tiene el límite ni el punto de este barrio",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/31/analizan-reubicar-a-500-familias-riberenas-afectadas-por-las-inundaciones-en-ayolas/",
+     "fecha": "2026-12-31"
+    }
+   ]
+  },
+  {
+   "id": "cd-emboscada-piribebuy",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Emboscada: viviendas inundadas por el río Piribebuy",
+   "lugar": "Emboscada (Cordillera)",
+   "fecha": "2026-12-31",
+   "detalle": "31/12 La Nación (17:40): el desborde del río Piribebuy, agravado por la crecida del río Paraguay, dejó numerosas viviendas bajo agua. El agua llega al borde de la ruta PY03; la nota no informa corte.",
+   "falta": "la nota no nombra la compañía o el barrio, ni el km de la PY03",
+   "fuentes": [
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/pais/2026/12/31/emboscada-tambien-sufre-la-arremetida-de-la-crecida-con-amplios-campos-anegados",
+     "fecha": "2026-12-31"
+    }
+   ]
   }
  ]
 }
