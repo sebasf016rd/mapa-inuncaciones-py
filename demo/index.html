@@ -311,7 +311,7 @@ if (!conexionLenta && !puntoInicial) {
       <button type="button" aria-pressed="false" aria-controls="caudalExterno">Caudal previsto</button>
     </div>
     <div id="notasExternas">
-      <p>El mapa muestra en violeta las referencias de los últimos 14 días con fecha y zona conocidas. Al acercarte se ocultan las menos precisas. No confirman cortes ni cambian los caminos sugeridos.</p>
+      <p>La parte violeta de cada círculo cuenta los reportes externos de los últimos 14 días con fecha y zona conocidas. Al acercarte se ocultan los menos precisos. No confirman cortes ni cambian los caminos sugeridos.</p>
       <div class="filtros-fuentes">
         <select id="origenExterno" aria-label="Fuente"><option value="">Todas las fuentes</option></select>
         <select id="fechaExterna" aria-label="Fecha">
@@ -638,9 +638,9 @@ async function cambiarVista() {
       document.head.append(estilos);
     }
     // Las referencias son opcionales. No demorar el mapa ni la apertura de un punto compartido.
-    import('./externos/visor.js').then(modulo => {
+    Promise.all([import('./externos/visor.js'), grupos]).then(([modulo, g]) => {
       if (vista !== 'fuentes' && vista !== 'mapa') return;
-      externos ??= modulo.iniciar({map, controlCapas, abrirEnMapa, margenes, local: fuentesLocales});
+      externos ??= modulo.iniciar({map, controlCapas, abrirEnMapa, margenes, grupos: g, local: fuentesLocales});
       externos.abrir(vista === 'fuentes');
     }).catch(() => {
       $('estadoExternos').textContent = 'No se pudo abrir la revisión. Recargá la página.';

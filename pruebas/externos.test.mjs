@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import {areaDe, filtrar, FUENTES_MAPA, leerDemo, preparar} from '../demo/externos/datos.js';
-import {desplazar, gruposExternos} from '../demo/externos/mapa.js';
+import {agrupar, desplazar} from '../demo/agrupar.js';
+import {puntosExternos} from '../demo/externos/mapa.js';
 
 // Probar el bloque de entrada de la página real, con y sin el parámetro de la primera versión.
 const pagina = readFileSync(new URL('../demo/index.html', import.meta.url), 'utf8');
@@ -86,12 +87,31 @@ test('solo se sitúan reportes fechados con una precisión admitida para su fuen
   assert.equal(areaDe({...municipal, fecha: null}), null);
   const fichas = ['departamento', 'distrito', 'localidad'].map(nivel => ({...x, area: {...area, nivel}}));
   fichas.push(municipal, {...municipal, id: '2'}, {...municipal, fecha: null});
-  const grupos = z => gruposExternos(fichas, z, ([x, y]) => ({x: x * 300, y: y * 300})).map(g => g.length);
+  const puntos = puntosExternos(fichas);
+  const grupos = z => agrupar(puntos, z, ({posicion: [x, y]}) => ({x: x * 300, y: y * 300})).map(g => g.length);
   assert.deepEqual(grupos(7), [3, 2]);
   assert.deepEqual(grupos(8), [2, 2]);
   assert.deepEqual(grupos(11), [1, 2]);
   assert.deepEqual(grupos(13), [2]);
   assert.deepEqual(grupos(14), []);
+});
+
+test('una sola cuenta de reportes por zona sin mezclar los lugares de ayuda ni perder la precisión', () => {
+  const centro = [-23.4, -57.44];
+  const ficha = {...item, fuente: 'alerta', area: {nivel: 'distrito', centro, nombre: 'Concepción'}};
+  const externas = puntosExternos([ficha, {...ficha, fecha: null}, {...ficha, fuente: 'mopc'}]);
+  assert.equal(externas.length, 1);
+  assert.deepEqual(externas[0].posicion, centro);
+  const otros = ['vigente', 'previo', 'vecinal', 'refugio', 'donacion'].map(tipo =>
+    ({tipo, cantidad: tipo === 'vecinal' ? 3 : 1, posicion: centro}));
+  const agruparEn = z => agrupar([...otros, ...externas], z, () => ({x: 0, y: 0}));
+  const grupos = agruparEn(10);
+  assert.deepEqual(grupos.map(g => g.map(p => p.tipo)),
+    [['vigente', 'previo', 'vecinal', 'externo'], ['refugio'], ['donacion']]);
+  assert.deepEqual(grupos.map(g => g.reduce((n, p) => n + p.cantidad, 0)), [6, 1, 1]);
+  assert.deepEqual(agruparEn(11)[0], otros.slice(0, 3));
+  assert.deepEqual(agruparEn(16), otros.map(p => [p]));
+  assert.deepEqual(agruparEn(7), grupos);
 });
 
 test('las etiquetas ceden el lugar a las marcas de avisos sin mover las coordenadas', () => {

@@ -6,13 +6,17 @@ vecinales ni decide si un camino está habilitado. Los caudales se muestran apar
 ## Abrir el mapa
 
 La [demo](https://demo.mapainundacionespy.org/demo/) muestra por defecto los reportes de Alerta PY y Encarnación
-que tienen día y zona conocidos. Tocá una etiqueta violeta para consultar el título, la fecha, la fuente y
-la precisión del lugar. El número cuenta referencias agrupadas, que pueden describir un mismo hecho.
-En **Capas → Reportes externos · 14 días** podés ocultarlas o volver a mostrarlas.
+que tienen día y zona conocidos. Comparten círculo con los avisos y reportes vecinales cercanos.
+El tramo violeta indica cuántos vienen de fuentes externas. El total cuenta reportes y varias fuentes
+pueden describir un mismo hecho. Los refugios y los puntos de donación conservan sus propios símbolos y cantidades.
 
-La etiqueta representa una zona aproximada. Al acercar el mapa se retiran primero los departamentos,
-luego los distritos y las localidades. Las zonas más precisas se ocultan a escala de calle.
-Las etiquetas no cambian los recuentos de avisos y reportes vecinales, el riesgo ni los caminos.
+Tocá un círculo con violeta para consultar la fecha, la fuente y la precisión de cada referencia.
+Si también hay avisos o reportes vecinales, el primer botón permite abrirlos o acercarse para separarlos.
+En **Capas → Reportes externos · 14 días** podés ocultar solo las referencias externas.
+
+Al acercar el mapa se retiran primero los departamentos, luego los distritos y las localidades.
+Las zonas más precisas se ocultan a escala de calle. Las referencias solo suman al círculo del mapa.
+Se mantienen los recuentos de Avisos y reportes vecinales, el riesgo y los caminos.
 
 Para consultar también los comunicados sin ubicación, los casos sin día exacto y los caudales, tocá
 **Fuentes externas** arriba del mapa o **Avisos → Revisar fuentes externas**.
