@@ -573,9 +573,9 @@ const ayuda = {id: dato.id, tipo: 'refugio', nombre: '   Club de prueba   ', lug
   lat: -25.325, lon: -57.643, detalle: '  ', respuesta: 'test'};
 const proponer = (p, canal = demo) => pedir(p, canal === demo ? sitio : principal, 'POST', canal, {}, '/api/ayuda');
 
-test('solo la demo acepta lugares de ayuda válidos y un desafío de ayuda', async t => {
+test('los dos mapas requieren un lugar válido y un desafío de ayuda', async t => {
   const red = t.mock.method(globalThis, 'fetch', async () => Response.json(exito));
-  assert.equal((await proponer(ayuda, produccion)).status, 404);
+  assert.equal((await pedir(ayuda, sitio, 'POST', produccion, {}, '/api/ayuda')).status, 403);
   for (const invalido of [{tipo:'camino'}, {nombre:'  '}, {lugar:'a'}, {lat:0}, {lon:'-56'},
     {detalle:'a'.repeat(301)}, {nombre:'a'.repeat(101)}, {lugar:'A\0B'}]) {
     assert.equal((await proponer({...ayuda, ...invalido})).status, 400);
@@ -585,19 +585,20 @@ test('solo la demo acepta lugares de ayuda válidos y un desafío de ayuda', asy
   assert.equal(red.mock.callCount(), 1);
 });
 
-test('la propuesta va a revisión sin datos de inundación, estado público ni datos del autor', async t => {
+for (const destino of [demo, produccion]) test('la propuesta va a revisión solo en ' + destino.CANAL, async t => {
   const altas = [];
   t.mock.method(globalThis, 'fetch', (url, opts) => {
-    if (!url.startsWith(supabaseURL)) return Response.json({...exito, action:'ayuda'});
-    assert.equal(url, supabaseURL + '/rest/v1/puntos_ayuda_demo');
-    assert.equal(opts.headers['X-Canal-Mapa'], 'demo');
+    if (!url.startsWith(supabaseURL)) return Response.json({...exito, action:'ayuda', hostname:new URL(destino === demo ? sitio : principal).hostname});
+    assert.equal(url, supabaseURL + '/rest/v1/puntos_ayuda');
+    assert.equal(opts.headers['X-Canal-Mapa'], destino.CANAL);
+    assert.equal(opts.headers['X-Verificacion-Mapa'], destino.REPORTES_CLAVE);
     const fila = JSON.parse(opts.body);
     const repetido = altas.some(a => a.id === fila.id);
     altas.push(fila);
     return repetido ? Response.json({code:'23505'}, {status:409}) : new Response(null, {status:201});
   });
   for (const tipo of ['refugio','refugio','donacion']) {
-    const r = await proponer({...ayuda, tipo, autor:'otro', canal:'produccion', revision:'aprobado', visto:'2030-01-01', via:'cortada'});
+    const r = await proponer({...ayuda, tipo, autor:'otro', canal:destino === demo ? 'produccion' : 'demo', revision:'aprobado', visto:'2030-01-01', via:'cortada'}, destino);
     assert.equal(r.status, 201);
     const {id,...fila} = altas.at(-1);
     assert.deepEqual(fila,{tipo, nombre:'Club de prueba', lugar:'Ciudad', lat:ayuda.lat, lon:ayuda.lon, detalle:null});

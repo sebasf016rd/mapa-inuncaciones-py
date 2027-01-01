@@ -9,6 +9,11 @@
 #secciones a{border-bottom:3px solid transparent;text-decoration:none;color:var(--gris)}
 #secciones a[aria-current]{border-color:var(--verde);color:var(--verde)}
 #secciones a:hover{color:var(--verde)}
+#destino{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:15px}
+#destino[hidden]{display:none}
+#destino strong{color:var(--verde)}
+#destino.prueba strong{color:#894600}
+#destino a{display:inline-flex;min-height:44px;align-items:center}
 .ayuda{margin-top:10px;color:var(--gris);font-size:15px;max-width:70ch;text-wrap:pretty}
 #filtros{display:flex;gap:6px;margin-top:16px}
 #filtros button{flex:1;min-width:0;padding:0 6px;font-size:15px;flex-wrap:wrap;gap:0 5px}

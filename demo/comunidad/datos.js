@@ -141,16 +141,16 @@ async function enviar(ruta, datos, desafio) {
   return token;
 }
 
-/* solo-demo */
 export async function enviarAyuda(punto, desafio) {
-  if (local || canal !== 'demo') throw new Error('envio_no_configurado');
+  if (local || !canal) throw new Error('envio_no_configurado');
   await enviar('/api/ayuda', punto, desafio);
 }
 
 // La base solo deja leer los puntos aprobados y las columnas públicas.
 export async function leerAyuda() {
-  if (local || canal !== 'demo') return [];
-  const res = await pedir('/rest/v1/puntos_ayuda_demo?select=tipo,nombre,lugar,detalle,lat,lon,visto,hasta&order=tipo,nombre,lat,lon');
+  if (local || !canal) return [];
+  const res = await pedir('/rest/v1/puntos_ayuda?select=tipo,nombre,lugar,detalle,lat,lon,visto,hasta'
+    + '&canal=eq.' + canal + '&order=tipo,nombre,lat,lon');
   const filas = await res.json();
   if (!Array.isArray(filas)) throw new Error('Lista de ayuda inválida');
   return filas.filter(p => p && ['refugio', 'donacion'].includes(p.tipo) && Number.isFinite(p.lat) &&
@@ -183,7 +183,6 @@ async function actualizarAyuda() {
   } catch { console.warn('No se pudieron actualizar los lugares propuestos por la comunidad.'); }
   finally { leyendoAyuda = false; }
 }
-/* /solo-demo */
 
 export async function enviarContacto({ correo, motivo, mensaje }, desafio) {
   await enviar('/api/contacto', { correo, motivo, mensaje }, desafio);

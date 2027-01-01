@@ -10,10 +10,10 @@ insert into public.puntos_ayuda_demo (id,tipo,nombre,lugar,lat,lon) values
   ('00000000-0000-4000-8000-000000000002','donacion','Club de prueba','Lugar',-25.25,-57.52);
 do $$
 begin
-  assert not has_function_privilege('anon', 'public.ayuda_para_revisar(text)', 'execute');
-  assert not has_function_privilege('anon', 'public.revisar_ayuda(uuid,text,integer)', 'execute');
-  assert not has_column_privilege('authenticated','public.puntos_ayuda_demo','revisado_por','select');
-  assert not has_any_column_privilege('authenticated','public.puntos_ayuda_demo','update');
+  assert not has_function_privilege('anon', 'public.ayuda_para_revisar(text,text)', 'execute');
+  assert not has_function_privilege('anon', 'public.revisar_ayuda(uuid,text,integer,text)', 'execute');
+  assert not has_column_privilege('authenticated','public.puntos_ayuda','revisado_por','select');
+  assert not has_any_column_privilege('authenticated','public.puntos_ayuda','update');
   begin
     perform * from public.ayuda_para_revisar('refugio');
     raise exception 'Un visitante vio la lista';
@@ -29,7 +29,7 @@ begin
 end;
 $$;
 reset role;
-update public.puntos_ayuda_demo set visto = current_date - 4, hasta = current_date - 3 where tipo = 'donacion';
+update public.puntos_ayuda set visto = current_date - 4, hasta = current_date - 3 where tipo = 'donacion';
 set local role authenticated;
 set local request.jwt.claim.sub = '00000000-0000-4000-8000-000000000091';
 do $$
@@ -63,7 +63,7 @@ $$;
 reset role;
 do $$
 begin
-  assert (select revisado_por=auth.uid() and revisado is not null from public.puntos_ayuda_demo where tipo='refugio');
+  assert (select revisado_por=auth.uid() and revisado is not null from public.puntos_ayuda where tipo='refugio');
 end;
 $$;
 set local role anon;

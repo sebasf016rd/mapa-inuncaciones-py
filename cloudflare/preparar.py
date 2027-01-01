@@ -25,7 +25,7 @@ FLOODHUB = {"demo/floodhub/" + nombre for nombre in ("datos.js", "visor.js", "vi
 EXTERNOS = {"demo/externos/" + nombre for nombre in ("datos.js", "mapa.js", "visor.js", "visor.css")}
 REFUGIOS = {"demo/refugios/" + nombre for nombre in ("municipales.js", "puntos.js", "lista.js", "capa.js", "capa.css")}
 DONACIONES = {"demo/donaciones/" + nombre for nombre in ("puntos.js", "capa.js", "capa.css")}
-OPCIONALES = FLOODHUB | EXTERNOS | REFUGIOS | DONACIONES
+OPCIONALES = FLOODHUB | EXTERNOS
 SOLO_DEMO = {"demo/publicidad.css", "demo/vivero.svg", "demo/comunidad/ejemplo.js",
              "demo/comunidad/index.html", *OPCIONALES}
 
@@ -67,7 +67,7 @@ def archivos_publicos(produccion=False):
     archivos = {INDICE, "demo/index.html", "demo/comunidad/index.html", "demo/contacto/index.html",
                 "demo/revision/index.html", "demo/crecidas/index.html",
                 "demo/acerca/index.html", "demo/privacidad/index.html", "demo/informacion.css",
-                *OPCIONALES, *teselas(indice, sin_zmax=True)}
+                *OPCIONALES, *REFUGIOS, *DONACIONES, *teselas(indice, sin_zmax=True)}
     # Visor de crecidas: sus teselas y datos, si ya se generaron (herramientas/CRECIDAS.md).
     if (RAIZ / CRECIDAS).exists():
         crecidas = json.loads((RAIZ / CRECIDAS).read_bytes())

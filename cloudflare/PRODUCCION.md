@@ -130,6 +130,11 @@ una tabla de prueba en lugar de Vault. Nunca la ejecutes en el proyecto en uso.
 
 ## Revisar los reportes vecinales
 
+Para habilitar refugios y donaciones, aplicá las [migraciones de ayuda](../supabase/ayuda-demo.md)
+antes de publicar el Worker. Las pestañas de ayuda muestran el mapa público al entrar.
+Con **Ver pruebas** se revisa la demo en el mismo sitio privado. Cada envío y cada
+decisión se limitan al canal correspondiente.
+
 La página privada <https://mapainundacionespy.org/revision/> muestra los reportes
 de las últimas 48 horas con su texto y su foto. Cada reporte se puede verificar,
 rechazar o volver a pendiente. Un reporte rechazado sale del mapa público.

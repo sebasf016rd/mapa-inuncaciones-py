@@ -1,3 +1,4 @@
+import {atenderRefugios} from './api-refugios.mjs';
 import { accion, clavePublica, sitio, supabaseURL } from '../demo/comunidad/config.js';
 import { enArea, incidentes, vias } from '../demo/comunidad/zonas.js';
 import { luz } from './luz.mjs';
@@ -19,8 +20,8 @@ const rutas = new Map([
     limites: ['zona_repetida', 'limite_horario'], evento: 'fallo_servicio_reportes'
   }],
   ['/api/ayuda', {
-    accion: 'ayuda', tabla: 'puntos_ayuda_demo', preparar: prepararAyuda, invalido: 'punto_invalido',
-    limites: ['limite_horario'], soloDemo: true, repetible: true
+    accion: 'ayuda', tabla: 'puntos_ayuda', preparar: prepararAyuda, invalido: 'punto_invalido',
+    limites: ['limite_horario'], repetible: true
   }],
   ['/api/contacto', {
     accion: 'contacto', tabla: 'mensajes_contacto', preparar: prepararContacto, invalido: 'contacto_invalido',
@@ -149,8 +150,9 @@ export default {
     const { pathname } = new URL(request.url);
     const { CANAL: canal = 'demo' } = env;
     if (pathname.startsWith('/api/luz/')) return luz(request, ctx);
+    if (pathname === '/api/refugios') return atenderRefugios(request, ctx);
     const ruta = rutas.get(pathname);
-    if (!ruta || (ruta.soloDemo && canal !== 'demo')) return new Response(null, {status: 404, headers: {'X-Content-Type-Options': 'nosniff'}});
+    if (!ruta) return new Response(null, {status: 404, headers: {'X-Content-Type-Options': 'nosniff'}});
     const origenes = origenesPorCanal.get(canal);
     if (!origenes) return new Response(null, {status: 503, headers: {'X-Content-Type-Options': 'nosniff'}});
     const origen = request.headers.get('Origin');

@@ -4,9 +4,12 @@ import { centro, incidentes, vias } from '../comunidad/zonas.js';
 const $ = id => document.getElementById(id);
 const SESION = 'mapa-inuncaciones-py/revision';
 // Cada enlace abre una vista en la misma pestaña y conserva la sesión del revisor.
-const solicitado = new URLSearchParams(document.location?.search).get('tipo');
+const parametros = new URLSearchParams(document.location?.search);
+const solicitado = parametros.get('tipo');
 const tipo = ['refugio', 'donacion'].includes(solicitado) ? solicitado : 'inundacion';
 const ayuda = tipo !== 'inundacion';
+const prueba = parametros.get('prueba') === '1';
+const canalAyuda = prueba ? 'demo' : 'produccion';
 const nombre = tipo === 'refugio' ? 'Refugio' : 'Punto de donación';
 const sujeto = ayuda ? 'El lugar' : 'El reporte';
 const coordenadas = r => ayuda ? [r.lat, r.lon] : centro(r);
@@ -14,7 +17,17 @@ $(tipo).setAttribute('aria-current', 'page');
 if (ayuda) {
   const titulo = tipo === 'refugio' ? 'Revisar refugios' : 'Revisar donaciones';
   document.title = $('tituloAcceso').textContent = $('tituloRevision').textContent = titulo;
-  $('indicaciones').textContent = 'Tocá una marca. Verificá el lugar y descartá datos personales. Los aprobados aparecen en el mapa de prueba en hasta cinco minutos.';
+  $('destino').hidden = false;
+  $('canalAyuda').textContent = prueba ? 'Mapa de prueba' : 'Mapa público';
+  $('cambiarCanal').textContent = prueba ? 'Ver mapa público' : 'Ver pruebas';
+  $('cambiarCanal').href = '?tipo=' + tipo + (prueba ? '' : '&prueba=1');
+  if (prueba) {
+    $('destino').className = 'prueba';
+    for (const t of ['refugio', 'donacion']) $(t).href = '?tipo=' + t + '&prueba=1';
+  }
+  $('indicaciones').textContent = 'Verificá el lugar y descartá datos personales. ' + (prueba
+    ? 'Las aprobaciones solo aparecen en el mapa de prueba.'
+    : 'Los lugares aprobados aparecen en el mapa público en hasta cinco minutos.');
   $('mapa').setAttribute('aria-label', 'Ubicación de los lugares propuestos');
 }
 const ESTADOS = ayuda ? {
@@ -228,7 +241,9 @@ async function marcar(reporte, revision, acciones) {
     avisar('Guardando la decisión…');
   }
   const ruta = ayuda ? '/rest/v1/rpc/revisar_ayuda' : '/rest/v1/rpc/revisar_reporte';
-  const error = await conSesion(ruta, { id, revision, version_esperada }).then(() => null, e => e);
+  const datos = { id, revision, version_esperada };
+  if (ayuda) datos.canal = canalAyuda;
+  const error = await conSesion(ruta, datos).then(() => null, e => e);
   if (esta !== sesion) {
     // La escritura pudo terminar después de volver a entrar. Solo se consulta con la sesión actual.
     if (sesion) { cambios++; await cargar(); }
@@ -312,7 +327,7 @@ async function cargar() {
   let datos;
   try {
     datos = ayuda
-      ? await conSesion('/rest/v1/rpc/ayuda_para_revisar', {tipo_lugar: tipo}, {leer: r => r.json()})
+      ? await conSesion('/rest/v1/rpc/ayuda_para_revisar', {tipo_lugar: tipo, canal: canalAyuda}, {leer: r => r.json()})
       : await conSesion('/rest/v1/rpc/reportes_para_revisar', { canal }, {leer: r => r.json()});
   } catch (error) {
     // Ya se salió, o hay una lista pedida después: vale lo que pase con esa.

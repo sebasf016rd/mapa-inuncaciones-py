@@ -10,13 +10,13 @@ do $$
 declare rol name;
 begin
   foreach rol in array array['anon', 'authenticated'] loop
-    assert not has_column_privilege(rol, 'public.puntos_ayuda_demo', 'autor', 'SELECT');
-    assert not has_column_privilege(rol, 'public.puntos_ayuda_demo', 'revision', 'INSERT');
-    assert not has_column_privilege(rol, 'public.puntos_ayuda_demo', 'visto', 'INSERT');
-    assert not has_any_column_privilege(rol, 'public.puntos_ayuda_demo', 'UPDATE');
-    assert not has_table_privilege(rol, 'public.puntos_ayuda_demo', 'DELETE');
+    assert not has_column_privilege(rol, 'public.puntos_ayuda', 'autor', 'SELECT');
+    assert not has_column_privilege(rol, 'public.puntos_ayuda', 'revision', 'INSERT');
+    assert not has_column_privilege(rol, 'public.puntos_ayuda', 'visto', 'INSERT');
+    assert not has_any_column_privilege(rol, 'public.puntos_ayuda', 'UPDATE');
+    assert not has_table_privilege(rol, 'public.puntos_ayuda', 'DELETE');
   end loop;
-  assert not has_any_column_privilege('anon', 'public.puntos_ayuda_demo', 'INSERT');
+  assert not has_any_column_privilege('anon', 'public.puntos_ayuda', 'INSERT');
 end;
 $$;
 set local role authenticated;
@@ -48,8 +48,8 @@ begin
 end;
 $$;
 reset role;
-update public.puntos_ayuda_demo set revision = 'aprobado' where tipo = 'donacion';
-update public.puntos_ayuda_demo set revision = 'rechazado' where tipo = 'refugio';
+update public.puntos_ayuda set revision = 'aprobado' where tipo = 'donacion';
+update public.puntos_ayuda set revision = 'rechazado' where tipo = 'refugio';
 set local role anon;
 do $$
 begin
@@ -58,7 +58,7 @@ begin
 end;
 $$;
 reset role;
-update public.puntos_ayuda_demo set visto = current_date - 3, hasta = current_date - 2;
+update public.puntos_ayuda set visto = current_date - 3, hasta = current_date - 2;
 set local role authenticated;
 do $$
 begin

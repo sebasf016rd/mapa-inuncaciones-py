@@ -290,7 +290,7 @@ for (const tipo of ['refugio', 'donacion']) {
     const {$, pedir, pantalla, tarjeta} = await abrir(HORA, tipo);
     $('actualizar').onclick();
     const lista = await pedir('ayuda_para_revisar');
-    assert.deepEqual(lista.datos, {tipo_lugar:tipo});
+    assert.deepEqual(lista.datos, {tipo_lugar:tipo,canal:'produccion'});
     await lista.contestar([lugar(tipo)]);
     assert.deepEqual(capa.marcas[0].punto, [-25.35, -57.57]);
     const globo = capa.marcas[0].globo().children[0];
@@ -301,7 +301,7 @@ for (const tipo of ['refugio', 'donacion']) {
     rechazar.onclick();
     assert.ok(botones(tarjeta(0)).every(b => b.disabled));
     const cambio = await pedir('revisar_ayuda');
-    assert.deepEqual(cambio.datos, {id:'lugar',revision:'aprobado',version_esperada:2});
+    assert.deepEqual(cambio.datos, {id:'lugar',revision:'aprobado',version_esperada:2,canal:'produccion'});
     assert.equal(pedidos.filter(p => p.ruta.endsWith('/revisar_ayuda')).length, 1);
     await cambio.contestar({}, 204);
     await (await pedir('ayuda_para_revisar')).contestar([lugar(tipo,{revision:'aprobado',version_revision:3})]);
@@ -320,4 +320,20 @@ test('no se ofrece aprobar un lugar vencido ni guardar uno sin versión', async 
     lugar('refugio',{id:'otra',version_revision:null})]);
   assert.deepEqual(botones(tarjeta(0)).map(b => b.textContent), ['Rechazar']);
   assert.ok(botones(tarjeta(1)).every(b => b.disabled));
+});
+
+test('revisar una propuesta de prueba mantiene lectura y decisión en la demo', async () => {
+  const {$, pedir, tarjeta} = await abrir(HORA, 'refugio&prueba=1');
+  assert.equal($('canalAyuda').textContent, 'Mapa de prueba');
+  assert.equal($('donacion').href, '?tipo=donacion&prueba=1');
+  $('actualizar').onclick();
+  const lista = await pedir('ayuda_para_revisar');
+  assert.deepEqual(lista.datos, {tipo_lugar:'refugio',canal:'demo'});
+  await lista.contestar([lugar('refugio')]);
+  botones(tarjeta(0))[0].onclick();
+  const decision = await pedir('revisar_ayuda');
+  assert.equal(decision.datos.canal, 'demo');
+  await decision.contestar({}, 204);
+  await (await pedir('ayuda_para_revisar')).contestar([]);
+  $('salir').onclick();
 });

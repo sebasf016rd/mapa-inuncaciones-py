@@ -1,11 +1,11 @@
 # Refugios
 
-Capa de la demo con los refugios para las familias afectadas por la inundación. No se publica en producción.
+Capa del mapa público y de la demo con los refugios para las familias afectadas por la inundación.
 
 ## Fuentes
 
 - **Asunción** (`municipales.js`): lista del [Portal Municipal de Emergencia](https://emergencia.asuncion.gov.py/), leída el
-  29/12/2026 (174 refugios, 12.814 familias). Al abrir el mapa, la demo vuelve a leer la planilla del portal
+  29/12/2026 (174 refugios, 12.814 familias). Al abrir el mapa, el mapa vuelve a leer la planilla del portal
   (`cloudflare/api-refugios.mjs`, copia de 15 minutos) y actualiza familias y estado. Si el portal no responde, queda la copia guardada con su fecha. Las coordenadas son siempre las de la
   copia, porque la planilla solo trae enlaces cortos de Google Maps.
 - **Concepción, Ñeembucú y Villeta** (`puntos.js`): notas de medios, ubicadas en Google Maps y Overture. No encontramos una

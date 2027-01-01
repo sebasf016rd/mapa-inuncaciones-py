@@ -24,8 +24,8 @@ if (new URL(origen).origin === permitido) {
   const privadas = [['reportes_para_revisar', { canal: 'demo' }],
     ['revisar_reporte', { id: crypto.randomUUID(), revision: 'aprobado', version_esperada: 0 }]];
   if (produccion) privadas.push(
-    ['ayuda_para_revisar', { tipo_lugar: 'refugio' }],
-    ['revisar_ayuda', { id: null, revision: 'pendiente', version_esperada: null }]
+    ['ayuda_para_revisar', { tipo_lugar: 'refugio', canal: 'produccion' }],
+    ['revisar_ayuda', { canal: 'produccion', id: null, revision: 'pendiente', version_esperada: null }]
   );
   for (const [funcion, datos] of privadas) {
     const r = await fetch(supabaseURL + '/rest/v1/rpc/' + funcion, {
@@ -84,7 +84,7 @@ if (produccion) {
   assert.equal((await vendedores.text()).trim(), 'google.com, pub-7832295076323576, DIRECT, f08c47fec0942fa0');
   assert.doesNotMatch(robots, /noindex/i);
   assert.match(html, /id="reportar"/);
-  assert.doesNotMatch(html, /id="tipoReporte"/);
+  assert.match(html, /id="tipoReporte"/);
   assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org|floodhub|irFuentes|accesoFuentes|externos\//i);
   for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg']) {
     await pedir(ruta, 404);
@@ -112,8 +112,8 @@ if (produccion) {
 for (const nombre of ['datos.local.json', 'ejemplo.local.json']) await pedir(base + '/floodhub/' + nombre, 404);
 for (const nombre of ['datos.js', 'visor.js', 'visor.css']) await pedir(base + '/floodhub/' + nombre, produccion ? 404 : 200);
 if (produccion) await pedir('/floodhub/ejemplo.json', 404);
-for (const nombre of ['municipales.js', 'puntos.js', 'lista.js', 'capa.js', 'capa.css']) await pedir(base + '/refugios/' + nombre, produccion ? 404 : 200);
-for (const nombre of ['puntos.js', 'capa.js', 'capa.css']) await pedir(base + '/donaciones/' + nombre, produccion ? 404 : 200);
+for (const nombre of ['municipales.js', 'puntos.js', 'lista.js', 'capa.js', 'capa.css']) await pedir(base + '/refugios/' + nombre);
+for (const nombre of ['puntos.js', 'capa.js', 'capa.css']) await pedir(base + '/donaciones/' + nombre);
 await pedir(base + '/externos/datos.local.json', 404);
 for (const nombre of ['datos.js', 'mapa.js', 'visor.js', 'visor.css']) await pedir(base + '/externos/' + nombre, produccion ? 404 : 200);
 await pedir('/api/fuentes/desconocida', 404);
@@ -156,7 +156,7 @@ for (const ruta of ['/README.md', '/reportes-pendientes.json', '/wrangler.jsonc'
   await pedir(ruta, 404);
 }
 const origenPrueba = produccion ? publico : 'https://sebasf016rd.github.io';
-for (const ruta of ['/api/reportes', '/api/contacto']) {
+for (const ruta of ['/api/reportes', '/api/contacto', '/api/ayuda']) {
   const respuesta = await preflight(origenPrueba, ruta);
   assert.equal(respuesta.status, 204, ruta);
   assert.equal(respuesta.headers.get('Access-Control-Allow-Origin'), origenPrueba);
@@ -315,6 +315,8 @@ if (new URL(origen).origin === permitido) {
   for (const [ruta, cuerpo] of [
     ['/api/reportes', { id: crypto.randomUUID(), fila: -21864, columna: -41873, incidente: 'camino',
       via: 'parcial', origen: 'manual', descripcion: null, respuesta: 'invalida' }],
+    ['/api/ayuda', { id: crypto.randomUUID(), tipo: 'refugio', nombre: 'Prueba de rechazo', lugar: 'Prueba',
+      lat: -25.32, lon: -57.64, respuesta: 'invalida' }],
     ['/api/contacto', { id: crypto.randomUUID(), correo: 'prueba@example.org', motivo: 'consulta',
       mensaje: 'Prueba de rechazo', respuesta: 'invalida' }]
   ]) {
@@ -326,5 +328,5 @@ if (new URL(origen).origin === permitido) {
     assert.equal(r.status, 403, ruta);
     assert.equal((await r.json()).message, 'verificacion_invalida', ruta);
   }
-  console.log('Turnstile rechaza el desafío inválido en reportes y contacto.');
+  console.log('Turnstile rechaza el desafío inválido en reportes, ayuda y contacto.');
 }

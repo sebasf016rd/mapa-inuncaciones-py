@@ -1,6 +1,6 @@
 # Puntos de donación
 
-Capa de la demo con los lugares que reciben donaciones. No se publica en producción.
+Capa del mapa público y de la demo con los lugares que reciben donaciones.
 
 ## Fuente y crédito
 

@@ -13,15 +13,19 @@ import preparar
 
 
 class ArchivosPublicosTest(unittest.TestCase):
-    def test_propuestas_de_ayuda_solo_en_la_demo(self):
+    def test_propuestas_de_ayuda_en_produccion(self):
         html = preparar.para_produccion(preparar.RAIZ / "demo/index.html").decode()
         self.assertIn('id="incidentes"', html)
-        self.assertNotRegex(html, r'tipoReporte|lugarAyuda|datosInundacion|observarAyuda')
+        for campo in ('tipoReporte', 'lugarAyuda', 'datosInundacion', 'observarAyuda', 'refugios/capa.js', 'donaciones/capa.js'):
+            self.assertIn(campo, html)
         datos = preparar.para_produccion(preparar.RAIZ / "demo/comunidad/datos.js").decode()
-        self.assertNotRegex(datos, r'puntos_ayuda_demo|/api/ayuda')
+        self.assertIn('/api/ayuda', datos)
+        self.assertIn('/rest/v1/puntos_ayuda?', datos)
+        self.assertIn("'&canal=eq.' + canal + '&order=", datos)
+        self.assertNotIn('puntos_ayuda_demo', datos)
 
     def test_cada_sitio_exige_solo_los_archivos_que_publica(self):
-        comunes = {preparar.INDICE, "demo/index.html", "demo/contacto/index.html", "demo/acerca/index.html",
+        comunes = preparar.REFUGIOS | preparar.DONACIONES | {preparar.INDICE, "demo/index.html", "demo/contacto/index.html", "demo/acerca/index.html",
                    "demo/privacidad/index.html", "demo/crecidas/index.html", "demo/informacion.css",
                    "demo/calles/indice.json", "demo/calles/LEEME.txt"}
         demo = comunes | preparar.SOLO_DEMO

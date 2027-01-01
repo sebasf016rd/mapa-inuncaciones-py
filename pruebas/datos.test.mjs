@@ -296,5 +296,6 @@ test('los aportes de ayuda leen solo columnas públicas y se envían por separad
   assert.equal(filas.length,1);
   assert.equal(filas[0].comunitario,true);
   assert.equal(filas[0].nota,'Agua');
-  assert.match(llamadas[1], /puntos_ayuda_demo/);
+  assert.equal(new URL(llamadas[1]).pathname, '/rest/v1/puntos_ayuda');
+  assert.equal(new URL(llamadas[1]).searchParams.get('canal'), 'eq.demo');
 });
