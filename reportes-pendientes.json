@@ -3825,12 +3825,17 @@
    "titulo": "Ciclovía de San Bernardino clausurada por la crecida del lago",
    "lugar": "Ciclovía de San Bernardino (Cordillera)",
    "fecha": "2026-12-31",
-   "detalle": "31/12 ABC (22:08): cerraron el acceso a la ciclovía como medida preventiva por la crecida del lago Ypacaraí. La nota no habla de cortes en la ruta Luque – San Bernardino, que según otra nota de ABC del mismo día sigue habilitada.",
-   "falta": "La nota no dice qué tramo de la ciclovía está cerrado",
+   "detalle": "31/12 ABC (22:08): cerraron el acceso a la ciclovía como medida preventiva por la crecida del lago Ypacaraí. La nota no habla de cortes en la ruta Luque – San Bernardino, que según otra nota de ABC del mismo día sigue habilitada. 1/1: publicado en el mapa (cd-sanbernardino-ciclovia-costera).",
+   "falta": "nada: ya está en el mapa como cd-sanbernardino-ciclovia-costera",
    "fuentes": [
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/31/clausuran-la-ciclovia-de-san-bernardino-por-la-crecida-del-lago/",
+     "fecha": "2026-12-31"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://ultimahora.com/san-bernardino-lago-ypacarai-alcanza-peatonal-y-ciclovia-costera-por-desborde",
      "fecha": "2026-12-31"
     }
    ]
