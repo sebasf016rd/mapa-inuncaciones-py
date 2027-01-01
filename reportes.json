@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T05:43:48-03:00",
+ "actualizado": "2027-01-01T09:42:44-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -2916,7 +2916,7 @@
   },
   {
    "id": "as-santaana",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Barrio Santa Ana inundado",
    "lugar": "Barrio Santa Ana, Asunción",
@@ -2924,8 +2924,8 @@
    "lon": -57.65848,
    "aprox": false,
    "ubicacion": "dentro del límite del barrio Santa Ana (OSM)",
-   "fecha": "2026-12-29",
-   "detalle": "17/12 NPY: muchas viviendas completamente inundadas por la crecida del río Paraguay. 21/12: sin nota nueva que nombre el barrio en 48 h; queda como previo, aunque el río sigue subiendo. 29/12 ÚH (11:10): una pobladora desplazada cuenta que el barrio está todo inundado. Vuelve a vigente. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2026-12-31",
+   "detalle": "17/12 NPY: muchas viviendas completamente inundadas por la crecida del río Paraguay. 21/12: sin nota nueva que nombre el barrio en 48 h; queda como previo, aunque el río sigue subiendo. 29/12 ÚH (11:10): una pobladora desplazada cuenta que el barrio está todo inundado. Vuelve a vigente. 31/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 31/12 ÚH (14:06): viviendas inundadas en la zona de 36 Proyectadas y Capitán Figari; la policía tuvo que entrar en canoa. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "NPY",
@@ -2936,6 +2936,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/salimos-con-la-ropa-puesta-la-odisea-de-las-familias-que-huyen-de-la-crecida",
      "fecha": "2026-12-29"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/hallan-sin-vida-a-un-joven-en-su-vivienda-inundada-en-el-barrio-santa-ana-de-asuncion",
+     "fecha": "2026-12-31"
     }
    ]
   },
@@ -3570,8 +3575,8 @@
    "lon": -57.64521,
    "aprox": true,
    "ubicacion": "dentro del predio del vertedero Cateura (Overture 2026-12-16); la nota no precisa qué acceso",
-   "fecha": "2026-12-30",
-   "detalle": "24/12 ABC (intendenta): los accesos a la planta de transferencia de basura están completamente inundados y los camiones recolectores no pueden entrar. Antecedentes: 21/12, Cateura anegada; 22/12, ingreso difícil para los camiones. 25/12 ÚH: el agua cubre los alrededores del vertedero; el Mades, las Fuerzas Armadas y el MOPC refuerzan el dique de contención. 27/12 HOY: todos los accesos a la planta de transferencia quedaron intransitables y la basura se lleva directamente al Bajo Chaco. Río a 9,17 m en Asunción. 28/12 ABC: el acceso al relleno sigue afectado por la crecida y la basura se deriva al Chaco. Se refuerza la defensa de la pileta de lixiviados. 29/12 La Nación (edición impresa): el vertedero sigue inundado, los recolectores no pueden descargar y la basura se lleva al Bajo Chaco. Elevan el muro de la pileta de lixiviados. 30/12 ABC (17:37): los accesos siguen inundados y la basura va directo a Villa Hayes. Una pileta de aguas residuales, vecina a la de lixiviados, ya está bajo agua.",
+   "fecha": "2026-12-31",
+   "detalle": "24/12 ABC (intendenta): los accesos a la planta de transferencia de basura están completamente inundados y los camiones recolectores no pueden entrar. Antecedentes: 21/12, Cateura anegada; 22/12, ingreso difícil para los camiones. 25/12 ÚH: el agua cubre los alrededores del vertedero; el Mades, las Fuerzas Armadas y el MOPC refuerzan el dique de contención. 27/12 HOY: todos los accesos a la planta de transferencia quedaron intransitables y la basura se lleva directamente al Bajo Chaco. Río a 9,17 m en Asunción. 28/12 ABC: el acceso al relleno sigue afectado por la crecida y la basura se deriva al Chaco. Se refuerza la defensa de la pileta de lixiviados. 29/12 La Nación (edición impresa): el vertedero sigue inundado, los recolectores no pueden descargar y la basura se lleva al Bajo Chaco. Elevan el muro de la pileta de lixiviados. 30/12 ABC (17:37): los accesos siguen inundados y la basura va directo a Villa Hayes. Una pileta de aguas residuales, vecina a la de lixiviados, ya está bajo agua. 31/12 ABC (19:44): la crecida sigue afectando los accesos a la planta de transferencia; Asunción suspende la recolección de basura hasta el 2 de enero.",
    "fuentes": [
     {
      "medio": "ABC Color",
@@ -3612,6 +3617,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/30/junta-de-asuncion-urge-ayuda-internacional-ante-inminente-catastrofe-ambiental-en-cateura/",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/31/asuncion-suspende-recoleccion-de-basura-hasta-el-2-de-enero/",
+     "fecha": "2026-12-31"
     }
    ]
   },
