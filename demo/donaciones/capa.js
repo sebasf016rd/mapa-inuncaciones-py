@@ -56,6 +56,9 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
   const capa = L.layerGroup([], {attribution: `Donaciones: <a href="${TABLERO}">Esri Paraguay</a>`}).addTo(map);
   controlCapas.addOverlay(capa, 'Puntos de donación');
   const info = crear('div', '', 'info-donacion');
+  info.innerHTML = CORAZON;
+  const total = crear('span');
+  info.append(total);
   document.querySelector('.leyenda').append(info);
   let dia;
   function mostrar() {
@@ -69,9 +72,9 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
         icon: L.divIcon({className: '', iconSize: [32, 32], popupAnchor: [0, -14],
           html: `<div class="donacion${p.confirmado ? '' : ' dudosa'}">${CORAZON}</div>`})
       }).bindPopup(() => globo(p, llegar), {maxWidth: 300, maxHeight: 260, ...margenes});
-      return {clave: `donacion/${p.id}/${p.confirmado}`, posicion: L.latLng(p.lat, p.lon), tipo: 'donacion', cantidad: 1, dibujo: marca};
+      return {clave: `donacion/${p.id}/${p.confirmado}`, posicion: L.latLng(p.lat, p.lon), tipo: 'donacion', cantidad: 1, dibujo: marca, simbolo: CORAZON, confirmado: p.confirmado};
     }));
-    info.textContent = 'Puntos de donación · ' + lista.length;
+    total.textContent = 'Puntos de donación · ' + lista.length;
     info.hidden = !lista.length || !map.hasLayer(capa);
   }
   capa.on('add remove', () => { info.hidden = !map.hasLayer(capa); });

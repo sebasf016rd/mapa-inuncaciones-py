@@ -67,6 +67,9 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
   const capa = L.layerGroup([], {attribution: `Refugios: <a href="${PORTAL}">Municipalidad de Asunción</a> y medios`}).addTo(map);
   controlCapas.addOverlay(capa, 'Refugios');
   const info = crear('div', '', 'info-refugio');
+  info.innerHTML = CASA;
+  const total = crear('span');
+  info.append(total);
   document.querySelector('.leyenda').append(info);
   let municipales = MUNICIPALES, fecha = FECHA, dibujada;
   function mostrar() {
@@ -85,9 +88,9 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
       }).bindPopup(() => globo(p, llegar), {maxWidth: 300, maxHeight: 260, ...margenes});
       // La clave cambia con los datos: agrupar.js conserva la marca anterior si es la misma.
       return {clave: ['refugio', p.id, p.visto, p.familias, p.confirmado].join('/'), posicion: L.latLng(p.lat, p.lon),
-        tipo: 'refugio', cantidad: 1, dibujo: marca};
+        tipo: 'refugio', cantidad: 1, dibujo: marca, simbolo: CASA, confirmado: p.confirmado};
     }));
-    info.textContent = 'Refugios · ' + lista.length;
+    total.textContent = 'Refugios · ' + lista.length;
   }
   capa.on('add remove', () => { info.hidden = !map.hasLayer(capa); });
   mostrar();

@@ -6,5 +6,5 @@
 .donacion-globo>small{display:block}
 .donacion-globo .boton{margin:8px 0}
 .info-donacion{color:#a3246f;font-weight:600}
-.info-donacion::before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;background:#a3246f;margin-right:7px;vertical-align:-1px}
+.info-donacion svg{width:16px;height:16px;margin-right:5px;vertical-align:-3px;fill:currentColor}
 .info-donacion[hidden]{display:none}

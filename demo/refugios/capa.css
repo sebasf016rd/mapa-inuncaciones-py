@@ -8,5 +8,5 @@
 .refugio-globo>small{display:block}
 .refugio-globo .boton{margin:8px 0}
 .info-refugio{color:#1d4f91;font-weight:600}
-.info-refugio::before{content:"";display:inline-block;width:13px;height:13px;border-radius:4px;background:#1d4f91;margin-right:7px;vertical-align:-1px}
+.info-refugio svg{width:16px;height:16px;margin-right:5px;vertical-align:-3px;fill:currentColor}
 .info-refugio[hidden]{display:none}
