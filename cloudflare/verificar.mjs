@@ -79,6 +79,7 @@ if (produccion) {
   assert.equal((await vendedores.text()).trim(), 'google.com, pub-7832295076323576, DIRECT, f08c47fec0942fa0');
   assert.doesNotMatch(robots, /noindex/i);
   assert.match(html, /id="reportar"/);
+  assert.doesNotMatch(html, /id="tipoReporte"/);
   assert.doesNotMatch(html, /noindex|id="avisoDemo"|id="anuncio"|demo\.mapainundacionespy\.org|floodhub|irFuentes|accesoFuentes|externos\//i);
   for (const ruta of ['/demo/', '/comunidad/ejemplo.js', '/publicidad.css', '/vivero.svg']) {
     await pedir(ruta, 404);
@@ -89,6 +90,7 @@ if (produccion) {
   await pedir('/demo/ads.txt', 404);
   assert.match(robots, /noindex/);
   assert.match(html, /id="avisoDemo"/);
+  assert.match(html, /id="tipoReporte"/);
   assert.match(html, /Publicidad de ejemplo/);
   assert.match(html, /floodhub\/visor\.js/);
   assert.match(html, /externos\/visor\.js/);

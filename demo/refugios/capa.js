@@ -11,7 +11,7 @@ const diaPY = new Intl.DateTimeFormat('sv-SE', {timeZone: 'America/Asuncion'});
 const corta = f => f.split('-').reverse().slice(0, 2).map(Number).join('/');
 const numero = new Intl.NumberFormat('es-PY');
 
-export function reunir(municipales, fecha, ahora) {
+export function reunir(municipales, fecha, ahora, aportes = []) {
   const hoy = Date.parse(diaPY.format(ahora));
   const reciente = visto => (hoy - Date.parse(visto)) / 86400000 <= DIAS;
   return [
@@ -20,7 +20,7 @@ export function reunir(municipales, fecha, ahora) {
       aprox: !marcas.includes('v'), ocupacion: marcas.includes('o'), lleno: marcas.includes('l'),
       agua: CON_AGUA[n], fuente: ['Municipalidad de Asunción', PORTAL]
     })),
-    ...PUNTOS
+    ...PUNTOS, ...aportes.filter(p => !p.hasta || p.hasta >= diaPY.format(ahora))
   ].map(p => ({...p, confirmado: reciente(p.visto)}));
 }
 
@@ -58,12 +58,12 @@ function globo(p, llegar) {
   ir.href = '#llegar';
   ir.onclick = () => llegar({lat: p.lat, lng: p.lon}, p.nombre);
   const fuentes = crear('small', 'Fuente: ');
-  fuentes.append(enlace(p.fuente));
+  fuentes.append(p.comunitario ? 'Aporte de la comunidad revisado' : enlace(p.fuente));
   caja.append(ir, fuentes);
   return caja;
 }
 
-export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
+export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar, observarAyuda}) {
   const capa = L.layerGroup([], {attribution: `Refugios: <a href="${PORTAL}">Municipalidad de Asunción</a> y medios`}).addTo(map);
   controlCapas.addOverlay(capa, 'Refugios');
   const info = crear('div', '', 'info-refugio');
@@ -71,12 +71,13 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
   const total = crear('span');
   info.append(total);
   document.querySelector('.leyenda').append(info);
+  let aportes = [];
   let municipales = MUNICIPALES, fecha = FECHA, dibujada;
   function mostrar() {
     const clave = diaPY.format(ahora()) + fecha;
     if (clave === dibujada) return;
     dibujada = clave;
-    const lista = reunir(municipales, fecha, ahora());
+    const lista = reunir(municipales, fecha, ahora(), aportes);
     grupos.poner(capa, lista.map((p, i) => {
       // De cerca, los que comparten el punto se dibujan uno al lado del otro para poder tocarlos.
       const juntos = lista.slice(0, i).filter(q => Math.abs(q.lat - p.lat) < 1e-4 && Math.abs(q.lon - p.lon) < 1e-4).length;
@@ -88,13 +89,14 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
       }).bindPopup(() => globo(p, llegar), {maxWidth: 300, maxHeight: 260, ...margenes});
       // La clave cambia con los datos: agrupar.js conserva la marca anterior si es la misma.
       return {clave: ['refugio', p.id, p.visto, p.familias, p.confirmado].join('/'), posicion: L.latLng(p.lat, p.lon),
-        tipo: 'refugio', cantidad: 1, dibujo: marca, simbolo: CASA, confirmado: p.confirmado};
+        tipo: 'refugio', cantidad: 1, comunitario: p.comunitario, dibujo: marca, simbolo: CASA, confirmado: p.confirmado};
     }));
     total.textContent = 'Refugios · ' + lista.length;
   }
   capa.on('add remove', () => { info.hidden = !map.hasLayer(capa); });
   mostrar();
   setInterval(mostrar, 60000);
+  observarAyuda('refugio', puntos => { aportes = puntos; dibujada = null; mostrar(); });
   // Si el portal no responde o cambió de formato, queda la copia guardada con su fecha.
   fetch('/api/refugios', {signal: AbortSignal.timeout(12000)})
     .then(r => r.ok ? r.json() : Promise.reject(new Error('Error ' + r.status)))

@@ -1,5 +1,5 @@
 import { accion, clavePublica, sitio, supabaseURL } from '../demo/comunidad/config.js';
-import { incidentes, vias } from '../demo/comunidad/zonas.js';
+import { enArea, incidentes, vias } from '../demo/comunidad/zonas.js';
 import { luz } from './luz.mjs';
 
 const origenesPorCanal = new Map([
@@ -18,6 +18,10 @@ const rutas = new Map([
     accion, tabla: 'reportes_vecinales', preparar: prepararReporte, invalido: 'reporte_invalido',
     limites: ['zona_repetida', 'limite_horario'], evento: 'fallo_servicio_reportes'
   }],
+  ['/api/ayuda', {
+    accion: 'ayuda', tabla: 'puntos_ayuda_demo', preparar: prepararAyuda, invalido: 'punto_invalido',
+    limites: ['limite_horario'], soloDemo: true, repetible: true
+  }],
   ['/api/contacto', {
     accion: 'contacto', tabla: 'mensajes_contacto', preparar: prepararContacto, invalido: 'contacto_invalido',
     limites: ['limite_horario'], repetible: true
@@ -33,6 +37,15 @@ function prepararReporte({id, fila, columna, incidente, via, origen, descripcion
       (descripcion !== null && (typeof descripcion !== 'string' || descripcion.includes('\0') || [...descripcion].length > 400)))
     return null;
   return {id, fila, columna, incidente, via, origen, descripcion};
+}
+
+function prepararAyuda({id, tipo, nombre, lugar, detalle, lat, lon}) {
+  const texto = (v, max, min) => typeof v === 'string' && !v.includes('\0') &&
+    [...v.trim()].length >= min && v.length <= max;
+  if (!['refugio', 'donacion'].includes(tipo) ||
+      !Number.isFinite(lat) || !Number.isFinite(lon) || !enArea(lat, lon) ||
+      !texto(nombre, 100, 2) || !texto(lugar, 100, 2) || !texto(detalle, 300, 0)) return null;
+  return {id, tipo, nombre: nombre.trim(), lugar: lugar.trim(), detalle: detalle.trim() || null, lat, lon};
 }
 
 function correoValido(correo) {
@@ -137,7 +150,7 @@ export default {
     const { CANAL: canal = 'demo' } = env;
     if (pathname.startsWith('/api/luz/')) return luz(request, ctx);
     const ruta = rutas.get(pathname);
-    if (!ruta) return new Response(null, {status: 404, headers: {'X-Content-Type-Options': 'nosniff'}});
+    if (!ruta || (ruta.soloDemo && canal !== 'demo')) return new Response(null, {status: 404, headers: {'X-Content-Type-Options': 'nosniff'}});
     const origenes = origenesPorCanal.get(canal);
     if (!origenes) return new Response(null, {status: 503, headers: {'X-Content-Type-Options': 'nosniff'}});
     const origen = request.headers.get('Origin');
@@ -170,7 +183,9 @@ export default {
     const { id, respuesta } = datos;
     // El ID que se guarda sale también del contenido. Así, uno que ya está en la base es este mismo mensaje y no otro texto que
     // llegó con el ID de uno anterior.
-    if (ruta.repetible) registro.id = await idDe(id, canal, registro.correo, registro.motivo, registro.mensaje);
+    if (ruta.repetible) registro.id = ruta.accion === 'ayuda'
+      ? await idDe(canal, registro)
+      : await idDe(id, canal, registro.correo, registro.motivo, registro.mensaje);
     let repetido = false;
     if (typeof respuesta !== 'string' || !respuesta || respuesta.length > 2048)
       return error(403, 'verificacion_invalida');

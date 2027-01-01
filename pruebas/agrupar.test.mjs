@@ -68,29 +68,17 @@ test('el aviso, la casa y el corazón tienen espacio propio aunque coincidan en 
   assert.deepEqual(punto, {x: 180, y: 300});
 });
 
-test('en la vista general la casa y el corazón quedan a lados opuestos del círculo', () => {
-  const tam = {x: 390, y: 700}, reporte = {x: 195, y: 320}, ocupados = [reporte];
-  for (const lado of [-1, 1]) {
-    const origen = {x: 195 - lado * 8, y: 328};
-    const [dx, dy] = desplazar(origen, ocupados, [], tam, {ancho: 88, alto: 56, lado});
-    const x = origen.x + dx, y = origen.y + dy;
-    assert.ok((x - reporte.x) * lado >= 84, 'deja espacio para el nombre y el número');
-    assert.equal(y, reporte.y);
-    ocupados.push({x, y, ancho: 88, alto: 56});
-  }
-});
-
 test('junto al borde y entre controles busca más allá de 80 px antes de apilar la ayuda', () => {
   const tam = {x: 320, y: 431}, punto = {x: 25, y: 245};
   const cajas = [{left: 0, top: 0, right: 320, bottom: 215},
     {left: 0, top: 280, right: 320, bottom: 431}];
   const ocupados = [punto];
-  for (const lado of [-1, 1]) {
-    const [dx, dy] = desplazar(punto, ocupados, cajas, tam, {ancho: 88, alto: 56, lado});
+  for (const tipo of ['refugio', 'donacion']) {
+    const [dx, dy] = desplazar(punto, ocupados, cajas, tam, {ancho: 46, alto: 44, nivel: 3});
     const x = punto.x + dx, y = punto.y + dy;
-    assert.ok(x >= 44 && x <= 276 && y >= 243 && y <= 252);
-    for (const otro of ocupados) assert.ok(Math.abs(x - otro.x) >= 44 + (otro.ancho || 46) / 2);
-    ocupados.push({x, y, ancho: 88, alto: 56});
+    assert.ok(x >= 23 && x <= 297 && y >= 239 && y <= 256, tipo);
+    for (const otro of ocupados) assert.ok(Math.abs(x - otro.x) >= 23 + (otro.ancho || 46) / 2);
+    ocupados.push({x, y, ancho: 46, alto: 44});
   }
 });
 

@@ -274,3 +274,27 @@ test('una fila sin fecha no se presenta como una lectura completa sin reportes',
   assert.match(ficha.textContent, /parcial|no disponibles/i);
   assert.doesNotMatch(ficha.textContent, /0 reportes/);
 });
+
+test('los aportes de ayuda leen solo columnas públicas y se envían por separado', async t => {
+  const {leerAyuda, enviarAyuda} = await import('../demo/comunidad/datos.js');
+  const punto = {tipo:'donacion', nombre:'Club de prueba', lat:-25, lon:-55, lugar:'Ciudad', detalle:'Agua'};
+  const desafio = {id:'abc', respuesta:'test'};
+  const llamadas = [];
+  t.mock.method(globalThis, 'fetch', async (url, opciones) => {
+    if (url.includes('/auth/')) return Response.json({access_token:'t', expires_in:3600});
+    llamadas.push(url);
+    if (url.endsWith('/api/ayuda')) {
+      assert.deepEqual(JSON.parse(opciones.body), {...punto,...desafio});
+      return new Response(null,{status:201});
+    }
+    assert.equal(new URL(url).searchParams.get('select'), 'tipo,nombre,lugar,detalle,lat,lon,visto,hasta');
+    const fila = {...punto, visto:'2027-01-01'};
+    return Response.json([fila, {...fila,tipo:'camino'}, {...fila,lat:0}, null]);
+  });
+  await enviarAyuda(punto,desafio);
+  const filas = await leerAyuda();
+  assert.equal(filas.length,1);
+  assert.equal(filas[0].comunitario,true);
+  assert.equal(filas[0].nota,'Agua');
+  assert.match(llamadas[1], /puntos_ayuda_demo/);
+});

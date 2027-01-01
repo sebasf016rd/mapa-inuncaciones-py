@@ -92,7 +92,7 @@ if (!conexionLenta && !puntoInicial) {
 <body data-vista="mapa">
 <!-- solo-demo -->
 <div id="avisoDemo">
-  <div><b>DEMO</b> <span>Tus reportes son públicos</span></div>
+  <div><b>DEMO</b> <span>Avisos de inundación públicos</span></div>
   <a id="accesoFuentes" href="#fuentes" hidden>Fuentes externas</a>
   <a id="ejemplo" href="?ejemplo">Ver ejemplo</a>
   <button id="reiniciar" type="button" hidden>Borrar pruebas</button>
@@ -346,9 +346,26 @@ if (!conexionLenta && !puntoInicial) {
 <!-- /solo-demo -->
 <section id="reportar" aria-labelledby="tituloReportar" hidden>
   <h2 id="tituloReportar">Reportar inundación</h2>
+  <!-- solo-demo -->
+  <fieldset id="tipoReporte" hidden aria-label="Tipo de reporte">
+    <div class="opciones">
+      <label><input type="radio" name="tipoReporte" value="inundacion" checked><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8q2.5-3 5 0t5 0 5 0 5 0M2 13q2.5-3 5 0t5 0 5 0 5 0M2 18q2.5-3 5 0t5 0 5 0 5 0"/></svg>Inundación</label>
+      <label><input type="radio" name="tipoReporte" value="refugio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 3l10 8M5 9v12h5v-6h4v6h5V9"/></svg>Refugio</label>
+      <label><input type="radio" name="tipoReporte" value="donacion"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.8 13a5.5 5.5 0 0 1 7.8-7.8l.4.4.4-.4a5.5 5.5 0 0 1 7.8 7.8Z"/></svg>Donaciones</label>
+    </div>
+  </fieldset>
+  <!-- /solo-demo -->
   <p id="privacidad" role="status">Cargando el formulario…</p>
   <p class="info-reporte"><a href="privacidad/#reportes" target="_blank" rel="noopener">Privacidad de los reportes</a></p>
   <form id="reporte" hidden>
+    <!-- solo-demo -->
+    <fieldset id="lugarAyuda" disabled hidden>
+      <label for="nombreAyuda" id="etiquetaNombre">Nombre del refugio</label>
+      <input id="nombreAyuda" type="text" required minlength="2" maxlength="100" placeholder="Ej. Centro comunitario">
+      <label for="ciudadAyuda">Ciudad o barrio</label>
+      <input id="ciudadAyuda" type="text" required minlength="2" maxlength="100" placeholder="Ej. Sajonia, Asunción">
+    </fieldset>
+    <!-- /solo-demo -->
     <div class="ubicacion">
       <p><b id="gps" role="status">¿Dónde es la inundación?</b>
       <small id="gpsDetalle">Solo se muestra una zona de unos 100 m de radio.</small></p>
@@ -364,6 +381,13 @@ if (!conexionLenta && !puntoInicial) {
       </div>
       <button id="cambiar" type="button" hidden>Cambiar ubicación</button>
     </div>
+    <!-- solo-demo -->
+    <fieldset id="datosAyuda" disabled hidden>
+      <label for="detalleAyuda">Detalles <small>Opcional</small></label>
+      <textarea rows="3" maxlength="300" id="detalleAyuda"></textarea>
+    </fieldset>
+    <fieldset id="datosInundacion">
+    <!-- /solo-demo -->
     <fieldset><legend>¿Qué se inundó?</legend><div id="incidentes" class="opciones"></div></fieldset>
     <fieldset><legend>¿Se puede pasar?</legend><div id="vias" class="opciones"></div></fieldset>
     <label for="descripcion">Detalle <small>Opcional</small></label>
@@ -376,12 +400,15 @@ if (!conexionLenta && !puntoInicial) {
       <input type="file" hidden accept="image/*" id="elegir">
     </div>
     <div id="vista" hidden><img alt="Foto adjunta"><button class="boton" type="button" id="quitar">Quitar foto</button></div>
+    <!-- solo-demo -->
+    </fieldset>
+    <!-- /solo-demo -->
     <div id="desafio"></div>
     <small id="verificacion" role="status"></small>
     <button type="button" id="reintentarVerificacion" class="boton" hidden>Reintentar verificación</button>
     <p id="error" role="alert"></p>
     <button class="boton prim" type="submit" id="enviar" disabled>Enviar reporte</button>
-    <small>La hora se registra al enviar. Evitá caras, chapas y datos personales.</small>
+    <small id="pieReporte">La hora se registra al enviar. Evitá caras, chapas y datos personales.</small>
   </form>
   <div id="resultado" hidden>
     <p role="status"></p>
@@ -1573,8 +1600,9 @@ if (conCamino) {
   hoja.rel = 'stylesheet';
   hoja.href = 'refugios/capa.css';
   document.head.append(hoja);
-  Promise.all([import('./refugios/capa.js'), grupos]).then(([m, g]) => m.iniciar({map, controlCapas, margenes, grupos: g,
-    ahora: horaServidor, llegar: (punto, nombre) => abrirCamino().then(c => c?.usar(punto, nombre))}))
+  Promise.all([import('./refugios/capa.js'), grupos, import('./comunidad/datos.js')])
+    .then(([m, g, {observarAyuda}]) => m.iniciar({map, controlCapas, margenes, grupos: g, observarAyuda,
+      ahora: horaServidor, llegar: (punto, nombre) => abrirCamino().then(c => c?.usar(punto, nombre))}))
     .catch(() => console.warn('No se pudo iniciar la capa de refugios.'));
 }
 // Puntos de donación extraídos de Esri Paraguay (donaciones/LEEME.md). No se mezclan con los reportes inventados del ejemplo.
@@ -1583,8 +1611,9 @@ if (conCamino) {
   hoja.rel = 'stylesheet';
   hoja.href = 'donaciones/capa.css';
   document.head.append(hoja);
-  Promise.all([import('./donaciones/capa.js'), grupos]).then(([m, g]) => m.iniciar({map, controlCapas, margenes, grupos: g,
-    ahora: horaServidor, llegar: (punto, nombre) => abrirCamino().then(c => c?.usar(punto, nombre))}))
+  Promise.all([import('./donaciones/capa.js'), grupos, import('./comunidad/datos.js')])
+    .then(([m, g, {observarAyuda}]) => m.iniciar({map, controlCapas, margenes, grupos: g, observarAyuda,
+      ahora: horaServidor, llegar: (punto, nombre) => abrirCamino().then(c => c?.usar(punto, nombre))}))
     .catch(() => console.warn('No se pudo iniciar la capa de donaciones.'));
 }
 /* /solo-demo */

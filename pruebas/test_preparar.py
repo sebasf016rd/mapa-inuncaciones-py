@@ -13,6 +13,13 @@ import preparar
 
 
 class ArchivosPublicosTest(unittest.TestCase):
+    def test_propuestas_de_ayuda_solo_en_la_demo(self):
+        html = preparar.para_produccion(preparar.RAIZ / "demo/index.html").decode()
+        self.assertIn('id="incidentes"', html)
+        self.assertNotRegex(html, r'tipoReporte|lugarAyuda|datosInundacion|observarAyuda')
+        datos = preparar.para_produccion(preparar.RAIZ / "demo/comunidad/datos.js").decode()
+        self.assertNotRegex(datos, r'puntos_ayuda_demo|/api/ayuda')
+
     def test_cada_sitio_exige_solo_los_archivos_que_publica(self):
         comunes = {preparar.INDICE, "demo/index.html", "demo/contacto/index.html", "demo/acerca/index.html",
                    "demo/privacidad/index.html", "demo/crecidas/index.html", "demo/informacion.css",

@@ -1,9 +1,12 @@
 import { zonaGPS, celda, centro, enArea, incidentes, vias } from './zonas.js';
 import { envioConfigurado, guardar, local } from './datos.js';
-import { crearVerificacion } from './verificacion.js';
+import { crearIds, crearVerificacion } from './verificacion.js';
 
 const $ = id => document.getElementById(id);
 const form = $('reporte');
+const selector = $('tipoReporte');
+let tipo = 'inundacion';
+const esAyuda = () => tipo !== 'inundacion';
 const ICONOS = {
   camino: 'M7 3 4 21M17 3l3 18M12 4v3m0 4v3m0 4v3',
   puente: 'M2 9h20M2 15c4 0 4-6 10-6s6 6 10 6M6 9v9m12-9v9',
@@ -32,7 +35,7 @@ function opciones(contenedor, nombre, valores) {
 
 function actualizar() {
   $('enviar').disabled = !zona || preparando || enviando || (!local && !desafio);
-  $('enviar').textContent = enviando ? 'Enviando…' : preparando ? 'Preparando foto…' : local?.boton ?? 'Enviar reporte';
+  $('enviar').textContent = enviando ? 'Enviando…' : preparando ? 'Preparando foto…' : esAyuda() ? 'Enviar para revisión' : local?.boton ?? 'Enviar reporte';
 }
 
 // El mismo mapa muestra la zona del GPS o permite moverlo para marcar un lugar.
@@ -87,7 +90,7 @@ function fijar(nuevaZona, tipo) {
 // Vuelve a las dos opciones. Conserva el resto del formulario.
 function elegirUbicacion() {
   zona = null;
-  $('gps').textContent = '¿Dónde es la inundación?';
+  $('gps').textContent = esAyuda() ? '¿Dónde queda la entrada?' : '¿Dónde es la inundación?';
   $('gps').classList.remove('fallo');
   $('localizar').querySelector('span').textContent = 'Usar mi ubicación';
   $('localizar').disabled = false;
@@ -103,9 +106,13 @@ function usar({ lat, lng, tipo, nivel }) {
   const nuevo = form.hidden;
   $('resultado').hidden = true;
   form.hidden = false;
-  if (nuevo) verificacion?.iniciar();
+  if (nuevo) {
+    if (selector && !local) selector.hidden = false;
+    iniciarVerificacion();
+  }
   if (tipo === 'gps') {
     elegirUbicacion();
+    if (esAyuda()) return;
     return void localizar();
   }
   ++intento;
@@ -117,7 +124,7 @@ function usar({ lat, lng, tipo, nivel }) {
   abrirMapa([lat, lng], Math.max(nivel, 16), true);
   revisarLugar();
   actualizar();
-  if (listo) fijar(celda(lat, lng), 'manual');
+  if (listo && !esAyuda()) fijar(celda(lat, lng), 'manual');
 }
 
 function marcar() {
@@ -223,14 +230,79 @@ function limpiarFormulario() {
   elegirUbicacion();
 }
 
+// Al cambiar de tipo no se arrastran coordenadas del GPS ni una confirmación para otro uso.
+function cambiarTipo(nuevo) {
+  ++intento;
+  const retenido = mapa && !$('mapaReporte').hidden && (origen === 'manual' || !$('marcado').hidden)
+    ? {...mapa.getCenter(), nivel: mapa.getZoom()} : null;
+  tipo = nuevo;
+  const ayuda = esAyuda(), refugio = tipo === 'refugio';
+  $('privacidad').textContent = ayuda
+    ? 'Revisamos cada lugar antes de publicarlo. Indicá solo lugares públicos. Evitá domicilios particulares y datos personales.'
+    : avisoInundacion;
+  $('gpsDetalle').textContent = ayuda ? 'Se publicará el punto exacto que confirmes en el mapa.'
+    : 'Solo se muestra una zona de unos 100 m de radio.';
+  $('localizar').hidden = $('pieReporte').hidden = ayuda;
+  $('datosInundacion').hidden = $('datosInundacion').disabled = ayuda;
+  for (const seccion of [$('lugarAyuda'), $('datosAyuda')]) seccion.hidden = seccion.disabled = !ayuda;
+  $('etiquetaNombre').textContent = refugio ? 'Nombre del refugio' : 'Nombre del punto de donación';
+  $('detalleAyuda').placeholder = refugio ? 'Horario de atención, acceso o referencia del lugar.' : 'Qué reciben, en qué horario y hasta qué día.';
+  $('error').textContent = '';
+  elegirUbicacion();
+  if (retenido) {
+    $('ubicar').hidden = true;
+    $('marcado').hidden = false;
+    abrirMapa(retenido, retenido.nivel, true);
+    revisarLugar();
+  }
+  iniciarVerificacion();
+}
+
+function iniciarVerificacion() {
+  if (!envioConfigurado || local) return;
+  verificacion?.quitar();
+  // Los reintentos de una misma propuesta conservan el ID. El Worker también lo vincula al contenido.
+  const ids = esAyuda() ? crearIds() : null;
+  verificacion = crearVerificacion(valor => { desafio = valor; actualizar(); },
+    esAyuda() ? 'ayuda' : undefined, ids ? () => ids.de(tipo) : undefined);
+  verificacion.iniciar();
+}
+
+const avisoInundacion = 'Durante 48 h, todos pueden ver la zona aproximada, la hora, qué se inundó y si se puede pasar. La foto y el texto quedan privados para revisión.';
+
 async function enviar(e) {
   e.preventDefault();
   if (enviando || preparando || !zona || (!local && !desafio)) return;
+  if (esAyuda()) {
+    if (origen !== 'manual') return;
+    for (const campo of [$('nombreAyuda'), $('ciudadAyuda')]) {
+      if ([...campo.value.trim()].length >= 2) continue;
+      campo.setCustomValidity('Escribí al menos dos caracteres.');
+      campo.reportValidity();
+      return;
+    }
+  }
   enviando = true;
+  if (selector) selector.disabled = true;
   actualizar();
   $('error').textContent = '';
   try {
     form.inert = true;
+    if (esAyuda()) {
+      const {enviarAyuda} = await import('./datos.js');
+      await enviarAyuda({tipo, lat: zona.lat, lon: zona.lon, nombre: $('nombreAyuda').value.trim(),
+        lugar: $('ciudadAyuda').value.trim(), detalle: $('detalleAyuda').value.trim()}, desafio);
+      verificacion.quitar();
+      limpiarFormulario();
+      form.hidden = true;
+      selector.hidden = true;
+      $('resultado').hidden = false;
+      $('resultado').querySelector('p').textContent = (tipo === 'refugio' ? 'Refugio' : 'Punto de donación') +
+        ' enviado para revisión. Aparecerá en el mapa si se aprueba.';
+      $('ver').hidden = true;
+      $('otro').focus();
+      return;
+    }
     // Una lectura del GPS vence a los dos minutos. Un lugar marcado no depende de dónde está el dispositivo.
     if (origen === 'gps' && Date.now() - fijada > 120000 && !await localizar(true)) {
       form.inert = false;
@@ -245,6 +317,8 @@ async function enviar(e) {
     limpiarFormulario();
     form.hidden = true;
     $('resultado').hidden = false;
+    if (selector) selector.hidden = true;
+    $('ver').hidden = false;
     $('resultado').querySelector('p').textContent = local?.exito ??
       'Listo. Tu reporte ya se ve en el mapa como “sin verificar”.' + (conFoto ? '' : ' La foto no se pudo guardar. No hace falta que lo reenvíes.');
     $('ver').focus();
@@ -254,10 +328,13 @@ async function enviar(e) {
       verificacion_invalida: 'La verificación no fue válida. Esperá a que se renueve y probá de nuevo.',
       verificacion_no_disponible: 'No pudimos verificar el envío. Probá de nuevo en unos minutos.',
       zona_repetida: 'Ya enviaste un reporte para esta zona en los últimos 10 minutos.',
-      limite_horario: 'Alcanzaste el límite de seis reportes por hora. Probá más tarde.'
+      punto_invalido: 'Revisá el nombre, la zona y el punto marcado.',
+      limite_horario: esAyuda() ? 'Alcanzaste el límite de tres lugares por hora. Probá más tarde.'
+        : 'Alcanzaste el límite de seis reportes por hora. Probá más tarde.'
     }[e.message] || local?.error || 'No pudimos confirmar el envío. Revisá tu conexión y probá de nuevo.';
   } finally {
     form.inert = false;
+    if (selector) selector.disabled = false;
     enviando = false;
     actualizar();
   }
@@ -270,17 +347,18 @@ export function iniciar(alVer, desde, mover, guardado, pedirPermiso) {
   inicioMapa = desde;
   alMover = mover;
   alGuardar = guardado;
-  $('privacidad').textContent = local?.privacidad ??
-    'Durante 48 h, todos pueden ver la zona aproximada, la hora, qué se inundó y si se puede pasar. La foto y el texto quedan privados para revisión.';
+  $('privacidad').textContent = local?.privacidad ?? avisoInundacion;
   form.hidden = false;
-  if (local) {
-    actualizar();
-  } else if (envioConfigurado) {
-    verificacion = crearVerificacion(valor => { desafio = valor; actualizar(); });
-    verificacion.iniciar();
-  } else {
-    $('verificacion').textContent = 'El envío de reportes no está configurado. No se puede enviar el reporte.';
+  if (selector && !local) {
+    $('tituloReportar').textContent = 'Reportar';
+    selector.hidden = false;
+    selector.querySelector('[value="inundacion"]').checked = true;
+    selector.onchange = e => cambiarTipo(e.target.value);
+    for (const campo of [$('nombreAyuda'), $('ciudadAyuda')]) campo.oninput = () => campo.setCustomValidity('');
   }
+  actualizar();
+  iniciarVerificacion();
+  if (!local && !envioConfigurado) $('verificacion').textContent = 'El envío de reportes no está configurado. No se puede enviar el reporte.';
   opciones('incidentes', 'incidente', incidentes);
   opciones('vias', 'via', vias);
   $('localizar').onclick = () => localizar();
@@ -289,7 +367,8 @@ export function iniciar(alVer, desde, mover, guardado, pedirPermiso) {
     mapa.stop();
     const { lat, lng } = mapa.getCenter();
     if (!enArea(lat, lng) || mapa.getZoom() < ZOOM_MINIMO) return revisarLugar();
-    fijar(celda(lat, lng), 'manual');
+    // Una propuesta identifica una entrada pública elegida a mano. Los reportes conservan su celda.
+    fijar(esAyuda() ? {lat: +lat.toFixed(6), lon: +lng.toFixed(6)} : celda(lat, lng), 'manual');
     $('cambiar').focus({ preventScroll: true });
   };
   $('cancelar').onclick = () => { elegirUbicacion(); $('marcar').focus(); };
@@ -326,8 +405,9 @@ export function iniciar(alVer, desde, mover, guardado, pedirPermiso) {
   $('otro').onclick = () => {
     $('resultado').hidden = true;
     form.hidden = false;
-    verificacion?.iniciar();
-    $('localizar').focus();
+    if (selector && !local) selector.hidden = false;
+    iniciarVerificacion();
+    $(esAyuda() ? 'nombreAyuda' : 'localizar').focus();
   };
   return { usar };
 }

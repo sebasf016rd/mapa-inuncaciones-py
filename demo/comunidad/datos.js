@@ -1,5 +1,5 @@
 import { supabaseURL, clavePublica, sitio, canal, claveSitio, accion } from './config.js';
-import { lecturaReportes, relojLectura } from './zonas.js';
+import { enArea, lecturaReportes, relojLectura } from './zonas.js';
 
 export let local = null;
 /* solo-demo */
@@ -140,6 +140,50 @@ async function enviar(ruta, datos, desafio) {
   if (envio.status !== 201) throw new Error('envio_fallido');
   return token;
 }
+
+/* solo-demo */
+export async function enviarAyuda(punto, desafio) {
+  if (local || canal !== 'demo') throw new Error('envio_no_configurado');
+  await enviar('/api/ayuda', punto, desafio);
+}
+
+// La base solo deja leer los puntos aprobados y las columnas públicas.
+export async function leerAyuda() {
+  if (local || canal !== 'demo') return [];
+  const res = await pedir('/rest/v1/puntos_ayuda_demo?select=tipo,nombre,lugar,detalle,lat,lon,visto,hasta&order=tipo,nombre,lat,lon');
+  const filas = await res.json();
+  if (!Array.isArray(filas)) throw new Error('Lista de ayuda inválida');
+  return filas.filter(p => p && ['refugio', 'donacion'].includes(p.tipo) && Number.isFinite(p.lat) &&
+    Number.isFinite(p.lon) && enArea(p.lat, p.lon) && p.nombre && p.lugar && p.visto)
+    .map(p => ({...p, id: 'aporte-' + JSON.stringify(p), comunitario: true, nota: p.detalle}));
+}
+
+// Una consulta para las dos capas, sin demorar la carga de las listas locales.
+const capasAyuda = new Map();
+let ultimaAyuda = [], leyendoAyuda = false, proximaLectura = 0;
+export function observarAyuda(tipo, mostrar) {
+  capasAyuda.set(tipo, mostrar);
+  if (ultimaAyuda.length) mostrar(ultimaAyuda.filter(p => p.tipo === tipo));
+  if (capasAyuda.size === 1) {
+    actualizarAyuda();
+    setInterval(() => { if (!document.hidden) actualizarAyuda(); }, 300000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) actualizarAyuda(); });
+  }
+}
+
+async function actualizarAyuda() {
+  if (leyendoAyuda || performance.now() < proximaLectura) return;
+  leyendoAyuda = true;
+  try {
+    const nuevos = await leerAyuda();
+    proximaLectura = performance.now() + 60000;
+    if (JSON.stringify(nuevos) === JSON.stringify(ultimaAyuda)) return;
+    ultimaAyuda = nuevos;
+    for (const [tipo, mostrar] of capasAyuda) mostrar(nuevos.filter(p => p.tipo === tipo));
+  } catch { console.warn('No se pudieron actualizar los lugares propuestos por la comunidad.'); }
+  finally { leyendoAyuda = false; }
+}
+/* /solo-demo */
 
 export async function enviarContacto({ correo, motivo, mensaje }, desafio) {
   await enviar('/api/contacto', { correo, motivo, mensaje }, desafio);

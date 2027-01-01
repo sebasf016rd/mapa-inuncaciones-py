@@ -1,7 +1,6 @@
 // Avisos, reportes vecinales y referencias externas comparten el círculo. Cada tipo de ayuda se cuenta y se abre por separado.
 const ayuda = tipo => tipo === 'refugio' || tipo === 'donacion';
 const RADIO = 60;    // Distancia en píxeles para juntar dos puntos.
-const VISTA_GENERAL = 4;  // Mostrar el nombre junto a la cantidad cuando el país ocupa poco espacio.
 const VISTA_PAIS = 6;  // En la vista local, limitar a 80 px la distancia entre cada icono y su lugar.
 const DETALLE = 16;  // Desde este zoom cada punto se ve por separado.
 const ETIQUETA = { zoom: 15, ancho: 104, alto: 74 };  // Desde qué zoom y con cuánto lugar libre se lee el detalle.
@@ -69,7 +68,7 @@ function posicionesCercanas() {
   return posiciones;
 }
 
-export function desplazar({x, y}, ocupados, cajas = [], tam, {ancho = 46, alto = 32, lado = 0, nivel = 0} = {}) {
+export function desplazar({x, y}, ocupados, cajas = [], tam, {ancho = 46, alto = 32, nivel = 0} = {}) {
   // Si asoma solo una parte del icono, todavía puede tapar otro al desplazar el mapa.
   if (tam && (x <= -ancho / 2 || x >= tam.x + ancho / 2 || y <= -alto / 2 || y >= tam.y + alto / 2)) return [0, 0];
   // Dejar al menos 42 px de alto para tocar los iconos pequeños junto a los botones.
@@ -82,12 +81,6 @@ export function desplazar({x, y}, ocupados, cajas = [], tam, {ancho = 46, alto =
     return !ocupados.some(p => Math.abs(p.x - cx) < (ancho + (p.ancho || 46)) / 2 + margen &&
       Math.abs(p.y - cy) < (alto + (p.alto || 46)) / 2 + margen);
   };
-  // A escala continental, dejar el reporte en el centro entre Refugios y Donaciones.
-  if (lado && ocupados.length) {
-    const centro = ocupados[0];
-    const preferido = [centro.x + lado * 96 - x, centro.y - y];
-    if (libre(preferido, 12)) return preferido;
-  }
   const {cerca, lejos} = posicionesCercanas();
   return cerca.find(d => libre(d, 12)) || cerca.find(d => libre(d, 2)) ||
     (nivel <= VISTA_PAIS && lejos.find(d => libre(d, 6))) || cerca.find(d => libre(d, 0, false)) ||
@@ -110,33 +103,33 @@ export function iniciar(map, arriba, abajo) {
   const proyectar = (p, nivel) => map.project(p.posicion, nivel);
 
   // Reservar primero los avisos. Solo se desplaza el icono, nunca la posición para abrir el lugar o llegar.
-  let cuadro, medidas, hayAyuda, guias;
+  let cuadro, medidas, hayAyuda, hayAportes, guias;
   function acomodarAyuda() {
     cuadro = null;
     const nivel = map.getZoom(), tam = map.getSize(), ocupados = [], marcas = [];
     const trazos = [];
     for (const p of dibujados.values()) {
       const centro = map.latLngToContainerPoint(p.posicion);
-      if (ayuda(p.tipo)) marcas.push({marca: p.dibujo, centro, tipo: p.tipo});
+      if (ayuda(p.tipo)) marcas.push({marca: p.dibujo, centro, aporte: p.comunitario});
       else if (centro.x >= -50 && centro.y >= -50 && centro.x <= tam.x + 50 && centro.y <= tam.y + 50)
         ocupados.push(centro);
     }
     const cajas = nivel < DETALLE ? controles(map.getContainer()) : [];
-    const nacional = nivel < VISTA_GENERAL && ocupados.length === 1;
-    for (const {marca, centro, tipo} of marcas) {
+    // Dos propuestas pueden indicar la misma entrada. Acomodarlas después de los predios conocidos.
+    if (nivel >= DETALLE && hayAportes) marcas.sort((a, b) => Number(!!a.aporte) - Number(!!b.aporte));
+    for (const {marca, centro, aporte} of marcas) {
       const el = marca.getElement();
       if (!el) continue;
       const opciones = marca.options.icon.options;
       const [ancho, alto] = opciones.iconSize;
       const original = opciones.iconAnchor ? ancho / 2 - opciones.iconAnchor[0] : 0;
       const anterior = marca.options.desfaseAyuda;
-      const lado = nacional ? (tipo === 'refugio' ? -1 : 1) : 0;
       // En detalle se conservan los desplazamientos de los predios compartidos de la capa original.
-      const [dx, dy] = nivel >= DETALLE ? [original, 0] : marca.isPopupOpen() && anterior ? anterior
-        : desplazar(centro, ocupados, cajas, tam, {ancho, alto, lado, nivel});
+      const [dx, dy] = nivel >= DETALLE && !aporte ? [original, 0] : marca.isPopupOpen() && anterior ? anterior
+        : desplazar(centro, ocupados, cajas, tam, {ancho, alto, nivel});
       const punto = {x: centro.x + dx, y: centro.y + dy, ancho, alto};
       ocupados.push(punto);
-      if (nivel < DETALLE && Math.hypot(dx, dy) > 22)
+      if ((nivel < DETALLE || aporte) && Math.hypot(dx, dy) > 22)
         trazos.push([marca.getLatLng(), map.containerPointToLatLng(punto)]);
       marca.options.desfaseAyuda = [dx, dy];
       // Usar los márgenes del icono sin interferir con la transformación de zoom de Leaflet.
@@ -161,8 +154,6 @@ export function iniciar(map, arriba, abajo) {
       .sort((a, b) => orden.indexOf(a.tipo) - orden.indexOf(b.tipo) ||
         (a.tipo === 'externo' ? 0 : a.clave < b.clave ? -1 : a.clave > b.clave ? 1 : 0));
     const nuevos = new Map(), nivel = map.getZoom();
-    // En un mapa bajo, reservar las etiquetas grandes para la vista continental.
-    const conRotulos = nivel < VISTA_GENERAL || (nivel === VISTA_GENERAL && map.getSize().y >= 480);
     const coords = new Map();
     const proyectarCache = p => {
       let c = coords.get(p);
@@ -172,18 +163,18 @@ export function iniciar(map, arriba, abajo) {
     const grupos = agrupar(visibles, nivel, proyectarCache);
     for (const puntos of grupos) {
       // Lo que no cambió sigue en el mapa, con su globo abierto.
+      const clave = puntos.map(p => p.clave).join('\0');
       const primero = puntos[0];
-      const rotulo = conRotulos && ayuda(primero.tipo) && puntos.length > 1;
-      const clave = (rotulo ? 'general/' : '') + puntos.map(p => p.clave).join('\0');
       nuevos.set(clave, dibujados.get(clave) || (puntos.length === 1 && primero.tipo !== 'externo' ? primero : {
         tipo: primero.tipo, posicion: primero.posicion,
-        dibujo: ayuda(primero.tipo) ? grupoAyuda(puntos, rotulo) : circulo(puntos)
+        dibujo: ayuda(primero.tipo) ? grupoAyuda(puntos) : circulo(puntos)
       }));
     }
     for (const [clave, p] of dibujados) if (!nuevos.has(clave)) dibujo.removeLayer(p.dibujo);
     for (const [clave, p] of nuevos) if (!dibujados.has(clave)) dibujo.addLayer(p.dibujo);
     dibujados = nuevos;
     hayAyuda = visibles.some(p => ayuda(p.tipo));
+    hayAportes = visibles.some(p => p.comunitario);
     if (!hayAyuda) guias?.remove();
     if (hayAyuda && !medidas) {
       medidas = new ResizeObserver(programarAyuda);
@@ -199,18 +190,16 @@ export function iniciar(map, arriba, abajo) {
     }
   }
 
-  function grupoAyuda(puntos, rotulo) {
+  function grupoAyuda(puntos) {
     const {tipo, posicion, simbolo} = puntos[0];
     const n = puntos.length, sinConfirmar = puntos.every(p => !p.confirmado);
     const aviso = sinConfirmar ? ' · Sin confirmar' : '';
     const titulo = n + ' ' + TIPOS[tipo][2] + aviso + '. Tocá para acercar';
     const estilo = sinConfirmar ? (tipo === 'refugio' ? ' dudoso' : ' dudosa') : '';
-    const nombre = tipo === 'refugio' ? 'Refugios' : 'Donaciones';
-    const clase = rotulo ? 'grupo-ayuda general ' + tipo + '-general' : 'grupo-ayuda';
     return L.marker(posicion, {
       title: titulo, zIndexOffset: 1600,
-      icon: L.divIcon({className: clase, iconSize: rotulo ? [88, 56] : [46, 44],
-        html: `<div class="${tipo}${estilo}">${simbolo}</div><b>${n}</b>` + (rotulo ? `<span>${nombre}</span>` : '')})
+      icon: L.divIcon({className: 'grupo-ayuda', iconSize: [46, 44],
+        html: `<div class="${tipo}${estilo}">${simbolo}</div><b>${n}</b>`})
     }).on('add', e => e.target.getElement().setAttribute('aria-label', titulo))
       .on('click', () => separar(puntos));
   }
@@ -286,11 +275,8 @@ export function iniciar(map, arriba, abajo) {
   }
 
   map.on('zoomend', actualizar);
-  map.on('resize', () => {
-    if (map.getZoom() === VISTA_GENERAL && hayAyuda) actualizar();
-  });
   map.on('moveend resize popupclose', () => {
-    if (map.getZoom() < DETALLE) programarAyuda();
+    if (map.getZoom() < DETALLE || hayAportes) programarAyuda();
   });
   return {
     // Cada punto tiene clave, posicion, tipo y cantidad. Un punto externo aporta zoomMax y vincular

@@ -46,13 +46,13 @@ function globo(p, llegar) {
   ir.href = '#llegar';
   ir.onclick = () => llegar({lat: p.lat, lng: p.lon}, p.nombre);
   const fuentes = crear('small', 'Datos: ');
-  fuentes.append(enlace('Esri Paraguay', TABLERO));
+  fuentes.append(p.comunitario ? 'Aporte de la comunidad revisado' : enlace('Esri Paraguay', TABLERO));
   if (p.fuente) fuentes.append(' · ', enlace(...p.fuente));
   caja.append(ir, fuentes);
   return caja;
 }
 
-export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
+export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar, observarAyuda}) {
   const capa = L.layerGroup([], {attribution: `Donaciones: <a href="${TABLERO}">Esri Paraguay</a>`}).addTo(map);
   controlCapas.addOverlay(capa, 'Puntos de donación');
   const info = crear('div', '', 'info-donacion');
@@ -60,19 +60,19 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
   const total = crear('span');
   info.append(total);
   document.querySelector('.leyenda').append(info);
-  let dia;
+  let dia, aportes = [];
   function mostrar() {
     const hoy = diaPY.format(ahora());
     if (hoy === dia) return;
     dia = hoy;
-    const lista = vigentes(PUNTOS, ahora());
+    const lista = vigentes([...PUNTOS, ...aportes], ahora());
     grupos.poner(capa, lista.map(p => {
       const titulo = 'Punto de donación: ' + p.nombre;
       const marca = L.marker([p.lat, p.lon], {title: titulo, alt: titulo, zIndexOffset: -100,
         icon: L.divIcon({className: '', iconSize: [32, 32], popupAnchor: [0, -14],
           html: `<div class="donacion${p.confirmado ? '' : ' dudosa'}">${CORAZON}</div>`})
       }).bindPopup(() => globo(p, llegar), {maxWidth: 300, maxHeight: 260, ...margenes});
-      return {clave: `donacion/${p.id}/${p.confirmado}`, posicion: L.latLng(p.lat, p.lon), tipo: 'donacion', cantidad: 1, dibujo: marca, simbolo: CORAZON, confirmado: p.confirmado};
+      return {clave: `donacion/${p.id}/${p.confirmado}`, posicion: L.latLng(p.lat, p.lon), tipo: 'donacion', cantidad: 1, comunitario: p.comunitario, dibujo: marca, simbolo: CORAZON, confirmado: p.confirmado};
     }));
     total.textContent = 'Puntos de donación · ' + lista.length;
     info.hidden = !lista.length || !map.hasLayer(capa);
@@ -81,4 +81,5 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar}) {
   mostrar();
   // La página puede quedar abierta de un día para el otro.
   setInterval(mostrar, 60000);
+  observarAyuda('donacion', puntos => { aportes = puntos; dia = null; mostrar(); });
 }
