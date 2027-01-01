@@ -135,7 +135,8 @@ esperar a la red, y también sin conexión. GitHub Pages no lo usa.
 - Los archivos del [ejemplo fluvial](../herramientas/FLOODHUB.md) se piden
   solo al abrir esa prueba en la demo. Su descarga no condiciona la instalación
   de la aplicación sin conexión.
-- El mapa de la demo agrupa reportes externos con fecha y ubicación aproximada en una capa propia.
+- El mapa de la demo suma los reportes externos con fecha y zona conocidas al círculo de reportes
+  cercanos. El tramo violeta se puede ocultar en Capas. La referencia se retira al superar su escala.
   La [revisión de fuentes externas](../herramientas/FUENTES.md) se abre desde Mapa, Avisos o
   `/demo/revisar-fuentes`. Solo el Worker de la demo incluye
   `/api/fuentes/` y su respaldo de lectura. La instalación sin conexión no guarda esta vista.

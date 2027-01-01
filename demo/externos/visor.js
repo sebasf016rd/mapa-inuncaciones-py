@@ -26,13 +26,20 @@ function boton(texto, accion) {
 const precision = {departamento: 'Solo departamento', distrito: 'Solo distrito',
   localidad: 'Localidad aproximada', zona: 'Zona aproximada'};
 
-function resumenMapa(grupo, titulo, estados, mostrar) {
+function resumenMapa(grupo, {total, detalleLocal, verLocales}, estados, mostrar) {
   const contenido = crear('div', null, 'pop reportes-externos');
-  contenido.append(crear('h3', titulo), crear('p', 'Últimos 14 días · Sin confirmación de corte.'));
+  const n = grupo.length, titulo = n === 1 ? '1 reporte externo' : n + ' reportes externos';
+  if (detalleLocal.length) {
+    const ver = boton('Ver ' + new Intl.ListFormat('es').format(detalleLocal), verLocales);
+    ver.className = 'ver-locales';
+    contenido.append(crear('h3', total + ' reportes'), ver, crear('b', titulo, 'capa-externa'));
+  } else contenido.append(crear('h3', titulo));
+  contenido.append(crear('p', 'Últimos 14 días · Ubicación aproximada. Sin confirmación de corte.'));
   for (const {ficha: x, area} of grupo) {
     const nota = crear('article');
     nota.append(crear('small', [FUENTES[x.fuente], dia(x.fecha), estados[x.fuente]].filter(Boolean).join(' · ')),
       crear('strong', x.titulo), crear('span', precision[area.nivel] + ' · ' + area.nombre));
+    if (x.citada.length) nota.append(crear('small', 'Fuente ya citada en ' + x.citada.join(' y ')));
     const enlaces = crear('div');
     enlaces.append(boton('Ver ' + area.nivel, () => mostrar(x, true)));
     if (x.enlaces.length) {
@@ -92,7 +99,7 @@ function zonaExterna({map, abrirEnMapa, margenes}) {
 
 export function iniciar(opciones) {
   const zona = zonaExterna(opciones);
-  const mapa = iniciarMapa(opciones, (grupo, titulo, estados) => resumenMapa(grupo, titulo, estados, zona.mostrar));
+  const mapa = iniciarMapa(opciones, (grupo, resumen, estados) => resumenMapa(grupo, resumen, estados, zona.mostrar));
   const origen = $('origenExterno'), fecha = $('fechaExterna'), buscar = $('buscarExterno');
   const total = $('totalExternos'), lista = $('listaExternos'), mas = $('masExternos');
   const rio = $('rioExterno'), serie = $('serieExterna'), estadoVista = $('estadoExternos');

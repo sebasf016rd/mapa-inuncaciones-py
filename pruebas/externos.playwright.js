@@ -3,8 +3,10 @@ async page => {
   const base = 'http://127.0.0.1:8794';
   const comprobar = (ok, mensaje) => { if (!ok) throw new Error(mensaje); };
   const ahora = new Date().toISOString(), ayer = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  // Las marcas de lectura persisten al recargar. No heredar las de otra ejecución en este navegador.
+  const prefijo = Date.now().toString(16);
   const nota = (id, titulo, extras = {}) => ({id, titulo, tipo: 'Tránsito', fecha: ayer, lugar: '', detalle: 'Para revisar',
-    citada: [], enlaces: ['https://example.org/noticia'], lectura: id.padStart(24, '0'), ...extras});
+    citada: [], enlaces: ['https://example.org/noticia'], lectura: prefijo + id.padStart(24 - prefijo.length, '0'), ...extras});
   const grupo = (...items) => ({consulta: ahora, items});
   const caudal = {ciudad: 'Encarnación', rio: 'Paraná', celda: [-27.375, -55.925], valores: [0, 12, null, 13, 9, 8, 8]};
   const originales = {version: 1, intento: ahora, fuentes: {
@@ -22,6 +24,9 @@ async page => {
   await page.route('**/*', async ruta => {
     const u = new URL(ruta.request().url());
     if (ruta.request().method() !== 'GET') { errores.push('Escritura en ' + u.hostname); return ruta.abort(); }
+    if (u.pathname.endsWith('/reportes.json')) return ruta.fulfill({json: {actualizado: ahora, reportes: [
+      {id: 'puente', titulo: 'Aviso del puente', estado: 'vigente', lat: -23.4, lon: -57.44, aprox: false, fecha: ayer}
+    ]}});
     if (u.pathname.endsWith('datos.local.json')) {
       pedidos.push(u.href);
       return ruta.fulfill({json: copia});
@@ -48,15 +53,24 @@ async page => {
   comprobar(!pedidos.length && !await page.locator('#irFuentes').isVisible(), 'El servidor local exige la opción local');
   await page.goto(base + '/demo/?fuentes=local', {waitUntil: 'domcontentloaded'});
   await ver('#accesoFuentes');
-  await page.locator('.marca-externa').first().waitFor();
-  const externas = page.locator('.marca-externa');
-  comprobar(pedidos.length === 1 && await externas.count() === 2, 'Faltan los dos reportes con fecha y ubicación');
-  await page.locator('.marca-externa[title*="Concepción"]').click();
+  const externas = page.locator('#map .con-externos');
+  const mixto = page.locator('#map .con-externos[title*="1 aviso vigente"][title*="Concepción"]');
+  await mixto.waitFor();
+  comprobar(pedidos.length === 1 && await externas.count() === 2, 'Faltan las dos zonas con fecha y ubicación');
+  comprobar(await mixto.innerText() === '2' && await externas.filter({hasText: /^1$/}).count() === 1,
+    'El aviso debe compartir el círculo con el reporte del distrito y la otra zona debe quedar sola');
+  await mixto.click();
   const globo = page.locator('.reportes-externos');
   await globo.waitFor();
   comprobar((await globo.innerText()).includes('Solo distrito') && (await globo.innerText()).includes('Alerta PY') &&
     (await globo.innerText()).includes(ayer.split('-').reverse().join('/')), 'Faltan precisión, fuente o fecha');
-  await page.locator('.leaflet-popup-close-button').click();
+  comprobar(await globo.locator('article').count() === 1 && await globo.locator('h3').innerText() === '2 reportes',
+    'El desglose no corresponde al total del círculo');
+  await globo.getByRole('button', {name: 'Ver 1 aviso vigente'}).click();
+  await page.locator('#map .leaflet-popup-content h3').filter({hasText: 'Aviso del puente'}).waitFor();
+  comprobar(!await externas.count(), 'Las zonas aproximadas no se deben ver a nivel de calle');
+  await page.reload({waitUntil: 'domcontentloaded'});
+  await mixto.waitFor();
   const capas = page.locator('#map .leaflet-control-layers-toggle');
   const casilla = page.locator('#map .leaflet-control-layers label').filter({hasText: 'Reportes externos'}).locator('input');
   if (!await casilla.isVisible()) await capas.hover({force: true});
@@ -64,9 +78,11 @@ async page => {
   comprobar(await casilla.isChecked(), 'La capa debe estar habilitada por defecto');
   await casilla.press('Space');
   await externas.first().waitFor({state: 'detached'});
-  comprobar(!await casilla.isChecked(), 'No se ocultaron los reportes');
+  comprobar(!await casilla.isChecked() && await page.locator('#map .aviso.vigente').count() === 1,
+    'Ocultar las referencias debe devolver el aviso individual');
+  comprobar(await page.textContent('#numAvisos') === '1', 'Las referencias no cambian el total de avisos vigentes');
   await casilla.press('Space');
-  await externas.first().waitFor();
+  await mixto.waitFor();
   await page.click('#accesoFuentes');
   await visibles(20);
   await page.locator('#volverFuentes[href="#mapa"]').click();
@@ -77,7 +93,7 @@ async page => {
   await page.click('#irFuentes');
   await visibles(20);
   await ver('#volverFuentes[href="#avisos"]');
-  comprobar(pedidos.length === 1 && (await page.title()).includes('inundaciones'), 'Vista incorrecta');
+  comprobar(pedidos.length === 2 && (await page.title()).includes('inundaciones'), 'Vista incorrecta');
   await boton('Ver más').click();
   await visibles(25);
   await filtrar('alerta');
@@ -136,5 +152,5 @@ async page => {
   await ver('#avisos');
   comprobar(insignia === await page.textContent('#numAvisos'), 'Se modificó el recuento de avisos');
   comprobar(!errores.length, errores.join(', '));
-  return 'Se verificaron filtros, comparación, lectura, zonas, caudal, fallos y aislamiento.';
+  return 'Se verificaron círculos mixtos, filtros, comparación, lectura, zonas, caudal, fallos y aislamiento.';
 }

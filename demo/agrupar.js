@@ -1,4 +1,4 @@
-// Avisos y reportes vecinales comparten el círculo. Cada tipo de ayuda se cuenta y se abre por separado.
+// Avisos, reportes vecinales y referencias externas comparten el círculo. Cada tipo de ayuda se cuenta y se abre por separado.
 const ayuda = tipo => tipo === 'refugio' || tipo === 'donacion';
 const RADIO = 60;    // Distancia en píxeles para juntar dos puntos.
 const DETALLE = 16;  // Desde este zoom cada punto se ve por separado.
@@ -8,6 +8,7 @@ const TIPOS = {
   previo: ['var(--amarillo)', 'aviso previo', 'avisos previos'],
   luz: ['#cf720b', 'reporte de luz', 'reportes de luz'],
   vecinal: ['var(--verde)', 'reporte vecinal', 'reportes vecinales'],
+  externo: ['#684196', 'reporte externo', 'reportes externos'],
   refugio: ['#1d4f91', 'refugio', 'refugios'],
   donacion: ['#a3246f', 'punto de donación', 'puntos de donación']
 };
@@ -15,10 +16,12 @@ const TIPOS = {
 // Cada punto se suma al grupo más cercano dentro de RADIO o empieza uno nuevo.
 // La grilla de celdas de tamaño RADIO evita comparar todos contra todos cuando hay muchos reportes.
 export function agrupar(puntos, nivel, proyectar) {
-  if (nivel >= DETALLE) return puntos.map(p => [p]);
   const grupos = [], rejilla = new Map();
   const radio2 = RADIO * RADIO;
   for (const p of puntos) {
+    // También se aplica al buscar el zoom al que un aviso queda solo.
+    if (p.zoomMax != null && nivel > p.zoomMax) continue;
+    if (nivel >= DETALLE) { grupos.push([p]); continue; }
     const { x, y } = proyectar(p, nivel);
     const clase = ayuda(p.tipo) ? p.tipo : null;
     const cx = Math.floor(x / RADIO), cy = Math.floor(y / RADIO);
@@ -37,14 +40,14 @@ export function agrupar(puntos, nivel, proyectar) {
     if (cerca) cerca.puntos.push(p);
     else {
       const nuevo = { x, y, clase, puntos: [p] };
-      grupos.push(nuevo);
+      grupos.push(nuevo.puntos);
       const clave = cx + ',' + cy;
       let celda = rejilla.get(clave);
       if (!celda) rejilla.set(clave, celda = []);
       celda.push(nuevo);
     }
   }
-  return grupos.map(g => g.puntos);
+  return grupos;
 }
 
 // Buscar de cerca hacia afuera. Con la leyenda en dos líneas puede quedar muy poco espacio.
@@ -78,7 +81,7 @@ export function desplazar({x, y}, ocupados, cajas = [], tam, alto = 16) {
     posiciones.find(d => libre(d, 10)) || posiciones[0];
 }
 
-export function controles(mapa) {
+function controles(mapa) {
   const {left, top} = mapa.getBoundingClientRect();
   const selector = '#map .leaflet-control, .leyenda, #yo, #crecidas, #abrirLlegar, #busca, #zona';
   return [...document.querySelectorAll(selector)].filter(e => e.offsetWidth).map(e => {
@@ -99,7 +102,6 @@ export function iniciar(map, arriba, abajo) {
     cuadro = null;
     const nivel = map.getZoom(), tam = map.getSize(), ocupados = [], marcas = [];
     const trazos = [];
-    let cambio = false;
     for (const p of dibujados.values()) {
       const centro = map.latLngToContainerPoint(p.posicion);
       if (ayuda(p.tipo)) marcas.push({marca: p.dibujo, centro});
@@ -125,14 +127,12 @@ export function iniciar(map, arriba, abajo) {
       marca.options.desfaseAyuda = [dx, dy];
       el.style.translate = (dx - original) + 'px ' + dy + 'px';
       opciones.popupAnchor = [dx, dy - 14];
-      cambio = true;
     }
     // Una sola capa debajo de todos los símbolos une los que se apartaron con su lugar en el mapa.
     if (trazos.length) {
       guias ??= L.polyline([], {color: '#425961', weight: 1.5, opacity: .8, interactive: false});
       guias.setLatLngs(trazos).addTo(map);
     } else guias?.remove();
-    if (cambio) map.fire('ayudamovida');
   }
   function programarAyuda() {
     if (!cuadro && hayAyuda) cuadro = requestAnimationFrame(acomodarAyuda);
@@ -141,7 +141,9 @@ export function iniciar(map, arriba, abajo) {
   function actualizar() {
     const orden = Object.keys(TIPOS);
     visibles = [...conjuntos].flatMap(([capa, puntos]) => map.hasLayer(capa) ? puntos : [])
-      .sort((a, b) => orden.indexOf(a.tipo) - orden.indexOf(b.tipo) || (a.clave < b.clave ? -1 : a.clave > b.clave ? 1 : 0));
+      // Los externos llegan ordenados por fecha, del más reciente al más antiguo.
+      .sort((a, b) => orden.indexOf(a.tipo) - orden.indexOf(b.tipo) ||
+        (a.tipo === 'externo' ? 0 : a.clave < b.clave ? -1 : a.clave > b.clave ? 1 : 0));
     const nuevos = new Map(), nivel = map.getZoom();
     const coords = new Map();
     const proyectarCache = p => {
@@ -154,7 +156,7 @@ export function iniciar(map, arriba, abajo) {
       // Lo que no cambió sigue en el mapa, con su globo abierto.
       const clave = puntos.map(p => p.clave).join('\0');
       const primero = puntos[0];
-      nuevos.set(clave, dibujados.get(clave) || (puntos.length === 1 ? primero : {
+      nuevos.set(clave, dibujados.get(clave) || (puntos.length === 1 && primero.tipo !== 'externo' ? primero : {
         tipo: primero.tipo, posicion: primero.posicion,
         dibujo: ayuda(primero.tipo) ? grupoAyuda(puntos) : circulo(puntos)
       }));
@@ -199,13 +201,15 @@ export function iniciar(map, arriba, abajo) {
       total += p.cantidad;
       conteo[p.tipo] = (conteo[p.tipo] || 0) + p.cantidad;
     }
-    const partes = [], detalle = [];
+    const partes = [], detalle = [], detalleLocal = [];
     let desde = 0;
     for (const [tipo, [color, uno, varios]] of Object.entries(TIPOS)) {
       const n = conteo[tipo] || 0;
       if (!n) continue;
       partes.push(`${color} ${desde}% ${desde += n / total * 100}%`);
-      detalle.push(n + ' ' + (n === 1 ? uno : varios));
+      const texto = n + ' ' + (n === 1 ? uno : varios);
+      detalle.push(texto);
+      if (tipo !== 'externo') detalleLocal.push(texto);
     }
     const anillo = document.createElement('div'), numero = document.createElement('b');
     anillo.className = 'grupo';
@@ -222,10 +226,27 @@ export function iniciar(map, arriba, abajo) {
       numero.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg>';
       numero.append(String(total));
     }
-    return L.marker(puntos[0].posicion, {
-      title: detalle.join(', ') + '. Tocá para acercar', zIndexOffset: 1500,
-      icon: L.divIcon({ className: '', html: anillo, iconSize: [46, 46] })
-    }).on('click', () => separar(puntos));
+    const externos = conteo.externo ? puntos.filter(p => p.tipo === 'externo') : [];
+    const lugar = externos.length === 1 ? ' · ' + externos[0].area.nombre : '';
+    const titulo = detalle.join(', ') + (externos.length
+      ? lugar + ' · Ubicación externa aproximada. Tocá para ver los reportes' : '. Tocá para acercar');
+    const marca = L.marker(puntos[0].posicion, {
+      title: titulo, zIndexOffset: 1500,
+      icon: L.divIcon({className: externos.length ? 'con-externos' : '', html: anillo, iconSize: [46, 46]})
+    }).on('add', e => e.target.getElement().setAttribute('aria-label', titulo));
+    if (!externos.length) return marca.on('click', () => separar(puntos));
+
+    // Ofrecer las fuentes antes de acercar, ya que en el siguiente zoom pueden dejar de verse.
+    const locales = puntos.filter(p => p.tipo !== 'externo');
+    const verLocales = () => {
+      map.closePopup();
+      if (locales.length > 1) return separar(locales);
+      const p = locales[0];
+      map.setView(p.posicion, DETALLE, {animate: false});
+      (p.marca || p.dibujo).openPopup();
+    };
+    externos[0].vincular(marca, externos, {total, detalleLocal, verLocales});
+    return marca;
   }
 
   // Acerca lo justo para separar el grupo. El círculo tocado queda en su lugar, salvo que otro punto no entre en pantalla.
@@ -248,7 +269,8 @@ export function iniciar(map, arriba, abajo) {
     if (map.getZoom() < DETALLE) programarAyuda();
   });
   return {
-    // Cada punto tiene clave, posicion, tipo, cantidad y dibujo (la capa que se ve cuando está solo).
+    // Cada punto tiene clave, posicion, tipo y cantidad. Un punto externo aporta zoomMax y vincular
+    // para abrir su referencia desde el círculo. El resto aporta dibujo para cuando queda solo.
     // `etiqueta` es opcional: un elemento del dibujo que se muestra de cerca.
     poner(capa, puntos) {
       if (!conjuntos.has(capa)) capa.on('add remove', actualizar);
