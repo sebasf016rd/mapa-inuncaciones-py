@@ -19,13 +19,14 @@ globalThis.fetch = (url, {headers, body}) => {
   return p;
 };
 
-async function abrir(vence = HORA) {
+async function abrir(vence = HORA, tipo = '') {
   [pedidos, guardado] = [[], JSON.stringify({token: 'llave 1', renovar: 'renovar 1', vence: Date.now() + vence})];
   const $ = ponerDocumento('revision/index.html');
+  document.location = {search: tipo ? '?tipo=' + tipo : ''};
   capa = {marcas: [], addTo() { return this; }, clearLayers() { this.marcas = []; }, getLayers() { return this.marcas; }, getBounds() {}};
-  mapa = {setView(centro, zoom) { this.vista = [...centro, zoom].join(); return this; }, fitBounds() { this.vista = 'los reportes'; }, invalidateSize() {}};
+  mapa = {closePopup() {}, setView(centro, zoom) { this.vista = [...centro, zoom].join(); return this; }, fitBounds() { this.vista = 'los reportes'; }, invalidateSize() {}};
   globalThis.L = {...cualquiera(), map: () => mapa, control: cualquiera(), tileLayer: cualquiera(), featureGroup: () => capa, divIcon: () => ({}),
-    marker: () => ({on() { return this; }, addTo(c) { c.marcas.push(this); }})};
+    marker: punto => ({punto, bindPopup(contenido) { this.globo = contenido; return this; }, on() { return this; }, addTo(c) { c.marcas.push(this); }})};
   await import('../demo/revision/revision.js?' + ++veces);
   $('correo').value = 'ana@example.org';
   // En la demo la página no entra sola: «Actualizar» pide la lista igual que al abrirla.
@@ -279,4 +280,44 @@ test('una sesión renovada sigue siendo la misma', async () => {
   assert.match(pantalla().lista, /texto de a/);
   assert.deepEqual(Object.keys(JSON.parse(guardado)), ['token', 'renovar', 'vence']);
   assert.equal(JSON.parse(guardado).token, 'llave 2');
+});
+
+const lugar = (tipo, extra) => ({id:'lugar', tipo, nombre:'Centro de prueba', lugar:'Barrio', detalle:'Texto de prueba',
+  lat:-25.35, lon:-57.57, visto:'2027-01-01', hasta:null, vencido:false, revision:'pendiente', version_revision:2, ...extra});
+
+for (const tipo of ['refugio', 'donacion']) {
+  test('el mapa permite revisar ' + tipo + ' sin tocar los reportes de inundación', async () => {
+    const {$, pedir, pantalla, tarjeta} = await abrir(HORA, tipo);
+    $('actualizar').onclick();
+    const lista = await pedir('ayuda_para_revisar');
+    assert.deepEqual(lista.datos, {tipo_lugar:tipo});
+    await lista.contestar([lugar(tipo)]);
+    assert.deepEqual(capa.marcas[0].punto, [-25.35, -57.57]);
+    const globo = capa.marcas[0].globo().children[0];
+    assert.match(globo.textContent, /Centro de prueba.*Barrio.*Texto de prueba/);
+    const [aprobar, rechazar] = botones(globo);
+    assert.equal(aprobar.textContent, 'Aprobar');
+    aprobar.onclick();
+    rechazar.onclick();
+    assert.ok(botones(tarjeta(0)).every(b => b.disabled));
+    const cambio = await pedir('revisar_ayuda');
+    assert.deepEqual(cambio.datos, {id:'lugar',revision:'aprobado',version_esperada:2});
+    assert.equal(pedidos.filter(p => p.ruta.endsWith('/revisar_ayuda')).length, 1);
+    await cambio.contestar({}, 204);
+    await (await pedir('ayuda_para_revisar')).contestar([lugar(tipo,{revision:'aprobado',version_revision:3})]);
+    assert.match(pantalla().filtros,/Pendientes0Aprobados1/);
+    assert.equal(pantalla().marcas,0);
+    assert.ok(!pedidos.some(p => p.ruta.includes('reporte')));
+    $('salir').onclick();
+    assert.deepEqual(pantalla(), SALIDA);
+  });
+}
+
+test('no se ofrece aprobar un lugar vencido ni guardar uno sin versión', async () => {
+  const {$,pedir,tarjeta} = await abrir(HORA,'refugio');
+  $('actualizar').onclick();
+  await (await pedir('ayuda_para_revisar')).contestar([lugar('refugio',{vencido:true,hasta:'2027-01-02'}),
+    lugar('refugio',{id:'otra',version_revision:null})]);
+  assert.deepEqual(botones(tarjeta(0)).map(b => b.textContent), ['Rechazar']);
+  assert.ok(botones(tarjeta(1)).every(b => b.disabled));
 });

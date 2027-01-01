@@ -36,7 +36,7 @@
 
   <main id="acceso">
     <div class="intro">
-      <h1>Revisar reportes</h1>
+      <h1 id="tituloAcceso">Revisar reportes</h1>
       <p>Página privada del equipo del mapa.</p>
     </div>
     <div class="panel">
@@ -55,13 +55,18 @@
 
   <main id="revision" hidden>
     <div class="encabezado">
-      <h1>Revisar reportes</h1>
+      <h1 id="tituloRevision">Revisar reportes</h1>
       <div>
         <button id="actualizar" type="button">Actualizar</button>
         <button id="salir" type="button">Salir</button>
       </div>
     </div>
-    <p class="ayuda">Los reportes salen del mapa a las 48 horas, estén verificados o no. Los cambios pueden tardar hasta cinco minutos en verse en el mapa público.</p>
+    <nav id="secciones" aria-label="Tipo de reporte">
+      <a id="inundacion" href="./">Inundaciones</a>
+      <a id="refugio" href="?tipo=refugio">Refugios</a>
+      <a id="donacion" href="?tipo=donacion">Donaciones</a>
+    </nav>
+    <p id="indicaciones" class="ayuda">Los reportes salen del mapa a las 48 horas, estén verificados o no. Los cambios pueden tardar hasta cinco minutos en verse en el mapa público.</p>
     <div id="filtros" role="group" aria-label="Estado de los reportes"></div>
     <p id="estado" role="status"></p>
     <div class="columnas">

@@ -39,7 +39,7 @@ export class Elemento {
 // `$` busca por ID en el HTML de la página: si el archivo usa un ID que la página no tiene, da null y la prueba falla.
 export function ponerDocumento(pagina) {
   const html = readFileSync(new URL('../demo/' + pagina, import.meta.url), 'utf8'), porId = new Map();
-  for (const [abre, etiqueta, id] of html.matchAll(/<([a-z]+)\b[^>]*\sid="([^"]+)"[^>]*>/g)) {
+  for (const [abre, etiqueta, id] of html.matchAll(/<([a-z][a-z0-9]*)\b[^>]*\sid="([^"]+)"[^>]*>/g)) {
     const e = new Elemento(etiqueta, html.split(abre)[1].split(`</${etiqueta}>`)[0]);
     e.hidden = /\shidden\b/.test(abre);
     e.disabled = /\sdisabled\b/.test(abre);

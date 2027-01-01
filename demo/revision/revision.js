@@ -3,7 +3,25 @@ import { centro, incidentes, vias } from '../comunidad/zonas.js';
 
 const $ = id => document.getElementById(id);
 const SESION = 'mapa-inuncaciones-py/revision';
-const ESTADOS = {
+// Cada enlace abre una vista en la misma pestaña y conserva la sesión del revisor.
+const solicitado = new URLSearchParams(document.location?.search).get('tipo');
+const tipo = ['refugio', 'donacion'].includes(solicitado) ? solicitado : 'inundacion';
+const ayuda = tipo !== 'inundacion';
+const nombre = tipo === 'refugio' ? 'Refugio' : 'Punto de donación';
+const sujeto = ayuda ? 'El lugar' : 'El reporte';
+const coordenadas = r => ayuda ? [r.lat, r.lon] : centro(r);
+$(tipo).setAttribute('aria-current', 'page');
+if (ayuda) {
+  const titulo = tipo === 'refugio' ? 'Revisar refugios' : 'Revisar donaciones';
+  document.title = $('tituloAcceso').textContent = $('tituloRevision').textContent = titulo;
+  $('indicaciones').textContent = 'Tocá una marca. Verificá el lugar y descartá datos personales. Los aprobados aparecen en el mapa de prueba en hasta cinco minutos.';
+  $('mapa').setAttribute('aria-label', 'Ubicación de los lugares propuestos');
+}
+const ESTADOS = ayuda ? {
+  pendiente: { filtro: 'Pendientes', accion: 'Volver a pendiente', hecho: 'volvió a pendientes' },
+  aprobado: { filtro: 'Aprobados', accion: 'Aprobar', hecho: 'quedó aprobado' },
+  rechazado: { filtro: 'Rechazados', accion: 'Rechazar', hecho: 'quedó rechazado' }
+} : {
   pendiente: { filtro: 'Pendientes', accion: 'Volver a pendiente', hecho: 'volvió a pendientes' },
   aprobado: { filtro: 'Verificados', accion: 'Verificar', hecho: 'quedó verificado' },
   rechazado: { filtro: 'Rechazados', accion: 'Rechazar', hecho: 'quedó rechazado y sale del mapa' }
@@ -144,19 +162,36 @@ async function mostrarFoto(id, ver) {
 
 const tieneVersion = r => Number.isInteger(r.version_revision) && r.version_revision >= 0;
 
+function fecha(dia) {
+  return dia.split('-').reverse().join('/');
+}
+
+function datosLugar(r, caja) {
+  const titulo = crear('h2');
+  titulo.append(crear('span', String(r.numero), 'numero ' + tipo), r.nombre);
+  caja.append(titulo, crear('p', r.lugar, 'localidad'));
+  if (r.detalle) caja.append(crear('blockquote', r.detalle));
+  caja.append(crear('p', 'Dato del ' + fecha(r.visto) + (r.hasta ? ' · Hasta el ' + fecha(r.hasta) : ''), 'datos'));
+  if (r.vencido) caja.append(crear('p', 'El plazo ya terminó. Este lugar no se muestra en el mapa.', 'vencido'));
+}
+
 function tarjeta(r) {
-  const li = crear('li'), titulo = crear('h2'), punto = centro(r), creado = Date.parse(r.creado);
+  const li = crear('li'), punto = coordenadas(r);
   li.id = 'r-' + r.id;
   li.tabIndex = -1;
-  titulo.append(crear('span', String(r.numero), 'numero'), `${incidentes[r.incidente]} · ${vias[r.via]}`);
-  li.append(titulo,
-    crear('p', `Enviado ${hora.format(creado)} · ${r.origen === 'gps' ? 'Ubicación del dispositivo' : 'Lugar marcado a mano'}`, 'datos'),
-    crear('p', `Sale del mapa ${hora.format(creado + 48 * 3600000)}`, 'datos'));
-  if (r.descripcion) li.append(crear('blockquote', r.descripcion));
-  if (r.foto) {
-    const ver = boton('Ver la foto', 'ver-foto', () => mostrarFoto(r.id, ver));
-    li.append(ver);
-    if (fotos.has(r.id)) mostrarFoto(r.id, ver);
+  if (ayuda) datosLugar(r, li);
+  else {
+    const titulo = crear('h2'), creado = Date.parse(r.creado);
+    titulo.append(crear('span', String(r.numero), 'numero'), `${incidentes[r.incidente]} · ${vias[r.via]}`);
+    li.append(titulo,
+      crear('p', `Enviado ${hora.format(creado)} · ${r.origen === 'gps' ? 'Ubicación del dispositivo' : 'Lugar marcado a mano'}`, 'datos'),
+      crear('p', `Sale del mapa ${hora.format(creado + 48 * 3600000)}`, 'datos'));
+    if (r.descripcion) li.append(crear('blockquote', r.descripcion));
+    if (r.foto) {
+      const ver = boton('Ver la foto', 'ver-foto', () => mostrarFoto(r.id, ver));
+      li.append(ver);
+      if (fotos.has(r.id)) mostrarFoto(r.id, ver);
+    }
   }
   const enlaces = crear('div', '', 'enlaces'), google = crear('a', 'Abrir en Google Maps');
   google.href = `https://www.google.com/maps/search/?api=1&query=${punto.map(n => n.toFixed(5))}`;
@@ -166,15 +201,19 @@ function tarjeta(r) {
     mapa.setView(punto, 16, { animate: false });
     $('mapa').scrollIntoView({ block: 'nearest' });
   }), google);
+  li.append(enlaces, decisiones(r));
+  return li;
+}
+
+function decisiones(r) {
   const acciones = crear('div', '', 'acciones');
   for (const revision of ['aprobado', 'rechazado', 'pendiente']) {
-    if (revision === r.revision) continue;
+    if (revision === r.revision || (ayuda && r.vencido && revision === 'aprobado')) continue;
     const b = boton(ESTADOS[revision].accion, revision, () => marcar(r, revision, acciones));
     b.disabled = enCurso.has(r.id) || !tieneVersion(r);
     acciones.append(b);
   }
-  li.append(enlaces, acciones);
-  return li;
+  return acciones;
 }
 
 async function marcar(reporte, revision, acciones) {
@@ -183,7 +222,13 @@ async function marcar(reporte, revision, acciones) {
   const esta = sesion, curso = enCurso;
   curso.add(id);
   for (const b of acciones.children) b.disabled = true;
-  const error = await conSesion('/rest/v1/rpc/revisar_reporte', { id, revision, version_esperada }).then(() => null, e => e);
+  if (ayuda) {
+    mapa.closePopup();
+    dibujar();
+    avisar('Guardando la decisión…');
+  }
+  const ruta = ayuda ? '/rest/v1/rpc/revisar_ayuda' : '/rest/v1/rpc/revisar_reporte';
+  const error = await conSesion(ruta, { id, revision, version_esperada }).then(() => null, e => e);
   if (esta !== sesion) {
     // La escritura pudo terminar después de volver a entrar. Solo se consulta con la sesión actual.
     if (sesion) { cambios++; await cargar(); }
@@ -198,15 +243,16 @@ async function marcar(reporte, revision, acciones) {
   if (esta !== sesion) return;
   const r = reportes.find(r => r.id === id);
   const conflicto = error?.message === 'revision_desactualizada';
-  const estado = r?.revision === 'aprobado' ? 'verificado' : r?.revision;
+  const estado = !ayuda && r?.revision === 'aprobado' ? 'verificado' : r?.revision;
   if (!leida || (r && !tieneVersion(r))) {
     if (r?.version_revision === version_esperada) r.version_revision = null;
-    const motivo = conflicto ? 'El reporte cambió. No se guardó tu decisión.' : 'No se pudo confirmar la decisión.';
+    const motivo = conflicto ? sujeto + ' cambió. No se guardó tu decisión.' : 'No se pudo confirmar la decisión.';
     avisar(motivo + ' Tocá Actualizar antes de volver a decidir.', true);
-  } else if (!r) avisar('El reporte ya no está en la lista.');
-  else if (conflicto) avisar(`El reporte ${r.numero} cambió. No se guardó tu decisión. Ahora figura como ${estado}.`, true);
-  else if (r.revision === revision) avisar(`El reporte ${r.numero} ${ESTADOS[revision].hecho}.`);
-  else avisar(`La decisión no coincide con la lista actual. El reporte ${r.numero} figura como ${estado}.`, true);
+  } else if (!r) avisar(sujeto + ' ya no está en la lista.');
+  else if (error?.message === 'lugar_vencido') avisar('El plazo del lugar ya terminó. No se publicó.', true);
+  else if (conflicto) avisar(`${sujeto} ${r.numero} cambió. No se guardó tu decisión. Ahora figura como ${estado}.`, true);
+  else if (r.revision === revision) avisar(`${sujeto} ${r.numero} ${ESTADOS[revision].hecho}.`);
+  else avisar(`La decisión no coincide con la lista actual. ${sujeto} ${r.numero} figura como ${estado}.`, true);
   dibujar();
 }
 
@@ -219,7 +265,7 @@ function dibujar() {
     return b;
   }));
   $('lista').replaceChildren(...visibles.map(tarjeta));
-  if (!visibles.length) $('lista').append(crear('li', 'No hay reportes en esta lista.'));
+  if (!visibles.length) $('lista').append(crear('li', ayuda ? 'No hay lugares en esta lista.' : 'No hay reportes en esta lista.'));
 
   if (!mapa) {
     mapa = L.map('mapa', { attributionControl: false, maxZoom: 19 }).setView(...PAIS);
@@ -230,15 +276,30 @@ function dibujar() {
   // Los reportes de la misma zona caen en el mismo punto y comparten la marca.
   const zonas = new Map();
   for (const r of visibles) {
-    const clave = r.fila + '/' + r.columna;
+    const clave = coordenadas(r).join('/');
     zonas.set(clave, [...zonas.get(clave) ?? [], r]);
   }
   capa.clearLayers();
   for (const grupo of zonas.values()) {
     const numeros = grupo.map(r => r.numero).join(', ');
-    L.marker(centro(grupo[0]), { title: 'Reporte ' + numeros, alt: 'Reporte ' + numeros,
-      icon: L.divIcon({ className: 'marca-reporte', html: crear('span', numeros, 'numero'), iconSize: [34, 34] })
-    }).on('click', () => $('r-' + grupo[0].id).focus()).addTo(capa);
+    const etiqueta = (ayuda ? nombre : 'Reporte') + ' ' + numeros;
+    const marca = L.marker(coordenadas(grupo[0]), { title: etiqueta, alt: etiqueta,
+      icon: L.divIcon({ className: 'marca-reporte', html: crear('span', numeros, 'numero ' + tipo), iconSize: [34, 34] })
+    });
+    if (ayuda) {
+      // Usar nodos de texto tanto en la lista como dentro del mapa.
+      marca.bindPopup(() => {
+        const caja = crear('div', '', 'lugar');
+        for (const r of grupo) {
+          const ficha = crear('section');
+          datosLugar(r, ficha);
+          ficha.append(decisiones(r));
+          caja.append(ficha);
+        }
+        return caja;
+      }, {minWidth: 150, maxWidth: 290, maxHeight: 212});
+    } else marca.on('click', () => $('r-' + grupo[0].id).focus());
+    marca.addTo(capa);
   }
 }
 
@@ -250,7 +311,9 @@ async function cargar() {
   const esta = sesion, turno = ++pedidas, antes = cambios;
   let datos;
   try {
-    datos = await conSesion('/rest/v1/rpc/reportes_para_revisar', { canal }, {leer: r => r.json()});
+    datos = ayuda
+      ? await conSesion('/rest/v1/rpc/ayuda_para_revisar', {tipo_lugar: tipo}, {leer: r => r.json()})
+      : await conSesion('/rest/v1/rpc/reportes_para_revisar', { canal }, {leer: r => r.json()});
   } catch (error) {
     // Ya se salió, o hay una lista pedida después: vale lo que pase con esa.
     if (esta !== sesion || turno !== pedidas || cerroSesion(error)) return;
@@ -294,6 +357,11 @@ $('salir').onclick = () => {
 $('actualizar').onclick = cargar;
 document.addEventListener('visibilitychange', () => { if (!document.hidden && sesion) cargar(); });
 // Las copias de la demo no tienen las cabeceras que protegen esta página.
+if (canal === 'produccion') {
+  // Al volver con el botón Atrás no mostrar la lista de una sesión cerrada en otra sección.
+  window.addEventListener('pagehide', () => { $('revision').hidden = true; });
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+}
 if (canal !== 'produccion') $('campos').disabled = true;
 else if (sesion) {
   $('acceso').hidden = true;

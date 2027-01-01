@@ -21,13 +21,18 @@ if (new URL(origen).origin === permitido) {
   assert.ok([401, 403].includes(bandeja.status), 'Revisá la migración y los permisos de mensajes_contacto');
   assert.equal((await bandeja.json()).code, '42501', 'Supabase debe denegar la lectura de los mensajes');
   // Sin una sesión de revisor no se leen los textos ni se cambia el estado de un reporte.
-  for (const [funcion, datos] of [['reportes_para_revisar', { canal: 'demo' }],
-    ['revisar_reporte', { id: crypto.randomUUID(), revision: 'aprobado', version_esperada: 0 }]]) {
+  const privadas = [['reportes_para_revisar', { canal: 'demo' }],
+    ['revisar_reporte', { id: crypto.randomUUID(), revision: 'aprobado', version_esperada: 0 }]];
+  if (produccion) privadas.push(
+    ['ayuda_para_revisar', { tipo_lugar: 'refugio' }],
+    ['revisar_ayuda', { id: null, revision: 'pendiente', version_esperada: null }]
+  );
+  for (const [funcion, datos] of privadas) {
     const r = await fetch(supabaseURL + '/rest/v1/rpc/' + funcion, {
       method: 'POST', headers: { apikey: clavePublica, 'Content-Type': 'application/json' },
       body: JSON.stringify(datos), redirect: 'error', signal: AbortSignal.timeout(15000)
     });
-    assert.equal((await r.json()).code, '42501', 'Revisá las migraciones revisar_reportes y version_revision: ' + funcion);
+    assert.equal((await r.json()).code, '42501', 'Revisá los permisos de la función ' + funcion);
   }
 }
 async function preflight(dominio, ruta = '/api/reportes') {
@@ -184,6 +189,8 @@ if (produccion) {
   assert.match(paginaRevision, /name="robots" content="noindex/);
   // La revisión no comparte con el mapa nada que se ejecute o dé estilo: usa sus copias, que sw.js no guarda.
   const codigoRevision = await (await pedir('/revision/revision.js')).text();
+  for (const tipo of ['refugio', 'donacion']) assert.ok(paginaRevision.includes(`href="?tipo=${tipo}"`), tipo);
+  for (const funcion of ['ayuda_para_revisar', 'revisar_ayuda']) assert.ok(codigoRevision.includes('/rpc/' + funcion), funcion);
   assert.doesNotMatch(paginaRevision + codigoRevision, /\.\.\/[^"'\s]*\.(?:js|css)\b/, 'La revisión usa un archivo compartido con el mapa');
   for (const nombre of ['leaflet.min.js', 'leaflet.min.css', 'contacto.css', 'config.js', 'zonas.js']) {
     assert.ok(paginaRevision.includes(`"${nombre}"`) || codigoRevision.includes(`'./${nombre}'`), nombre);
