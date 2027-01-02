@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01T21:44:05-03:00",
+ "actualizado": "2027-01-02T01:42:38-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -4861,6 +4861,26 @@
     {
      "medio": "RDN",
      "url": "https://www.rdn.com.py/2027/01/01/rio-paraguay-alcanza-los-941-metros-y-marca-otro-record-en-asuncion",
+     "fecha": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "id": "ne-villaoliva-zanjita",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Zanjita (Villa Oliva) totalmente bajo agua",
+   "lugar": "Barrio Zanjita, Villa Oliva (Ñeembucú)",
+   "lat": -26.04523,
+   "lon": -57.89586,
+   "aprox": true,
+   "ubicacion": "punto del barrio Zanjita en Overture 2026-12-16, dentro de su límite y a unos 440 m de la Ruta PY19; la nota no precisa calles",
+   "fecha": "2027-01-01",
+   "detalle": "1/1 ABC (22:50, vecina): Zanjita está totalmente bajo agua y unas 350 familias están albergadas en Yvy Ata, el barrio vecino al otro lado de la ruta, que sería el único lugar de tierra firme de la zona. Los pobladores reclaman asistencia. La nota no informa un corte de la ruta en ese punto.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2027/01/01/pobladores-de-zanjita-se-sienten-el-pueblo-mas-olvidado-de-la-nacion-ante-abandono-del-gobierno/",
      "fecha": "2027-01-01"
     }
    ]
