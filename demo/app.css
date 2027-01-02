@@ -319,6 +319,7 @@ body>footer{display:none}
   #actualizarMapa{width:100%;margin-bottom:4px;min-height:38px;font-size:13px}
   #map:has(.pop,.vecinales){--arriba:112px}
   body:has(#map :is(.pop,.vecinales)) :is(#yo,.leyenda,#botonFuentes){display:none}
+  body:has(#panelFuentes:not([hidden])) #yo{display:none}
   .con-estado :is(.leyenda,#yo,#botonFuentes),.con-globo :is(#map .leaflet-top,#botonFuentes){display:none}
   .con-estado #barraRapida,.con-globo #barraRapida,body:has(.leaflet-control-layers-expanded) #barraRapida{display:none}
 }

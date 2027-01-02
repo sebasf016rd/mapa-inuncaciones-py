@@ -144,6 +144,7 @@ async page => {
 
   await page.locator('#botonFuentes').click();
   await page.locator('#panelFuentes').waitFor();
+  comprobar(await page.locator('#yo').isHidden(), 'Mi ubicación no debe tapar panelFuentes');
   comprobar(await page.locator('#botonFuentes').getAttribute('aria-expanded') === 'true', 'aria-expanded no pasó a true');
   const textoFuentes = await page.locator('#panelFuentes').innerText();
   for (const esperado of ['OpenStreetMap', 'ESA WorldCover', 'Sebastián Fernández Romero', 'Steven Kuo', 'Municipalidad de Asunción', 'Esri Paraguay', '911']) {

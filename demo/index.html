@@ -813,11 +813,10 @@ function vincularChipCapa(boton, capa) {
   sincronizarChip(capa);
 }
 vincularChipCapa($('chipCortes'), capaVig);
-map.on('layeradd layerremove overlayadd overlayremove', ({layer}) => {
+map.on('layeradd layerremove', ({layer}) => {
   sincronizarChip(layer);
-  actualizarFuentes();
+  if (!panelFuentes.hidden) actualizarFuentes();
 });
-actualizarFuentes();
 L.control.zoom({position:'topright', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(map);
 import('./despejar.js').then(m => { limpiarDespejar = m.despejar(map); });
 
