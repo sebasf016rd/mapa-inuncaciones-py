@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-02T01:42:38-03:00",
+ "actualizado": "2027-01-02T05:42:28-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -4882,6 +4882,26 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2027/01/01/pobladores-de-zanjita-se-sienten-el-pueblo-mas-olvidado-de-la-nacion-ante-abandono-del-gobierno/",
      "fecha": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "id": "as-sanestanislao-artigas",
+   "estado": "vigente",
+   "tipo": "ruta",
+   "titulo": "San Estanislao casi Artigas: zona inundada",
+   "lugar": "Calle San Estanislao casi Av. Artigas, Bañado Norte, Asunción",
+   "lat": -25.26915,
+   "lon": -57.60201,
+   "aprox": true,
+   "ubicacion": "sobre San Estanislao, a unos 40 m de la Av. Artigas, del lado del río (Overture); la nota dice \"casi avenida Artigas\", sin el punto exacto",
+   "fecha": "2027-01-02",
+   "detalle": "2/1 ABC (02:06): zona inundada por la crecida del río Paraguay, en el límite de los barrios Jara y San Juan; hay viviendas bajo agua. Hallaron sin vida a un hombre en el agua. La nota no informa un corte de tránsito. No entrar al área anegada. Antecedente: 26 y 27/12, zona inundada en el otro extremo de San Estanislao, junto a la Costanera Norte.",
+   "fuentes": [
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/policiales/2027/01/02/encuentran-un-cadaver-en-zona-inundada-de-asuncion-presumen-que-la-victima-se-habria-ahogado/",
+     "fecha": "2027-01-02"
     }
    ]
   }
