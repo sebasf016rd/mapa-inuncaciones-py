@@ -107,8 +107,8 @@
    "titulo": "Concepción sobre el nivel de desastre",
    "lugar": "Zona ribereña de Concepción",
    "aprox": true,
-   "fecha": "2027-01-01",
-   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento. 29/12 La Nación (ANNP): el río bajó a 9,40 m en Concepción, 14 cm menos en 24 horas; el máximo fue 9,70 m el 25/12. 30/12 ÚH (07:30): el río está en 9,26 m en Concepción (04:00) y sigue bajando; unas 5.850 personas afectadas. La nota no nombra barrios. 31/12 ABC (ANNP, 07:00): el río bajó a 9,13 m en Concepción (-13 cm). La nota no nombra barrios. 1/1 ÚH (10:45): el río bajó a 9,02 m (-68 cm desde Navidad), pero el agua sigue cubriendo calles de la ciudad. La nota no nombra barrios ni calles.",
+   "fecha": "2027-01-02",
+   "detalle": "Río Paraguay a 7,87 m en Concepción. La nota no nombra barrios. 21/12 ABC: calles del centro anegadas y albergues llenos; la planta de Essap está rodeada de agua. Los desbordes sobre la Av. Pinedo ya están en el mapa. 21/12 MOPC (informe de las 13:00): el punto de la PY05 en Concepción figura clausurado. 21/12: publicado en el mapa (co-centro-pdtefranco). 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 27/12 ABC (16:20): el agua rebasó el muro de defensa y, según el prefecto, el 45 % de la población está bajo agua; hay calles anegadas donde se circula en embarcaciones. El río empieza a ceder. Vuelve a vigente. 28/12 ABC: el río bajó 8 cm, a 9,54 m; la ciudad sigue gravemente afectada. La nota no nombra barrios. 28/12 ABC (12:37): el río bajó 16 cm en tres días, de 9,70 a 9,54 m; hay unas 7.000 familias desplazadas. La nota no nombra barrios. 28/12 ÚH (22:43): el río bajó a 9,45 m; hay 5.850 personas afectadas en el departamento. 29/12 La Nación (ANNP): el río bajó a 9,40 m en Concepción, 14 cm menos en 24 horas; el máximo fue 9,70 m el 25/12. 30/12 ÚH (07:30): el río está en 9,26 m en Concepción (04:00) y sigue bajando; unas 5.850 personas afectadas. La nota no nombra barrios. 31/12 ABC (ANNP, 07:00): el río bajó a 9,13 m en Concepción (-13 cm). La nota no nombra barrios. 1/1 ÚH (10:45): el río bajó a 9,02 m (-68 cm desde Navidad), pero el agua sigue cubriendo calles de la ciudad. La nota no nombra barrios ni calles. 2/1 ABC (11:46): el río bajó a 8,81 m (09:00) y se bombea el agua que quedó en distintos sectores; hay unos 7.000 damnificados en 70 albergues. De los barrios, solo nombra a San Antonio, que ya está en el mapa.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -169,6 +169,11 @@
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/concepcion-el-rio-paraguay-descendio-68-centimetros-desde-navidad-pero-la-emergencia-continua",
      "fecha": "2027-01-01"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2027/01/02/concepcion-7000-damnificados-viven-en-70-albergues-y-el-rio-paraguay-sigue-bajando/",
+     "fecha": "2027-01-02"
     }
    ],
    "falta": "la nota no nombra barrios"
@@ -3918,14 +3923,19 @@
    "tipo": "barrio",
    "titulo": "Comunidad Xákmok Kásek inundada",
    "lugar": "Comunidad indígena Xákmok Kásek (Presidente Hayes)",
-   "fecha": "2027-01-01",
-   "detalle": "1/1 ÚH (15:15): hay viviendas de la comunidad inundadas y caminos deteriorados por las lluvias; la unidad de salud lleva más de 20 días sin electricidad.",
+   "fecha": "2027-01-02",
+   "detalle": "1/1 ÚH (15:15): hay viviendas de la comunidad inundadas y caminos deteriorados por las lluvias; la unidad de salud lleva más de 20 días sin electricidad. 2/1 ÚH (10:37): la comunidad sigue afectada por la crecida y su unidad de salud, sin electricidad.",
    "falta": "punto exacto de la comunidad: no figura en Overture y la nota no da distrito ni km",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/xakmok-kasek-enfrenta-la-inundacion-y-mas-de-20-dias-sin-energia-electrica-en-su-unidad-de-salud-familiar",
      "fecha": "2027-01-01"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/rio-paraguay-asciende-en-asuncion-y-alberdi-mientras-pilar-esta-a-centimetros-de-la-marca-historica",
+     "fecha": "2027-01-02"
     }
    ]
   }
