@@ -1627,8 +1627,8 @@
    "tipo": "barrio",
    "titulo": "Villeta inundada: más de 500 familias asistidas",
    "lugar": "Villeta (Central)",
-   "fecha": "2026-12-30",
-   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: siguen unas 575 familias afectadas y el agua avanza. Río a 8,90 m. Vuelve a vigente. 25/12 ABC (16:05): río a 8,90 m en Villeta, 11 cm más. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 HOY (11:49): la ciudad quedó con un solo acceso, por Naranjaisy; hay entre 700 y 750 familias afectadas y unas 1.000 personas en albergues. Vuelve a vigente.",
+   "fecha": "2027-01-01",
+   "detalle": "21/12 HOY: la crecida del río Paraguay obligó a asistir a más de 500 familias. 22/12 HOY: 575 familias afectadas en Villeta. 24/12: sin reportes nuevos en 48 h; pasa a previo. 25/12 ABC: siguen unas 575 familias afectadas y el agua avanza. Río a 8,90 m. Vuelve a vigente. 25/12 ABC (16:05): río a 8,90 m en Villeta, 11 cm más. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 HOY (11:49): la ciudad quedó con un solo acceso, por Naranjaisy; hay entre 700 y 750 familias afectadas y unas 1.000 personas en albergues. Vuelve a vigente. 1/1 ÚH (12:04): Villeta sigue entre las tres ciudades más golpeadas de Central. La nota no nombra barrios.",
    "falta": "la nota no nombra barrios ni calles",
    "fuentes": [
     {
@@ -1655,6 +1655,11 @@
      "medio": "HOY",
      "url": "https://www.hoy.com.py/nacionales/2026/12/30/villeta-queda-con-un-solo-acceso-y-supera-los-1000-albergados",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/las-ciudades-mas-golpeadas-por-la-inundacion-en-central",
+     "fecha": "2027-01-01"
     }
    ]
   },
@@ -1826,12 +1831,12 @@
   },
   {
    "id": "ne-cerrito",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Cerrito: 507 familias evacuadas",
    "lugar": "Cerrito (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12). 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC: la ciudad permanece bajo agua del río Paraná. Vuelve a vigente. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ÚH (18:56): Cerrito es el punto con mayor afectación de Ñeembucú, con 1.476 familias. La nota no precisa qué parte está inundada. Vuelve a vigente.",
+   "detalle": "20/12: 507 familias evacuadas en el distrito (ABC 21/12). 21/12 Migraciones: el puesto opera, con dificultades en los caminos de acceso. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 24/12 ABC: la ciudad permanece bajo agua del río Paraná. Vuelve a vigente. 26/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ÚH (18:56): Cerrito es el punto con mayor afectación de Ñeembucú, con 1.476 familias. La nota no precisa qué parte está inundada. Vuelve a vigente. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ya está en el mapa como ne-cerrito-casco",
    "fuentes": [
     {
@@ -1875,12 +1880,12 @@
   },
   {
    "id": "ne-paso-puertoita",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso Puerto Itá cerrado",
    "lugar": "Puerto Itá (Ñeembucú) – Puerto Itatí (Corrientes, Argentina)",
    "fecha": "2026-12-30",
-   "detalle": "21/12 Migraciones: clausurado temporalmente por afectaciones del lado argentino. 21/12: publicado en el mapa (ne-paso-puertoita) con la ubicación que pasó Sebastián. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (Migraciones, 12:38): sigue inhabilitado (ya publicado en el mapa). Vuelve a vigente.",
+   "detalle": "21/12 Migraciones: clausurado temporalmente por afectaciones del lado argentino. 21/12: publicado en el mapa (ne-paso-puertoita) con la ubicación que pasó Sebastián. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 30/12 ABC (Migraciones, 12:38): sigue inhabilitado (ya publicado en el mapa). Vuelve a vigente. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Puerto Itá no figura en Overture",
    "fuentes": [
     {
@@ -1897,12 +1902,12 @@
   },
   {
    "id": "co-puesto-migraciones",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Puesto de control migratorio de Concepción cerrado",
    "lugar": "Puesto terrestre intrafrontera, Concepción",
    "fecha": "2026-12-30",
-   "detalle": "21/12 Migraciones: cerrado temporalmente por el avance del agua. No es un cruce fronterizo. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 HOY (Migraciones): la oficina regional y un puesto de control siguen clausurados por el agua. Vuelve a vigente. 30/12 ABC (Migraciones, 12:38): el puesto terrestre sigue inhabilitado.",
+   "detalle": "21/12 Migraciones: cerrado temporalmente por el avance del agua. No es un cruce fronterizo. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 HOY (Migraciones): la oficina regional y un puesto de control siguen clausurados por el agua. Vuelve a vigente. 30/12 ABC (Migraciones, 12:38): el puesto terrestre sigue inhabilitado. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "el comunicado no da la dirección del puesto",
    "fuentes": [
     {
@@ -2165,12 +2170,12 @@
   },
   {
    "id": "ne-paso-pasodepatria",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Paso fronterizo Paso de Patria – Paso de la Patria suspendido",
    "lugar": "Paso de Patria (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "21/12 ÚH (21:43): suspendido por el desborde del Paraná. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 22/12 ABC (20:02): figura habilitado de lunes a viernes de 07:00 a 15:00, con accesos inundados. 30/12 ABC (Migraciones, 12:38): el paso figura inhabilitado. Vuelve a vigente.",
+   "detalle": "21/12 ÚH (21:43): suspendido por el desborde del Paraná. 23/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 22/12 ABC (20:02): figura habilitado de lunes a viernes de 07:00 a 15:00, con accesos inundados. 30/12 ABC (Migraciones, 12:38): el paso figura inhabilitado. Vuelve a vigente. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "Overture no tiene el embarcadero de Paso de Patria",
    "fuentes": [
     {
@@ -2363,12 +2368,12 @@
   },
   {
    "id": "as-planta-asfaltica",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "titulo": "Planta asfáltica municipal inundada",
    "lugar": "Planta asfáltica municipal, Asunción",
    "fecha": "2026-12-30",
-   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla. 26/12 ABC (10:38): el agua cubrió por completo la sede de la Dirección de Vialidad municipal; la planta sigue sin producir. 28/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ÚH (09:50): sigue inundada y sin producir; no habrá bacheo general en Asunción por unas dos semanas. Vuelve a vigente. 30/12 ABC (11:49): sigue inundado casi todo el predio de Vialidad, en la zona baja de la Costanera Norte, y la planta no funciona; retiran el diésel por riesgo ambiental.",
+   "detalle": "24/12 ABC (intendenta): amaneció totalmente inundada y se evacuó la maquinaria. 25/12 ÚH: el 90 % de la planta está inundado y se paralizó la producción de mezcla. 26/12 ABC (10:38): el agua cubrió por completo la sede de la Dirección de Vialidad municipal; la planta sigue sin producir. 28/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 28/12 ÚH (09:50): sigue inundada y sin producir; no habrá bacheo general en Asunción por unas dos semanas. Vuelve a vigente. 30/12 ABC (11:49): sigue inundado casi todo el predio de Vialidad, en la zona baja de la Costanera Norte, y la planta no funciona; retiran el diésel por riesgo ambiental. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ubicación exacta de la planta",
    "fuentes": [
     {
@@ -2692,7 +2697,7 @@
    "titulo": "Ruta PY19: el avance del agua afecta el acceso a Alberdi",
    "lugar": "Ruta PY19, acceso a Alberdi (Ñeembucú)",
    "fecha": "2027-01-01",
-   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte. 30/12 ÚH (18:56): el río presiona sobre la PY19. No se informó un corte. 30/12 ABC (21:56): refuerzan el terraplén a 4 km del acceso a Alberdi por riesgo de erosión. No se informó un corte. 31/12 ÚH (08:23): el acceso por ruta a Alberdi se mantiene; piden transitar con máxima prudencia (la nota la llama PY09). Río a 10,97 m. 31/12 ABC (MOPC, 10:47): elevan la protección de la ruta de acceso para evitar que se corte; quedan entre 1,20 y 1,50 m entre el agua y la ruta. No se informó un corte. 31/12 ÚH (16:54): media calzada cerrada desde el km 96 hasta la rotonda de Alberdi; publicado en el mapa como ne-py19-desvioalberdi. 1/1 ABC (13:15): paso a media calzada y solo para vehículos livianos, desde el km 96 hasta la rotonda de entrada a Alberdi. Voluntarios, pobladores y maquinaria municipal repararon la ruta, pero sigue el riesgo de rotura, sobre todo en los aliviaderos.",
+   "detalle": "26/12 ABC (11:33) y ÚH (11:12): la ruta ya sufre los efectos del avance del agua y Alberdi podría quedar aislada en unos dos días. No se informó un corte. 27/12 ÚH (MOPC, 16:24): apareció un pozo de cerca de 1 m por 1 m en el km 44, por la presión del desborde y una alcantarilla obstruida. El MOPC retiró el material dañado y empezó a colocar fresado; la mezcla asfáltica está prevista para el lunes 28/12. Dice que el punto está controlado. No se informó un corte. 28/12 MOPC: desde el 26/12 coloca piedras en los taludes y desagües de unos 4 km del ramal de la PY19 que lleva a Alberdi; hay ocho líneas de alcantarillas trabajando a pleno. Los trabajos pueden seguir el 29/12. No informa un corte. 28/12 ABC (intendente): la ruta es la única salida de Alberdi, ya muestra deterioro y podría quedar inutilizable en pocos días. No se informó un corte. 29/12 ABC (06:37): es la única vía terrestre de Alberdi y sigue el riesgo de que se corte. No se informó un corte. 29/12 ABC (ANNP, 11:21): si el río llega a 10,80 m (está en 10,68 m), la ruta de acceso va a quedar cortada; las alcantarillas se están colmatando. Todavía no se informó un corte. 29/12 ABC (22:53): el MOPC refuerza el terraplén a 4 km del acceso a Alberdi por riesgo de erosión; el río está en 10,78 m. No se informó un corte. 30/12 (hasta las 09:20): ninguna nota informa un corte; el río está en 10,79 m, a 1 cm del umbral. 30/12 ABC (09:38): la ruta de acceso quedaría seriamente comprometida si el río llega a 11,20 m. No se informó un corte. 30/12 La Nación (Patrulla Caminera, 08:11): hay animales sueltos en la banquina y en la calzada de la PY19, en la zona de Alberdi, Villa Franca y Tacuaras. 30/12 HOY (14:36): sigue siendo el único acceso por tierra a Alberdi, en riesgo de cortarse. No se informó un corte. 30/12 ÚH (18:56): el río presiona sobre la PY19. No se informó un corte. 30/12 ABC (21:56): refuerzan el terraplén a 4 km del acceso a Alberdi por riesgo de erosión. No se informó un corte. 31/12 ÚH (08:23): el acceso por ruta a Alberdi se mantiene; piden transitar con máxima prudencia (la nota la llama PY09). Río a 10,97 m. 31/12 ABC (MOPC, 10:47): elevan la protección de la ruta de acceso para evitar que se corte; quedan entre 1,20 y 1,50 m entre el agua y la ruta. No se informó un corte. 31/12 ÚH (16:54): media calzada cerrada desde el km 96 hasta la rotonda de Alberdi; publicado en el mapa como ne-py19-desvioalberdi. 1/1 ABC (13:15): paso a media calzada y solo para vehículos livianos, desde el km 96 hasta la rotonda de entrada a Alberdi. Voluntarios, pobladores y maquinaria municipal repararon la ruta, pero sigue el riesgo de rotura, sobre todo en los aliviaderos. 1/1 ÚH (17:38, Cecam): ningún vehículo puede entrar a Alberdi; solo pueden salir los livianos.",
    "falta": "nada: ya está en el mapa como ne-py19-desvioalberdi",
    "fuentes": [
     {
@@ -2783,6 +2788,11 @@
     {
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/clima/2027/01/01/alberdi-vecinos-y-bomberos-repararon-la-ruta-py19-ante-el-riesgo-de-quedar-aislados-villa-oliva-casi-quedo-despoblada-por-la-inundacion/",
+     "fecha": "2027-01-01"
+    },
+    {
+     "medio": "Última Hora (Cecam)",
+     "url": "https://www.ultimahora.com/neembucu-evacuan-a-unas-320-familias-de-villa-oliva-y-225-de-villa-franca",
      "fecha": "2027-01-01"
     }
    ]
@@ -3430,12 +3440,12 @@
   },
   {
    "id": "ne-villaoliva-sanmiguel",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio San Miguel de Villa Oliva afectado por la crecida",
    "lugar": "Barrio San Miguel, Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio. 29/12 ABC (noche): el agua entró de forma masiva al barrio. 30/12 ABC: el barrio sigue inundado; a algunas zonas de la ciudad solo se llega en embarcación.",
+   "detalle": "28/12 ABC (22:15): los vecinos piden asistencia por el avance del agua; hay casas parcialmente cubiertas. La nota no da el estado de cada barrio. 29/12 ABC (noche): el agua entró de forma masiva al barrio. 30/12 ABC: el barrio sigue inundado; a algunas zonas de la ciudad solo se llega en embarcación. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Villa Oliva",
    "fuentes": [
     {
@@ -3576,12 +3586,12 @@
   },
   {
    "id": "ne-villaoliva-toropa",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Toropá de Villa Oliva inundado",
    "lugar": "Barrio Toropá, Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco). 30/12 ABC: el barrio sigue inundado; a algunas zonas de la ciudad solo se llega en embarcación.",
+   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco). 30/12 ABC: el barrio sigue inundado; a algunas zonas de la ciudad solo se llega en embarcación. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Villa Oliva",
    "fuentes": [
     {
@@ -3598,12 +3608,12 @@
   },
   {
    "id": "ne-villaoliva-vallepucu",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "barrio",
    "titulo": "Barrio Valle Pucú de Villa Oliva inundado",
    "lugar": "Barrio Valle Pucú, Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco). 30/12 ABC: el barrio sigue inundado; a algunas zonas de la ciudad solo se llega en embarcación.",
+   "detalle": "29/12 ABC (noche): el agua entró de forma masiva al barrio. El casco urbano ya está en el mapa (ne-villaoliva-casco). 30/12 ABC: el barrio sigue inundado; a algunas zonas de la ciudad solo se llega en embarcación. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "no figura en Overture en Villa Oliva",
    "fuentes": [
     {
@@ -3655,13 +3665,13 @@
   },
   {
    "id": "ne-villaoliva-acceso",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Acceso principal a Villa Oliva cortado por el agua",
    "lugar": "Acceso desde la Ruta PY19, Villa Oliva (Ñeembucú)",
    "fecha": "2026-12-30",
-   "detalle": "29/12 ABC (22:24): el agua ya cortó el acceso principal a la ciudad. 30/12 ABC (09:15): a las zonas afectadas ya solo se entra en bote o lancha. La nota no dice cuál es el acceso principal.",
+   "detalle": "29/12 ABC (22:24): el agua ya cortó el acceso principal a la ciudad. 30/12 ABC (09:15): a las zonas afectadas ya solo se entra en bote o lancha. La nota no dice cuál es el acceso principal. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "saber cuál de los tres accesos desde la PY19 es el principal: el este, viniendo de Villeta (-26.02511,-57.84309), la calle Del Rosario (-26.02687,-57.85999) o el oeste, por Soldado Erasmo Cantero (-26.02922,-57.87664), según Overture",
    "fuentes": [
     {
@@ -3678,13 +3688,13 @@
   },
   {
    "id": "ph-py05-segundo-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "corte": "precaución",
    "titulo": "Ruta PY05: riesgo de derrumbe en el segundo puente después del Nanawa",
    "lugar": "Ruta PY05, tramo Concepción – Pozo Colorado (Presidente Hayes)",
    "fecha": "2026-12-30",
-   "detalle": "29/12 ÚH (21:36): la crecida del río Paraguay erosiona las dos cabeceras del puente. Se pidió restringir los vehículos pesados; la nota no confirma ninguna restricción. La obra del lote 2 dispuso el envío de piedras para rellenar el sector, como arreglo provisorio. 30/12 MOPC: la corriente erosionó los terraplenes en las cabeceras de cinco puentes aliviaderos cerca del puente Nanawa. Los refuerzan con piedras y hay señalización preventiva; el arreglo definitivo se hará cuando baje el río. No informa corte ni restricciones, ni da el km de cada puente.",
+   "detalle": "29/12 ÚH (21:36): la crecida del río Paraguay erosiona las dos cabeceras del puente. Se pidió restringir los vehículos pesados; la nota no confirma ninguna restricción. La obra del lote 2 dispuso el envío de piedras para rellenar el sector, como arreglo provisorio. 30/12 MOPC: la corriente erosionó los terraplenes en las cabeceras de cinco puentes aliviaderos cerca del puente Nanawa. Los refuerzan con piedras y hay señalización preventiva; el arreglo definitivo se hará cuando baje el río. No informa corte ni restricciones, ni da el km de cada puente. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "saber cuál de los dos puentes es: el que está a unos 12 km del Nanawa (-23.45082,-57.56317), segundo si se cuenta el Nanawa, o el siguiente (-23.4604,-57.59622), segundo si no se lo cuenta, según Overture",
    "fuentes": [
     {
@@ -3701,13 +3711,13 @@
   },
   {
    "id": "ne-paso-cerrito",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Paso Puerto Cerrito – Yahapé cerrado",
    "lugar": "Puerto Cerrito (Ñeembucú) – Yahapé (Corrientes, Argentina)",
    "fecha": "2026-12-30",
-   "detalle": "30/12 ABC (Migraciones, 12:38): el paso está inhabilitado por la crecida.",
+   "detalle": "30/12 ABC (Migraciones, 12:38): el paso está inhabilitado por la crecida. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "embarcadero del lado paraguayo: Overture solo tiene el control de frontera del lado argentino (-27.36983,-57.65536)",
    "fuentes": [
     {
@@ -3719,13 +3729,13 @@
   },
   {
    "id": "mi-paso-panchitolopez",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "ruta",
    "corte": "total",
    "titulo": "Paso Panchito López – Itá Ibaté cerrado",
    "lugar": "Panchito López, Yabebyry (Misiones) – Puerto Itá Ibaté (Corrientes, Argentina)",
    "fecha": "2026-12-30",
-   "detalle": "30/12 ABC (Migraciones, 12:38): el paso está inhabilitado por la crecida.",
+   "detalle": "30/12 ABC (Migraciones, 12:38): el paso está inhabilitado por la crecida. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "embarcadero del lado paraguayo: Overture solo tiene un punto del poblado (-27.38761,-57.28709)",
    "fuentes": [
     {
@@ -3739,27 +3749,32 @@
    "id": "ne-villafranca",
    "estado": "vigente",
    "tipo": "barrio",
-   "titulo": "Villa Franca inundada: 150 familias afectadas",
+   "titulo": "Villa Franca inundada: 225 familias evacuadas",
    "lugar": "Villa Franca (Ñeembucú)",
-   "fecha": "2026-12-30",
-   "detalle": "30/12 ÚH (18:56): Villa Franca está inundada y hay 150 familias afectadas. Antecedente: 29/12, tres barrios afectados, entre ellos Pasito (60 % inundado).",
+   "fecha": "2027-01-01",
+   "detalle": "30/12 ÚH (18:56): Villa Franca está inundada y hay 150 familias afectadas. Antecedente: 29/12, tres barrios afectados, entre ellos Pasito (60 % inundado). 1/1 ÚH (17:38, Cecam): siguen la contención y la evacuación; 225 familias evacuadas (787 personas), 50 de ellas ese día. Menciona una ruta habilitada a media calzada, sin decir cuál ni el km. No dice si hay agua en el casco urbano.",
    "falta": "saber si el agua entró al casco urbano y a qué barrios",
    "fuentes": [
     {
      "medio": "Última Hora",
      "url": "https://www.ultimahora.com/neembucu-en-emergencia-hidrica-con-mas-de-2-500-familias-afectadas",
      "fecha": "2026-12-30"
+    },
+    {
+     "medio": "Última Hora (Cecam)",
+     "url": "https://www.ultimahora.com/neembucu-evacuan-a-unas-320-familias-de-villa-oliva-y-225-de-villa-franca",
+     "fecha": "2027-01-01"
     }
    ]
   },
   {
    "id": "co-estribodeplata-puente",
-   "estado": "vigente",
+   "estado": "previo",
    "tipo": "puente",
    "titulo": "Puente derribado en Estribo de Plata",
    "lugar": "Ruta Estribo de Plata – Paso Mbutú (Concepción)",
    "fecha": "2026-12-30",
-   "detalle": "30/12 ABC (19:18): el agua derribó un puente y se llevó casi todo el asfalto de un tramo de la ruta a Paso Mbutú. Los vecinos abrieron un camino alternativo.",
+   "detalle": "30/12 ABC (19:18): el agua derribó un puente y se llevó casi todo el asfalto de un tramo de la ruta a Paso Mbutú. Los vecinos abrieron un camino alternativo. 1/1: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
    "falta": "ubicación del puente: Estribo de Plata no figura en Overture; podría ser el mismo daño de co-aquidaban-pasombutu",
    "fuentes": [
     {
