@@ -25,9 +25,9 @@
 #mapaReporte .leaflet-bar{border:0;box-shadow:var(--sombra)}
 #mapaReporte .leaflet-bar a{width:40px;height:40px;line-height:40px;color:var(--ink)}
 #reporte fieldset{min-width:0;margin:16px 0 0;padding:0;border:0}
-#reporte legend,#reporte>label,#datosInundacion>label,.etiqueta{display:block;margin:16px 0 7px;padding:0;font-size:17px;font-weight:600}
+#reporte legend,#reporte>label,#datosInundacion>label,#reporte .etiqueta{display:block;margin:16px 0 7px;padding:0;font-size:17px;font-weight:600}
 #reporte legend{margin-top:0}
-#reporte legend small,#reporte>label small,#datosInundacion>label small,.etiqueta small{font-weight:400}
+#reporte legend small,#reporte>label small,#datosInundacion>label small,#reporte .etiqueta small{font-weight:400}
 .opciones,#adjuntar{display:flex;gap:8px}
 .opciones label{
   position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;padding:6px 3px;

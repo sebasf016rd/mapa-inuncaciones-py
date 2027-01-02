@@ -63,21 +63,23 @@ function globo(p, llegar) {
   return caja;
 }
 
-export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar, observarAyuda}) {
-  const capa = L.layerGroup([], {attribution: `Refugios: <a href="${PORTAL}">Municipalidad de Asunción</a> y medios`}).addTo(map);
+export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar, observarAyuda, inicial = true, alActualizar}) {
+  const capa = L.layerGroup([], {attribution: `Refugios: <a href="${PORTAL}">Municipalidad de Asunción</a> y medios`});
+  if (inicial) capa.addTo(map);
   controlCapas.addOverlay(capa, 'Refugios');
   const info = crear('div', '', 'info-refugio');
   info.innerHTML = CASA;
   const total = crear('span');
   info.append(total);
   document.querySelector('.leyenda').append(info);
-  let aportes = [];
+  let aportes = [], cantidad = 0;
   let municipales = MUNICIPALES, fecha = FECHA, dibujada;
   function mostrar() {
     const clave = diaPY.format(ahora()) + fecha;
     if (clave === dibujada) return;
     dibujada = clave;
     const lista = reunir(municipales, fecha, ahora(), aportes);
+    cantidad = lista.length;
     grupos.poner(capa, lista.map((p, i) => {
       // De cerca, los que comparten el punto se dibujan uno al lado del otro para poder tocarlos.
       const juntos = lista.slice(0, i).filter(q => Math.abs(q.lat - p.lat) < 1e-4 && Math.abs(q.lon - p.lon) < 1e-4).length;
@@ -91,9 +93,11 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar, obs
       return {clave: ['refugio', p.id, p.visto, p.familias, p.confirmado].join('/'), posicion: L.latLng(p.lat, p.lon),
         tipo: 'refugio', cantidad: 1, comunitario: p.comunitario, dibujo: marca, simbolo: CASA, confirmado: p.confirmado};
     }));
-    total.textContent = 'Refugios · ' + lista.length;
+    total.textContent = 'Refugios · ' + cantidad;
+    info.hidden = !cantidad || !map.hasLayer(capa);
+    alActualizar?.(capa, cantidad);
   }
-  capa.on('add remove', () => { info.hidden = !map.hasLayer(capa); });
+  capa.on('add remove', () => { info.hidden = !cantidad || !map.hasLayer(capa); });
   mostrar();
   setInterval(mostrar, 60000);
   observarAyuda('refugio', puntos => { aportes = puntos; dibujada = null; mostrar(); });

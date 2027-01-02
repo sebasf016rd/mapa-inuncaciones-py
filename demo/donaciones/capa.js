@@ -52,20 +52,22 @@ function globo(p, llegar) {
   return caja;
 }
 
-export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar, observarAyuda}) {
-  const capa = L.layerGroup([], {attribution: `Donaciones: <a href="${TABLERO}">Esri Paraguay</a>`}).addTo(map);
+export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar, observarAyuda, inicial = true, alActualizar}) {
+  const capa = L.layerGroup([], {attribution: `Donaciones: <a href="${TABLERO}">Esri Paraguay</a>`});
+  if (inicial) capa.addTo(map);
   controlCapas.addOverlay(capa, 'Puntos de donación');
   const info = crear('div', '', 'info-donacion');
   info.innerHTML = CORAZON;
   const total = crear('span');
   info.append(total);
   document.querySelector('.leyenda').append(info);
-  let dia, aportes = [];
+  let dia, aportes = [], cantidad = 0;
   function mostrar() {
     const hoy = diaPY.format(ahora());
     if (hoy === dia) return;
     dia = hoy;
     const lista = vigentes([...PUNTOS, ...aportes], ahora());
+    cantidad = lista.length;
     grupos.poner(capa, lista.map(p => {
       const titulo = 'Punto de donación: ' + p.nombre;
       const marca = L.marker([p.lat, p.lon], {title: titulo, alt: titulo, zIndexOffset: -100,
@@ -74,10 +76,11 @@ export function iniciar({map, controlCapas, margenes, grupos, ahora, llegar, obs
       }).bindPopup(() => globo(p, llegar), {maxWidth: 300, maxHeight: 260, ...margenes});
       return {clave: `donacion/${p.id}/${p.confirmado}`, posicion: L.latLng(p.lat, p.lon), tipo: 'donacion', cantidad: 1, comunitario: p.comunitario, dibujo: marca, simbolo: CORAZON, confirmado: p.confirmado};
     }));
-    total.textContent = 'Puntos de donación · ' + lista.length;
-    info.hidden = !lista.length || !map.hasLayer(capa);
+    total.textContent = 'Puntos de donación · ' + cantidad;
+    info.hidden = !cantidad || !map.hasLayer(capa);
+    alActualizar?.(capa, cantidad);
   }
-  capa.on('add remove', () => { info.hidden = !map.hasLayer(capa); });
+  capa.on('add remove', () => { info.hidden = !cantidad || !map.hasLayer(capa); });
   mostrar();
   // La página puede quedar abierta de un día para el otro.
   setInterval(mostrar, 60000);

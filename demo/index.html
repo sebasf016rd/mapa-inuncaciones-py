@@ -34,7 +34,7 @@ const PARAGUAY = [[-27.61, -62.65], [-19.29, -54.26]];
 const dosColumnasInicio = matchMedia('(min-width:900px),(min-width:480px) and (max-height:520px)');
 function vistaPais(ancho, alto){
   // Alto libre arriba y abajo: buscador y leyenda en el celular; en pantallas anchas, la leyenda abajo a la derecha, junto a Encarnación.
-  const [arriba, abajo] = dosColumnasInicio.matches ? [16, 75] : [125, 150];
+  const [arriba, abajo] = dosColumnasInicio.matches ? [16, 75] : [112, 56];
   const libre = Math.max(alto - arriba - abajo, alto / 2);
   const y = lat => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) * 128; // píxeles en z0
   const [[s, o], [n, e]] = PARAGUAY;
@@ -108,12 +108,11 @@ if (!conexionLenta && !puntoInicial) {
 <!-- /solo-demo -->
 <header class="marca"><h1>Mapa de inundaciones</h1></header>
 <nav class="pestanas" aria-label="Secciones">
-  <a href="#mapa" aria-current="page"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg></span>Mapa</a>
-  <a href="#luz" id="pestanaLuz" aria-label="Luz · Electricidad" hidden><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg></span>Luz</a>
-  <a href="#pronostico"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg></span>Pronóstico</a>
-  <a href="#avisos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><b id="numAvisos" hidden></b></span>Avisos</a>
-  <a href="#reportar"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>Reportar</a>
-  <a href="contacto/"><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Contacto</a>
+  <a href="#mapa" aria-current="page"><span class="pildora"><span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14m6-12v14"/></svg></span><span class="etiqueta">Mapa</span></span></a>
+  <a href="#avisos"><span class="pildora"><span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20.5H2zM12 10v5m0 2.8v.1"/></svg><b id="numAvisos" hidden></b></span><span class="etiqueta">Avisos</span></span></a>
+  <a href="#reportar"><span class="pildora"><span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="etiqueta">Reportar</span></span></a>
+  <a href="#pronostico"><span class="pildora"><span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 15a4.5 4.5 0 0 1 0-9 6 6 0 0 1 11.3 1.5 3.8 3.8 0 0 1-.3 7.5M9 14l-1.5 4m5.5-4-1.5 4m5.5-4-1.5 4"/></svg></span><span class="etiqueta">Pronóstico</span></span></a>
+  <a href="#luz" id="pestanaLuz" aria-label="Luz · Electricidad" hidden><span class="pildora"><span class="icono"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 2-11 12h8l-1 8 11-13h-8z"/></svg></span><span class="etiqueta">Luz</span></span></a>
 </nav>
 <main aria-label="Mapa de zonas inundables">
   <div id="map"></div>
@@ -122,6 +121,16 @@ if (!conexionLenta && !puntoInicial) {
     <div id="niveles-mapa"><b>Riesgo</b></div>
     <p><a href="acerca/">Información orientativa</a>. Emergencias: <b>911</b></p>
   </div>
+  <button type="button" id="botonFuentes" aria-expanded="false" aria-controls="panelFuentes" aria-label="Fuentes y créditos">i</button>
+  <div id="panelFuentes" role="dialog" aria-label="Fuentes y créditos" hidden>
+    <div class="cabecera-fuentes">
+      <b>Fuentes y créditos</b>
+      <button type="button" id="cerrarFuentes" aria-label="Cerrar fuentes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <p id="textoFuentes"></p>
+    <p>Información orientativa. Emergencias: <b>911</b>.</p>
+    <nav class="enlaces-fuentes" aria-label="Información del sitio"><a href="acerca/">Acerca del mapa</a> · <a href="privacidad/">Privacidad</a> · <a class="contacto" href="contacto/">Contacto</a></nav>
+  </div>
 </main>
 
 <!-- Fuera de lo que se esconde con una ficha o un globo abiertos: si no, el cambio no se anuncia. -->
@@ -129,17 +138,22 @@ if (!conexionLenta && !puntoInicial) {
 <section id="inundaciones" aria-label="Buscar y consultar">
   <form id="busca" autocomplete="off">
     <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
-    <input id="q" type="search" placeholder="Buscá tu dirección o barrio" aria-label="Buscar dirección o barrio">
+    <input id="q" type="search" placeholder="Buscá dirección o tocá el mapa" aria-label="Buscar dirección o barrio">
     <ul id="res" aria-label="Resultados" hidden></ul>
   </form>
-  <select id="zona" aria-label="Ir a una zona" disabled><option value="" hidden>Elegir zona</option></select>
-  <button id="yo" class="boton prim" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg>Mi ubicación</button>
-  <p id="ayuda">Buscá una dirección, usá tu ubicación o tocá un punto del mapa para ver su riesgo.</p>
-  <a class="boton" id="crecidas" href="crecidas/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2.5-2 4.5-2 2.5 2 4.5 2M3 20c2 0 2-2 4.5-2s2.5 2 4.5 2 2.5-2 4.5-2 2.5 2 4.5 2M12 3v7m-3-3 3 3 3-3"/></svg>Crecidas de los ríos</a>
-  <div id="accesoCamino" hidden>
-    <a class="boton" id="abrirLlegar" href="#llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg><span id="textoLlegar">¿Puedo llegar?</span></a>
-    <button class="boton" type="button" id="quitarCamino" aria-label="Quitar el camino del mapa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Quitar</button>
+  <div id="barraRapida" role="toolbar" aria-label="Filtros y accesos rápidos">
+    <button type="button" class="chip-capa chip-cortes" id="chipCortes" aria-pressed="true"><i aria-hidden="true"></i><span>Cortes</span></button>
+    <button type="button" class="chip-capa chip-refugios" id="chipRefugios" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Refugios</span></button>
+    <button type="button" class="chip-capa chip-donaciones" id="chipDonaciones" aria-pressed="false" hidden><i aria-hidden="true"></i><span>Donaciones</span></button>
+    <div id="accesoCamino" hidden>
+      <a class="boton" id="abrirLlegar" href="#llegar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></svg><span id="textoLlegar">¿Puedo llegar?</span></a>
+      <button class="boton" type="button" id="quitarCamino" aria-label="Quitar el camino del mapa" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>Quitar</button>
+    </div>
+    <a class="boton" id="crecidas" href="crecidas/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c2 0 2-2 4.5-2S10 15 12 15s2.5-2 4.5-2 2.5 2 4.5 2M3 20c2 0 2-2 4.5-2s2.5 2 4.5 2 2.5-2 4.5-2 2.5 2 4.5 2M12 3v7m-3-3 3 3 3-3"/></svg><span>Crecidas<span class="solo-panel"> de los ríos</span></span></a>
+    <select id="zona" aria-label="Ir a una zona" disabled><option value="" hidden>Elegir zona</option></select>
   </div>
+  <button id="yo" class="boton prim" type="button" aria-label="Mi ubicación"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/><circle cx="12" cy="12" r="1.5"/></svg><span class="solo-panel">Mi ubicación</span></button>
+  <p id="ayuda">Buscá una dirección, usá tu ubicación o tocá un punto del mapa para ver su riesgo.</p>
   <div id="estado" hidden>
     <button type="button" aria-label="Cerrar" id="cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     <div id="estadoTxt" role="status"></div>
@@ -486,7 +500,7 @@ const map = L.map('map',{zoomControl:false,attributionControl:false,fadeAnimatio
 // Ya con el tamaño real del mapa: normalmente coincide con la estimación de arriba.
 const vista0 = puntoInicial ? {centro: puntoInicial, zoom: ZOOM_PUNTO} : vistaPais(map.getSize().x, map.getSize().y);
 map.setView(vista0.centro, vista0.zoom);
-L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autorZonas)
+const controlCreditos = L.control.attribution({position:'bottomleft', prefix:false}).addAttribution('Zonas: ' + CFG.autorZonas)
   .addAttribution(creditoWeb)
   .addAttribution('Agua: <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover</a>').addTo(map);
 
@@ -600,11 +614,55 @@ let vista = 'mapa', tiempo, formulario, limpiarDespejar;
 // Punto de la ficha. Uno tocado en el mapa pasa solo a Reportar la próxima vez que se abre; el botón de la ficha lo pasa siempre.
 let consultado = null, pasarPunto = false, lugarReporte = null;
 // Lugar que ocupan los controles. Los globos leen estos márgenes cada vez que se abren.
-const margenArriba = [12, 130], margenAbajo = [12, 90];
+const margenArriba = [12, 112], margenAbajo = [12, 56];
 const margenes = {autoPanPaddingTopLeft: margenArriba, autoPanPaddingBottomRight: margenAbajo};
 const leyenda = document.querySelector('.leyenda');
+const botonFuentes = $('botonFuentes'), panelFuentes = $('panelFuentes');
+const CREDITOS_AYUDA = [
+  'Refugios: <a href="https://emergencia.asuncion.gov.py/">Municipalidad de Asunción</a> y medios',
+  'Donaciones: <a href="https://esri-paraguay.maps.arcgis.com/apps/dashboards/39a0fdc36c874b05ac6f43f8964d7104">Esri Paraguay</a>'
+];
+function actualizarFuentes() {
+  const vistos = new Set(), partes = [];
+  const sumar = html => {
+    if (!html || vistos.has(html)) return;
+    vistos.add(html);
+    partes.push(html);
+  };
+  for (const [html, n] of Object.entries(controlCreditos._attributions || {})) if (n > 0) sumar(html);
+  if (conCamino) for (const html of CREDITOS_AYUDA) sumar(html);
+  $('textoFuentes').innerHTML = partes.join(' · ');
+  for (const a of $('textoFuentes').querySelectorAll('a')) {
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+  }
+}
+function cerrarFuentes(devolverFoco = false) {
+  if (panelFuentes.hidden) return;
+  panelFuentes.hidden = true;
+  botonFuentes.setAttribute('aria-expanded', 'false');
+  if (devolverFoco) botonFuentes.focus({preventScroll: true});
+}
+botonFuentes.onclick = () => {
+  if (!panelFuentes.hidden) return cerrarFuentes();
+  actualizarFuentes();
+  panelFuentes.hidden = false;
+  botonFuentes.setAttribute('aria-expanded', 'true');
+  $('cerrarFuentes').focus({preventScroll: true});
+};
+$('cerrarFuentes').onclick = () => cerrarFuentes(true);
+document.addEventListener('click', e => {
+  if (!panelFuentes.hidden && !e.target.closest('#panelFuentes, #botonFuentes')) cerrarFuentes();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !panelFuentes.hidden) {
+    cerrarFuentes(panelFuentes.contains(document.activeElement) || document.activeElement === botonFuentes);
+  }
+});
+map.on('click dragstart zoomstart popupopen', () => cerrarFuentes());
 let ultimoTapado = -1, ultimoTamanoMapa = '';
 function acomodar() {
+  if (dosColumnas.matches) cerrarFuentes();
   principal.inert = vista === 'pronostico' || (vista !== 'mapa' && !dosColumnas.matches);
   // Al lado del panel, los créditos van a la izquierda de la leyenda. Si ahí no entran, van encima de ella y a lo ancho.
   const encima = dosColumnas.matches && leyenda.offsetWidth > 0 && principal.clientWidth - leyenda.offsetWidth < 190;
@@ -617,10 +675,10 @@ function acomodar() {
     document.body.style.setProperty('--tapado', tapado + 'px');
   }
   const baja = innerHeight <= 620;  // pantalla chica: el globo reemplaza a la leyenda y los botones
-  margenArriba[1] = dosColumnas.matches ? 12 : baja ? 76 : 130;
-  margenAbajo[1] = baja ? 12 : 90;
+  margenArriba[1] = dosColumnas.matches ? 12 : baja ? 76 : 112;
+  margenAbajo[1] = dosColumnas.matches ? (baja ? 12 : 90) : baja ? 12 : 56;
   // Con un camino dibujado, su estado queda a la vista encima del globo.
-  if (baja && !dosColumnas.matches && !$('quitarCamino').hidden) margenArriba[1] = innerHeight <= 420 ? 60 : 122;
+  if (baja && !dosColumnas.matches && !$('quitarCamino').hidden) margenArriba[1] = innerHeight <= 420 ? 60 : 112;
   const tam = principal.clientWidth + 'x' + principal.clientHeight;
   if (tam !== ultimoTamanoMapa) {
     ultimoTamanoMapa = tam;
@@ -628,6 +686,7 @@ function acomodar() {
   }
 }
 async function cambiarVista() {
+  cerrarFuentes();
   if ($('permisoGPS').open) $('permisoGPS').close('cancelar');
   const punto = location.hash === hashInicial ? puntoInicial : puntoCompartido(location.hash);
   const clave = location.hash.slice(1);
@@ -733,12 +792,32 @@ const satelite = L.layerGroup([
     attribution:'Imágenes © Esri, Maxar, Earthstar Geographics y la comunidad GIS'}),
   L.tileLayer(esri+'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxZoom:19, maxNativeZoom:18})  // nombres de ciudades y límites
 ]);
-const capaVig = L.layerGroup().addTo(map), capaPrev = L.layerGroup().addTo(map);
+const capaVig = L.layerGroup().addTo(map), capaPrev = L.layerGroup();
 const controlCapas = L.control.layers({'Mapa': osm, 'Satélite': satelite},
   {'Avisos vigentes': capaVig, 'Avisos previos': capaPrev}, {position:'topright', collapsed:true}).addTo(map);
 const botonCapas = controlCapas.getContainer().querySelector('.leaflet-control-layers-toggle');
-botonCapas.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg>Capas';
+botonCapas.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 4 9 5-9 5-9-5zM3 14l9 5 9-5"/></svg><span class="solo-panel">Capas</span>';
+botonCapas.setAttribute('aria-label', 'Capas');
 botonCapas.removeAttribute('title');
+const chipsCapa = new Map();
+function sincronizarChip(capa) {
+  const boton = chipsCapa.get(capa);
+  if (boton) boton.setAttribute('aria-pressed', String(map.hasLayer(capa)));
+}
+function vincularChipCapa(boton, capa) {
+  chipsCapa.set(capa, boton);
+  boton.onclick = () => {
+    if (map.hasLayer(capa)) map.removeLayer(capa);
+    else map.addLayer(capa);
+  };
+  sincronizarChip(capa);
+}
+vincularChipCapa($('chipCortes'), capaVig);
+map.on('layeradd layerremove overlayadd overlayremove', ({layer}) => {
+  sincronizarChip(layer);
+  actualizarFuentes();
+});
+actualizarFuentes();
 L.control.zoom({position:'topright', zoomInTitle:'Acercar', zoomOutTitle:'Alejar'}).addTo(map);
 import('./despejar.js').then(m => { limpiarDespejar = m.despejar(map); });
 
@@ -1161,6 +1240,7 @@ function aplicarAvisos(R, fecha, tardia) {
     if (b.dataset.estado === 'vigente') {
       $('numAvisos').textContent = n;
       $('numAvisos').hidden = !n;
+      $('chipCortes').querySelector('span').textContent = n ? 'Cortes · ' + n : 'Cortes';
     }
   }
   revisarAvisos();
@@ -1423,6 +1503,7 @@ function completar(lat, lng, turno, quieto) {
   });
 }
 function mostrar(html, consultando = false){
+  cerrarFuentes();
   $('estado').classList.toggle('consultando', consultando);
   $('estadoTxt').innerHTML = html;
   $('estadoMas').hidden = true;
@@ -1594,6 +1675,13 @@ if (conCamino) {
   document.head.append(hoja);
   Promise.all([import('./refugios/capa.js'), grupos, import('./comunidad/datos.js')])
     .then(([m, g, {observarAyuda}]) => m.iniciar({map, controlCapas, margenes, grupos: g, observarAyuda,
+      inicial: dosColumnas.matches,
+      alActualizar(capa, n) {
+        const chip = $('chipRefugios');
+        chip.querySelector('span').textContent = n ? 'Refugios · ' + n : 'Refugios';
+        chip.hidden = !n;
+        vincularChipCapa(chip, capa);
+      },
       ahora: horaServidor, llegar: (punto, nombre) => abrirCamino().then(c => c?.usar(punto, nombre))}))
     .catch(() => console.warn('No se pudo iniciar la capa de refugios.'));
 }
@@ -1605,6 +1693,13 @@ if (conCamino) {
   document.head.append(hoja);
   Promise.all([import('./donaciones/capa.js'), grupos, import('./comunidad/datos.js')])
     .then(([m, g, {observarAyuda}]) => m.iniciar({map, controlCapas, margenes, grupos: g, observarAyuda,
+      inicial: dosColumnas.matches,
+      alActualizar(capa, n) {
+        const chip = $('chipDonaciones');
+        chip.querySelector('span').textContent = n ? 'Donaciones · ' + n : 'Donaciones';
+        chip.hidden = !n;
+        vincularChipCapa(chip, capa);
+      },
       ahora: horaServidor, llegar: (punto, nombre) => abrirCamino().then(c => c?.usar(punto, nombre))}))
     .catch(() => console.warn('No se pudo iniciar la capa de donaciones.'));
 }

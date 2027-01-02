@@ -89,7 +89,7 @@ export function desplazar({x, y}, ocupados, cajas = [], tam, {ancho = 46, alto =
 
 function controles(mapa) {
   const {left, top} = mapa.getBoundingClientRect();
-  const selector = '#map .leaflet-control, .leyenda, #yo, #crecidas, #abrirLlegar, #busca, #zona';
+  const selector = '#map .leaflet-control, .leyenda, #yo, #crecidas, #abrirLlegar, #busca, #zona, #barraRapida, #botonFuentes';
   return [...document.querySelectorAll(selector)].filter(e => e.offsetWidth).map(e => {
     const r = e.getBoundingClientRect();
     return {left: r.left - left, right: r.right - left, top: r.top - top, bottom: r.bottom - top};

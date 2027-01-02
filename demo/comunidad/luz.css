@@ -1,9 +1,5 @@
 #pestanaLuz[aria-current] svg{fill:var(--verde)}
-@media(max-width:899px) and (min-height:521px),(max-width:479px){
-  .pestanas a>span{padding-inline:10px}
-  #numAvisos{left:25px}
-}
-@media(max-width:360px),(min-width:480px) and (max-height:520px){
+@media(min-width:480px) and (max-height:520px){
   .pestanas{padding-inline:3px}
   .pestanas a{font-size:12px;min-width:44px}
 }

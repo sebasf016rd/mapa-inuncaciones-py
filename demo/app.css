@@ -46,15 +46,19 @@ small{font-size:14px;color:var(--gris)}
 main,body>section{grid-area:cuerpo}
 body>section:not(#inundaciones):not(#pronostico){background:#fff;z-index:3;overflow:auto;overscroll-behavior:contain}
 
-/* Pestañas. Cada una recibe el ancho de su texto más una parte igual del resto, para que entren cinco en 320 px. */
-.pestanas{grid-area:tabs;z-index:4;display:flex;background:#fff;border-top:1px solid var(--line);padding:4px 6px max(6px,env(safe-area-inset-bottom))}
-.pestanas a{flex:1 1 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;color:var(--gris);font-size:13px;line-height:1.2;text-decoration:none}
-.pestanas a>span{position:relative;display:flex;padding:2px 14px;border-radius:14px}
-.pestanas svg{width:24px;height:24px}
-.pestanas a[aria-current]{color:var(--verde);font-weight:600}
-.pestanas a[aria-current]>span{background:var(--verde-claro)}
+/* Pestañas. En el celular muestran solo la etiqueta de la pestaña activa en forma de píldora. */
+.pestanas{grid-area:tabs;z-index:4;display:flex;align-items:center;gap:2px;background:#fff;border-top:1px solid var(--line);padding:4px 8px max(6px,env(safe-area-inset-bottom))}
+.pestanas a{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-height:46px;color:var(--gris);text-decoration:none}
+.pestanas .pildora{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.pestanas .icono{position:relative;display:flex;align-items:center;justify-content:center}
+.pestanas svg{width:22px;height:22px}
+.pestanas .etiqueta{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:inherit}
+.pestanas a[aria-current]{flex:0 0 auto;color:var(--verde)}
+.pestanas a[aria-current] .pildora{padding:6px 14px;background:var(--verde-claro);color:var(--verde);font-size:14px;font-weight:600;line-height:1.2}
+.pestanas a[aria-current] .etiqueta{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+.pestanas a[aria-current] .pildora:has(#numAvisos:not([hidden])){gap:14px}
 .pestanas a:focus-visible{outline-offset:-3px}
-#numAvisos{position:absolute;top:-4px;left:28px;min-width:20px;padding:0 5px;border-radius:9px;background:var(--rojo);color:#fff;font:600 12px/18px var(--texto);text-align:center}
+#numAvisos{position:absolute;top:-6px;left:12px;min-width:18px;padding:0 4px;border-radius:9px;background:var(--rojo);color:#fff;font:600 11px/17px var(--texto);text-align:center}
 
 /* Mapa */
 main{position:relative;z-index:0;isolation:isolate}
@@ -62,7 +66,7 @@ main{position:relative;z-index:0;isolation:isolate}
 #map.leaflet-container{font-family:var(--texto)}
 .base{filter:saturate(.4)}
 .riesgo .leaflet-tile{image-rendering:pixelated;image-rendering:crisp-edges}
-#map .leaflet-top{top:66px}
+#map .leaflet-top{top:112px}
 #map .leaflet-bottom{bottom:var(--tapado)}
 #map .leaflet-control-attribution{max-width:calc(100vw - 190px);margin:0 0 8px 8px;padding:1px 6px;border-radius:4px;background:#ffffffe0;color:var(--gris);font-size:11px}
 #map .leaflet-bar{margin-right:12px;border:0;box-shadow:var(--sombra)}
@@ -73,21 +77,32 @@ main{position:relative;z-index:0;isolation:isolate}
 #niveles-mapa i{width:14px;height:14px;border-radius:3px;border:1px solid}
 .leyenda p{margin:2px 0 0;color:var(--gris)}
 .leyenda p b{color:var(--ink)}
-
-/* Dejar más mapa libre en el celular sin quitar las cifras ni los créditos. */
 :where(.leyenda:has(.info-refugio)){display:flex;flex-wrap:wrap;column-gap:12px}
 .leyenda>.info-refugio{order:1}
 .leyenda>.info-donacion{order:2}
 .leyenda>:not(.info-refugio,.info-donacion){flex-basis:100%}
-@media(max-width:479px) and (max-height:700px){
-  .leyenda:has(.info-refugio){padding:5px 8px;font-size:12px;line-height:1.3}
-  body:has(.info-refugio) #map .leaflet-control-attribution{line-height:1.2}
+
+/* Créditos plegables del mapa en el celular */
+#botonFuentes{
+  position:absolute;z-index:500;left:12px;bottom:12px;width:32px;height:32px;padding:0;
+  display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;
+  background:#fffffff5;color:var(--gris);box-shadow:var(--sombra);font:italic 700 15px/1 Georgia,serif;
 }
-@media(max-width:479px) and (max-height:620px){
-  body:has(.info-refugio) #yo{width:46px;min-height:46px;padding:0;font-size:0;gap:0}
-  body:has(.info-refugio) #map .leaflet-control-attribution{max-width:60vw}
-  body:has(.info-refugio) :is(#crecidas,#abrirLlegar) svg{display:none}
+#botonFuentes:hover{background:var(--suave-fondo);color:var(--ink)}
+#botonFuentes[aria-expanded=true]{background:var(--verde);border-color:var(--verde);color:#fff}
+#panelFuentes{
+  position:absolute;z-index:501;left:12px;right:12px;bottom:52px;max-height:calc(100% - 120px);
+  overflow:auto;padding:12px 14px;border-radius:12px;background:#fff;box-shadow:0 4px 18px #14282b38;font-size:13px;line-height:1.45;
 }
+.cabecera-fuentes{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cabecera-fuentes b{font-size:14px}
+#cerrarFuentes{width:32px;height:32px;margin:-4px -6px -4px 0;padding:0;display:grid;place-items:center;border:0;border-radius:8px;background:none;color:var(--gris)}
+#cerrarFuentes:hover{background:var(--suave-fondo);color:var(--ink)}
+#cerrarFuentes svg{width:18px;height:18px}
+#panelFuentes p{margin:0 0 8px;color:var(--gris)}
+#panelFuentes p b{color:var(--ink)}
+.enlaces-fuentes{padding-top:8px;border-top:1px solid var(--line);font-weight:600}
+.enlaces-fuentes a{text-underline-offset:3px}
 
 /* Botón Capas sobre el control de Leaflet */
 #map .leaflet-control-layers{border:0;border-radius:10px;box-shadow:var(--sombra);margin-right:12px;color:var(--ink)}
@@ -127,27 +142,47 @@ main{position:relative;z-index:0;isolation:isolate}
 .pop .vigente{background:var(--rojo);color:#fff}
 .pop .previo{background:var(--amarillo);color:var(--ink)}
 
-/* Buscador y resultado. La vista deja pasar los toques al mapa. */
+/* Buscador, barra rápida y resultado. La vista deja pasar los toques al mapa. */
 #inundaciones{position:relative;z-index:1;pointer-events:none}
 #inundaciones>*{pointer-events:auto}
-#busca{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;align-items:center;height:52px;padding-left:4px;background:#fff;border-radius:12px;box-shadow:var(--sombra)}
+#busca{position:absolute;z-index:2;top:12px;left:12px;right:12px;display:flex;align-items:center;height:48px;padding-left:4px;background:#fff;border-radius:12px;box-shadow:var(--sombra)}
 #busca:focus-within{outline:3px solid var(--orange);outline-offset:2px}
 #busca button[type=submit]{width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--gris)}
 #q{flex:1;height:44px;border:0;padding:0 8px 0 2px;background:none;outline:none;font-size:16px}
-#res{position:absolute;top:58px;left:0;right:0;max-height:50vh;overflow:auto;margin:0;padding:4px 0;list-style:none;background:#fff;border-radius:12px;box-shadow:0 6px 20px #0003}
+#res{position:absolute;top:54px;left:0;right:0;max-height:50vh;overflow:auto;margin:0;padding:4px 0;list-style:none;background:#fff;border-radius:12px;box-shadow:0 6px 20px #0003}
 #res button,#res p{width:100%;margin:0;padding:11px 16px;border:0;background:none;text-align:left;font-size:15px;line-height:1.3}
 #res button:hover{background:var(--suave-fondo)}
-#zona{
-  position:absolute;top:76px;left:12px;max-width:min(230px,calc(100% - 140px));height:44px;padding:0 36px 0 14px;text-overflow:ellipsis;
-  border:0;border-radius:10px;box-shadow:var(--sombra);font-size:15px;font-weight:600;appearance:none;cursor:pointer;
-  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314282b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center/18px;
+#barraRapida{
+  position:absolute;z-index:1;top:68px;left:0;right:0;display:flex;align-items:center;gap:6px;
+  padding:2px 12px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
 }
-#yo{position:absolute;right:12px;bottom:calc(var(--tapado) + 12px);min-height:50px;padding:0 18px;border-radius:25px;box-shadow:0 2px 10px #14282b55}
+#barraRapida::-webkit-scrollbar{display:none}
+.chip-capa{
+  flex:none;display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;
+  border:1px solid #d5dedc;border-radius:999px;background:#fff;color:var(--ink);
+  box-shadow:var(--sombra);font-size:13px;font-weight:600;line-height:1;white-space:nowrap;
+}
+.chip-capa i{width:9px;height:9px;border-radius:50%;flex:none;background:currentColor}
+.chip-cortes i{background:var(--rojo)}
+.chip-refugios i{background:#1d4f91}
+.chip-donaciones i{background:#a3246f}
+.chip-capa[aria-pressed=true]{color:#fff;border-color:transparent}
+.chip-capa[aria-pressed=true] i{background:#fff}
+.chip-cortes[aria-pressed=true]{background:var(--rojo)}
+.chip-refugios[aria-pressed=true]{background:#1d4f91}
+.chip-donaciones[aria-pressed=true]{background:#a3246f}
+#zona{
+  position:static;flex:none;max-width:155px;height:34px;padding:0 30px 0 12px;text-overflow:ellipsis;
+  border:1px solid #d5dedc;border-radius:999px;box-shadow:var(--sombra);font-size:13px;font-weight:600;appearance:none;cursor:pointer;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314282b' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center/16px;
+}
+#yo{position:absolute;right:12px;bottom:calc(var(--tapado) + 12px);width:48px;min-height:48px;height:48px;padding:0;gap:0;border-radius:50%;box-shadow:0 2px 10px #14282b55}
 #ayuda{display:none}
-/* Acceso al visor de crecidas (crecidas/): debajo de la zona en el celular, a lo ancho en el panel. */
-#crecidas{position:absolute;top:128px;left:12px;flex:none;min-height:40px;padding:0 12px;gap:6px;font-size:14px;box-shadow:var(--sombra);border:0}
-#crecidas svg{width:20px;height:20px}
-.con-estado #crecidas,.con-globo #crecidas,body:has(.leaflet-control-layers-expanded) #crecidas{display:none}
+#crecidas{
+  position:static;flex:none;min-height:34px;height:34px;padding:0 12px;gap:5px;
+  border:1px solid #d5dedc;border-radius:999px;background:#fff;box-shadow:var(--sombra);font-size:13px;white-space:nowrap;
+}
+#crecidas svg{width:16px;height:16px}
 #estado{position:absolute;left:0;right:0;bottom:0;max-width:560px;max-height:calc(100% - 180px);margin:auto;overflow:auto;padding:16px 16px 12px;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -3px 14px #14282b24;overflow-wrap:anywhere}
 #cerrar{float:right;width:44px;height:44px;margin:-8px -8px 0 4px;padding:0;display:grid;place-items:center;border:0;background:none;color:var(--gris)}
 #estadoTxt p{margin:0 0 10px}
@@ -193,37 +228,38 @@ main{position:relative;z-index:0;isolation:isolate}
 
 body>footer{display:none}
 
-@media(max-width:350px){
-  #niveles-mapa>b{display:none}
-  #map .leaflet-control-attribution{max-width:130px}
-}
 @media(min-width:900px),(min-width:480px) and (max-height:520px){
   body{grid-template:"aviso aviso" auto "marca cuerpo" auto "tabs cuerpo" auto "panel cuerpo" minmax(0,1fr) "extra cuerpo" auto "pie cuerpo" auto / 400px minmax(0,1fr)}
   .marca{grid-area:marca;padding:18px 20px 8px}
   body>section{grid-area:panel}
-  .pestanas{border:0;border-bottom:1px solid var(--line);padding:0 12px}
-  .pestanas a{border-bottom:3px solid transparent;font-size:14px;font-weight:600}
-  .pestanas a>span{padding:0}
-  .pestanas a[aria-current]{border-color:var(--verde)}
-  .pestanas a[aria-current]>span{background:none}
-  #numAvisos{left:16px}
+  .pestanas{border:0;border-bottom:1px solid var(--line);padding:0 12px;gap:0}
+  .pestanas a{flex:1 1 auto;min-height:54px;border-bottom:3px solid transparent;font-size:14px;font-weight:600}
+  .pestanas .pildora{flex-direction:column;gap:2px;padding:0;border-radius:0;background:none}
+  .pestanas svg{width:24px;height:24px}
+  .pestanas .etiqueta{position:static;width:auto;height:auto;overflow:visible;clip-path:none}
+  .pestanas a[aria-current]{flex:1 1 auto;border-color:var(--verde);color:var(--verde)}
+  .pestanas a[aria-current] .pildora{padding:0;background:none;gap:2px;font-size:inherit}
+  #numAvisos{top:-4px;left:16px}
   main{border-left:1px solid var(--line)}
   #map .leaflet-top{top:8px}
   #map .leaflet-control-attribution{max-width:calc(100vw - 800px);min-width:170px}
+  #botonFuentes,#panelFuentes{display:none}
   .leyenda{left:auto}
   .leyenda:has(.info-refugio){width:max-content;max-width:calc(100% - 24px)}
   .leyenda p{display:none}
   #niveles-mapa{gap:2px 14px}
   #inundaciones{overflow:auto;padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start;pointer-events:auto}
+  #barraRapida{display:contents}
+  .chip-capa{display:none}
   #busca,#zona,#yo,#estado{position:relative;inset:auto;max-width:none;box-shadow:none}
-  #busca{grid-column:1/-1;border:1px solid #8ca09f}
-  #res{z-index:5}
-  #yo{order:1;min-height:46px;border-radius:10px;font-size:15px}
-  #zona{order:2;height:46px;border:1px solid var(--borde-verde);color:var(--verde)}
+  #busca{grid-column:1/-1;height:52px;border:1px solid #8ca09f}
+  #res{top:58px;z-index:5}
+  #yo{order:1;width:auto;height:auto;min-height:46px;padding:0 14px;gap:9px;border-radius:10px;font-size:15px}
+  #zona{order:2;height:46px;padding:0 36px 0 14px;border:1px solid var(--borde-verde);border-radius:10px;color:var(--verde);font-size:15px;background-position:right 11px center;background-size:18px}
   #ayuda{display:block;order:3;grid-column:1/-1;margin:6px 0 0;color:var(--gris)}
   .con-estado #ayuda{display:none}
-  #crecidas{position:relative;inset:auto;order:4;grid-column:1/-1;min-height:46px;box-shadow:none;border:1px solid var(--borde-verde);font-size:15px}
-  .con-estado #crecidas{display:flex}
+  #crecidas{position:relative;inset:auto;order:4;grid-column:1/-1;min-height:46px;height:auto;padding:0 12px;gap:6px;border-radius:10px;box-shadow:none;border:1px solid var(--borde-verde);font-size:15px;white-space:normal}
+  #crecidas svg{width:20px;height:20px}
   #estado{order:3;grid-column:1/-1;width:100%;max-height:none;margin:0;padding:10px 0 0;border-radius:0;overflow:visible}
   #estadoTxt h2{font-size:36px}
   #avisos .nota:not(.credito){display:none}
@@ -271,36 +307,44 @@ body>footer{display:none}
 }
 @media(max-width:899px) and (min-height:521px),(max-width:479px){
   .marca{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  #map:has(.pop,.vecinales){--arriba:130px}
-  body:has(#map :is(.pop,.vecinales)) :is(#yo,.leyenda){display:none}
-  .con-estado .leyenda,.con-estado #yo,.con-globo #map .leaflet-top{display:none}
-  body:has(.leaflet-control-layers-expanded) #zona{visibility:hidden}
+  .solo-panel{display:none}
+  #map .leaflet-control-attribution{display:none}
+  #map .leaflet-control-layers:not(.leaflet-control-layers-expanded){border-radius:50%}
+  #map .leaflet-control-layers-toggle{width:42px;height:42px;padding:0;justify-content:center;gap:0}
+  .leyenda{left:52px;right:12px;bottom:12px;padding:5px 10px;min-height:32px;border-radius:16px;font-size:12px;line-height:1.25;display:flex;flex-wrap:wrap;align-items:center}
+  .leyenda p,.leyenda .info-refugio,.leyenda .info-donacion,#niveles-mapa>b{display:none}
+  #niveles-mapa{flex:1 0 100%;justify-content:space-between;gap:2px 6px}
+  #niveles-mapa span{gap:4px}
+  #niveles-mapa i{width:12px;height:12px}
+  #actualizarMapa{width:100%;margin-bottom:4px;min-height:38px;font-size:13px}
+  #map:has(.pop,.vecinales){--arriba:112px}
+  body:has(#map :is(.pop,.vecinales)) :is(#yo,.leyenda,#botonFuentes){display:none}
+  .con-estado :is(.leyenda,#yo,#botonFuentes),.con-globo :is(#map .leaflet-top,#botonFuentes){display:none}
+  .con-estado #barraRapida,.con-globo #barraRapida,body:has(.leaflet-control-layers-expanded) #barraRapida{display:none}
+}
+@media(pointer:coarse) and (max-width:899px) and (min-height:521px),(pointer:coarse) and (max-width:479px){
+  #map .leaflet-control-zoom{display:none}
 }
 @media(max-width:479px),(max-width:559px) and (min-height:521px){
   /* La ficha deja poco mapa: solo quedan el buscador y el punto. */
-  .con-estado #zona,.con-estado #map .leaflet-top{display:none}
-  .con-estado #map .leaflet-control-attribution{max-width:calc(50vw - 36px)}
-  /* En un celular chico los créditos taparían el globo. Vuelven al cerrarlo. */
-  @media(max-height:700px){
-    .con-globo #map .leaflet-control-attribution{display:none}
-  }
+  .con-estado #map .leaflet-top{display:none}
   @media(max-height:620px){
     #map:has(.pop,.vecinales){--arriba:76px}
-    .con-globo #zona,.con-globo #yo,.con-globo .leyenda{display:none}
+    .con-globo :is(#yo,.leyenda,#botonFuentes){display:none}
   }
 }
 /* Al mover o acercar el mapa se despeja lo que lo tapa (despejar.js). Quedan los botones de zoom. */
 @media(max-width:899px),(max-height:520px){
   #map:has(.pop,.vecinales) .leaflet-control-attribution{max-width:calc(100cqw - 16px)}
-  .leyenda,#map .leaflet-control-layers,#map .leaflet-control-attribution,#flujo,#escala{transition:opacity .18s}
-  .moviendo :is(.leyenda,#flujo,#escala),.moviendo #map :is(.leaflet-control-layers,.leaflet-control-attribution){opacity:0;pointer-events:none}
+  .leyenda,#botonFuentes,#map .leaflet-control-layers,#map .leaflet-control-attribution,#flujo,#escala{transition:opacity .18s}
+  .moviendo :is(.leyenda,#botonFuentes,#flujo,#escala),.moviendo #map :is(.leaflet-control-layers,.leaflet-control-attribution){opacity:0;pointer-events:none}
 }
 @media(max-width:899px) and (min-height:521px),(max-width:479px){
-  #busca,#zona,#yo,#crecidas{transition:opacity .18s}
+  #busca,#barraRapida,#yo{transition:opacity .18s}
   /* Reservar el alto de la ficha mientras se carga el píxel sin tapar el buscador. */
   #estado.consultando{min-height:min(440px,calc(100% - 180px))}
   #estado{transition:transform .2s}
-  .moviendo #inundaciones :is(#busca,#zona,#yo,#crecidas){opacity:0;pointer-events:none}
+  .moviendo #inundaciones :is(#busca,#barraRapida,#yo){opacity:0;pointer-events:none}
   .moviendo #estado{transform:translateY(105%);pointer-events:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

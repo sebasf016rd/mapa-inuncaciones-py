@@ -44,48 +44,31 @@
 #cambioCamino{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
 .fuentes-camino{display:block;margin-top:12px;font-size:13px}
 .extremo{display:grid;place-items:center;border:2px solid #fff;border-radius:50%;background:var(--ink);color:#fff;font:700 14px/1 var(--texto);box-shadow:0 1px 5px #0007}
-/* Acceso desde el mapa, debajo de Crecidas. Con un camino dibujado, al lado está el botón para quitarlo. */
-#accesoCamino{position:absolute;top:176px;left:12px;display:flex;gap:8px;max-width:calc(100% - 72px)} /* sin llegar al zoom */
-#accesoCamino .boton{flex:none;min-height:40px;padding:0 12px;gap:6px;font-size:14px;box-shadow:var(--sombra);border:0}
-#accesoCamino svg{width:20px;height:20px}
-#accesoCamino #abrirLlegar{flex:0 1 auto;line-height:1.15;text-align:left}
-#accesoCamino #abrirLlegar.corte{background:var(--rojo);color:#fff}
-#accesoCamino #abrirLlegar.atencion{background:var(--amarillo);color:var(--ink)}
+/* Acceso desde el mapa, dentro de la barra rápida. Con un camino dibujado, pasa al frente junto a Quitar. */
+#accesoCamino{position:static;display:flex;align-items:center;flex:none;gap:6px;max-width:none}
+#accesoCamino .boton{flex:none;min-height:34px;height:34px;padding:0 12px;gap:5px;border:1px solid #d5dedc;border-radius:999px;font-size:13px;white-space:nowrap;box-shadow:var(--sombra)}
+#accesoCamino svg{width:16px;height:16px}
+#accesoCamino #abrirLlegar{flex:0 0 auto;line-height:1.15;text-align:left}
+#accesoCamino #abrirLlegar.corte{background:var(--rojo);border-color:transparent;color:#fff}
+#accesoCamino #abrirLlegar.atencion{background:var(--amarillo);border-color:transparent;color:var(--ink)}
 @media(min-width:900px),(min-width:480px) and (max-height:520px){
-  #accesoCamino{position:relative;inset:auto;max-width:none;order:5;grid-column:1/-1}
-  #accesoCamino .boton{min-height:46px;box-shadow:none;border:1px solid var(--borde-verde);font-size:15px}
-  #accesoCamino #abrirLlegar{flex:1}
+  #accesoCamino{position:relative;inset:auto;max-width:none;order:5;grid-column:1/-1;gap:8px}
+  #accesoCamino .boton{min-height:46px;height:auto;padding:0 12px;gap:6px;border-radius:10px;box-shadow:none;border:1px solid var(--borde-verde);font-size:15px}
+  #accesoCamino svg{width:20px;height:20px}
+  #accesoCamino #abrirLlegar{flex:1;white-space:normal}
   /* Con un camino dibujado, su estado va arriba: una ficha abierta lo empujaría fuera de la vista. */
   body:has(#quitarCamino:not([hidden])) #accesoCamino{order:0}
   .ver-camino{display:none}
 }
-/* Sobre el mapa se esconde con lo que se abre. En el panel de al lado queda siempre. Se desvanece al mover el mapa, igual
-   que el buscador (app.css). */
+/* Con un camino dibujado en el celular, pasa al frente de la barra rápida y sigue visible sobre una ficha o un globo. */
 @media(max-width:899px) and (min-height:521px),(max-width:479px){
-  .con-estado #accesoCamino,.con-globo #accesoCamino,body:has(.leaflet-control-layers-expanded) #accesoCamino{display:none}
-  #accesoCamino{transition:opacity .18s}
-  .moviendo #inundaciones #accesoCamino{opacity:0;pointer-events:none}
-}
-/* Con una ficha o un globo abiertos, el estado del camino dibujado y el botón para quitarlo siguen a la vista, debajo del
-   buscador. La ficha y el globo dejan ese lugar libre. */
-@media(max-width:899px) and (min-height:521px),(max-width:479px){
-  body:has(#quitarCamino:not([hidden])):not(:has(.leaflet-control-layers-expanded)) #accesoCamino{display:flex}
-  body:is(.con-estado,.con-globo):has(#quitarCamino:not([hidden])) #zona{display:none}
-}
-/* En un celular bajo, el camino dibujado necesita el lugar del botón de Crecidas. */
-@media(max-width:479px) and (max-height:620px),(max-width:559px) and (min-height:521px) and (max-height:620px){
-  body:has(#quitarCamino:not([hidden])) #crecidas{display:none}
-  body:has(#quitarCamino:not([hidden])) #accesoCamino{top:128px}
-  /* Los créditos taparían la ficha. Vuelven al cerrarla. */
-  body.con-estado:has(#quitarCamino:not([hidden])) #map .leaflet-control-attribution{display:none}
-}
-@media(max-width:899px) and (min-height:521px),(max-width:479px) and (min-height:421px){
-  body:is(.con-estado,.con-globo):has(#quitarCamino:not([hidden])) #accesoCamino{top:76px}
+  body:has(#quitarCamino:not([hidden])) #accesoCamino{order:-1}
+  body:is(.con-estado,.con-globo):has(#quitarCamino:not([hidden])):not(:has(.leaflet-control-layers-expanded)) #barraRapida{display:flex}
+  body:is(.con-estado,.con-globo):has(#quitarCamino:not([hidden])) #barraRapida>:not(#accesoCamino){display:none}
 }
 @media(max-width:479px) and (max-height:420px){
-  body:has(#quitarCamino:not([hidden])) :is(.leyenda,#zona){display:none}
-  body:has(#quitarCamino:not([hidden])) #accesoCamino{top:76px}
+  body:has(#quitarCamino:not([hidden])) :is(.leyenda,#botonFuentes){display:none}
   /* El teclado también achica la pantalla: el buscador no se saca mientras se escribe. */
   body:has(#quitarCamino:not([hidden])) #busca:not(:focus-within){display:none}
-  body:has(#quitarCamino:not([hidden])) #busca:not(:focus-within)~#accesoCamino{top:12px}
+  body:has(#quitarCamino:not([hidden])) #busca:not(:focus-within)~#barraRapida{top:12px}
 }
