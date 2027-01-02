@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-02T05:42:28-03:00",
+ "actualizado": "2027-01-02T09:44:09-03:00",
  "nota": "Cada aviso marca UN lugar exacto (cruce ruta–cauce, barrio o sitio puntual). Prohibido agrupar o ubicar en el centro de una ciudad/distrito. HISTORIAL PERMANENTE: ningún aviso se borra nunca. vigente = reporte ≤48 h sin aviso de reapertura (rojo); al vencer pasa a previo (amarillo, con su fecha) y queda para siempre. Los reportes sin ubicación exacta van a reportes-pendientes.json (no se muestran). Un aviso de barrio debe caer DENTRO del límite OSM de ese barrio (verificar con el polígono, no con una calle del mismo nombre). Cierres de tramo informados por punto de control del MOPC: aviso vigente rojo en un punto sobre la ruta en esa localidad (aprox: true), nunca en el centro urbano (decisión de Sebastián, 19/12).",
  "reportes": [
   {
@@ -373,15 +373,15 @@
   },
   {
    "id": "as-banado-sur",
-   "estado": "previo",
+   "estado": "vigente",
    "tipo": "barrio",
    "titulo": "Barrio Tacumbú (Bañado Sur) inundado",
    "lugar": "Barrio Tacumbú, Asunción",
    "lat": -25.29962,
    "lon": -57.65287,
    "aprox": false,
-   "fecha": "2026-12-25",
-   "detalle": "Río a 7,10 m en Asunción (16-dic) y subiendo; más de 7.000 familias evacuadas en la capital. Proyección 7,72 m al 28-dic. 18/12: el río llegó a 7,70 m en Asunción y sigue subiendo; más de 10.000 familias evacuadas en la capital (Bañado Sur entre las zonas afectadas). Primer reporte: 16/12. 19/12 La Nación: calles y viviendas del Bañado Sur siguen bajo agua. 21/12 La Nación: el Bañado Sur está totalmente anegado. El río llegó a 8,50 m en Asunción (ÚH). Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12. 22/12 ÚH: el agua ya cubrió la planta baja de viviendas en Tacumbú y quedan familias que no quieren salir. Río a 8,68 m en Asunción. 24/12 ÚH y La Nación: Tacumbú sigue entre los barrios inundados. El río llegó a 9,01 m en Asunción (17:00) e igualó el récord de 1983. 25/12 ABC: sigue inundada la zona de Ursicino Velasco y Santa Librada, donde murió ahogado un hombre que entró caminando al agua. No entrar a las zonas anegadas. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir.",
+   "fecha": "2027-01-02",
+   "detalle": "Río a 7,10 m en Asunción (16-dic) y subiendo; más de 7.000 familias evacuadas en la capital. Proyección 7,72 m al 28-dic. 18/12: el río llegó a 7,70 m en Asunción y sigue subiendo; más de 10.000 familias evacuadas en la capital (Bañado Sur entre las zonas afectadas). Primer reporte: 16/12. 19/12 La Nación: calles y viviendas del Bañado Sur siguen bajo agua. 21/12 La Nación: el Bañado Sur está totalmente anegado. El río llegó a 8,50 m en Asunción (ÚH). Pronóstico DMH del 21/12: 9,95 m en Asunción al 28/12. 22/12 ÚH: el agua ya cubrió la planta baja de viviendas en Tacumbú y quedan familias que no quieren salir. Río a 8,68 m en Asunción. 24/12 ÚH y La Nación: Tacumbú sigue entre los barrios inundados. El río llegó a 9,01 m en Asunción (17:00) e igualó el récord de 1983. 25/12 ABC: sigue inundada la zona de Ursicino Velasco y Santa Librada, donde murió ahogado un hombre que entró caminando al agua. No entrar a las zonas anegadas. 27/12: sin reportes nuevos en 48 h; pasa a previo. No se informó la reapertura ni que haya bajado el agua: confirmar antes de ir. 2/1 La Nación: el Bañado Tacumbú es uno de los sectores más afectados; hay familias desplazadas en los refugios Vy'arenda y Cementerio del Sur. Vuelve a vigente.",
    "fuentes": [
     {
      "medio": "La Tribuna",
@@ -437,6 +437,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/policiales/2026/12/25/sube-a-28-cifra-de-fallecidos-por-el-temporal-ingreso-caminando-a-zona-inundada-y-termino-ahogado/",
      "fecha": "2026-12-25"
+    },
+    {
+     "medio": "La Nación",
+     "url": "https://www.lanacion.com.py/politica_edicion_impresa/2027/01/02/presidente-alliana-ratifica-apoyo-a-damnificados-aqui-vamos-a-estar/",
+     "fecha": "2027-01-02"
     }
    ],
    "ubicacion": "dentro del límite del barrio Tacumbú (OSM)"
@@ -4103,8 +4108,8 @@
    "lon": -57.64042,
    "aprox": false,
    "ubicacion": "sede de la Administración Nacional de Navegación y Puertos, en el puerto (Overture 2026-12-16)",
-   "fecha": "2027-01-01",
-   "detalle": "21/12 La Nación: el agua cubría los muelles. 25/12 La Nación (21:36): el agua avanzó sobre las instalaciones del puerto. 26/12 HOY (20:30): el río desbordó en el puerto y avanza hacia el microcentro. 27/12 ABC: el río llegó a 9,14 m en el puerto (26/12, 21:00), el nivel más alto registrado en la capital. 27/12 ÚH (19:14): el río sigue avanzando en la zona del puerto y llegó a 9,20 m (18:30), nuevo récord. 27/12 ABC (23:03): los cinco edificios de las Oficinas de Gobierno, en el puerto, quedaron sin luz por el avance del agua (corte preventivo de la ANDE a las 20:04); no hay plazo para reponerla. 28/12 ABC: calle inundada en la zona del puerto; el río llegó a 9,22 m por la mañana (+6 cm) y luego a 9,23 m, nuevo récord. 29/12 ABC (07:40): la inundación sigue en sectores del puerto; el río llegó a 9,29 m (07:00), nuevo récord. 30/12 ABC (07:40): siguen inundadas las calles de la zona del puerto; río a 9,33 m, nuevo récord. 31/12 ABC: el río llegó a 9,39 m (+6 cm), nuevo récord; siguen en alerta las zonas ribereñas y los accesos del microcentro. 31/12 ABC (19:12): siguen inundadas calles de la zona del puerto y de ingreso al microcentro; río a 9,40 m (18:00), nuevo récord. 1/1 ABC (09:57): sigue la inundación en la zona del puerto; río a 9,41 m (+2 cm), nuevo récord, aunque la suba se desacelera.",
+   "fecha": "2027-01-02",
+   "detalle": "21/12 La Nación: el agua cubría los muelles. 25/12 La Nación (21:36): el agua avanzó sobre las instalaciones del puerto. 26/12 HOY (20:30): el río desbordó en el puerto y avanza hacia el microcentro. 27/12 ABC: el río llegó a 9,14 m en el puerto (26/12, 21:00), el nivel más alto registrado en la capital. 27/12 ÚH (19:14): el río sigue avanzando en la zona del puerto y llegó a 9,20 m (18:30), nuevo récord. 27/12 ABC (23:03): los cinco edificios de las Oficinas de Gobierno, en el puerto, quedaron sin luz por el avance del agua (corte preventivo de la ANDE a las 20:04); no hay plazo para reponerla. 28/12 ABC: calle inundada en la zona del puerto; el río llegó a 9,22 m por la mañana (+6 cm) y luego a 9,23 m, nuevo récord. 29/12 ABC (07:40): la inundación sigue en sectores del puerto; el río llegó a 9,29 m (07:00), nuevo récord. 30/12 ABC (07:40): siguen inundadas las calles de la zona del puerto; río a 9,33 m, nuevo récord. 31/12 ABC: el río llegó a 9,39 m (+6 cm), nuevo récord; siguen en alerta las zonas ribereñas y los accesos del microcentro. 31/12 ABC (19:12): siguen inundadas calles de la zona del puerto y de ingreso al microcentro; río a 9,40 m (18:00), nuevo récord. 1/1 ABC (09:57): sigue la inundación en la zona del puerto; río a 9,41 m (+2 cm), nuevo récord, aunque la suba se desacelera. 2/1 ABC (ANNP, 06:30): el río llegó a 9,44 m en el puerto (+3 cm), nuevo récord; el agua sigue en la zona ribereña y el microcentro.",
    "fuentes": [
     {
      "medio": "La Nación",
@@ -4170,6 +4175,11 @@
      "medio": "ABC Color (ANNP)",
      "url": "https://www.abc.com.py/nacionales/2027/01/01/rio-paraguay-volvio-a-subir-asi-amanecieron-asuncion-y-alberdi/",
      "fecha": "2027-01-01"
+    },
+    {
+     "medio": "ABC Color (ANNP)",
+     "url": "https://www.abc.com.py/nacionales/2027/01/02/rio-paraguay-amanecio-con-944-metros-en-asuncion-y-sigue-marcando-nuevos-records/",
+     "fecha": "2027-01-02"
     }
    ]
   },
@@ -4824,8 +4834,8 @@
    "lon": -57.29436,
    "aprox": true,
    "ubicacion": "calle de la costa frente a la playa Ciclovía (Overture 2026-12-16); las notas no precisan el tramo cerrado",
-   "fecha": "2026-12-31",
-   "detalle": "31/12 ÚH (15:29): el lago Ypacaraí avanzó unos 100 metros sobre la peatonal y la ciclovía costera; un vecino dice que el agua llega a las rodillas. La Municipalidad cerró la ciclovía y los muelles de la playa La Rotonda hasta nuevo aviso y pide no acercarse. 31/12 ABC (22:08): confirma el cierre de la ciclovía. La ruta Luque – San Bernardino sigue habilitada, según otra nota de ABC del mismo día.",
+   "fecha": "2027-01-01",
+   "detalle": "31/12 ÚH (15:29): el lago Ypacaraí avanzó unos 100 metros sobre la peatonal y la ciclovía costera; un vecino dice que el agua llega a las rodillas. La Municipalidad cerró la ciclovía y los muelles de la playa La Rotonda hasta nuevo aviso y pide no acercarse. 31/12 ABC (22:08): confirma el cierre de la ciclovía. La ruta Luque – San Bernardino sigue habilitada, según otra nota de ABC del mismo día. 1/1 ABC (17:21): la ciclovía sigue clausurada y totalmente inundada; también están cerrados el muelle y el puente de madera de Playa Rotonda. La playa sigue abierta.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -4836,6 +4846,11 @@
      "medio": "ABC Color",
      "url": "https://www.abc.com.py/nacionales/2026/12/31/clausuran-la-ciclovia-de-san-bernardino-por-la-crecida-del-lago/",
      "fecha": "2026-12-31"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2027/01/01/san-bernardino-recibe-el-ano-nuevo-entre-muelles-clausurados-y-escasa-prevencion/",
+     "fecha": "2027-01-01"
     }
    ],
    "corte": "total"
@@ -4850,8 +4865,8 @@
    "lon": -57.64078,
    "aprox": false,
    "ubicacion": "cruce exacto de las dos calles (Overture 2026-12-16)",
-   "fecha": "2027-01-01",
-   "detalle": "1/1 ÚH (12:39): el agua avanza en las calles Garibaldi y Stella Maris; río a 9,41 m, nuevo récord. La nota no informa un corte formal. Antecedentes: 31/12 RDN (tuit citado), calle Garibaldi con agua cerca del puerto; 24/12 ÚH, los comercios de Garibaldi levantaron muros de bolsas de arena.",
+   "fecha": "2027-01-02",
+   "detalle": "1/1 ÚH (12:39): el agua avanza en las calles Garibaldi y Stella Maris; río a 9,41 m, nuevo récord. La nota no informa un corte formal. Antecedentes: 31/12 RDN (tuit citado), calle Garibaldi con agua cerca del puerto; 24/12 ÚH, los comercios de Garibaldi levantaron muros de bolsas de arena. 2/1 ABC: el agua llega hasta Garibaldi y Stella Maris; río a 9,44 m (06:30), nuevo récord.",
    "fuentes": [
     {
      "medio": "Última Hora",
@@ -4862,6 +4877,11 @@
      "medio": "RDN",
      "url": "https://www.rdn.com.py/2027/01/01/rio-paraguay-alcanza-los-941-metros-y-marca-otro-record-en-asuncion",
      "fecha": "2027-01-01"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2027/01/02/rio-paraguay-amanecio-con-944-metros-en-asuncion-y-sigue-marcando-nuevos-records/",
+     "fecha": "2027-01-02"
     }
    ]
   },

@@ -3884,6 +3884,50 @@
      "fecha": "2026-12-31"
     }
    ]
+  },
+  {
+   "id": "cd-arroyosyesteros-bancoi",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Isla Banco'i (Arroyos y Esteros) totalmente bajo agua",
+   "lugar": "Banco'i (Banco Yparaguaymi), Arroyos y Esteros (Cordillera)",
+   "fecha": "2027-01-02",
+   "detalle": "2/1 ÚH (09:04): el agua cubrió por completo la comunidad y la Escuela Básica N.º 10.260. Siete familias siguen en Montecillo, la parte más alta de la isla; el resto fue evacuado. Antecedentes: 22/12 ABC, escuela sumergida; 30/12 ABC, rescatan a cinco niños de la isla.",
+   "falta": "punto exacto de la isla: está entre los ríos Paraguay, Manduvirá e Yparaguaymi, a 47 km del casco de Arroyos y Esteros; no figura en Overture",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/video-bancoi-y-su-escuela-quedaron-totalmente-cubiertos-por-las-aguas",
+     "fecha": "2027-01-02"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/clima/2026/12/30/arroyos-y-esteros-cinco-ninos-tuvieron-que-ser-rescatados-ante-la-crecida-de-los-rios/",
+     "fecha": "2026-12-30"
+    },
+    {
+     "medio": "ABC Color",
+     "url": "https://www.abc.com.py/nacionales/2026/12/22/video-inundacion-sin-precedentes-golpea-a-bancoi-escuelita-sumergida-y-familias-obligadas-a-consumir-agua-sucia/",
+     "fecha": "2026-12-22"
+    }
+   ]
+  },
+  {
+   "id": "ph-xakmokkasek",
+   "estado": "vigente",
+   "tipo": "barrio",
+   "titulo": "Comunidad Xákmok Kásek inundada",
+   "lugar": "Comunidad indígena Xákmok Kásek (Presidente Hayes)",
+   "fecha": "2027-01-01",
+   "detalle": "1/1 ÚH (15:15): hay viviendas de la comunidad inundadas y caminos deteriorados por las lluvias; la unidad de salud lleva más de 20 días sin electricidad.",
+   "falta": "punto exacto de la comunidad: no figura en Overture y la nota no da distrito ni km",
+   "fuentes": [
+    {
+     "medio": "Última Hora",
+     "url": "https://www.ultimahora.com/xakmok-kasek-enfrenta-la-inundacion-y-mas-de-20-dias-sin-energia-electrica-en-su-unidad-de-salud-familiar",
+     "fecha": "2027-01-01"
+    }
+   ]
   }
  ]
 }
